@@ -114,13 +114,14 @@ set_option maxHeartbeats 2600000 in
 Einstein deformation at the same constant. All spatial derivatives converge
 uniformly on the smaller ball, and arbitrarily close members have nonclosed
 ordinary hulls for every finite noncollinear set in their own small ball. -/
-theorem local_density_nonclosed_finite_hulls
+private theorem local_density_normalized
     (g : Domain → Mat Physical) (κ : ℝ)
     (gI : g 0 = 1) (gp : ∀ᶠ x in 𝓝 0, (g x).PosDef)
     (ga : ∀ i j, AnalyticAt ℝ (fun x => g x i j) 0)
     (gD : ∀ m i j, D m (fun x => g x i j) 0 = 0)
-    (ge : ∀ᶠ x in 𝓝 0, einsteinDefect g κ x = 0) :
-    ∃ r > 0, ∃ G : MetricFamily parameterCount,
+    (ge : ∀ᶠ x in 𝓝 0, einsteinDefect g κ x = 0)
+    {U : Set Domain} (hU : U ∈ 𝓝 (0 : Domain)) :
+    ∃ r > 0, Metric.closedBall 0 (r / 2) ⊆ U ∧ ∃ G : MetricFamily parameterCount,
       let O := changeLabels ⁻¹' Metric.ball 0 (r/2)
       let Gθ := fun θ : ParameterVector => inHullChart (G ∘ atParameter θ)
       (∀ θ ∈ Metric.ball 0 r, ∀ x ∈ O,
@@ -132,9 +133,24 @@ theorem local_density_nonclosed_finite_hulls
           (jet axis w (fun y => inHullChart g y i j)) (𝓝 0)
           (changeLabels ⁻¹' Metric.closedBall 0 (r/2))) ∧
       ∃ᶠ θ : ParameterVector in 𝓝 0, θ ∈ Metric.ball 0 r ∧
-        HasNonclosedFiniteHulls (Gθ θ) O := by
+        Gθ θ 0 = 1 ∧ HasNonclosedFiniteHulls (Gθ θ) O := by
   let z := EinsteinFourJetSection.inverseExtension κ (metricFourJet g gp ga)
-  obtain ⟨r,hr,G,hreg,hE,hcenter,hjet⟩ := realize_nearby_four_jets g κ gI gp ga gD ge
+  obtain ⟨r₀,hr₀,G,hreg₀,hE₀,hcenter₀,hjet₀⟩ :=
+    realize_nearby_four_jets g κ gI gp ga gD ge
+  obtain ⟨s,hs,hsub⟩ := Metric.mem_nhds_iff.mp hU
+  let r := min r₀ s
+  have hr := lt_min hr₀ hs
+  have hsub₀ {E : Type} [PseudoMetricSpace E] [Zero E] :
+      Metric.ball (0 : E) r ⊆ Metric.ball 0 r₀ :=
+    Metric.ball_subset_ball (min_le_left _ _)
+  have hsubU : Metric.closedBall 0 (r / 2) ⊆ U :=
+    (Metric.closedBall_subset_ball (show r / 2 < s by
+      have hle : r ≤ s := min_le_right _ _
+      linarith)).trans hsub
+  have hreg y hy := hreg₀ y (hsub₀ hy)
+  have hE θ hθ x hx := hE₀ θ (hsub₀ hθ) x (hsub₀ hx)
+  have hcenter := hcenter₀.mono hsub₀
+  have hjet θ hθ := hjet₀ θ (hsub₀ hθ)
   let O := changeLabels ⁻¹' Metric.ball 0 (r/2)
   let Sθ (θ : ParameterVector) := G ∘ atParameter θ
   let Gθ (θ : ParameterVector) := inHullChart (Sθ θ)
@@ -150,7 +166,7 @@ theorem local_density_nonclosed_finite_hulls
       ∀ i j, AnalyticAt ℝ (fun y => Sθ θ y i j) (changeLabels x) := by
     have h := hreg _ ((atParameter_mem_ball hr).mpr ⟨hsmall hx,hθ⟩)
     exact ⟨h.1, fun i j => (h.2 i j).comp (atParameter_analytic θ (changeLabels x))⟩
-  refine ⟨r,hr,G,?_,?_,?_,?_⟩
+  refine ⟨r,hr,hsubU,G,?_,?_,?_,?_⟩
   · intro θ hθ x hx
     obtain ⟨hp,ha⟩ := hslice θ hθ x hx
     refine ⟨inHullChart_posDef hp, inHullChart_analytic ha,?_⟩
@@ -181,7 +197,7 @@ theorem local_density_nonclosed_finite_hulls
     have hj : parametrization κ p = prescribed κ z θ :=
       (EinsteinFourJetSection.parametrization_inverse (prescribedHomeomorph κ z θ).property).trans
         (prescribedHomeomorph_value κ z θ)
-    refine ⟨hθ,hasNonclosedFiniteHulls_of_good κ p (by rw [hj]; exact hgood) (Gθ θ) ho h0
+    refine ⟨hθ,inHullChart_one hI,hasNonclosedFiniteHulls_of_good κ p (by rw [hj]; exact hgood) (Gθ θ) ho h0
       (fun x hx => inHullChart_posDef (hslice θ hθ x hx).1)
       (fun x hx i j => (inHullChart_analytic (hslice θ hθ x hx).2 i j).contDiffAt)
       (inHullChart_one hI) (fun a i j => ?_) ((congrArg Prod.fst hj).trans hA.symm)
@@ -190,9 +206,57 @@ theorem local_density_nonclosed_finite_hulls
     rw [inHullChart_first, map_zero]
     exact hD _ _ _
 
+theorem local_density_nonclosed_finite_hulls
+    (g : Domain → Mat Physical) (κ : ℝ)
+    (gI : g 0 = 1) (gp : ∀ᶠ x in 𝓝 0, (g x).PosDef)
+    (ga : ∀ i j, AnalyticAt ℝ (fun x => g x i j) 0)
+    (gD : ∀ m i j, D m (fun x => g x i j) 0 = 0)
+    (ge : ∀ᶠ x in 𝓝 0, einsteinDefect g κ x = 0) :
+    ∃ r > 0, ∃ G : MetricFamily parameterCount,
+      let O := changeLabels ⁻¹' Metric.ball 0 (r/2)
+      let Gθ := fun θ : ParameterVector => inHullChart (G ∘ atParameter θ)
+      (∀ θ ∈ Metric.ball 0 r, ∀ x ∈ O,
+        (Gθ θ x).PosDef ∧ (∀ i j, AnalyticAt ℝ (fun y => Gθ θ y i j) x) ∧
+        einsteinDefect (Gθ θ) κ x = 0) ∧
+      EqOn (Gθ 0) (inHullChart g) O ∧
+      (∀ (w : List I) (i j : I),
+        TendstoUniformlyOn (fun θ => jet axis w (fun y => Gθ θ y i j))
+          (jet axis w (fun y => inHullChart g y i j)) (𝓝 0)
+          (changeLabels ⁻¹' Metric.closedBall 0 (r/2))) ∧
+      ∃ᶠ θ : ParameterVector in 𝓝 0, θ ∈ Metric.ball 0 r ∧
+        HasNonclosedFiniteHulls (Gθ θ) O := by
+  obtain ⟨r,hr,_,G,hE,hcenter,hconv,hfreq⟩ :=
+    local_density_normalized g κ gI gp ga gD ge Filter.univ_mem
+  exact ⟨r,hr,G,hE,hcenter,hconv,hfreq.mono fun _ h => ⟨h.1,h.2.2⟩⟩
+
 /-- A single sequence approximates the reference metric in every
 spatial derivative on the common closed ball. Each sequence member
 satisfies the conclusion for all finite noncollinear sets in its trap. -/
+theorem exists_normalized_einstein_approximation
+    (g : Domain → Mat Physical) (κ : ℝ)
+    (gI : g 0 = 1) (gp : ∀ᶠ x in 𝓝 0, (g x).PosDef)
+    (ga : ∀ i j, AnalyticAt ℝ (fun x => g x i j) 0)
+    (gD : ∀ m i j, D m (fun x => g x i j) 0 = 0)
+    (ge : ∀ᶠ x in 𝓝 0, einsteinDefect g κ x = 0)
+    {U : Set Domain} (hU : U ∈ 𝓝 (0 : Domain)) :
+    ∃ r > 0, Metric.closedBall 0 (r / 2) ⊆ U ∧ ∃ gSeq : ℕ → X → Mat I,
+      let O := changeLabels ⁻¹' Metric.ball 0 (r/2)
+      (∀ n, (∀ x ∈ O, (gSeq n x).PosDef ∧
+        (∀ i j, AnalyticAt ℝ (fun y => gSeq n y i j) x) ∧
+        einsteinDefect (gSeq n) κ x = 0) ∧ gSeq n 0 = 1 ∧ HasNonclosedFiniteHulls (gSeq n) O) ∧
+      ∀ (w : List I) (i j : I),
+        TendstoUniformlyOn (fun n => jet axis w (fun x => gSeq n x i j))
+          (jet axis w (fun x => inHullChart g x i j)) atTop
+          (changeLabels ⁻¹' Metric.closedBall 0 (r/2)) := by
+  obtain ⟨r,hr,hsub,G,hE,_,hconv,hfreq⟩ := local_density_normalized g κ gI gp ga gD ge hU
+  obtain ⟨θ,hθ,hlim⟩ := mem_closure_iff_seq_limit.mp hfreq.mem_closure
+  refine ⟨r,hr,hsub,fun n => inHullChart (G ∘ atParameter (θ n)),fun n =>
+    ⟨hE (θ n) (hθ n).1,(hθ n).2⟩,?_⟩
+  intro w i j
+  apply Metric.tendstoUniformlyOn_iff.mpr
+  intro ε hε
+  exact hlim.eventually (Metric.tendstoUniformlyOn_iff.mp (hconv w i j) ε hε)
+
 theorem exists_einstein_approximation_with_nonclosed_finite_hulls
     (g : Domain → Mat Physical) (κ : ℝ)
     (gI : g 0 = 1) (gp : ∀ᶠ x in 𝓝 0, (g x).PosDef)
@@ -208,14 +272,9 @@ theorem exists_einstein_approximation_with_nonclosed_finite_hulls
         TendstoUniformlyOn (fun n => jet axis w (fun x => gSeq n x i j))
           (jet axis w (fun x => inHullChart g x i j)) atTop
           (changeLabels ⁻¹' Metric.closedBall 0 (r/2)) := by
-  obtain ⟨r,hr,G,hE,_,hconv,hfreq⟩ := local_density_nonclosed_finite_hulls g κ gI gp ga gD ge
-  obtain ⟨θ,hθ,hlim⟩ := mem_closure_iff_seq_limit.mp hfreq.mem_closure
-  refine ⟨r,hr,fun n => inHullChart (G ∘ atParameter (θ n)),fun n =>
-    ⟨hE (θ n) (hθ n).1,(hθ n).2⟩,?_⟩
-  intro w i j
-  apply Metric.tendstoUniformlyOn_iff.mpr
-  intro ε hε
-  exact hlim.eventually (Metric.tendstoUniformlyOn_iff.mp (hconv w i j) ε hε)
+  obtain ⟨r,hr,_,G,hG,hconv⟩ :=
+    exists_normalized_einstein_approximation g κ gI gp ga gD ge Filter.univ_mem
+  exact ⟨r,hr,G,fun n => ⟨(hG n).1,(hG n).2.2⟩,hconv⟩
 
 end KKM.EinsteinFourHullDensity
 

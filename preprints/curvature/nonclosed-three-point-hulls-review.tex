@@ -398,12 +398,11 @@ three is \eqref{eq:ricci-jacobi-compression}. It verifies collinearity
 and a backward overlap when the oriented Ricci pairing is positive.
 \texttt{HullStageDescent.lean} verifies the finite-stage induction
 given a geometric continuation rule. The written contact construction
-and descent give the proof above. Lean~4.19.0 also verifies
-Theorem~\ref{thm:dimension-three} by a separate argument in the
-smooth Riemannian atlas model. The combined result in
-\nolinkurl{CubicHullDimensionThree.lean} includes nonclosedness and
-compact closure for the intrinsic and ambient hulls and the connected
-constant-curvature equivalence.
+and descent give the proof above. In the smooth Riemannian atlas model,
+\nolinkurl{CubicHullDimensionThree.lean} gives end-to-end proofs in Lean~4.19.0
+of the dimension-three claims in Theorem~\ref{thm:dimension-three}.
+It proves nonclosedness and compact closure for both the intrinsic and
+ambient hulls, and the constant-curvature equivalence in the connected case. The theorem-to-Lean index at \href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature}{\nolinkurl{github.com/fabricefoy/math}} links the dimension-three result and the checks for the complex-space-form models.
 
 \section{The dimension bound and Innami's question}
 
@@ -524,8 +523,7 @@ has a hull with nonempty ambient interior.
 \texttt{HullStageDescent.lean} checks equality of the stages under a
 segment-preserving embedding, transfer of compactness of the ordinary
 hull, and the implication \(H_3=H_2\Rightarrow\hull S=H_2\).
-The totally geodesic patch construction, the minimizing-segment
-identification and the curvature argument are classical.
+The dimension-bound proof uses classical arguments for the totally geodesic patch construction, the identification of minimizing segments, and the curvature implication. In the smooth Riemannian atlas model, \href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/lean/CubicHullConjectures.lean#L291}{\texttt{CubicHullConjectures}} gives a separate end-to-end Lean proof of Innami's two-stage corollary for connected manifolds.
 
 \section{Transfer to higher rank}
 
@@ -1976,6 +1974,12 @@ The iterated weighted means are exactly the finite interpolation
 stages of their geodesic convex hull.
 \end{proof}
 
+Lean~4.19.0 verifies Theorem~\ref{thm:family} and Corollary~\ref{cor:matrix} end to end.
+The declaration \nolinkurl{isosceles_ordinary_product_hull} uses the
+ordinary minimizing hull in the rescaled upper half-plane product.
+The declaration \nolinkurl{nonclosed_geometricMean_hull} uses the three
+displayed matrices and every real weight in \([0,1]\).
+
 \appendix
 \section{Formal models and geodesic comparisons}
 \label{app:formal-complex-models}
@@ -2214,9 +2218,10 @@ supplies convexity from the checked small-ball result.
 
 \clearpage
 \section*{Disclosure on AI Use}
-I used Astra (OpenAI) in developing the disk-contraction argument for the Innami corollary. I used Astra, Claude Fable (Anthropic), and Gemini (Google) to develop and check the endpoint and fan arguments in the complex-space classification. I used Codex (OpenAI) to assist with Lean formalization and Gemini 4 Neon (Google) for editorial review. I take responsibility for all mathematical claims and content.
+An OpenAI model helped develop the disk-contraction argument for Innami’s corollary. Models from OpenAI, Google, and Anthropic assisted with the endpoint and fan arguments in the complex-space classification, Lean formalization, and editing. I take responsibility for the paper.
 
 \begin{thebibliography}{99}
+\addtolength{\itemsep}{-1pt}
 \raggedright
 \bibitem{BK}
 M.~Bessenyei and D.~Cs.~Kert\'esz,
@@ -2271,7 +2276,7 @@ J. Geom. \textbf{110} (2019), article 32.
 \href{https://doi.org/10.1007/s00022-019-0486-y}{doi:10.1007/s00022-019-0486-y}.
 
 \bibitem{FoyCubic}
-F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls}, preprint.
+F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25452564}{doi:10.5281/zenodo.25452564}.
 
 \bibitem{Innami}
 N.~Innami,

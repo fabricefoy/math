@@ -305,7 +305,7 @@ This is the pseudo-Riemannian Beltrami conclusion applied to the compact-hull hy
 
 
 \paragraph{Formal verification.}
-In Lean~4.19.0, \texttt{CubicHullTheorem} checks the prescribed-pair Riemannian theorem under explicit normal-chart hypotheses. The result at an arbitrary point is assembled from the checked normal-chart theorem and the separate results on normal atlases and transport of curvature and hulls. The smooth metric atlas development checks both the anchored closed-hull implication and the local compactness equivalence. The Innami corollary uses a classical deduction. The affine checks include the cubic obstruction in centered normal coordinates, the implication from compactness to projective Weyl vanishing, and the straight-chart construction and converse. These results supply components of the manifold arguments above.
+In Lean~4.19.0, \texttt{CubicHullTheorem} checks the prescribed-pair Riemannian theorem under explicit normal-chart hypotheses. The result at an arbitrary point is assembled from the checked normal-chart theorem and the separate results on normal atlases and transport of curvature and hulls. The smooth metric atlas development checks both the anchored closed-hull implication and the local compactness equivalence. \texttt{CubicHullConjectures} provides end-to-end Lean proofs of Lytchak--Petrunin Conjecture~1.3 and Innami's two-stage corollary in the smooth Riemannian atlas model. Both formal proofs derive the Levi--Civita connection and normal charts from the smooth metric and chart data. The affine checks include the cubic obstruction in centered normal coordinates, the implication from compactness to projective Weyl vanishing, and the straight-chart construction and converse. The theorem-to-Lean index at \href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity}{\nolinkurl{github.com/fabricefoy/math}} links the declarations and records their scope.
 
 \appendix
 \section{A signed Jacobi test at a singular contact}\label{app:singular}
@@ -434,11 +434,11 @@ Writing $Y=(Y_0,Y_1)$ and $Z=(Z_0,Z_1)$, the vector $L=Y_0Z_1-Z_0Y_1$ satisfies 
 
 \clearpage
 \section*{Disclosure on AI Use}
-I used ChatGPT Pro (OpenAI) in December 2026 to generate an exploratory draft of the prescribed-pair cubic argument, including the centroid calculation and the edge barriers. I used Astra (OpenAI) and Claude Fable (Anthropic) for mathematical review, Codex (OpenAI) to assist with Lean formalization, and Gemini 4 Neon (Google) for editorial review. I take responsibility for all mathematical claims and content.
+An OpenAI model helped draft the initial cubic argument, including the centroid calculation and edge barriers. Models from OpenAI, Google, and Anthropic assisted with proof review, Lean formalization, and editing. I take responsibility for the paper.
 
 \begin{thebibliography}{9}
 \bibitem{lytpetrunin} A. Lytchak and A. Petrunin, \emph{About every convex set in any generic Riemannian manifold}, J. Reine Angew. Math. \textbf{782} (2022), 235--245. \href{https://arxiv.org/abs/2103.15189}{arXiv:2103.15189}.
-\bibitem{companion} F.~A.~Foy, \emph{Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds}, preprint (2026).
+\bibitem{companion} F.~A.~Foy, \emph{Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25452648}{doi:10.5281/zenodo.25452648}.
 \bibitem{innami} N. Innami, \emph{The axiom of $n$-planes and convexity in Riemannian manifolds}, J. Math. Soc. Japan \textbf{35} (1983), 85--91. \href{https://doi.org/10.2969/jmsj/03510085}{doi:10.2969/jmsj/03510085}.
 \bibitem{bessenyei-kertesz} M. Bessenyei and D. Cs. Kert\'esz, \emph{Peano property, two dimensional triangles, constant curvature}, J. Math. Anal. Appl. \textbf{526} (2023), no.~1, 127205. \href{https://doi.org/10.1016/j.jmaa.2023.127205}{doi:10.1016/j.jmaa.2023.127205}.
 \bibitem{burstall} F. Burstall and J. Rawnsley, \emph{Affine connections with $W=0$}, \href{https://arxiv.org/abs/math/0702032}{arXiv:math/0702032} (2007).
