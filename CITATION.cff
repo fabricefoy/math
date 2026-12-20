@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper."
+title: "Mathematics papers and Lean formalizations"
+authors:
+  - family-names: Foy
+    given-names: Fabrice A.
+type: software
+url: "https://github.com/fabricefoy/math"
+license: Apache-2.0

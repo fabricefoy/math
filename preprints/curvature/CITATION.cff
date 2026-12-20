@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this paper."
+title: "Three-point geodesic hulls and constant sectional curvature"
+authors:
+  - family-names: Foy
+    given-names: Fabrice A.
+type: article
+license: CC-BY-4.0

@@ -1,0 +1,3808 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[hidelinks,pdftitle={Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds},pdfauthor={Fabrice A. Foy}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\spanof}{\operatorname{span}}
+
+\title{Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each symmetric trace-free Hessian with simple spectrum in the
+Gibbons--Hawking ansatz, one orthonormal pair works for every homogeneous
+harmonic cubic, including zero. The radial triple has nonclosed ordinary
+geodesic hull and compact closure with nonempty interior at every
+sufficiently small positive radius. Curvature and its second covariant
+derivative restrict the supporting normals to finitely many two-planes. A
+separate first-derivative determinant gives an open dense test for a
+prescribed pair. We also obtain nonclosed hulls at regular points of
+Euclidean Kerr using a contact transverse to the stationary Killing field,
+and at a regular point of the Chen--Teo instanton using an exact rational curvature-jet certificate.
+
+Every real-analytic Einstein germ in dimension four is a $C^\infty_{\rm
+loc}$ limit of analytic Einstein metrics on a common neighborhood of the
+marked point with the same Einstein constant. For each approximating metric,
+there is a ball about the marked point in which every finite noncollinear
+set has a nonclosed ordinary minimizing-geodesic hull with compact closure.
+
+For any fixed Einstein constant and orthonormal pair in dimension at least
+four, the pointwise criterion holds on an open dense set of algebraic
+Einstein curvature one-jets. Analytic Einstein families through an Einstein
+germ realize nearby jets on a common neighborhood in dimensions four, five,
+and six, yielding local approximation with the radial three-point hull
+property in dimensions five and six. In dimension four the second Jacobi
+derivative gives an open dense test on the slice with vanishing first
+derivative of curvature. On the full compatible normalized four-jet slice at
+fixed Einstein constant, the jets with no common zero of the three
+transverse Jacobi tests form an open dense set.
+
+In a fixed smooth Einstein four-manifold, every neighborhood of a point with
+nonzero Weyl curvature contains a triple with nonclosed ordinary minimizing
+hull and compact closure. The one-sided repeated Weyl case uses transported
+polar cones and the complex space forms in the constant-norm case.
+\end{abstract}
+
+\begin{theorem}\label{thm:example}
+On a neighborhood of the origin \(p\) in \(\R^4\), there is a smooth
+Ricci-flat Gibbons--Hawking metric and there are orthonormal
+vectors \(v,w\in T_p\R^4\) such that, for every sufficiently small
+\(r>0\), the ordinary geodesic hull of
+\[
+  \exp_p(-rv),\qquad \exp_p(rv),\qquad \exp_p(rw)
+\]
+is nonclosed. Its closure is compact with nonempty interior.
+The closure has a point outside the ordinary hull that is
+interior to no nontrivial geodesic chord of the closure.
+\end{theorem}
+
+The explicit pair in Proposition~\ref{prop:rank-one} proves
+Theorem~\ref{thm:example}. Lean~4.19.0 checks this example in
+\nolinkurl{GibbonsHawkingOrdinaryHull.lean}. The combined theorem
+proves equality at each finite stage between the ordinary hull
+formed by length-minimizing chords in the positive-potential
+domain and the hull formed by short chart segments. It includes
+the smooth Ricci-flat metric, the orthonormal pair, and all the
+stated closure and omitted-point properties.
+
+\section{A pointwise curvature criterion}
+
+We use \(J_U X=R(X,U)U\) with positive curvature on the unit sphere.
+For orthonormal \(v,w\in T_pM\) put \(L=\spanof\{v,w\}\) and
+\(N=L^\perp\). For orthonormal \(\nu,U\) let \(P_{\nu,U}\) be
+orthogonal projection onto \(\{\nu,U\}^\perp\). Define
+\[
+  \rho_p(\nu,U)=|P_{\nu,U}J_U\nu|^2+
+    |P_{\nu,U}(\nabla_U R)(\nu,U)U|^2 .
+\]
+
+\begin{proposition}\label{prop:criterion}
+Let \(M\) be a smooth Riemannian manifold of dimension \(n\ge3\).
+Suppose
+\[
+  \spanof\{w,J_vw,\ldots,J_v^{n-2}w\}=v^\perp
+\]
+and \(\rho_p(\nu,U)>0\) for all orthonormal pairs \((\nu,U)\)
+with \(\nu\in N\). Then the triples of
+Theorem~\ref{thm:example}, formed using \(v,w\) at \(p\), have the stated
+hull properties.
+\end{proposition}
+
+\begin{proof}
+Write \(H_r\) for the union of the interpolation stages starting
+with the three generators and \(Q_r=\overline{H_r}\). Small closed
+metric balls about \(p\) are compact and geodesically convex.
+To interpret the hull in the ambient manifold, fix a relatively
+compact convex normal neighborhood of \(p\) before taking \(r\)
+small. Each interpolation segment in the closed \(r\)-ball has
+length at most \(2r\), and every curve with the same endpoints that
+leaves the fixed neighborhood has length greater than \(2r\).
+Thus the ambient minimizing segments agree with the local ones.
+The hull is trapped in the closed \(r\)-ball and \(Q_r\) is a
+compact convex set by continuity of interpolation.
+
+For a closed convex set \(Q\), let \(K_q Q\) be its tangent cone in
+\(T_qM\), the closure of the cone of initial velocities of segments
+from \(q\) into \(Q\). We use Lytchak--Petrunin's Key
+Lemma~2.1~\cite{LP}. At an interior point of a chord with unit
+direction \(T\), \(J_T X\) is in the tangent cone of \(K_q Q\) at
+each \(X\in K_q Q\). In particular \(J_T\) preserves
+\(\spanof K_q Q\). Along the open chord the cones are parallel
+and \(J_T\) preserves their lineality spaces
+\(K_q Q\cap(-K_q Q)\).
+
+At \(p\), apply the span assertion to the base chord
+\([\exp_p(-rv),\exp_p(rv)]\). The span contains \(v\), \(w\), and
+their Jacobi iterates, so it equals \(T_pM\).
+Choose \(n\) points of \(Q_r\) whose logarithms at \(p\) are
+independent. Starting at \(p\), interpolate in turn towards each
+of the \(n\) points, with an independent parameter at each step.
+The derivative at the zero parameters has these logarithms as its
+columns. The inverse function theorem at nearby strictly positive
+parameters gives an open subset in \(Q_r\).
+
+Choose smooth coordinates centered at \(p\) with the Euclidean
+inner product equal to \(g_p\), and write \(P_L\) for the orthogonal
+projection onto \(L\) in these coordinates. For any fixed linear
+functional \(\ell\) vanishing on \(L\), the functions
+\[
+  x\longmapsto \pm\ell(x)+C\|x\|^2
+\]
+are geodesically convex on a sufficiently small fixed coordinate
+ball. Along a short Christoffel segment with velocity \(u\) and
+acceleration \(a\), the second derivative is
+\(\pm\ell(a)+2C(\|u\|^2+\langle x,a\rangle)\). The bound
+\(\|a\|\le M\|u\|^2\) gives the sign after shrinking the ball and
+choosing \(C\) sufficiently large. The generators have coordinates
+\(-rv,rv,rw\) up to \(O(r^2)\), so the barrier values there are
+\(O(r^2)\). Their sublevels contain every interpolation stage and
+therefore \(Q_r\). Taking a basis of \(N^*\) gives the slab estimate
+\(\|P_N x\|=O(r^2)\) uniformly on \(Q_r\).
+
+The fibre \(P_L\log_p x=rw/3\) meets \(Q_r\) at the one-third point
+of the radial apex segment. Minimize a transverse coordinate of
+\(\log_p x\) on this compact fibre to obtain a boundary point \(q_0\).
+Interior points approach \(q_0\) by interpolation toward an interior
+point. For each positive time the interpolation maps a neighborhood
+of that interior point onto an open subset of \(Q_r\), by the
+exponential chart at \(q_0\).
+
+Choose an interior point sufficiently close to \(q_0\) and take a
+nearest boundary point \(q\) in the Euclidean coordinate norm. Its
+inscribed coordinate ball supplies an inward support covector
+\(\alpha_q\) of Euclidean norm one. The ball's tangent half-space
+lies in the positive logarithm cone, since the logarithm at \(q\)
+has identity derivative there. The tangent cone is convex and
+proper at this boundary point \cite[\S2]{LP}, so it equals that
+half-space. Choose \(q\) within \(r^2\) of \(q_0\). The slab bound and
+\(\log_p x=x+O(r^2)\) give \(q=rw/3+O(r^2)\) in coordinates.
+
+For endpoints of size \(O(r)\), the moving logarithm differs from
+coordinate displacement by \(O(r^2)\), uniformly in both endpoints.
+Indeed, initial velocity is \(O(r)\) by the local endpoint inverse.
+Local ODE stability keeps the velocity \(O(r)\) on the unit time
+interval. The Christoffel acceleration is then \(O(r^2)\), and
+integrating twice gives the displacement estimate. The three
+logarithms from \(q\) to the generators are consequently
+\[
+  r(-v-w/3)+O(r^2),\qquad r(v-w/3)+O(r^2),\qquad
+  r(2w/3)+O(r^2).
+\]
+Each pairs nonnegatively with \(\alpha_q\). The three leading vectors
+sum to zero, so their pairings, after division by \(r\), are bounded
+in absolute value by \(O(r)\). Thus \(\alpha_q(v),\alpha_q(w)=O(r)\).
+The inward Riemannian unit normal is obtained by raising the
+covector with \(g_q^{-1}\) and normalizing. Since \(g_q\to g_p\),
+every limit of these unit normals lies in \(N\).
+
+Suppose such contacts \(q\) lie interior to chords of \(Q_r\) for
+a sequence of \(r\) tending to zero. On each open chord the
+half-space cones are parallel, so parallel transport keeps their
+lineality hyperplane fixed. Let \(U\) be the oriented unit chord
+tangent and transport a test vector \(W\in\nu^\perp\) along the
+chord. The transported support covector annihilates \(J_UW\).
+Differentiating this pairing shows that it also annihilates
+\((\nabla_U R)(W,U)U\). At the contact the covector is a positive
+multiple of \(g_q(\nu,\cdot)\). Metric compatibility preserves self-adjointness under parallel
+differentiation, so the vanishing pairings give both terms of
+\(\rho_q(\nu,U)=0\). Pass to a subsequence in the coordinate
+frame to obtain an orthonormal pair at \(p\) with
+\(\nu\in N\) and \(\rho_p(\nu,U)=0\), a contradiction.
+
+Therefore all sufficiently small \(r\) have a contact \(q\) that
+is interior to no nontrivial chord of \(Q_r\). It projects away
+from all three vertices. Any nongenerator in \(H_r\) first appears
+at some positive interpolation stage and lies interior to a
+nontrivial chord formed from the preceding stage. Hence
+\(q\in Q_r\setminus H_r\).
+\end{proof}
+
+\section{The harmonic-cubic Gibbons--Hawking family}
+
+Let \(H\) be a real symmetric trace-free \(3\times3\) matrix
+with simple spectrum. Work in an oriented orthonormal eigenbasis
+of \(H\). Let \(C\) be a homogeneous harmonic cubic on \(\R^3\),
+and write \(T_{ijk}=\partial_i\partial_j\partial_k C\).
+In coordinates \((\tau,x_1,x_2,x_3)\), set
+\begin{equation}\label{eq:gh}
+ V=1+\tfrac12 x^\mathsf{T}Hx+C(x),\qquad
+ g=V\sum_i dx_i^2+V^{-1}\theta^2,\qquad
+ \theta=d\tau+a,\quad da=*_{\R^3}dV.
+\end{equation}
+We take \(a\) in radial gauge, with the primitive specified below.
+For a cyclic spatial triple \((i,j,k)\) put
+\begin{equation}\label{eq:determinants}
+ \Delta_i=T_{ijj}T_{ikk}-T_{123}^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:family}
+Fix \(H\) as above. If the three determinants \(\Delta_i\) are
+nonzero, the metric \eqref{eq:gh} is locally Ricci flat and has the
+hull properties in Theorem~\ref{thm:example} for
+\(v=e_0\) and \(w=(e_1+e_2+e_3)/\sqrt3\). The determinant condition
+is open and dense in the finite-dimensional space of homogeneous
+harmonic cubics. On each perturbation line
+\(C+\epsilon x_1x_2x_3\) it holds outside a set of at most six
+real parameters.
+\end{theorem}
+
+\begin{proof}
+The trace condition and harmonicity of \(C\) give \(\Delta V=0\).
+Since \(V(0)=1\), restrict to a ball on which \(V>0\).
+Choose the radial primitive \(a\) of \(*_{\R^3}dV\) there.
+On its homogeneous degree \(d\) part \(F_d\), the primitive is
+\(\iota_X F_d/(d+2)\), with \(X=\sum_i x_i\partial_i\), by
+Cartan's formula and \(dF_d=0\). In particular \(a=O(|x|^2)\).
+With orientation \(d\tau\wedge dx_1\wedge dx_2\wedge dx_3\), the
+forms \(\theta\wedge dx_i-Vdx_j\wedge dx_k\) for cyclic \((i,j,k)\)
+are the closed anti-self-dual K\"ahler forms of the
+Gibbons--Hawking construction \cite{GH,DT}. Thus \(\Ric=0\) and
+\(W^-=0\) on the neighborhood.
+
+Let \(e_0,e_1,e_2,e_3\) be the coordinate orthonormal basis at the
+origin \(p\). All first derivatives of the metric vanish there.
+Through order three its entries are
+\(g_{00}=1-(V-1)\), \(g_{0i}=a_i\), and \(g_{ij}=\delta_{ij}V\)
+for spatial \(i,j\). With
+\(\mathcal R_{ab,cd}=\langle R(e_a,e_b)e_d,e_c\rangle\), this gives
+\[
+ \mathcal R_{ab,cd}(p)
+ =\tfrac12(g_{bc,ad}-g_{ac,bd}-g_{bd,ac}+g_{ad,bc})(p).
+\]
+Its first covariant derivatives at \(p\) have the same formula with
+one extra derivative: the terms quadratic in the first metric
+derivatives still vanish after one differentiation, and the
+Christoffel symbols vanish at \(p\). Stationarity in \(\tau\) gives
+\(\mathcal R_{0i,0j}(p)=V_{ij}(p)/2\) and
+\((\nabla_{e_m}\mathcal R)_{0i,0j}(p)=V_{ijm}(p)/2\), with zero
+time derivative. For
+\(\omega_i=(e^0\wedge e^i+e^j\wedge e^k)/\sqrt2\) in cyclic order,
+the fact that \(\mathcal R\) acts only on \(\Lambda^+\) makes
+\(W^+\) twice this block in these frames. The same factor holds
+for its first covariant derivative using frames parallel at \(p\).
+Consequently
+\begin{equation}\label{eq:blocks}
+ W^+_p=H,\qquad
+ \bigl((\nabla_U W^+)_p\bigr)_{ij}=\sum_{m=1}^3 U_m T_{mij}.
+\end{equation}
+On \(v^\perp\), the eigenvalues of \(J_v\) are the three distinct
+eigenvalues of \(H\) divided by two. All three coordinates of
+\(w\) are nonzero. The weighted Vandermonde determinant is then
+nonzero, which makes \(w\) cyclic for \(J_v\).
+
+Fix a unit normal \(\nu\) and orient \(\nu^\perp\) by placing
+\(\nu\) first. Identify vectors with covectors using the metric.
+The isometry \(I_+:\nu^\perp\to\Lambda^+\) is
+\(I_+X=(\nu\wedge X+*(\nu\wedge X))/\sqrt2\).
+Set \(B_\nu=I_+^*W^+I_+\). For \(U,E\in\nu^\perp\) we have
+\(E\wedge U=*(\nu\wedge(E\times U))\), where the cross product is
+in the oriented three-plane. Since \(\mathcal R\) acts only on
+\(\Lambda^+\), this gives
+\begin{equation}\label{eq:cross}
+ \langle J_U\nu,E\rangle
+ =\tfrac12\langle B_\nu U,E\times U\rangle
+ =\tfrac12\langle U\times B_\nu U,E\rangle .
+\end{equation}
+The first residual vanishes exactly at unit eigenvectors of \(B_\nu\).
+The simplicity of \(H\) gives the three unoriented candidates
+\(U=\pm I_+^*\omega_i=\pm J_i\nu\), where
+\(\langle J_i\nu,E\rangle=\sqrt2\,\omega_i(\nu,E)\).
+Along the geodesic of tangent \(U\), parallel transport \(\nu\).
+The cross product and \(I_+\) are parallel in these frames.
+Differentiating \eqref{eq:cross} and evaluating at a candidate
+direction gives
+\begin{equation}\label{eq:diffres}
+ |P_{\nu,U}(\nabla_U R)(\nu,U)U|^2
+ =\tfrac14 |P_{\omega_i^\perp}(\nabla_U W^+)\omega_i|^2.
+\end{equation}
+Here the projection is inside \(\Lambda^+\). Cross product by
+the unit vector \(U\) is an isometry on \(U^\perp\cap\nu^\perp\),
+which gives the factor \(1/4\).
+
+For a normal \(\nu=(0,x,y,z)\in N\), one has \(x+y+z=0\).
+In time-first coordinates the three vectors \(J_i\nu\) are
+\[
+  (-x,0,-z,y),\qquad (-y,z,0,-x),\qquad (-z,-y,x,0).
+\]
+Thus for \(U=J_i\nu\) with cyclic \((i,j,k)\), the \(i\)-th spatial
+coordinate of \(U\) is zero and the complementary pair is
+\((U_j,U_k)=(-\nu_k,\nu_j)\). By \eqref{eq:blocks}, the
+transverse derivative in \eqref{eq:diffres} is the matrix product
+\[
+  \begin{pmatrix} T_{ijj}&T_{123}\\ T_{123}&T_{ikk} \end{pmatrix}
+  \begin{pmatrix} -\nu_k\\ \nu_j \end{pmatrix}.
+\]
+Projection from \(N\) to these two coordinates is an isomorphism:
+\(\nu_i=-\nu_j-\nu_k\). Hence \(\Delta_i\ne0\) is equivalent
+to nonvanishing on every unit normal on that branch, including
+the opposite choice \(-J_i\nu\). If the determinant is zero,
+take the normal corresponding to a nonzero kernel vector and
+normalize it to get a zero on that branch. Thus the three
+determinants characterize positivity of the combined residual
+for this fixed \(v,w\). The set of unit pairs
+\(\{(\nu,U):\nu\in N,\ |\nu|=|U|=1,\ U\perp\nu\}\) is compact,
+so positivity gives a positive minimum. Proposition~\ref{prop:criterion}
+now proves the hull conclusion.
+
+The determinants depend continuously on the coefficients of \(C\),
+so their simultaneous nonvanishing is open. The harmonic monomial
+\(x_1x_2x_3\) changes only \(T_{123}\) and its permutations.
+Each determinant along the perturbation line equals
+\(T_{ijj}T_{ikk}-(T_{123}+\epsilon)^2\), a quadratic with leading
+coefficient \(-1\). There are at most two distinct real zeros per
+branch. Arbitrarily small perturbations therefore avoid all three
+zero sets, which proves density.
+\end{proof}
+
+\paragraph{The original example.}
+For \(H=\operatorname{diag}(1,0,-1)\) and \(C=x_1x_2x_3\), the three
+determinants are all \(-1\). In this case the squared transverse
+norms before the factor \(1/4\) in \eqref{eq:diffres} are
+\(1-x^2,1-y^2,1-z^2\) on unit normals. Each is at least \(1/3\)
+by \(x+y+z=0\) and \(x^2+y^2+z^2=1\). This gives a squared
+derivative residual of at least \(1/12\) on the three candidate
+lines and proves Theorem~\ref{thm:example}.
+
+There is also no totally geodesic hypersurface through \(p\).
+Its tangent space would be \(\nu^\perp\) for some unit normal
+\(\nu\). For every tangent unit vector \(U\), curvature invariance
+and self-adjointness of \(J_U\) would imply \(J_U\nu\parallel\nu\).
+By \eqref{eq:cross}, every unit vector of \(\nu^\perp\) would then
+be an eigenvector of \(B_\nu\), contradicting its simple spectrum.
+
+\paragraph{A singular test family.}
+Take
+\[
+ C_\epsilon=\tfrac12 x_1(x_2^2-x_3^2)+\tfrac12 x_2(x_1^2-x_3^2)
+              +\epsilon x_1x_2x_3 .
+\]
+Its three determinants are \(-1-\epsilon^2,-1-\epsilon^2,-\epsilon^2\).
+At \(\epsilon=0\), the pair
+\(\nu=(e_1-e_2)/\sqrt2,\ U=(e_1+e_2)/\sqrt2=J_3\nu\) is an
+explicit zero of the combined residual. For this parameter spatial
+reflection \(x_3\mapsto-x_3\) changes \(a\) to \(-a\) in radial
+gauge because it reverses spatial orientation and preserves \(V\).
+Combining it with \(\tau\mapsto-\tau\) gives an isometry whose
+fixed surface \(\{\tau=x_3=0\}\) is totally geodesic. The test
+detects its tangent pair at the origin. Section~\ref{sec:second-derivative}
+treats this same metric on a different generator plane.
+
+\section{Changing the generator plane}
+
+In the time-first frame, write \(r_{ij}=(T_{ijk})_{k=1}^3\).
+For a spatial index \(i\) let \(M_i\) have the two rows \(r_{ij}\)
+with \(j\ne i\). Let \(J_i\) denote the orthogonal complex structure
+defined by the normalized self-dual form \(\omega_i\) as above, and
+write \(\pi\) for spatial projection. Define
+\[
+ A_i=M_i\pi J_i\colon\R^4\longrightarrow\R^2.
+\]
+
+\begin{proposition}\label{prop:rotated}
+For a fixed simple \(H\) in \eqref{eq:gh}, an orthonormal generator
+pair \(v,w\) satisfying the hypotheses of
+Proposition~\ref{prop:criterion} exists if and only if each \(M_i\)
+has rank two.
+\end{proposition}
+
+\begin{proof}
+The Jacobi formulas at the origin apply to every unit normal.
+When the undifferentiated residual vanishes, \(U=\pm J_i\nu\)
+for some \(i\). The differentiated residual then vanishes exactly
+when the two off-diagonal entries of the \(i\)th column of
+\(T(\pi U,\cdot,\cdot)\) vanish. Those entries are \(M_i\pi U\).
+Thus positivity on a normal plane \(N\) holds exactly when
+\(N\cap\ker A_i=\{0\}\) for all \(i\).
+
+The map \(\pi J_i\) is surjective, so \(A_i\) and \(M_i\) have the same
+rank. If a rank is at most one, its kernel has dimension at least
+three and meets every two-plane nontrivially. Otherwise put
+\(K_i=\ker A_i\), a two-plane, and choose a unit \(v\) outside the
+three proper subspaces \(K_i^\perp\). Each \(K_i\cap v^\perp\)
+is then a line. Choose a unit \(w\in v^\perp\) with nonzero
+pairing against each of these lines and against each \(J_i v\).
+A finite union of proper hyperplanes of \(v^\perp\) cannot exhaust
+\(v^\perp\). Now \(\operatorname{span}\{v,w\}^\perp\)
+meets each \(K_i\) only at zero. The directions \(J_i v\) are the
+three eigenlines of the Jacobi operator on \(v^\perp\). The
+pairings with \(w\) make it cyclic because the eigenvalues are
+distinct. Proposition~\ref{prop:criterion} gives one fixed
+generator plane whose radial triangles have nonclosed hulls for
+every sufficiently small positive radius. Their closures are compact
+and have nonempty interior.
+\end{proof}
+
+\paragraph{A rotated example with a singular prescribed-plane test.}
+Take \(H=\operatorname{diag}(1,0,-1)\) and
+\[
+ r_{12}=(1,0,0),\qquad r_{13}=(1,0,1),\qquad r_{23}=(0,1,1).
+\]
+Symmetry and the harmonic trace equations determine the entire cubic.
+The three determinants for the prescribed plane in
+Theorem~\ref{thm:family} are \(0,1,1\). All three \(M_i\) have rank
+two. For an explicit generator pair, normalize the orthogonal vectors
+\[
+ v_0=(0,1,1,1),\qquad w_0=(5,1,2,-3).
+\]
+The pairings of \(w_0\) with the three Jacobi eigenvectors of
+\(v_0\), with signs chosen as in the coordinate contraction, are
+\(10,1,4\). The normal plane consists of vectors \(n\) satisfying
+\(n_1+n_2+n_3=0\) and \(5n_0+n_1+2n_2-3n_3=0\).
+Up to simultaneous sign changes within each branch, the two
+off-diagonal constraints on branches \(1,2,3\) are respectively
+\[
+ (-n_0,-n_0-n_2),\qquad (-n_3,n_1-n_0),\qquad
+ (n_2-n_0,-n_1-n_0).
+\]
+Each pair, together with the two normal-plane equations, forces
+\(n=0\). The radial triples in these normalized directions
+therefore have nonclosed hulls with compact, full-dimensional
+closures for all sufficiently small radii.
+
+\subsection{A rank-one row map and the second curvature derivative}
+\label{sec:second-derivative}
+
+Along a hypothetical chord at a regular contact, use a parallel
+frame with chord direction \(U\) and inward normal \(\nu\).
+The transverse Jacobi pairing vanishes on the entire open chord.
+Its second derivative therefore vanishes as well. Thus
+Proposition~\ref{prop:criterion} still holds if \(\rho_p\) is
+replaced by
+\[
+ \rho_p(\nu,U)+
+ |P_{\nu,U}(\nabla^2_{U,U}R)(\nu,U)U|^2.
+\]
+The limiting orthonormal pair in its proof must make all three
+terms zero. This is the higher-order Jacobi invariance obtained by
+differentiating along the chord \cite[\S3]{LP}.
+
+\begin{proposition}\label{prop:rank-one}
+Take \(H=\operatorname{diag}(1,0,-1)\) and the earlier cubic \(C_0\).
+Write vectors in time-first order. The unit vectors in the directions
+\[
+ v_0=(1,-2,0,0),\qquad w_0=(-2,-1,5,-5)
+\]
+give radial triangles with the hull properties of
+Theorem~\ref{thm:example} for every sufficiently small positive
+radius. The row map \(M_3\) has rank one.
+\end{proposition}
+
+\begin{proof}
+The row vectors are \(r_{12}=(1,1,0)\) and
+\(r_{13}=r_{23}=(0,0,-1)\). The normal plane of the displayed
+orthogonal pair is spanned by
+\[
+ n_*=(0,0,1,1),\qquad m=(2,1,1,0).
+\]
+Using the signs of \(J_i\) in the self-dual contractions, the three
+branch maps on \(a n_*+b m\), with the other indices in increasing
+order, are
+\[
+  A_1=(-a+2b,\ -a-b),\qquad
+  A_2=(a+2b,\ b),\qquad
+  A_3=(-2b,\ -2b).
+\]
+The only surviving normal line is \(\R n_*\) on branch three,
+whose chord direction is \(\R u_*\) with \(u_*=e_0+e_1\).
+The pairings of \(w_0\) with \(J_i v_0\) are \(-5,-5,-15\). Thus
+the normalized apex is cyclic.
+
+Here is an origin computation of the needed coefficient. Write
+\(Q=(x_1^2-x_3^2)/2\). In radial gauge the degree-two part of
+the spatial one-form is
+\[
+ A^{(2)}=(x_2x_3,-2x_1x_3,x_1x_2)/3.
+\]
+Let \(R_{abcd}=\langle R(e_a,e_b)e_d,e_c\rangle\) denote the
+coordinate curvature components and
+\(B_{ab}=\partial_{x_1}\Gamma_{ab}(0)\). The quadratic parts of
+\(g_{00},g_{0j},g_{ij}\) are respectively \(-Q,A^{(2)}_j,Q\delta_{ij}\)
+for spatial \(i,j\). The values needed below are
+\[
+\begin{aligned}
+ B_{00}&=e_1/2, & B_{01}&=-e_0/2, &
+ B_{02}&=e_3/2, & B_{03}&=-e_2/2,\\
+ B_{12}&=e_2/2, & B_{13}&=e_3/2, & B_{23}&=-e_0/6 .
+\end{aligned}
+\]
+They follow by applying the Christoffel formula to these quadratic
+parts. Along the coordinate line of direction \(u_*\), the second
+derivative of the raw component \(R_{0203}\) at zero is
+\[
+ -\tfrac12\partial_{x_1}^2\partial_{x_2}\partial_{x_3}g_{00}(0)
+ +2\big(\langle B_{03},B_{02}\rangle-\langle B_{00},B_{23}\rangle\big)
+ =0 .
+\]
+Here time derivatives vanish and the quartic part of \(g_{00}=V^{-1}\)
+is \(Q^2\). Both inner products vanish by the displayed entries.
+
+To convert to the covariant second derivative, use the geodesic
+with initial velocity \(u_*\) and parallel transports of the four
+coordinate vectors. Its initial acceleration and the first derivatives
+of the transported vectors vanish since \(\Gamma(0)=0\). The second
+derivative of a transported \(e_a\) is
+\(-S_a=-B_{0a}-B_{1a}\). The sum of curvature terms with one slot
+replaced by \(S_a\), on the slots \(0,2,0,3\), is
+\[
+ \tfrac12(R_{1203}+R_{0303}+R_{0213}-R_{0202})(0)=-\tfrac12 .
+\]
+In this equality the terms containing \(R_{0203}(0)=0\) have
+been removed. The four values are read from the chiral tensor
+with matrix \(H\). Consequently
+\[
+ (\nabla^2_{u_*,u_*}R)_{0203}(0)=\tfrac12 .
+\]
+The same component for unit \(U=u_*/\sqrt2\) is \(1/4\).
+
+The self-dual splitting is parallel, so the second covariant
+derivative still has only its self-dual block. The displayed
+component is half its \((2,3)\) off-diagonal entry. For the
+remaining normal \(n_*/\sqrt2\) and chord direction \(U\), the
+self-dual projection of \(\nu\wedge U\) is on the third eigenline.
+As in the first-derivative test, the nonzero off-diagonal entry
+therefore gives a nonzero transverse Jacobi pairing. Signs of
+\(\nu\) and \(U\) leave nonvanishing unchanged. The extended
+criterion applies.
+\end{proof}
+
+\subsection{The second self-dual curvature derivative for the family}
+\label{sec:family-second-derivative}
+
+Let \(U=(t,b)\) at the origin in the positive time-first orthonormal
+frame. Set \(p=Hb\), \(q=b^{\mathsf T}p\), and let \(K\) be the
+skew-symmetric matrix with
+\[
+K_{ij}=b_i p_j-b_j p_i-t p_k
+\qquad ((i,j,k)\text{ cyclic}).
+\]
+For every harmonic cubic \(C\), the normalized self-dual block is
+\begin{equation}
+\label{eq:family-second-derivative}
+ (\nabla^2_{U,U}W^+)(0)=
+ -2qH-6pp^{\mathsf T}+2|p|^2I+[K,H],
+ \qquad [K,H]=KH-HK.
+\end{equation}
+For \(H=\operatorname{diag}(h_1,h_2,h_3)\), the cyclic entries are
+\[
+ (\nabla^2_{U,U}W^+)_{ij}(0)=
+  (h_i^2-8h_i h_j+h_j^2)b_i b_j+(h_i-h_j)h_k t b_k.
+\]
+
+Use the moving orthonormal frame. Its electric entry equals the
+gauge-frame electric entry because the temporal and spatial scale
+factors cancel. The curvature has only its self-dual block, whose
+entry is twice the electric entry:
+\[
+ W^+_{ij}=V^{-2}V_{ij}-3V^{-3}V_iV_j+
+             \delta_{ij}V^{-3}|\nabla_{\!x} V|^2.
+\]
+Here the gradient uses Euclidean spatial coordinates. The frame
+curvature formula gives the identity throughout \(V>0\).
+On \(s\mapsto sU\), we have \(V=1+s^2q/2+O(s^3)\),
+\(V_i=sp_i+O(s^2)\), and \(V_{ij}\) is affine in \(s\).
+The ordinary second derivative is
+\(-2qH-6pp^{\mathsf T}+2|p|^2I\).
+
+The connection vanishes at the origin. In the moving orthonormal
+frame, write \(S(s)\) for its matrix on the line velocity.
+For a cyclic triple of spatial indices,
+\[
+ S'_{ij}(0)=\tfrac12(-t p_k+b_i p_j-b_j p_i),\qquad
+ S'_{k0}(0)=\tfrac12(t p_k+b_j p_i-b_i p_j).
+\]
+The gauge-to-orthonormal change contributes only diagonal terms
+to this connection derivative. The derivative of the induced
+self-dual connection has entry \(S'_{ij}(0)-S'_{k0}(0)=K_{ij}\),
+and the four covariant slots give the correction \([K,H]\).
+The line has zero covariant acceleration at the origin, so the
+resulting second derivative is \(\nabla^2_{U,U}W^+(0)\).
+
+For \(H=\operatorname{diag}(1,0,-1)\) and \(U=(e_0+e_1)/\sqrt2\),
+the \(23\) block entry is \(1/2\), recovering the electric
+coefficient \(1/4\) used above. The \(31\) block entry for
+\(U=e_1+e_3\) is \(10\). These evaluations apply to every cubic,
+including \(C=0\).
+
+\subsection{The signed second Jacobi contraction}
+\label{sec:signed-second-jacobi}
+
+Use the slot order \(R_{ab,cd}=\langle R(e_a,e_b)e_d,e_c\rangle\).
+Let \(M=(\nabla^2_{U,U}W^+)(0)\) be the matrix in
+\eqref{eq:family-second-derivative}. Write \(b(Z,U)\) for the
+coordinates of the self-dual projection of \(Z\wedge U\),
+multiplied by \(\sqrt2\), in the positive time-first basis.
+For every \(U,E,\nu\), the signed identity is
+\begin{equation}
+\label{eq:signed-second-jacobi}
+2\langle \nu,(\nabla^2_{U,U}R)(E,U)U\rangle
+  =b(E,U)^{\mathsf T}M b(\nu,U).
+\end{equation}
+
+On the line \(sU\), let \(F\) be the gauge-frame matrix, \(S\) the
+connection in that frame along \(U\), and \(\Gamma_U\) the
+coordinate connection along the line. Differentiating
+\(FS=F'+\Gamma_UF\) at zero gives
+\(S'(0)=F''(0)+\Gamma_U'(0)\), since \(F(0)=I\) and
+\(F'(0)=S(0)=\Gamma_U(0)=0\). The raw second derivative in the
+gauge frame contains one \(F''(0)\) term in each curvature slot.
+The four slot corrections from \(S'(0)\) cancel them, including
+both occurrences of \(U\).
+
+The gauge-frame chirality relation has a factor of \(V(sU)\)
+between a spatial pair and its complementary electric pair.
+Its second derivative produces \(qR(0)\), where \(V''(0)=q\)
+along this line and \(V'(0)=0\). The symmetric part of \(S'(0)\)
+is \(q\,\operatorname{diag}(-1,1,1,1)/2\). It acts by \(q\) on
+a spatial pair and by zero on an electric pair, canceling
+the defect. The skew part preserves self-duality. Pair symmetry
+then identifies the whole corrected tensor with the self-dual
+matrix \(M\), and contraction gives \eqref{eq:signed-second-jacobi}.
+
+The unnormalized directions \(\nu=n_*\), \(U=u_*\), and
+\(E=e_3-e_2\) from the rank-one calculation give the signed value \(-2\). For \(H=\operatorname{diag}(1,0,-1)\),
+\(U=(e_0+e_3)/\sqrt2\), \(\nu=(-e_1+e_2)/\sqrt2\), and
+\(E=(-e_1-e_2)/\sqrt2\), the bivector coordinates select
+\(M_{21}=-1/2\), giving the signed value \(-1/4\).
+The latter is a mixed-direction contraction.
+
+\subsection{One generator plane for all cubics}
+
+\begin{theorem}\label{thm:all-cubics}
+For every real symmetric trace-free \(H\) with simple spectrum in
+\eqref{eq:gh}, an orthonormal pair \(v,w\) can be chosen using \(H\)
+alone. For every homogeneous harmonic cubic \(C\), its radial triples
+then have all the properties of Theorem~\ref{thm:example} for every
+sufficiently small positive radius. The radius may depend on \(C\).
+\end{theorem}
+
+\begin{proof}
+Choose \(O\in SO(3)\) with \(H'=O^{\mathsf T}HO\) diagonal and
+set \(C'=C\circ O\). The map \(F(\tau,y)=(\tau,Oy)\) satisfies
+\(F^*g_{H,C}=g_{H',C'}\). Indeed, pullback by \(O\) commutes with
+the Euclidean Hodge star and the radial contraction defining \(a\).
+It also preserves the Euclidean base metric. Thus it suffices to
+work in the oriented eigenframe.
+
+Fix a unit normal \(\nu\). The zeroth-order vanishing condition
+forces \(U=\pm J_j\nu\) on one of the three simple eigenbranches.
+On this branch the bivector coordinate vector \(b(\nu,U)\) is
+supported only on \(j\). The signed pairing
+\eqref{eq:signed-second-jacobi} and the orthogonal self-dual frame
+therefore reduce second-order vanishing to the two off-diagonal
+entries of column \(j\). In cyclic order \((i,j,k)\), write the
+coordinates of \(U\) as \((t,x,y,z)=(U_0,U_i,U_j,U_k)\).
+The two equations are
+\[
+ Axy+a tz=0,\qquad Byz+c tx=0,
+\]
+where
+\[
+\begin{aligned}
+ \beta_{ij}&=h_i^2-8h_i h_j+h_j^2,\quad
+ &A&=\beta_{ij}, & B&=\beta_{jk},\\
+ a&=(h_i-h_j)h_k, &&& c&=(h_j-h_k)h_i .
+\end{aligned}
+\]
+If \(\beta_{ij}=0\) then \(6h_i h_j=(h_i-h_j)^2>0\). Since the
+three eigenvalues sum to zero, \(h_k\) has the opposite sign,
+so neither mixed coefficient nor the other spatial coefficient
+vanishes. The same reasoning applies if \(B=0\).
+If either mixed coefficient vanishes then its complementary
+eigenvalue is zero and the other two have opposite signs.
+Thus at most one of \(A,B,a,c\) vanishes.
+
+If one coefficient is zero, its monomial equation forces one
+coordinate to vanish. Substitution in the other equation forces
+a second coordinate to vanish. If all coefficients are nonzero
+and \(y=0\) or \(z=0\), at least two coordinates again vanish.
+In the remaining case, multiply the first equation by \(cx\)
+and subtract \(az\) times the second. Dividing by \(y\) gives
+\(cAx^2=aBz^2\). Thus for one of at most two real slopes \(s\)
+with \(s^2=aB/(cA)\) we have
+\[
+                 x=sz,\qquad t=-Asy/a .
+\]
+These are two linear equations with \(y,z\) free.
+The common zero set lies in the union of the coordinate
+two-planes and at most two more two-planes. All coefficients
+and all these planes are independent of \(C\).
+
+Pull the planes back by \(J_j\) and take their union over \(j\).
+Choose a unit \(v\) outside the orthogonal complements of the
+resulting finite family. Its orthogonal complement meets each
+of the planes in a line. Choose a unit \(w\in v^\perp\) with
+nonzero pairing against all those lines and against every \(J_jv\).
+The finite union of forbidden hyperplanes cannot exhaust \(v^\perp\).
+The pair \(v,w\) is cyclic, and its normal plane meets each
+forbidden plane only at zero. The zeroth- and second-order
+transverse pairings cannot both vanish for any admissible
+orthonormal pair. The higher-order criterion of
+Section~\ref{sec:second-derivative} gives the result.
+\end{proof}
+
+\section{A positive tangent-cone comparison}
+
+Let the chart center be \(0\) and \(Q\) be a set in the chart.
+Write \(e\) and \(\ell\) for the radial map and the logarithm
+in chart coordinates. Suppose both fix zero and are differentiable
+there with derivative the identity, and
+\(e(s\ell(q))\in Q\) for all \(q\in Q\) and \(0\le s\le1\).
+Then the positive logarithm cone equals the one-sided sequential
+velocity cone:
+\begin{equation}\label{eq:cone}
+ \overline{\{c\ell(q):q\in Q,\ c\ge0\}}
+ =\{u:\exists q_n\in Q,\ t_n>0,\ t_n\to0,\ q_n/t_n\to u\}.
+\end{equation}
+For the forward inclusion take \(c_n\ell(q_n)\to u\) with \(c_n\ge0\)
+and use the positive scales \(t_n=2^{-n}/(1+c_n)\).
+Then \(t_n c_n\le1\), and
+\(p_n=e(t_n c_n\ell(q_n))\) belongs to \(Q\). Differentiability
+and boundedness of \(c_n\ell(q_n)\) give
+\(p_n/t_n-c_n\ell(q_n)\to0\).
+For the reverse inclusion, \(q_n/t_n\to u\) implies \(q_n\to0\)
+and boundedness of that quotient. Therefore
+\(\ell(q_n)/t_n-q_n/t_n\to0\) by the first-order remainder
+of \(\ell\). Each \(\ell(q_n)/t_n\) is in the generating set on
+the left of \eqref{eq:cone}.
+For \(Q=[0,\infty)\) and identity maps, \eqref{eq:cone} gives
+\([0,\infty)\). Intersecting with its negative gives \(\{0\}\),
+the lineality of this cone.
+
+\begin{proposition}[Inscribed-ball contact]\label{prop:inscribed}
+Under the chart hypotheses of \eqref{eq:cone}, suppose an open ball of
+center \(y\) and radius \(a\) lies locally in \(Q\) and meets the chart
+origin on its sphere. Suppose squared distance to \(y\) is differentiable
+at the origin with nonzero derivative \(L\). Then the positive logarithm
+cone contains \(\{v:L(v)\le0\}\). If the cone is convex and proper,
+it equals this half-space.
+\end{proposition}
+
+\begin{proof}
+Write \(f(x)=d(x,y)^2-a^2\) in chart coordinates. For \(L(v)<0\),
+we have \(f(tv)/t\to L(v)\) as \(t\downarrow0\), so \(tv\) lies
+in the ball and in \(Q\) for sufficiently small positive \(t\).
+Equation~\eqref{eq:cone} puts \(v\) in the positive logarithm cone.
+If \(L(v)=0\), choose \(w\) with \(L(w)<0\) and approximate \(v\)
+by \(v+t w\). This gives the boundary directions by closedness.
+
+If the convex cone contained a vector \(w\) with \(L(w)>0\), then
+for each \(u\) one could choose \(c\ge0\) such that \(L(u-cw)\le0\).
+Both \(u-cw\) and \(cw\) would be in the cone, hence so would their
+sum \(u\). Properness rules this out.
+\end{proof}
+
+For the closed Euclidean unit ball, translate a unit boundary point
+\(e\) to the chart origin. Squared distance to the translated center
+\(-e\) has derivative \(L(v)=2\langle e,v\rangle\) there. Moreover,
+\(\|e+x\|^2=1+2\langle e,x\rangle+\|x\|^2\) bounds the positive cone
+above by \(\langle e,v\rangle\le0\). The translated ball is convex
+and contains zero, so its closed positive cone is convex. It is
+proper by the upper bound. Proposition~\ref{prop:inscribed} therefore
+gives exactly \(\{v:\langle e,v\rangle\le0\}\), in particular
+\(\{v:v_1\le0\}\) at the first coordinate vector \(e_1\).
+
+\paragraph{Formal checks.}
+The Lean file \texttt{GibbonsHawkingJet.lean} checks the original
+rational curvature and derivative blocks, cyclicity, and the
+\(1/12\) margin. For the original seed
+\(V=1+(x_1^2-x_3^2)/2+x_1x_2x_3\),
+\texttt{GibbonsHawkingMetric.lean} checks the curvature and first
+covariant derivative at the origin directly from the full smooth
+metric in radial gauge. It checks \(da=*dV\) for the explicit
+one-form, proves positive definiteness near the origin, and compares every component in the slot order
+\(\mathcal R_{ab,cd}=\langle R(e_a,e_b)e_d,e_c\rangle\). The general calculation in
+\texttt{CoordinateMetricJet.lean} uses the metric's coordinate
+Levi--Civita connection. At the origin the first metric derivatives
+vanish, so the four connection terms in the covariant derivative
+vanish there.
+
+\texttt{GibbonsHawkingFamily.lean} verifies the entire
+harmonic-cubic family in \eqref{eq:gh}. The seven mixed cubic
+coefficients determine every symmetric trace-free third-derivative
+tensor. The file checks \(\Delta V=0\) and the radial-gauge equation
+\(da=*dV\) with denominators \(3\) and \(4\) for the two homogeneous
+parts. It then applies the frame calculation in
+\texttt{GibbonsHawkingRicci.lean} to prove \(\operatorname{Ric}=0\)
+and \(W^-=0\) on \(V>0\), which contains the origin.
+These curvature conclusions hold for all symmetric trace-free
+\(H\) and harmonic cubics \(C\), including parameters for which
+the hull determinant test vanishes.
+
+The moving frame is \(E_0=\partial_\tau\),
+\(E_i=\partial_i-a_i\partial_\tau\). The scaled frame
+\(e_0=\sqrt V E_0\), \(e_i=E_i/\sqrt V\) is orthonormal and positively
+oriented. Lean checks \(R(E_0,E_i)=V^{-1}R(E_j,E_k)\) for cyclic
+spatial indices. This makes the curvature kill
+\((e_0\wedge e_i-e_j\wedge e_k)/\sqrt2\), and the vanishing Ricci
+contraction identifies the curvature operator with the Weyl operator.
+\texttt{CoordinateRicci.lean} verifies the change from the coordinate
+Levi--Civita connection to the moving frame.
+
+\texttt{GibbonsHawkingFamilyJet.lean} proves the origin formulas
+\eqref{eq:blocks} for the full family. It applies the metric-jet
+formula to the electric block, including the first covariant
+derivative, and reconstructs the full tensors by pair symmetry and
+chirality. The latter identity is differentiated using the vanishing
+first derivatives of \(V\) and \(a\) at the origin. It obtains
+\(W^+_p=H\) and \((\nabla_U W^+)_p\) for arbitrary \(U\), with no
+contribution from the time component.
+
+The file \texttt{GibbonsHawkingCubic.lean} checks
+the determinant criterion on the three unit-normal branches,
+the six-parameter bound, and the positive and singular tests
+for \(C_\epsilon\).
+
+\texttt{PositiveTangentCone.lean} proves \eqref{eq:cone} under its
+chart hypotheses and proves zero lineality for the half-line.
+\texttt{InscribedBallContact.lean} checks
+Proposition~\ref{prop:inscribed} under its chart hypotheses and
+the exact unit-ball half-space at \(e_1\).
+The file \texttt{RegularHullContact.lean} checks the conditional
+proof of Proposition~\ref{prop:criterion}, including the derivative
+obstruction, finite-stage exclusion, and passage to small radii.
+The files \texttt{ShortGeodesicChart.lean} and
+\texttt{MetricGeodesicChart.lean} construct short geodesics from
+coordinate metric coefficients. At zero velocity the acceleration
+has strict derivative zero. A Gr\"onwall estimate and two
+mean-value estimates then give the strict endpoint derivative
+\((\delta x,\delta v)\mapsto\delta x+\delta v\).
+The inverse function theorem supplies the local inverse for the
+endpoint pair \((x,\exp_x v)\). Lean checks the segment equations
+and the straight-line formula for the constant Euclidean metric.
+The coordinate Christoffel connection is torsion-free and metric-compatible.
+
+\texttt{VariationalFlow.lean} solves the linearized equation for the
+short geodesics and uses Gr\"onwall's inequality to identify its solution
+with the continuously varying initial-data derivative. This supplies
+the variation in \texttt{GaussLemma.lean}.
+\texttt{CurvedNormalChart.lean} constructs the differentiable normal
+chart of the same geodesics. It applies to a \(C^3\) positive-definite
+coordinate metric in coordinates orthonormal at the center.
+\texttt{AmbientChartDistance.lean} compares with all piecewise
+\(C^1\) competitors in the larger coordinate domain. A first exit
+from a trapping ball already costs more length than the short radial
+segment to a sufficiently close endpoint. The resulting squared
+length distance has derivative
+\[
+  d_q(d_y^2)[w]=2g_q\bigl(d\exp_y|_v(v),w\bigr),
+  \qquad v=\log_y q.
+\]
+The reverse terminal velocity supplies the strict inward direction
+in the inscribed-ball argument.
+
+\texttt{EndpointJacobi.lean} differentiates the same short segment in
+its two endpoints. Invertibility of the endpoint-pair differential
+and uniqueness for the linearized spray give the unique field with
+the two prescribed endpoint values. \texttt{CovariantJacobi.lean}
+identifies its equation as \(\nabla_t^2Y+R(Y,\dot\gamma)\dot\gamma=0\).
+\texttt{ParallelJacobi.lean} constructs the parallel frame and
+\texttt{JacobiMidpoint.lean} verifies the midpoint expansion used
+in \cite[Lemma~2.1]{LP}. For equal transported data \(w\) at
+distance \(\epsilon\) on either side of the midpoint, the correction is
+\(+(\epsilon^2/2)R(w,T)T\) with a remainder \(o(\epsilon^2)\).
+\texttt{AffineSubchord.lean} identifies the short segments between points
+of a chord with the corresponding affine reparametrizations, including
+the reversed orientation. \texttt{TangentChord.lean} shows that the
+endpoint derivative sends one-sided tangent velocities into the
+intermediate tangent cone. For unit-time data \((v,0)\) on a subchord of
+parameter length \(\ell\), twice the midpoint differs from \(v\) by at most
+\(8\ell^2 C\|v\|\) in a fixed parallel frame, where \(C\) bounds the
+transported curvature coefficient and \(2\ell^2 C\leq 1/2\).
+Iterating on a signed mesh and taking the limit identifies the cones at
+any two interior times. The symmetric midpoint expansion then gives
+\(R(w,T)T\) in the lineality space for every \(w\) in that space.
+\texttt{ShortChordCones.lean} proves both conclusions for the actual
+short segments selected by the endpoint inverse in a torsion-free
+coordinate chart. The set must contain the chord and be closed under
+the chart's short segments between its points.
+
+\texttt{GibbonsHawkingContact.lean} evaluates the time-direction Jacobi
+operator as \(0\oplus H/2\). It checks the base and apex segments and
+obtains full tangent-cone span for each sufficiently small prescribed
+triple in a set closed under the short segments.
+\texttt{HullInterpolation.lean} extends each segment across time zero
+by scaling its recovered initial velocity before applying the endpoint map.
+For successive interpolation toward four points \(y_i\), the strict
+derivative at zero sends \((t_i)\) to \(\sum_i t_i\log_p(y_i)\).
+Full cone span gives a basis of logarithms of nearby hull points.
+The inverse function theorem puts an open set in the finite-stage
+short-geodesic hull for every sufficiently small positive radius,
+so its closure also has interior.
+
+\texttt{ShortHullTrapping.lean} proves convexity of squared Euclidean
+coordinate distance along sufficiently short Christoffel segments.
+Small closed coordinate balls therefore trap the finite-stage hull,
+and continuity gives compact, segment-closed \(Q_r\).
+\texttt{ShortSegmentMinimization.lean} applies Gauss's identity in a
+common neighborhood of both endpoints. It bounds the increase in
+radial distance by length inside a fixed ball and gives a first-exit
+lower bound for curves leaving that ball. The short segment attains
+the length infimum over piecewise \(C^1\) curves in the
+positive-potential domain. Every affinely parametrized minimizing
+geodesic there agrees with it. \texttt{GibbonsHawkingTrapping.lean}
+applies the comparison to all endpoint pairs in \(Q_r\).
+
+\texttt{ShortHullContact.lean} proves the moving logarithm comparison
+on a common chart. The derivatives of the exponential and logarithm
+at the diagonal are the identity. Radial interpolation toward an
+interior endpoint stays in the interior at each positive time, so
+interior points approach every hull boundary point.
+\nolinkurl{GibbonsHawkingRegularContact.lean} locates the prescribed
+normal-coordinate fibre using the one-third point of the radial apex
+segment. Minimizing height in the compact logarithm image gives a
+boundary point on that fibre. Arbitrarily close to it, an inscribed
+coordinate ball gives a contact whose tangent cone is exactly an
+inward half-space and agrees with the positive logarithm cone.
+\texttt{ShortHullSlab.lean} proves the quadratic convex barriers
+and the uniform moving-logarithm error bound.
+\nolinkurl{GibbonsHawkingContactNormal.lean} applies them to \(Q_r\).
+It checks the \(O(r^2)\) slab, places a regular contact within
+\(O(r^2)\) of the coordinate centroid, and gives \(O(r)\) bounds
+on both generator-plane pairings of its inward coordinate unit
+normal.
+
+\texttt{ShortChordJacobiJet.lean} differentiates the transported
+support pairing on an interior chord, giving both vanishing
+Jacobi contractions. \texttt{GibbonsHawkingChordJets.lean}
+raises the support covector with the metric and normalizes it.
+It identifies the ordinary and differentiated contractions at
+the origin with the checked coordinate curvature tensors.
+\texttt{GibbonsHawkingChordAlgebra.lean} uses the self-dual
+contractions to reduce the possible origin directions to the
+three simple eigenlines of \(H\), then excludes each by its
+cubic determinant test.
+
+\texttt{GibbonsHawkingNonclosed.lean} uses compactness of the
+coordinate unit spheres to make the exclusion uniform for all
+small radii. It proves that the regular contact is distinct from
+the generators and lies in no nonconstant open chord of \(Q_r\).
+The finite-stage argument places it in \(Q_r\setminus H_r\).
+Thus the ordinary hull is nonclosed and its closure is compact
+with nonempty interior. The statement holds for the actual
+harmonic-cubic metric under the hypotheses of
+Theorem~\ref{thm:family}. The ambient comparison identifies its
+short segments with the minimizing segments on the
+positive-potential domain.
+
+For the rotated example, \nolinkurl{GibbonsHawkingRotatedAlgebra.lean}
+checks the singular determinant, cyclic Jacobi span, and three
+normal-plane kernel tests.
+
+\texttt{ShortRadialTriangle.lean} identifies the actual curved
+base chord and its midpoint phase by reversing and rescaling a
+short geodesic. It adapts the slab, fibre, and contact estimates
+to arbitrary radial directions. \texttt{GibbonsHawkingRotated.lean}
+proves nonclosedness, compact closure, and nonempty interior
+for the displayed normalized generator pair.
+
+For Proposition~\ref{prop:rotated}, \texttt{GibbonsHawkingRankAlgebra.lean}
+represents each rank condition by surjectivity onto \(\R^2\).
+It chooses the two unit directions by avoiding finitely many
+hyperplanes, then checks the Jacobi span in the self-dual frame.
+It also proves the converse for the generator-plane kernel test
+by dimension counting.
+
+\texttt{GibbonsHawkingRank.lean} constructs the two transverse slab
+covectors from the chosen pair. It applies the contact and
+finite-stage arguments to the actual harmonic-cubic metric,
+giving, at every sufficiently small positive radius, a nonclosed
+hull with compact closure and nonempty interior. The proof
+exhibits a point of the closure in no nonconstant open chord.
+The ambient comparison applies to every endpoint pair in
+these closed radial hulls.
+
+For Proposition~\ref{prop:rank-one},
+\nolinkurl{GibbonsHawkingRankOneAlgebra.lean} reduces the first two tests to
+the single normal and chord lines. \texttt{ShortChordJacobiSecond.lean}
+differentiates the transported pairing twice on the open chord.
+
+\nolinkurl{GibbonsHawkingRankOneMetric.lean} computes the electric
+coefficient \(1/4\) using the actual metric and the derivative of its
+gauge-frame connection. It checks that the gauge frame differs from
+the coordinate frame only cubically along the position line.
+Together with \texttt{JacobiSecondPairing.lean}, the coordinate
+calculation yields the signed second Jacobi contraction \(-2\) for the
+unnormalized triple \((n_*,u_*,e_3-e_2)\).
+\texttt{GibbonsHawkingRankOneHull.lean} uses this contraction in the
+uniform contact argument and proves nonclosedness for the stated
+generator directions at every sufficiently small positive radius.
+
+\nolinkurl{GibbonsHawkingFamilySecondJet.lean} proves
+\eqref{eq:family-second-derivative} from the actual gauge-frame curvature
+and connection. It also proves chirality for the full corrected tensor.
+\texttt{GibbonsHawkingSecondJacobi.lean} verifies the four frame
+cancellations, proves \eqref{eq:signed-second-jacobi} for arbitrary
+directions, and derives the two signed regressions.
+\texttt{GibbonsHawkingFinitePlane.lean} checks finite-plane containment
+and cyclic avoidance in the oriented eigenframe.
+\nolinkurl{GibbonsHawkingEigenbasisMetric.lean} constructs that eigenframe,
+checks that the rotated cubic remains harmonic, and proves
+\(F^*g_{H,C}=g_{H',C'}\) for the actual radial-gauge metric.
+\texttt{ShortGeodesicChange.lean} derives the connection and endpoint-map
+identities and identifies the transported finite-stage hull.
+\texttt{GibbonsHawkingEigenbasis.lean} then proves
+the short-hull conclusion of Theorem~\ref{thm:all-cubics} in the
+original coordinates of an arbitrary simple-spectrum \(H\).
+The general radial-triangle theorem verifies minimizing-chord
+agreement there. The combined ordinary-hull export above
+specializes to Theorem~\ref{thm:example}.
+
+\section{A transverse contact in Euclidean Kerr}
+\label{sec:kerr}
+
+For a closed geodesically convex set \(Q\), call \(q\in\partial Q\)
+a regular contact if its tangent cone is the inward half-space
+\(\{V:\langle \nu,V\rangle\ge0\}\) for a unit vector \(\nu\).
+We first find such a contact with a strict sign against a Killing field.
+
+\begin{proposition}\label{prop:moving-ball}
+Let \(Q\) be a compact geodesically convex set with nonempty interior,
+contained in a strongly convex normal neighborhood. Let \(X\) be a
+Killing field there. Suppose a positive-time orbit starts in
+\(\operatorname{int}Q\) and reaches \(\partial Q\) at a first time
+\(T>0\). Along the orbit up to \(T\), write its position as \(y(t)\).
+There are \(0<t<T\) and a nearest point \(q\) of \(\partial Q\) to
+\(y(t)\) such that \(q\) is regular and
+\(\langle X(q),\nu\rangle<0\). The distance from \(y(t)\) to \(q\)
+is at most the length of the remaining orbit up to \(T\).
+\end{proposition}
+
+\begin{proof}
+Rescale the orbit parameter to \([0,1]\). Set
+\(f(t)=d(y(t),\partial Q)^2\), which is continuous, with
+\(f(0)>0\) and \(f(1)=0\). Choose \(s\in(0,1)\) with
+\(f(s)<f(0)\), fix \(A>f(0)\), and choose an integer \(n\ge1\)
+so large that \(f(s)+As^n<f(0)\).
+The function \(f(t)+At^n\) attains its minimum at some \(t_*\in(0,1)\)
+because its values at both endpoints exceed its value at \(s\).
+Choose a nearest \(q\in\partial Q\) at \(t_*\).
+The smooth function \(d(y(t),q)^2+At^n\) lies above the minimized
+function and agrees with it at \(t_*\). Therefore
+\[
+ \left.\frac{d}{dt}\right|_{t=t_*}d(y(t),q)^2=-An t_*^{\,n-1}<0 .
+\]
+This uses a derivative only for the distance to the fixed point \(q\).
+
+Put \(\rho=d(y(t_*),q)>0\). The open ball of radius \(\rho\)
+about \(y(t_*)\) is in \(Q\). Indeed, a path of length less than
+\(\rho\) from its center to a point outside \(Q\) would first meet
+\(\partial Q\) at a smaller distance. Let \(\nu\) be the initial
+unit tangent of the segment from \(q\) to the center.
+First variation in the endpoint at \(q\) shows that the tangent cone
+of \(Q\) contains every \(V\) with \(\langle\nu,V\rangle>0\).
+The cone is closed, convex and proper at a boundary point
+\cite[\S2]{LP}. It is therefore the inward half-space.
+First variation in the moving center gives the displayed negative
+derivative as \(2\rho T\langle X(y(t_*)),\dot\gamma(\rho)\rangle\),
+where \(\gamma\) is the unit-speed segment from \(q\) to the center.
+The Killing equation makes \(\langle X,\dot\gamma\rangle\) constant
+along \(\gamma\). This gives the strict sign at \(q\).
+Finally \(y(1)\in\partial Q\) provides the asserted distance bound.
+\end{proof}
+
+\begin{theorem}\label{thm:kerr-hull}
+In Euclidean Kerr with mass \(1\) and rotation parameter \(1/2\),
+take a point \(p\) at radius \(4\) and polar angle \(\pi/3\).
+There are orthonormal \(v,w\in T_p M\) whose radial triples have
+the hull properties of Theorem~\ref{thm:example} for all sufficiently
+small positive radii. The missing point can be chosen to be a
+regular contact with \(\langle X,\nu\rangle<0\), where
+\(X=\partial_t\) is the stationary Killing field.
+\end{theorem}
+
+\begin{proof}
+Use the orthonormal frame \(e_0,e_1,e_2,e_3\) of
+Krasnov--Shaw \cite[\S5, (64), (72), (80)--(85)]{KS}.
+Write \(z_\pm=r_{\mathrm K}\mp a\cos\theta\), with \(r_{\mathrm K}\)
+the Kerr radial coordinate, and \(l_\pm=\log z_\pm\).
+The two chiral Weyl blocks each have a simple eigenline, given by
+the form of \(J_\pm\), and a repeated eigenvalue on its complement.
+Their eigenvalue gaps are nonzero with magnitude ratio
+\((z_-/z_+)^3\). The metrics \(z_\pm^{-2}g\) are K\"ahler for
+\(J_\pm\). Set \(\Delta=r_{\mathrm K}^2-2mr_{\mathrm K}-a^2\)
+and \(\Sigma=r_{\mathrm K}^2-a^2\cos^2\theta\), where \(m\) is
+the mass. In this frame \(J_\pm e_1=e_0\),
+\(J_\pm e_2=\pm e_3\), and
+\[
+ dz_\pm=R e^1\pm S e^2,\qquad X=R e_0+S e_3
+       =J_\pm\operatorname{grad}_g z_\pm,\qquad
+ R=\frac{\sqrt\Delta}{\sqrt\Sigma},\quad
+ S=\frac{a\sin\theta}{\sqrt\Sigma}.
+\]
+The expression for \(X\) follows directly by expanding
+\(\partial_t\) in the dual frame. At \(p\), \(z_+=15/4\),
+\(z_-=17/4\), and \(R/S=2\sqrt{31}/\sqrt3>6\).
+
+\emph{Chord directions.}
+For a fixed unit normal \(\nu\), identify \(\nu^\perp\) with the
+two chiral spaces by \(I_\pm U=\sqrt2\,\pi_\pm(\nu\wedge U)\).
+If \(E,U\in\nu^\perp\), the chiral projections of \(E\wedge U\)
+are \(\pm I_\pm(E\times U)/\sqrt2\), using the orientation of
+\(\nu^\perp\) induced by \(\nu\).
+Consequently vanishing of the transverse Jacobi pairing for all
+\(E\in\nu^\perp\) says that \(U\) is an eigenvector of
+\[
+ B_\nu=I_+^*W^+I_+-I_-^*W^-I_-=
+ \sigma I+c\,r_+\otimes r_+ +d\,r_-\otimes r_-,
+ \qquad r_\pm=J_\pm\nu.
+\]
+Here \(c,d\) are signed Weyl gaps, so
+\(|c|/|d|=(z_-/z_+)^3\). The scale or overall sign of the
+Jacobi pairing is immaterial for these vanishing conditions.
+In a parallel frame along a chord with parallel \(\nu,U\),
+differentiation of the same pairing requires
+\((B_\nu' U)_{U^\perp\cap\nu^\perp}=0\).
+
+Use the balanced normal plane
+\[
+ N_0=\operatorname{span}\bigl\{(e_1+e_2)/\sqrt2,\,
+                                (e_0+e_3)/\sqrt2\bigr\}.
+\]
+For its unit normals, \(r_+\) and \(r_-\) are orthogonal, and their
+two eigenvalues and the third eigenvalue of \(B_\nu\) are distinct
+since \(c,d\ne0\) and \(|c|\ne|d|\). Write the normal as
+\((x+y)/\sqrt2\), where \(x=x_1e_1+x_2e_0\),
+\(y=x_1e_2+x_2e_3\), \(x_1^2+x_2^2=1\), and put
+\(b=(x-y)/\sqrt2\).
+The conformal connection formula for \(z_\pm^{-2}g\) gives
+\[
+ (\nabla_U J_\pm)\nu
+ =dl_\pm(r_\pm)U-\langle U,r_\pm\rangle\operatorname{grad} l_\pm
+   -dl_\pm(\nu)J_\pm U \qquad (U\perp\nu).
+\]
+Differentiating the two rank-one terms along a geodesic with
+\(\nu\) parallel gives the following components of \(B_\nu'U\):
+\[
+\begin{array}{c|cc}
+ U & \text{along the other axis} & \text{along }b\\ \hline
+ r_+ & -c\,dl_+(r_-)+d\,dl_-(r_-) & -c\,dl_+(b)\\
+ r_- & c\,dl_+(r_+)-d\,dl_-(r_+) & -d\,dl_-(b).
+\end{array}
+\]
+If \(x_1\ne0\), the \(b\) components are nonzero since
+\(dl_\pm(b)=(R\mp S)x_1/(\sqrt2 z_\pm)\).
+If \(x_1=0\), the ratio of the magnitudes of the first and second
+terms in the \(r_+\) row is
+\((z_-/z_+)^4(R-S)/(R+S)>1\). For the \(r_-\) row the corresponding
+ratio is \((z_-/z_+)^4(R+S)/(R-S)>1\).
+Here \((17/15)^4>7/5>(R+S)/(R-S)\).
+Thus both axis branches are excluded, uniformly on this circle
+and, by continuity of the simple branches and compactness, for
+base points and normal directions sufficiently close to it.
+
+For nearby normals the axes are still independent. The third
+eigenline is their common perpendicular in \(\nu^\perp\).
+On it the transverse derivative is
+\(c\,dl_+(r_+)r_++d\,dl_-(r_-)r_-\).
+Independence and \(dl_\pm(r_\pm)=-\langle X,\nu\rangle/z_\pm\)
+show that its vanishing requires \(\langle X,\nu\rangle=0\).
+
+\emph{Choosing the generators.}
+Set \(v=(e_1-e_2)/\sqrt2\) and \(w_0=J_+v=(e_0-e_3)/\sqrt2\).
+The vectors \(J_+v,J_-v,b_0=(e_1+e_2)/\sqrt2\) are
+orthonormal in \(v^\perp\). Under the chiral isometries based at
+\(v\), the Jacobi operator restricted to \(v^\perp\) is half the
+sum of the two Weyl blocks. These three vectors are its
+eigenvectors with distinct eigenvalues, since the two nonzero
+gaps have unequal magnitudes. Thus
+\[
+ w=\frac{w_0+\eta J_-v+\eta b_0}{\sqrt{1+2\eta^2}}
+\]
+is cyclic for any nonzero \(\eta\).
+Take a sufficiently small fixed \(\eta\), so the normal plane
+\(N=\operatorname{span}\{v,w\}^{\perp}\) lies in the neighborhood
+where the axis exclusions apply. We also have \(P_NX(p)\ne0\):
+at \(\eta=0\) the component of \(X\) along
+\((e_0+e_3)/\sqrt2\) is \((R+S)/\sqrt2\), and this
+transversality persists.
+
+\emph{Localizing the regular contact.}
+Take translated Boyer--Lindquist coordinates
+\((t,r_{\mathrm K},x,\phi)\), with \(x=\cos\theta\), centered at \(p\).
+Use the constant Euclidean inner product given by the metric at \(p\)
+on this coordinate space. Let \(\varepsilon\) be the triangle radius
+and \(Q_\varepsilon\) its closed hull. Compact trapping and cyclicity give
+nonempty interior. The convex barriers of
+Proposition~\ref{prop:criterion} give a quadratic slab about the
+generator plane in these coordinates. More explicitly, the chart
+radius is \(O(\varepsilon)\), the radial endpoints differ from their
+initial tangent vectors by \(O(\varepsilon^2)\), and each linear
+functional \(\ell\) annihilating the plane satisfies
+\(|\ell|\le C_\ell\varepsilon^2\) on \(Q_\varepsilon\).
+The point \(\exp_p(\varepsilon w/3)\) belongs to \(Q_\varepsilon\) on
+the radial apex segment. Interior points approach it because short
+interpolation from that point to an interior endpoint is an open
+map on a neighborhood of the endpoint. Choose an interior point
+within coordinate distance \(\varepsilon^2\) of it.
+
+The stationary field has constant coordinate vector \(X=\partial_t\).
+Choose \(\ell\) with \(\ell(X)>0\). The line in direction \(X\)
+from the selected interior point exits the slab in a coordinate
+displacement \(O(\varepsilon^2)\). Stop it at its first boundary point.
+Apply the moving-center penalty argument of
+Proposition~\ref{prop:moving-ball} to the squared \emph{coordinate
+Euclidean} distance to the frontier. This gives a nearest frontier
+point \(q_\varepsilon\) and a center \(y\) of an inscribed coordinate
+ball such that
+\[
+  \langle y-q_\varepsilon,X\rangle_{\mathrm{coord}}<0 .
+\]
+The distance from the center to the contact is bounded by the
+remaining length of the line, so
+\(q_\varepsilon=\varepsilon w/3+O(\varepsilon^2)\) in the centered
+coordinates. The tangent cone contains the open inward half-space
+of the ball. Short-geodesic convexity makes the tangent cone a
+proper closed convex cone, so it equals that half-space. Raising
+the ball's inward covector with the Kerr metric at \(q_\varepsilon\)
+and normalizing gives the unit Kerr normal \(\nu\). Its pairing with
+\(X\) has the same strict sign. In these coordinates the projected
+contact stays a distance comparable to \(\varepsilon\) from the
+three projected edges.
+
+For every unit tangential direction \(e\in\operatorname{span}\{v,w\}\),
+one generator displacement from \(q_\varepsilon\) has projected
+component along \(e\) at most \(-c_0\varepsilon\), for a fixed
+\(c_0>0\). Its normal component is \(O(\varepsilon^2)\).
+The logarithm at \(q_\varepsilon\) of that generator differs
+from the displacement by \(O(\varepsilon^2)\) in the coordinate
+frame, by smoothness of the two-point logarithm and its
+identity derivative on the diagonal. The support inequality
+on these logarithms, applied to the direction of the tangential
+part of the normal covector, bounds that part by \(O(\varepsilon)\).
+Identifying nearby tangent spaces by a smooth orthonormal frame
+gives the same order of closeness of \(\nu\) to the unit circle of
+\(N\). The two axis exclusions therefore hold at \(q_\varepsilon\).
+
+If \(q_\varepsilon\) were interior to a nontrivial chord, the tangent
+cones would be parallel along the open chord by
+\cite[Key Lemma 2.1]{LP}, with the common half-space normal
+a Jacobi eigenvector throughout. Both transverse conditions above
+would then hold. The two axes are excluded, and the third branch
+requires \(\langle X,\nu\rangle=0\), contrary to the strict sign.
+The contact is away from the generators. Since any nongenerator in
+the ordinary hull first enters at a finite stage and lies on an
+open chord, \(q_\varepsilon\) is outside the ordinary hull.
+The trapping argument of Proposition~\ref{prop:criterion} identifies
+the chart joins with the ambient minimizing segments for these
+small triangles.
+\end{proof}
+
+\paragraph{Formal checks.}
+\texttt{EuclideanKerrMetric.lean} defines the Kerr metric in
+\((t,r_{\mathrm K},x,\phi)\), where \(x=\cos\theta\). It verifies
+positivity, the inverse, and the coordinate curvature formulas.
+\texttt{KerrLocalCurvature.lean} and \texttt{KerrKahlerDerivative.lean}
+use exact polynomial certificates for the chiral curvature and its
+covariant derivative throughout a neighborhood of \(p\).
+\texttt{KerrCarterFrame.lean} checks the orthonormal frame and
+the two complex structures. \texttt{KerrCarterComparison.lean}
+identifies both transverse curvature tests with the signed Carter
+projectors and their derivatives.
+
+On the third branch the derivative test uses the exact vector
+\[
+ -\langle X,\nu\rangle\left(\frac{c}{z_+}r_+
+                             +\frac{d}{z_-}r_-\right).
+\]
+\texttt{KerrChordContraction.lean} shows that all transverse
+derivative tests on this branch vanish exactly when
+\(\langle X,\nu\rangle=0\), for the normals under consideration.
+\texttt{KerrCarterComparison.lean} transfers the checked axis
+exclusions to the curvature derivative at \(p\).
+\texttt{KerrParallelChord.lean} identifies the tensor contraction
+with the normal pairing of the parallel-chord Jacobi derivative.
+It checks the two vanishing tests at an interior half-space contact.
+
+\texttt{KerrUniformChord.lean} uses compactness of the balanced
+normal circle and the unit directions to extend the two axis
+exclusions to a common neighborhood. The first test either places
+the direction in the blockwise perpendicular space containing the
+two axes or yields the third-branch equations. Combining the
+exclusions with the third-branch identity, Lean proves that
+every nearby nontrivial supported chord at such a contact
+forces \(\langle X,\nu\rangle=0\).
+
+\texttt{KerrGenerators.lean} verifies the three eigenvalues of the
+actual base Jacobi operator, the cyclicity of the tilted apex, and
+the uniform neighborhood of normals to the tilted plane.
+
+\texttt{KerrStationaryBall.lean} constructs the coordinate ball on
+the actual closed radial hull. It verifies the strict sign and
+the quadratic distance estimate from the one-third point of the apex segment.
+
+\texttt{KerrHull.lean} raises and normalizes the inward covector
+in the Kerr metric, checks that it lies in the uniform exclusion
+neighborhood, and applies the chord exclusion and finite-stage
+descent. The resulting regular contact is in the compact closure
+and outside the three-point hull. The file also verifies that every
+segment used in the closed hull minimizes length among piecewise
+\(C^1\) curves in the positive Kerr coordinate domain, with
+uniqueness among affinely parametrized minimizing geodesics.
+The formal construction uses unnormalized Carter generators in
+the same tilted plane. The finite curvature certificates use
+Lean's native decision procedure.
+
+
+\section{An explicit plane in the Chen--Teo instanton}
+
+\begin{theorem}\label{thm:chen-teo}
+In the Chen--Teo instanton with parameters \(k=a_4=1\),
+\(\xi=3/5\) and \(x_2=-1\), there is an orthonormal generator pair
+at the regular point \(p=(-19/20,-5/4,0,0)\) with the hull properties
+of Theorem~\ref{thm:example} for all sufficiently small positive radii.
+\end{theorem}
+
+\begin{proof}
+For the instanton of Chen and Teo~\cite{ChenTeo}, we use the metric
+and parameter specialization of Aksteiner and
+Andersson~\cite[(3.1), (3.2), (4.4)]{AA}. The remaining roots are
+\(x_1=-39/25\), \(x_3=-65/72\) and \(x_4=0\), and the metric
+parameter is \(-18/25\). Thus \(p\) is in the open regular chart
+\(x_2<x<x_3\), \(x_1<y<x_2\).
+
+At \(p\), shear the fourth coordinate vector by subtracting
+\((g_{\tau\phi}/g_{\tau\tau})\partial_\tau\) and scale the
+resulting orthogonal frame by \((1/76,1/15,7/5,1)\). Apply
+Gram--Schmidt without normalization to vectors with coefficients
+given by the successive
+rows of
+\[
+\begin{pmatrix}
+3&2&1&4\\
+1&-2&3&-1\\
+1&-1&-2&1\\
+-3&4&3&3
+\end{pmatrix}
+\]
+and rescale the four outputs by
+\((135/512,549/2048,55/128,267/128)\). Write the results as
+\(B_0,\ldots,B_3\), with \(w_i=g_p(B_i,B_i)\). The generator pair
+is obtained by normalizing \(B_2,B_3\); its normal plane is
+\(N=\spanof\{B_0,B_1\}\).
+
+Compute the third metric jet over \(\mathbb Q\) in \(x,y\). Use
+the Christoffel formula, the first derivatives of the Christoffel
+symbols, and the four connection corrections to the derivative
+of the lowered curvature tensor. The corresponding arrays use
+\(\mathcal R(X,Y,Z,W)=g(R(X,Y)W,Z)\).
+The determinant of the \(B_0,B_1\) components of
+\(J_{B_2}B_3,J_{B_2}^{2}B_3\) is strictly negative, so these two
+vectors and \(B_3\) span \(B_2^\perp\).
+
+For normal index \(i\) and \(j=1-i\), use the representative
+\(n=B_i+tB_j\), \(|t|\leq1\). The basis
+\[
+ E_0=tB_i-(w_i/w_j)B_j,\qquad E_1=B_2,\qquad E_2=B_3
+\]
+is orthogonal in \(n^\perp\). In this basis scale the dominant
+coordinate of \(U\) to \(1\), and write \(a\) for its index.
+Together the two normal and three tangent choices cover the
+unit test pairs up to scaling, with all three free parameters
+in \([-1,1]\).
+Put \(d_j=g(U,E_j)\),
+\(r_j=\mathcal R(n,U,E_j,U)\), and
+\(s_j=(\nabla_U\mathcal R)(n,U,E_j,U)\). Pairing with the
+\(E_j\) discards the components along \(n\). The two transverse
+projections vanish exactly when the resulting covectors are both
+proportional to \(d\). Since \(d_a>0\), this occurs exactly when all four
+minors \(r_jd_a-r_ad_j\), \(s_jd_a-s_ad_j\), \(j\ne a\),
+vanish.
+
+The supplementary exact-arithmetic certificate
+\nolinkurl{chen_teo_plane.py} uses the curvature arrays from
+\nolinkurl{chen_teo_jet.py}. Both scripts use SymPy. The certificate
+converts the four minors on each cube to the tensor-product
+Bernstein basis. Midpoint subdivision
+in cyclic coordinate order yields respectively
+\(48,220,60,49,96,69\) terminal boxes, in lexicographic order
+of \((i,a)\), with maximum depth \(26\). In each box one minor
+has strictly one-signed Bernstein coefficients. Since the basis
+is a nonnegative partition of unity, that minor is nonzero
+throughout the box. Thus \(\rho_p\) is everywhere positive on
+the unit pairs in Proposition~\ref{prop:criterion}. The
+proposition gives the conclusion.
+\end{proof}
+
+\paragraph{Formal verification.}
+Lean derives both curvature jets from the coordinate metric and proves
+the Bernstein checker sound on the closed cubes.
+\texttt{ChenTeoFrame.lean} covers the nonzero normal and velocity
+pairs by the six charts. \texttt{ChenTeoJacobi.lean} identifies the
+two supported-chord tests and excludes their simultaneous vanishing
+on the normal plane. \texttt{ChenTeoGenerators.lean} checks cyclicity
+and normalizes the generators. \texttt{ChenTeoContact.lean} extends
+the exclusion to nearby contacts by compactness. The theorem
+\nolinkurl{eventually_chenTeo_hull_missing_contact} constructs a
+regular contact in the compact closure, excludes all interior chords
+through it, and uses finite-stage descent to prove nonclosedness.
+The segments minimize length in the positive coordinate domain.
+The coefficient and subdivision checks use native decision.
+
+\section{Surjectivity of the first-order Einstein jet test}
+
+Fix an orthonormal frame \((\nu,U,E_2,E_3)=(e_0,e_1,e_2,e_3)\).
+At fixed Einstein constant, a curvature-jet variation \((R',D')\)
+satisfies the homogeneous curvature symmetries and Bianchi identities,
+with zero Ricci contractions for both \(R'\) and \(D'\).
+Consider the linear map
+\[
+ (R',D')\longmapsto
+ \bigl(
+ \mathcal R'(E_2,U,\nu,U),\mathcal R'(E_3,U,\nu,U),
+ D'_U(E_2,U,\nu,U),D'_U(E_3,U,\nu,U)
+ \bigr).
+\]
+Here the four slots have the same convention as in the Chen--Teo
+calculation. By symmetry under exchange of the pairs, these are the
+components in \(E_2,E_3\) of the two residuals in
+Proposition~\ref{prop:criterion}.
+
+\begin{proposition}\label{prop:einstein-jet-surjectivity}
+The four-component map is surjective on algebraic Einstein
+curvature-jet variations in dimension four. Its values are already
+realized by pointed local Ricci-flat Gibbons--Hawking metrics in the
+adapted frame.
+\end{proposition}
+
+\begin{proof}
+Index the spatial block by \(1,2,3\). Take the only nonzero Hessian
+entries to be \(H_{12}=H_{21}=x\) and \(H_{13}=H_{31}=y\).
+For the cubic contribution to the potential, use
+\[
+ C(X)=\frac{z}{2}X_1^2X_2+\frac{t}{2}X_1^2X_3
+       -\frac{z}{6}X_2^3-\frac{t}{6}X_3^3 .
+\]
+The last two terms make \(C\) harmonic, and its third-derivative
+slice in direction \(e_1\) has the two off-diagonal entries
+\(C_{112}=z\) and \(C_{113}=t\). The metric at the origin is the
+identity. Since the potential has no linear term and the radial
+primitive starts in degree two, the first metric derivatives vanish
+and the curvature derivative there is the coordinate derivative.
+In the self-dual coefficient convention of the curvature
+calculation, the bivectors for \((\nu,U),(E_2,U),(E_3,U)\) have
+spatial coefficient vectors \((1,0,0),(0,0,-1),(0,1,0)\),
+respectively. The curvature and first-derivative formulas therefore
+give \((-y/2,x/2,-t/2,z/2)\). For a prescribed vector
+\((a,b,c,d)\), choose \((x,y,z,t)=(2b,-2a,2d,-2c)\).
+The resulting metric is Ricci-flat on a positive-potential
+neighborhood of the origin. Its jet satisfies the stated homogeneous
+identities and supplies the desired variation in the adapted frame.
+\end{proof}
+
+Lean checks the four seed tensors against the Bianchi and Ricci
+equations, extends by linearity, and identifies the resulting
+right-hand values with the actual metric jet in
+\texttt{EinsteinJetSurjectivity.lean}. It also checks that any
+symmetric trace-free matrix can occur as the spatial derivative
+slice along \(e_1\). The surjectivity statement concerns algebraic jets at
+fixed Einstein constant. Section~\ref{sec:parametric-einstein-realization}
+constructs realizations through a prescribed Einstein metric.
+
+\subsection*{Dimension-five calculation}
+
+In an orthonormal five-frame with \(\nu=e_0\) and \(U=e_1\), the
+curvature and first derivative each have three transverse test
+components along \(e_2,e_3,e_4\). For the target directions
+\(e_2,e_3,e_4\), choose helpers \(e_3,e_4,e_2\), respectively.
+In each four-plane spanned by the normal, chord, target and helper,
+use Proposition~\ref{prop:einstein-jet-surjectivity} to prescribe one
+unit residual on the target and zero residuals on the helper.
+Pull back the curvature tensor and its covariant derivative by the
+orthogonal projection in all four and five slots, respectively.
+The missing coordinate contributes zero to each Ricci contraction,
+and the Bianchi identities survive the projection by multilinearity.
+In curvature-then-derivative order, the six pulled-back variations
+have residual matrix \(I_6\). Thus the six-component map is surjective.
+
+A separate Ricci-free variation supplies a cyclic Jacobi block.
+Set \(v=e_0\), take \(s=(-3,-1,1,3)\) as the sectional entries on
+the planes \(e_0\wedge e_i\), \(1\le i\le4\), and set the entries
+on \(e_i\wedge e_j\) to \(-(s_i+s_j)/2\) for \(1\le i<j\le4\).
+The curvature operator is diagonal on these bivectors. Each
+tangential Ricci row has sum zero, since \(\sum_i s_i=0\).
+For \(w=(e_1+e_2+e_3+e_4)/2\), the matrix with columns
+\(w,J_vw,J_v^2w,J_v^3w\) has determinant
+\[
+  2^{-4}\prod_{1\le i<j\le4}(s_j-s_i)=48 .
+\]
+The Lean module \texttt{EinsteinJetDimensionFive.lean} verifies the
+six-component matrix, both Ricci contractions, the curvature
+symmetries and Bianchi identities, and the cyclic determinant.
+The lifted variations reuse the four-dimensional certificates,
+which use \texttt{native\_decide}. The cyclic calculation uses
+kernel-checked arithmetic. The matrix and determinant agree with the
+specializations of the general construction below.
+
+\section{An open dense set of Einstein curvature jets}
+\label{sec:generic-einstein-jets}
+
+Let \(V\) be an \(n\)-dimensional Euclidean space, \(n\ge4\), and fix an ordered
+orthonormal pair \(v,w\). Let \(\mathcal A_\lambda\) denote the affine
+space of algebraic pairs \((R,D)\) with the curvature and first
+covariant derivative symmetries, both Bianchi identities, and
+contractions \(\operatorname{Ric}(R)=\lambda g\) and
+\(\operatorname{Ric}(D)=0\). Its translation space is the space of
+homogeneous Einstein variations. The constant sectional curvature
+tensor with curvature \(\lambda/(n-1)\) and zero derivative gives an
+affine origin. Genericity refers to the ordinary finite-dimensional
+topology of this affine space.
+
+\begin{theorem}\label{thm:generic-einstein-jets}
+For fixed \(\lambda,v,w\), there is an open dense subset of
+\(\mathcal A_\lambda\) on which \(w\) is cyclic for \(J_v|_{v^\perp}\)
+and the two transverse residuals in
+Proposition~\ref{prop:criterion} have no common zero for unit
+\(\nu\in\operatorname{span}\{v,w\}^\perp\) and unit \(U\perp\nu\).
+The subset where the residuals have a common zero has Hausdorff
+dimension at most \(\dim\mathcal A_\lambda-1\).
+Consequently, at any point of an Einstein \(n\)-manifold whose
+curvature jet belongs to the open dense set, the radial triples formed
+from this pair have nonclosed ordinary hulls with compact closure
+and nonempty interior for every sufficiently small positive radius.
+\end{theorem}
+
+\begin{proof}
+For an orthonormal test pair \((\nu,U)\), put
+\(E=\{\nu,U\}^\perp\) and choose an orthonormal basis of \(E\).
+For each transverse basis vector \(e_a\), choose a different
+transverse basis vector \(e_b\). This is possible because
+\(\dim E=n-2\ge2\). Use
+Proposition~\ref{prop:einstein-jet-surjectivity} on
+\(\operatorname{span}\{\nu,U,e_a,e_b\}\) to prescribe the two
+residuals along \(e_a\), with both residuals along \(e_b\) zero.
+Pull back the curvature in four slots and its derivative in all five
+slots by orthogonal projection onto this plane. The Bianchi identities
+are preserved by applying the corresponding identities to the
+projected vectors. For each Ricci contraction, sum in an orthonormal
+basis extending the four-frame. The summands outside the four-plane
+vanish and the four remaining terms give the original zero contraction.
+The lifted residual has no component outside the four-plane, so each
+variation contributes only the prescribed two components along
+\(e_a\). Summing gives surjectivity onto \(E\times E\), with the
+unit variations giving identity matrix \(I_{2(n-2)}\).
+
+Write \(P=\operatorname{span}\{v,w\}\), \(N=P^\perp\), and let
+\[
+ \mathcal S=\{(\nu,U):\nu\in N,\ |\nu|=|U|=1,\ \nu\perp U\}.
+\]
+This is a compact smooth manifold of dimension \(2n-5\).
+The differential of the map
+\[
+ (\nu,U)\in N\times V\longmapsto (|\nu|^2,|U|^2,\langle\nu,U\rangle)
+\]
+is surjective on the level \((1,1,0)\). The variations \((\nu/2,0)\),
+\((0,U/2)\), and \((0,\nu)\) give the standard basis of outputs.
+On \(\mathcal A_\lambda\times\mathcal S\), take the two residuals
+as a continuous pair of vectors in \(V\), each in
+\(\{\nu,U\}^\perp\). They depend smoothly on the parameters. The
+projection of their common-zero set to \(\mathcal A_\lambda\) is
+closed because \(\mathcal S\) is compact.
+
+Set \(d=\dim\mathcal A_\lambda\) and \(q=2(n-2)\).
+Near any \(s_0=(\nu_0,U_0)\) choose
+a smooth orthonormal frame of \(\{\nu,U\}^\perp\), for example by
+projecting a fixed complementary basis and applying Gram--Schmidt.
+In this frame the residual is a smooth family of affine maps to
+\(\mathbb R^q\). Its linear part at \(s_0\) is onto by the lift
+above. The homogeneous
+Einstein equations are invariant under change of orthonormal frame,
+since all their identities are tensor identities or metric
+contractions. Thus the surjectivity in an adapted frame applies to
+the same translation space for every \(s_0\). Choose a
+\(q\)-dimensional subspace \(L\) of that translation space on which
+the linear part is invertible at \(s_0\), and a complement \(W\).
+On a smaller open chart \(O\subset\mathbb R^{2n-5}\) of \(\mathcal S\), the
+linear part \(A(s)\) on \(L\) stays invertible. With respect to an
+affine origin \(j_0\), the residual of \(j_0+k+\ell\) has the form
+\(a(s)+B(s)k+A(s)\ell\), with \(k\in W\) and \(\ell\in L\).
+The projected bad jets over this chart are exactly the image of
+\[
+ W\times O\longrightarrow\mathcal A_\lambda,\qquad
+ (k,s)\longmapsto j_0+k-A(s)^{-1}\bigl(a(s)+B(s)k\bigr).
+\]
+These smooth maps have domains of dimension \((d-q)+(2n-5)=d-1\).
+Finitely many charts suffice by compactness. Smooth maps are
+locally Lipschitz and do not increase Hausdorff dimension, so the
+bad projection has dimension at most \(d-1\). Its complement is
+open and dense.
+
+For cyclicity put \(m=n-1\). Choose an orthonormal basis
+\(e_1,\ldots,e_m\) of \(v^\perp\) in which all coordinates
+\(w_i\) of \(w\) are nonzero. For example, take an orthogonal
+identification sending \(w\) to the unit vector with equal
+coordinates. Set \(s_i=2i-1-m\) for \(1\le i\le m\). These
+entries are distinct and sum to zero. Take the curvature operator
+diagonal on the bivectors of this frame, with sectional entries
+\(s_i\) on \(v\wedge e_i\) and \(-(s_i+s_j)/(m-2)\) on
+\(e_i\wedge e_j\) for \(i\ne j\). A diagonal operator on these
+bivectors satisfies the algebraic Bianchi identity. At \(e_i\),
+the sum of the entries from the other transverse directions is
+\[
+ -\frac{(m-1)s_i+\sum_{j\ne i}s_j}{m-2}=-s_i.
+\]
+The Ricci tensor therefore vanishes, including its \(v\) entry
+\(\sum_i s_i\) and all off-diagonal entries. With derivative zero
+this defines a homogeneous Einstein variation whose Jacobi block
+is \(M=\operatorname{diag}(s_i)\).
+
+For an existing Jacobi block \(A\), the determinant of the cyclic
+columns of \(A+tM\) is a polynomial of degree at most
+\(m(m-1)/2\). In column \(j+1\) the coefficient of \(t^j\) is
+\(M^jw\). Thus the coefficient in degree \(m(m-1)/2\) is
+\[
+ \det[w,Mw,\ldots,M^{m-1}w]
+   =\left(\prod_i w_i\right)\prod_{i<j}(s_j-s_i)\ne0.
+\]
+The nonvanishing locus of the cyclic determinant is consequently
+open and dense. Intersect it with the open dense residual-exclusion
+set, and apply Proposition~\ref{prop:criterion} at any point of an
+actual Einstein metric with a jet in the intersection.
+\end{proof}
+
+\paragraph{Formal verification.}
+The Lean module \nolinkurl{EinsteinJetGeneralDimension.lean} checks the
+four-plane lift, both Ricci contractions and the full right inverse
+in every dimension \(n\ge4\). It also checks the Ricci-free
+diagonal completion, the spectrum and the cyclic determinant
+criterion. The dimension-five module checks the specializations
+\(I_6\) and \(48\), and the adapted-frame and incidence arguments in
+dimension five are checked below. The combined incidence differential
+and open dense residual-exclusion locus are checked for every
+\(n\ge4\). In dimension six Lean also checks cyclicity for each fixed
+orthonormal generator pair and proves openness and density of the
+intersection. The geometric argument for all dimensions is given above.
+Lean also verifies the abstract closed-projection and smooth-cover
+implication in \texttt{EinsteinJetGenericity.lean}. The realization section
+treats dimension four and gives the one-jet and approximation results
+in dimensions five and six at its end.
+
+\paragraph{The combined incidence differential.}
+Fix an admissible normal--chord pair \((\nu,U)\) and retain the
+transverse rows of an adapted orthonormal frame when differentiating.
+The incidence map takes a compatible jet variation and an unrestricted
+pair to the five test-pair constraints and the two projected Jacobi
+residuals. If \(A\) is the pair-constraint differential, \(B\) the
+jet-direction residual differential, and \(C\) the pair-direction
+residual differential, the combined derivative has the form
+\[
+  (\delta j,t)\longmapsto (At,\,B\delta j+Ct).
+\]
+Given targets \((a,b)\), first choose \(t\) with \(At=a\).
+Transport the standard-frame jet right inverse back to the fixed
+coordinates and apply it to \(b-Ct\). Its output \(\delta j\)
+satisfies both Ricci constraints for a variation at fixed Einstein
+constant and gives \(B\delta j+Ct=b\).
+
+\texttt{EinsteinJetIncidence.lean} verifies this derivative and the
+cancellation at every admissible pair and every base jet. In dimension
+six the four transverse directions give eight Jacobi components,
+and the five pair constraints give thirteen rows in total. The pair
+space is closed and bounded in the twelve-dimensional ambient space.
+Compactness makes the bad projection closed. At each incidence point,
+the local zero set of the thirteen frozen equations has dimension
+\(d+12-13=d-1\), where \(d=\dim\mathcal A_\lambda\).
+A countable local cover and the Lipschitz coordinate projection give
+the same Hausdorff-dimension bound for the bad jets. The argument
+checks the full projected vectors for common zeros and uses the
+frozen coordinates only for the local dimension bound.
+
+For cyclicity in dimension six, Lean chooses an orthonormal frame
+with first vector \(v\) and all five complementary coordinates of
+\(w\) nonzero. It transports the Ricci-free variation with diagonal
+Jacobi block back to the fixed frame and checks the cyclic span
+using the nonzero Vandermonde determinant. Along any affine line in
+that variation direction, the cyclic determinant is analytic. If it
+vanished on an interval it would vanish on the whole line.
+Rescaling the jets on that line and taking the limit at the seed
+would force its determinant to vanish. Thus the cyclic locus is open
+and dense on each fixed-constant affine jet space. The Lean theorem
+\texttt{open\_dense\_einstein\_six} takes its intersection with the
+residual-exclusion locus.
+
+\section{Local realization of the Einstein curvature jets}
+\label{sec:local-einstein-realization}
+
+\begin{proposition}\label{prop:realized-einstein-jets}
+Fix \(\lambda\in\mathbb R\) and a four-dimensional Euclidean
+space \((V,g_0)\). Every \((R,D)\in\mathcal A_\lambda\) is the
+curvature and its first covariant derivative at the origin of a
+real-analytic Riemannian metric \(g\) on a neighborhood of
+\(0\in V\), with \(g(0)=g_0\) and \(\operatorname{Ric}(g)=\lambda g\).
+\end{proposition}
+
+\begin{proof}
+The metric jet isomorphism theorem
+\cite[Theorem 3(a), with the order-three normal expansion (3)]{JentschJet}
+gives a positive metric \(3\)-jet with the prescribed \((g_0,R,D)\).
+In an orthonormal coordinate frame at the origin, a polynomial
+representative \(h\) is given by
+\[
+ h_x(y,z)=g_0(y,z)-\frac13 R(y,x,z,x)
+                   -\frac16 D_x(y,x,z,x).
+\]
+Here \(R(y,x,z,x)=g_0(R(y,x)x,z)\), as in the earlier
+coordinate calculations. In particular \(h(0)=g_0\) and its
+first partial derivatives vanish there. By contraction and metric
+compatibility,
+\[
+ (\operatorname{Ric}(h)-\lambda h)_0=0,\qquad
+ \nabla^h(\operatorname{Ric}(h)-\lambda h)_0=0 .
+\]
+The first equality makes the second independent of the connection
+used to differentiate this tensor at the origin. Thus these equations
+are exactly the vanishing of its value and first coordinate
+derivatives.
+
+Let \(N_2\) be the analytic equation
+\(\operatorname{Ric}(h)=\lambda h\) in the bundle of positive
+metrics, with \(\lambda\) fixed. The preceding conditions put
+\(j^3_0h\) in its first prolongation \(N_3\). Gasqui's
+Theorem~4.1 \cite{GasquiEinstein} gives formal integrability of
+\(N_2\). Goldschmidt's Theorem~9.1 \cite{GoldschmidtIntegrability},
+with equation order two and one prolongation, then supplies an
+analytic solution \(g\) with \(j^3_0g=j^3_0h\). The curvature
+and its first covariant derivative depend on this \(3\)-jet.
+\end{proof}
+
+Theorem~\ref{thm:generic-einstein-jets} therefore gives an open
+dense set of \emph{realized} curvature jets at fixed Einstein constant,
+with the stated three-point hull property. The following section
+constructs analytic families through prescribed metrics.
+
+The Lean file \texttt{EinsteinJetRealization.lean} checks the
+coordinate identification of the two algebraic traces with
+the value and first derivatives of the Einstein equation. It also
+checks that matching normal-coordinate metric derivatives through
+order three preserves the curvature one-jet.
+The file \texttt{NormalCurvaturePolynomial.lean} checks the
+displayed polynomial directly in the paper's curvature convention.
+It differentiates the quadratic and cubic corrections and uses the
+algebraic and differential Bianchi identities to recover the
+prescribed curvature and its covariant derivative. The argument for
+individual analytic extension above uses the cited integrability
+theorems.
+
+\section{Analytic families through a given Einstein metric}
+\label{sec:parametric-einstein-realization}
+
+\begin{theorem}\label{thm:parametric-einstein-realization}
+Let \(g_*\) be a smooth Riemannian Einstein four-metric near a
+marked point \(p\), with \(\operatorname{Ric}(g_*)=\lambda g_*\).
+Write \(j_*=(R_{g_*},\nabla R_{g_*})_p\), and form
+\(\mathcal A_\lambda\) using the inner product \(g_*(p)\) on
+\(T_pM\). On one smaller neighborhood \(V\) of \(p\) there is a
+family \(g_j\), jointly real analytic in suitable coordinates
+and in \(j\) near \(j_*\) in \(\mathcal A_\lambda\), such that
+\[
+ g_{j_*}=g_*|_V,\qquad
+ \operatorname{Ric}(g_j)=\lambda g_j,\qquad
+ g_j(p)=g_*(p),\qquad
+ (R_{g_j},\nabla R_{g_j})_p=j.
+\]
+In particular, for every fixed orthonormal generator pair at \(p\),
+metrics satisfying the hull conclusion of
+Theorem~\ref{thm:generic-einstein-jets} approximate \(g_*|_V\) in
+every \(C^k\) norm on compact subsets of \(V\).
+\end{theorem}
+
+\begin{proof}
+Use normal coordinates \(x\) at \(p=0\) for \(g_*\), analytic
+by Einstein regularity in harmonic coordinates and analyticity
+of the exponential map \cite[Theorem~5.2]{DeTurckKazdan}.
+Let \(P_j\) be the polynomial representative from
+Proposition~\ref{prop:realized-einstein-jets}. The trial family
+\(\bar g_j=g_*+P_j-P_{j_*}\) is jointly analytic and positive
+near \((j_*,0)\). Its metric three-jet is that of \(P_j\), so
+its Einstein defect \(E_j=\operatorname{Ric}(\bar g_j)-\lambda\bar g_j\)
+has zero value and first derivative at \(p\).
+
+Take the fixed hypersurface \(x^0=0\). The initial velocity is
+\(\bar g_j^{-1}dx^0/\sqrt{\bar g_j^{-1}(dx^0,dx^0)}\) along the
+hypersurface. Solve the normal geodesic equations with \(j\) fixed
+to obtain \(\Phi_j(t,x^1,x^2,x^3)\). The time direction and the
+hypersurface directions at the marked point give the original
+coordinate frame, since \(\bar g_j(p)=g_*(p)\). The analytic inverse
+function theorem applied to \((j,t,x)\mapsto(j,\Phi_j(t,x))\)
+gives jointly analytic charts and inverses on a common
+neighborhood. Unit speed and orthogonality give
+\(\Phi_j^*\bar g_j=dt^2+\bar h_j(t)\). Denote its
+trial Cauchy data at \(t=0\) by
+\(\bar h=\bar h_j(0)\) and \(\bar K=\tfrac12\dot{\bar h}_j(0)\).
+All the data below depend on \(j\).
+For a coordinate change \(F\) the Einstein defect satisfies
+\[
+ \operatorname{Ric}(F^*g)-\lambda F^*g
+   =F^*\bigl(\operatorname{Ric}(g)-\lambda g\bigr).
+\]
+The connection identity used here differentiates the Jacobian as
+well as the vector field. Commuting the two covariant derivatives
+gives the curvature identity, and invariance of trace under
+conjugation gives the Ricci identity. The chain rule and product
+rule preserve vanishing of the mixed derivatives of the defect
+through the required order.
+
+\emph{Solve the constraints while preserving their required jets.}
+For hypersurface data \((h,K)\), the Riemannian constraints are
+\[
+ \operatorname{Scal}(h)+|K|_h^2-(\operatorname{tr}_h K)^2=2\lambda,
+ \qquad
+ \nabla^bK_{ab}-\partial_a(\operatorname{tr}_h K)=0 .
+\]
+By the Gauss--Codazzi identities
+\cite[(2.4), (2.8)--(2.10)]{AmmannMoroianu}, the residuals of
+these equations on the trial hypersurface are
+\(\operatorname{tr} E_j-2E_j(\nu,\nu)\) and
+\(E_j(\nu,\cdot)\), with the trace and normal taken for the
+trial metric. They and their first tangential derivatives
+therefore vanish at \(p\).
+
+Put \(s=x^1\), and keep all trial components free except for
+\(u=h_{22}\) and \(q=(K_{22},K_{12},K_{13})\), with symmetry
+under exchange of indices understood. At the identity spatial
+metric, the coefficient of \(\partial_s^2 u\) in scalar curvature
+is \(-1\): the term \(-\Delta\operatorname{tr}h\) contributes
+this entry of the principal part. The momentum principal part
+is \(\partial_bK_{ab}-\partial_a\sum_b K_{bb}\). The
+coefficients of \(\partial_s q\) in the three rows are
+\(\operatorname{diag}(-1,1,1)\).
+The scalar equation contains no derivatives of \(K\), and the
+momentum equations contain only first derivatives of \(h\).
+The indicated coefficients remain invertible near the base data,
+so the equations solve analytically for \(u_{ss}\) and \(q_s\).
+
+Use the trial data for \(u,u_s,q\) on \(s=0\) and solve this
+analytic Cauchy problem. To put it in first-order form, adjoin
+\(v=u_s\) and \(v_A=\partial_A u\) for \(A=2,3\). The equation
+for \(v_s\) uses only first tangential derivatives of \(v,v_A\)
+and the other indicated data. Add \(u_s=v\) and
+\((v_A)_s=\partial_A v\), with compatible trial data on \(s=0\).
+The differences \(v_A-\partial_Au\) stay zero. This is a
+first-order Cauchy--Kowalevski system. Jet parameters are passive
+tangential variables, so the solution is jointly analytic. At
+\(j=j_*\), the trial data solve the constraints and uniqueness
+recovers them.
+
+The trial data satisfy the solved equations to first order at
+\(p\). Their prescribed traces already agree with the corrected
+data for \(u,u_s,q\) and all tangential derivatives on \(s=0\).
+The solved equations then give equality for \(u_{ss},q_s\)
+and their first derivatives in \(x^2,x^3\) at \(p\). A single
+\(s\)-differentiation gives equality for \(u_{sss},q_{ss}\):
+the differentiated scalar equation uses \(u_{ss},u_{ssA}\)
+and \(q_s\) among the newly fixed entries, and the differentiated
+momentum equations use \(u_{ss},q_s,q_{sA}\).
+Thus the corrected data satisfy \(j^3_p h=j^3_p\bar h\) and
+\(j^2_pK=j^2_p\bar K\) on the hypersurface.
+
+\emph{Evolve the corrected data.}
+The tangential Einstein equation in Gaussian gauge
+\cite[(2.11) and Theorem~2.1]{AmmannMoroianu} is
+\[
+ \partial_t^2 h
+   =2\bigl(\operatorname{Ric}(h)-\lambda h-(\operatorname{tr}_h K)K
+           +2Kh^{-1}K\bigr).
+\]
+For the first-order reduction, adjoin \(P_a=\partial_a h\).
+Evolve \(h\) by \(2K\), \(K\) by the expression in parentheses,
+and \(P_a\) by \(2\partial_a K\). In the spatial Ricci expression,
+the spatial Christoffel symbols depend on \(h,P\). Their
+derivatives use only the first spatial derivatives of these
+variables. Prescribe \(P_a(0)=\partial_a h(0)\). Commutation of
+the time and spatial derivatives gives
+\(\partial_t(P_a-\partial_a h)=0\), so the auxiliary equation
+recovers the actual spatial Ricci tensor at each fixed parameter.
+Cauchy--Kowalevski gives joint analyticity by treating the
+parameters as passive.
+
+To see constraint propagation, write
+\(E=\operatorname{Ric}(dt^2+h)-\lambda(dt^2+h)\),
+\(A=E_{tt}\), and \(B_i=E_{ti}\). The tangential equations give
+\(E_{ij}=0\), so \(\operatorname{tr}_g E=A\).
+With \(H=\operatorname{tr}_h K\), the time and spatial components
+of the contracted Bianchi identity reduce to
+\[
+ \partial_t A=-2\bigl(\operatorname{div}_h B+HA\bigr),
+ \qquad
+ \partial_t B_i=\tfrac12\partial_i A-HB_i .
+\]
+The initial momentum constraint gives \(B_i=0\). The initial
+Hamiltonian constraint gives \(\operatorname{tr}_g E-2A=0\), so
+\(A=0\) there as well. Inductively the equations give zero for
+every time derivative along the initial hypersurface. Each spatial
+derivative of a restriction that is identically zero also vanishes.
+Analyticity on each fixed-parameter time line then gives \(E=0\)
+near the initial point. At \(j=j_*\), uniqueness gives the
+Gaussian form of \(g_*\).
+
+For all parameters the evolved metric has the same three-jet at
+\(p\) as the Gaussian trial metric. The initial data match all
+entries with zero or one time derivative. The tangential Einstein
+equation and its first spatial derivatives determine the entries
+with two time derivatives. Its time derivative determines the
+third time derivative, using the already matched second spatial
+derivatives of \(2K\) and the matched second time derivative.
+The trial satisfies each of these equations at \(p\) because
+\(E_j\) and its first derivatives vanish there.
+
+For each parameter, pull the evolved metric back by \(\Phi_j^{-1}\).
+The same operation sends the trial Gaussian metric back to \(\bar g_j\).
+The mixed metric jets still agree through order three by the chain
+rule and product rule in the fixed original coordinates. The
+curvature and its first covariant derivative therefore have the
+prescribed values at \(p\). At the central parameter the evolved
+Gaussian metric is that of \(g_*\), so this pullback recovers
+\(g_*\). Joint analyticity on a
+neighborhood of \((j_*,p)\) gives a product of a parameter ball
+and one common smaller spatial neighborhood. Shrinking once
+more gives convergence in all \(C^k\) norms on compact subsets.
+Choose good jets approaching \(j_*\) by
+Theorem~\ref{thm:generic-einstein-jets} while keeping the generator
+pair fixed. Their realizing metrics give the claimed
+approximation.
+\end{proof}
+
+Lean checks analytic existence for the Gaussian constraints and
+the tangential evolution on a common neighborhood of the physical
+and parameter coordinates.
+\texttt{EinsteinGaussianEvolution.lean} proves that
+\(P_a=\partial_a h\) persists and verifies the tangential Ricci
+components of the resulting Gaussian metric.
+\nolinkurl{EinsteinConstraintPropagation.lean} derives the contracted
+Bianchi identity for the actual Gaussian metric and proves that the
+initial constraints propagate on the common ball of the physical and
+passive coordinates. Lean verifies analytic uniqueness for both solved
+Cauchy systems and recovers the reference metric in the same Gaussian
+chart at the central parameter. Its finite recurrence gives equality of
+all Gaussian metric derivatives through order three from the indicated
+initial jets and first-order vanishing of the trial defect. The
+affine restriction to a fixed parameter identifies the constraint
+jets with the spatial derivatives on the Gaussian initial slice.
+\texttt{GaussianMetricPullback.lean} constructs the normal-geodesic charts
+and their local analytic inverses from the analytic trial family,
+and checks the Gaussian block form and the reference differential.
+\texttt{AnalyticCurvatureJets.lean} checks that the common inverse
+pullback transfers the metric three-jet and gives equality of curvature
+and its first covariant derivative in the original coordinates.
+\texttt{NonlinearRicciPullback.lean} proves the nonlinear Ricci
+pullback identity and applies it to carry the vanishing trial
+defect derivatives into Gaussian coordinates and the Einstein
+equation back to the original neighborhood. The checked argument
+takes the initial analytic coordinates as input.
+
+\section{The second Jacobi test at stationary curvature jets}
+\label{sec:stationary-einstein-jets}
+
+At a point with \(\nabla R=0\), use the two transverse tests
+\[
+ P_{\nu,U}R(\nu,U)U,\qquad
+ P_{\nu,U}(\nabla^2_{U,U}R)(\nu,U)U .
+\]
+As in Section~\ref{sec:second-derivative}, on an open supported
+chord the normal and test vectors can be transported in parallel.
+The curvature pairing vanishes along the chord, hence so does
+its second derivative. Thus cyclicity and joint exclusion for
+these two tests suffice for the same conclusion as
+Proposition~\ref{prop:criterion}.
+
+\begin{theorem}\label{thm:stationary-good}
+Fix an Einstein constant and an ordered orthonormal generator
+pair at a marked point in dimension four. Among compatible
+metric four-jets with value \(I\) and vanishing first and third
+metric derivatives, an open dense subset satisfies cyclicity and
+joint exclusion for the zeroth and second Jacobi tests.
+In particular, any smooth Einstein four-metric with
+\(\nabla R_p=0\) and \(W_p\ne0\) is a local \(C^\infty\) limit
+on a common smaller neighborhood of Einstein metrics with the
+same Einstein constant, the same marked inner product,
+\(\nabla R_p=0\), and \(W_p\ne0\), for which the prescribed
+radial triples have nonclosed hulls and compact closures
+with nonempty interior for all sufficiently small positive
+radii.
+\end{theorem}
+
+\begin{proof}
+\emph{The space of compatible four-jets.}
+Write \(A,B\) for the arrays of second and fourth metric partial
+derivatives at \(p\). In the stated coordinate normalization,
+the fixed-constant Einstein equation through order two reads
+\[
+ L_2A=\lambda I,\qquad L_4B+Q_\lambda(A)=0 .
+\]
+The first derivatives of the Einstein defect vanish identically
+on this slice. The maps \(L_2,L_4\) are linear, and
+\(Q_\lambda\) is polynomial. Indeed, Ricci is linear in the
+second metric derivatives with coefficients depending on the
+metric, plus terms quadratic in first derivatives. On
+differentiating twice, the coefficient of the fourth derivatives
+is the same flat principal coefficient for all \(A\).
+Gasqui's formal integrability theorem \cite[Theorem 4.1]{GasquiEinstein}
+makes the projection from compatible four-jets onto compatible
+three-jets surjective. Thus \(-Q_\lambda(A)\in\operatorname{im}L_4\)
+for every \(A\) in the affine space \(L_2A=\lambda I\).
+Choose a fixed linear right inverse on \(\operatorname{im}L_4\).
+It gives a polynomial section in \(B\), with fiber
+\(\ker L_4\). This identifies the slice with a finite-dimensional
+affine base times a vector space. Orthogonal changes of the marked
+frame preserve the coordinate normalization. At the marked point,
+\(R\) depends only on \(A\), \(\nabla R=0\), and the second
+covariant curvature derivative is affine in \(B\) with linear
+part given by the differentiated flat curvature formula.
+
+\emph{Two independent vertical directions.}
+In the orthonormal frame \((\nu,U,E_2,E_3)=(e_0,e_1,e_2,e_3)\),
+take the quartic metric perturbations with only the symmetric
+entry \(g_{0i}=g_{i0}\) changed, where \(i=2\) or \(3\). For
+each \(i\), let \(k\) be the other index in \(\{2,3\}\).
+The change in that entry is
+\[
+ P(x)=\frac{x_1^4-6x_1^2x_k^2+x_k^4}{24}.
+\]
+It is trace-free as a tensor perturbation, divergence-free
+because its only entries are independent of \(x_0,x_i\), and
+harmonic because the displayed polynomial is harmonic in
+\((x_1,x_k)\). The linearized flat Ricci tensor of this
+perturbation vanishes. Consequently its fourth partial tensor
+belongs to \(\ker L_4\). Equivalently, the contraction of its
+curvature Hessian is zero.
+In the curvature-slot convention above, the entry
+\(\partial_1^2 R(i,1,0,1)\) changes by
+\(-\partial_1^4P/2=-1/2\), and the other transverse entry has
+zero change. Covariant and ordinary second derivatives have
+the same \emph{change} here because the lower metric
+derivatives have been fixed. These variations therefore control
+the two second components independently, with no change
+in the zeroth components.
+
+\emph{Incidence and cyclicity.}
+For each pair \((\nu,U)\) from the compact three-manifold of
+Section~\ref{sec:generic-einstein-jets}, vary \(A\) by a Ricci-free algebraic curvature
+variation. The quadratic normal metric polynomial realizes
+it, and the zeroth-order two-component surjectivity of
+Proposition~\ref{prop:einstein-jet-surjectivity} applies.
+Lift these variations using the polynomial section. The
+vertical directions just constructed independently correct
+their effects on the second components. Thus the joint
+residual is a submersion in the jet variables at every
+parameter. In local transverse frames its zero set is a
+smooth incidence submanifold of dimension \(d+3-4=d-1\),
+where \(d\) is the dimension of the stationary jet space.
+The incidence is second countable, so countably many smooth
+submanifold charts cover it. The projection to the jet space is
+smooth and locally Lipschitz in these charts, hence its image has
+Hausdorff dimension at most \(d-1\). The projected zero set
+is closed because the pair space is compact. Its complement is
+open dense. Cyclicity depends on
+\(A\) alone and is open dense by the diagonal Jacobi variation of
+Section~\ref{sec:generic-einstein-jets}, which also lifts through the
+polynomial section. The two conditions therefore hold
+together on an open dense subset.
+
+\emph{Realization through an actual stationary metric.}
+Choose analytic normal coordinates for the given metric,
+where the cubic Taylor term vanishes because \(\nabla R_p=0\).
+Let \(j_*=(A_*,B_*)\) be the coordinate four-jet of \(g_*\) in
+this fixed chart, and let \(P_j\) be the degree-four Taylor
+polynomial of a compatible jet \(j=(A,B)\) in those coordinates.
+As in Theorem~\ref{thm:parametric-einstein-realization}, use
+\(\bar g_j=g_*+P_j-P_{j_*}\), so \(\bar g_{j_*}=g_*\) and
+\(\bar g_j\) has the prescribed four-jet at the marked point.
+The trial defect and all its mixed derivatives of
+total order at most two vanish at the marked point. This vanishing
+persists in the trial Gaussian coordinates by the tensor pullback
+formula. The constraint residuals on the initial hypersurface
+and the tangential evolution defect inherit this vanishing.
+Both Cauchy--Kowalevski steps apply with the same normal variables
+and the same uniqueness at the central parameter.
+
+For the finite matching, differentiate a solved equation \(j\)
+times normally and \(|\alpha|\) times tangentially, with
+\(j+|\alpha|\le2\). If a right-hand unknown has solved normal
+order \(r'\), the differentiated right-hand side uses at most
+\(r'+j-1\) normal derivatives and total order at most \(r'+2\).
+Thus all right-hand entries at step \(j\) are fixed by the
+initial traces or steps with fewer normal differentiations
+of the equations. In the constraints, \(u=h_{22}\) has order
+\(2\) and \(q=(K_{22},K_{12},K_{13})\) has order \(1\).
+Step \(j=0\) gives \(u_{ss},q_s\) with up to two tangential
+derivatives. Step \(j=1\) gives \(u_{sss},q_{ss}\) with up to
+one tangential derivative, and step \(j=2\) gives
+\(u_{ssss},q_{sss}\). This matches the spatial metric through
+order four and the second fundamental form through order three.
+The same recurrence in Gaussian evolution has normal order
+\(2\) and matches the ambient metric through order four in the
+trial Gaussian coordinates. Pulling both metrics back by the same
+\(\Phi_j^{-1}\) gives equality of the four-jets in the original
+coordinates, hence of the second covariant curvature derivatives.
+Joint analyticity again supplies one common neighborhood. Since
+\(W_p\ne0\) is an open condition, choose good stationary jet
+parameters approaching the given one with \(W_p\ne0\). The
+two-test criterion gives the asserted hulls.
+\end{proof}
+
+The condition \(W_p\ne0\) alone does not force the two-test
+exclusion. For the product of two surfaces of the same nonzero
+constant curvature \(\kappa\), the metric is Einstein and the
+curvature is parallel. The Weyl tensor is nonzero because
+the factor and mixed sectional curvatures differ. For every
+unit normal \(\nu=(\nu_1,\nu_2)\), choose
+\(U=(U_1,U_2)\) with \(U_i\perp\nu_i\) and
+\(|U_i|=1/\sqrt2\). Then \(J_U\nu=(\kappa/2)\nu\) and
+\(\nabla^2R=0\), so both tests vanish. This obstruction
+can occur with cyclicity: a unit generator whose factor
+speeds are unequal and nonzero has three distinct
+Jacobi eigenvalues on its orthogonal complement, and
+a second generator with nonzero component in each
+eigenline is cyclic.
+
+\paragraph{Formal verification.}
+Lean now constructs a smooth three-parameter cover of the
+compact test space. With the generator plane in the last two
+coordinate axes, take
+\[
+ \nu=(\cos a,\sin a,0,0),\qquad
+ U=\cos b\,(-\sin a,\cos a,0,0)
+      +\sin b\,(\cos c\,e_2+\sin c\,e_3).
+\]
+The two complementary frame vectors stay orthonormal at the
+spherical poles. Scalarization in this frame preserves the
+common-zero test. The checked formula for the actual second
+covariant curvature derivative is the fourth-partial term
+plus an explicit quadratic expression in the second metric
+partials. It identifies the quartic derivative block and the
+quadratic lift of the zeroth block in adapted coordinates.
+Lean also constructs the common smooth section
+\(A=A_0+x\), \(B=s(-Q_\lambda(A))+z\), with \(z\in\ker L_4\).
+It verifies orthogonal transport of the variation spaces and
+both residual derivative identities in the moving frames.
+At a normalized point satisfying the zeroth Einstein equation,
+Lean verifies
+\[
+ \sum_a (\nabla_m\nabla_n R)_{a b a d}
+   = \partial_m\partial_n(\operatorname{Ric}-\lambda g)_{bd}.
+\]
+The Hessian of the metric used to lower the curvature index
+cancels the two connection terms on the contracted slots.
+The two terms on the free slots account for the metric term
+of the Einstein defect. Together with the lower trace identities,
+this identifies the trace slice with the second Einstein
+prolongation for stationary normalized four-jets.
+Lean verifies the range inclusion
+\(-Q_\lambda(A)\in\operatorname{im}L_4\) at every symmetric quadratic
+part with scalar Ricci. The finite certificate uses integral
+generators of this scalar-Ricci subspace and checks that the
+polarized lower traces of all generator pairs have symmetric
+quartic preimages. Bilinearity extends the range inclusion to real
+linear combinations. The resulting section gives relative open
+density on the entire stationary trace slice at fixed Einstein
+constant.
+
+\paragraph{The cubic direction at a general compatible four-jet.}
+Normalize \(g(p)=I\) and \(Dg(p)=0\), and take the coordinates
+of \(p\) to be zero. For \(i\in\{2,3\}\), write \(k\) for the other
+transverse index. Add \(t(x_1^3-3x_1x_k^2)/6\) to the entries
+\(g_{0i}\) and \(g_{i0}\). The perturbation has zero metric partials
+at the origin in orders zero, one, two, and four. Its third partials
+have zero Ricci contraction. The quadratic and quartic parts
+therefore stay fixed, and the Einstein defect still vanishes through
+order two for every real \(t\).
+For the Jacobi residual \(F=(F_0,F_1,F_2)\) in the frame with test
+vector \(e_0\) and tangent \(e_1\), the exact change is
+\[
+    F(g_t)-F(g)=\bigl(0,-\tfrac t2 e_i,0\bigr).
+\]
+Here \(e_i\) denotes the \(i\)-th transverse coordinate direction in
+the middle block. The sign comes from the term
+\(-\partial_1^3(g_t-g)_{i0}/2\) in the chosen curvature convention.
+Lean checks both the identity on compatible metric arrays and its
+comparison with the actual covariant curvature tensors in
+\nolinkurl{EinsteinCubicVariation.lean}. The initial third metric part
+is arbitrary. This supplies the two cubic columns for the nonstationary
+rank-six argument below.
+
+\paragraph{Smooth coordinates for all compatible four-jets.}
+For each fixed Einstein constant \(\lambda\), let \(A_\lambda\)
+be the quadratic part of the constant-curvature model, so that
+\(L_2A_\lambda=\lambda I\). Work in the spaces with the metric-jet
+slot symmetries. Write \(A=A_\lambda+X\) with \(X\in\ker L_2\),
+let \(C\in\ker L_3\) be the cubic part, and let \(z\in\ker L_4\).
+The quartic section \(s\) then gives the global coordinates
+\[
+   (X,C,z)\longmapsto (A,C,s(-Q_\lambda(A))+z).
+\]
+The range inclusion makes this map land in the compatible
+four-jets. Conversely, every compatible \((A,C,B)\) has coordinates
+\((A-A_\lambda,C,B-s(-Q_\lambda(A)))\). In particular, the third
+metric part varies independently of the quartic compatibility
+equation. Lean proves both inverse identities and smoothness of both
+maps in \texttt{EinsteinFourJetSection.lean}. The inverse is the
+restriction of a smooth map on the ambient array space. Off the
+compatible slice this extension uses linear projections onto the
+three parameter subspaces.
+
+\paragraph{Six independent residual variations in every adapted frame.}
+In any orthonormal frame with test vector \(e_0\), chord tangent
+\(e_1\), and transverse vectors \(e_2,e_3\), use the two harmonic
+seeds of each of degrees two, three, and four. The quadratic seeds
+are the \(x_1\)-derivatives of the cubic seeds. Transport all metric
+slots into the fixed chart, including the derivative slots.
+Orthogonality preserves the zero Ricci contractions of these
+directions and their metric-jet symmetries. The quadratic directions vary the quartic
+part through the section, so the parameter lines remain compatible.
+When the curvature residuals are read back in the adapted frame,
+the six signed derivative columns have diagonal blocks
+\(-I_2/2\). The cubic and quartic columns have zero entries in the
+other residual blocks. The quadratic columns may also change the
+second-curvature-derivative residual, giving a lower triangular
+matrix of determinant \(1/64\).
+Lean proves these identities at every compatible jet in
+\texttt{EinsteinFourJetRank.lean}. The linear right inverse lifts
+the zeroth and first residuals, subtracts the quadratic lift's
+contribution to the last residual, and applies the quartic lift to
+that difference. The residual map agrees with the
+three actual covariant curvature tensors when the normalized metric
+has the given four-jet.
+
+\subsection{Open density in the full compatible four-jet space}
+\label{sec:full-four-jet-density}
+
+At fixed Einstein constant, the normalized compatible four-jets
+whose three transverse Jacobi tests have no common zero form an
+open dense subset. We call these jets good.
+Let \(S\) be the compact space of unit orthogonal pairs
+\((\nu,U)\) in the ambient eight-dimensional pair space. The three
+global tests are the Jacobi vectors for curvature and its first two
+covariant derivatives, projected to \(\{\nu,U\}^{\perp}\). At each
+pair, complete it to an orthonormal frame and freeze the two
+transverse rows. At the base pair those rows identify the vector
+test with its six scalar coordinates.
+The incidence map combines the three pair equations with the six
+scalar readings of the projected residual. To prescribe the nine
+derivative values, first solve the three pair rows. Subtract the
+six residual changes caused by this pair motion, and apply the
+six-row jet right inverse to the difference. Thus the incidence
+differential is onto at every admissible pair.
+For a compatible jet chart of dimension \(d\), the local zero set
+of the nine equations has dimension \(d+8-9=d-1\). The common-zero
+incidence is contained in this zero set locally. The projection
+to jet coordinates is closed by compactness of \(S\), and its
+Hausdorff dimension is at most \(d-1\), giving an open dense
+complement. Lean verifies the rank, dimension bound, and relative
+open density on the entire compatible four-jet slice at each
+fixed \(\lambda\) in \texttt{EinsteinFourJetIncidence.lean}.
+
+\subsection{Finite hulls near a good four-jet}
+\label{sec:finite-hulls-good-four-jet}
+
+\paragraph{Exclusion of intermediate lineality ranks.}
+Let the actual normalized metric four-jet at the marked point pass
+the three transverse tests above. There is a single neighborhood
+in which, on sufficiently short nonconstant geodesic chords of a
+locally geodesically convex set, the tangent-cone lineality has
+neither rank two nor rank three. Along an open chord, parallel
+transport identifies the cones. Their common lineality span
+contains the chord velocity and is invariant under the Jacobi
+operator. Differentiating in parallel coordinates twice gives
+invariance under the first two covariant Jacobi derivatives as
+well.
+
+The uniform argument uses the fixed coordinate Euclidean product.
+Write \(A_i\) for the three actual operators, \(L\) for the lineality
+span, and \(U\) for the coordinate unit chord direction. In rank two,
+take a unit \(\nu\in L\cap U^\perp\). Then
+\(\langle w,A_i\nu\rangle=0\) for every
+\(w\perp\{U,\nu\}\), since \(A_i\nu\in L\). In rank three,
+take a unit \(\nu\in L^\perp\). Every such \(w\) belongs to
+\(L\), so \(\langle\nu,A_iw\rangle=0\).
+The two orders of the pairing agree at the marked point by
+metric self-adjointness of all three operators and \(g(0)=I\).
+There the normalized metric contractions equal the checked jet
+residuals. The maximum of the three transverse residual norms at
+the marked point has a positive uniform lower bound by compactness
+of the orthonormal-pair space. The two orders of the pairing each
+retain this joint exclusion on a common neighborhood by continuity.
+
+\begin{sloppypar}
+Lean checks the metric identities in \texttt{EinsteinJacobiMetric.lean}.
+It checks the uniform exclusion for the span of the two-sided tangent
+directions in \texttt{EinsteinFourJetChord.lean}.
+The next argument uses this exclusion at an attained boundary point.
+\end{sloppypar}
+
+\paragraph{Endpoint cone inclusion.}
+Let \(\gamma:[0,1]\to Q\) be a chord in the trapping ball of a
+closed geodesically convex set \(Q\), and let \(0<t_0<1\).
+Parallel translation along \(\gamma\) sends
+\(K_{\gamma(1)}Q\) into \(K_{\gamma(t_0)}Q\).
+To see this, hold \(\gamma(0)\) fixed and vary \(\gamma(1)\) along
+a short geodesic in \(Q\) with initial velocity \(v\).
+The resulting chords vary smoothly in the common endpoint chart.
+Their variation field \(Y\) satisfies \(Y(1)=v\), and
+\(Y(t)\in K_{\gamma(t)}Q\) for \(0<t<1\). Indeed,
+the scaled logarithms at \(\gamma(t)\) of the varied chord points
+in \(Q\) converge to \(Y(t)\). By linearity of the endpoint
+derivative and closedness of the cones, this also holds for
+\(v\in K_{\gamma(1)}Q\). Transport \(Y(t)\) to \(\gamma(t_0)\)
+using the open-chord parallelism from Key Lemma~2.1~\cite{LP}.
+Taking \(t\to1\) in the fixed closed cone proves the inclusion.
+The terminal velocity of \(\gamma\), transported to \(\gamma(t_0)\),
+belongs to the lineality because both chord directions are
+available at \(\gamma(t_0)\) and \(\dot\gamma\) is parallel.
+The endpoint inclusion is also checked in
+\nolinkurl{ShortChordCones.lean}.
+
+\paragraph{Two-sided descent of attained boundary points.}
+Let \(S\) lie in a sufficiently small trapping ball about a marked
+point with a good compatible four-jet. Write \(H\) for the ordinary
+hull, \(Q=\overline H\), and \(H_1\) for the union of segments
+between generators, with constant segments included. Then
+\[
+  H\cap\partial Q=H_1\cap\partial Q.
+\]
+For an attained boundary point \(x\notin S\), the first stage containing
+\(x\) places it in the open part of a nonconstant chord. The tangent
+cone at \(x\) has a nonzero supporting covector: use nearest points to
+exterior points in Euclidean coordinates and pass to the limit in
+the moving logarithm. Consequently its lineality span has rank at
+most three. The chord velocity gives rank at least one, and the
+Jacobi tests exclude ranks two and three. The rank is therefore one.
+
+Fix the left endpoint of the chord. If its right endpoint has
+positive first stage, that endpoint lies inside an older chord.
+Parallel transport and endpoint cone inclusion carry both signs of
+the older tangent into the lineality span at \(x\). By the preceding
+argument, the terminal velocity of the arriving chord belongs to the
+same span. These two nonzero
+velocities are collinear. Choose the older endpoint in the forward
+direction. This endpoint has strictly smaller first stage, and the
+other endpoint of the bracket stays fixed. Repeat until the right
+endpoint is a generator. Reverse the bracket and repeat the same
+argument to reach a generator on the other side.
+
+The continuation gives an actual segment in the common endpoint
+chart. Once the two pieces have matching tangent lines at the
+join, start with the piece of greater affine length for a common
+speed and increase its initial velocity by a factor at most two.
+On a common neighborhood this initial phase stays in the endpoint
+chart. Its two affine restrictions recover the given pieces by
+uniqueness, and the endpoint inverse identifies the whole continued
+segment. The endpoint pairs in the trapping ball also satisfy the
+ambient minimizing comparison. This verifies that the original
+point remains strictly between the two generator endpoints.
+
+\begin{sloppypar}
+\texttt{EinsteinRankOneDescent.lean} checks the boundary equality,
+compact trapping, and minimizing comparison. The following argument identifies the attained interior.
+\end{sloppypar}
+
+\paragraph{Attainment of the interior and the exact hull formula.}
+The interior argument uses only the local segment chart and
+trapping. If \(\operatorname{int}Q\ne\varnothing\), density gives
+\(y\in H\cap\operatorname{int}Q\). The span of \(\log_y H\)
+is closed in the finite-dimensional tangent space and contains
+\(\log_y Q\) by continuity. Since the latter contains a neighborhood
+of zero, the span is the whole tangent space. Choose points of
+\(H\) whose logarithms form a basis. Starting at \(y\), successively
+interpolate toward these points with independent time parameters.
+The derivative at zero has the chosen logarithms as its columns.
+The inverse function theorem gives an open image of a sufficiently
+small positive-time parameter box, so \(H\) has nonempty interior.
+
+Now fix \(x\in\operatorname{int}Q\). The logarithms at \(x\) of
+interior points of \(H\) form an open set in the local exponential
+chart. Reflect and contract this set about zero by a factor
+\(-c\), where \(0<c\le1\) is small enough that the exponential image
+meets \(\operatorname{int}Q\). The resulting open set in position
+space meets \(H\) by density. Thus there are \(a,b\in H\) with
+\(\log_x b=-c\log_x a\). The affine gluing argument identifies
+the two oppositely directed arcs through \(x\) with a single chart
+segment between \(a\) and \(b\). Hence \(x\in H\).
+When \(\operatorname{int}Q=\varnothing\), this inclusion is vacuous.
+
+Combining \(\operatorname{int}Q\subseteq H\) with the attained
+boundary equality gives
+\[
+   H=\operatorname{int}Q\cup H_1.
+\]
+Lean checks the closure-interior inclusion and the combined formula
+in \texttt{EinsteinHullInterior.lean}. The combined theorem uses a
+single trapping radius, keeps the minimizing-segment comparison, and
+allows any generator set in the trapping ball.
+
+\paragraph{Nonclosedness for every finite noncollinear configuration.}
+For the same good marked four-jet, shrink the trapping radius if
+needed. Let \(S\) be a nonempty finite generator set in the trap
+that is contained in no single segment between two of its own
+generators. Then \(Q\) is compact with nonempty interior and
+\(\dim_{\mathrm H}Q=4\). Moreover,
+\[
+  H=\operatorname{int}Q\cup H_1,
+  \qquad
+  \partial Q\setminus H_1\ne\varnothing.
+\]
+In particular, \(H\) is nonclosed. One radius works for every such
+configuration for the given metric and marked point.
+
+Suppose \(Q\) had empty interior. Then every point of \(Q\) is a
+boundary point, so the supporting-covector argument and the Jacobi tests force
+rank one along every nonconstant open chord. Choose two distinct
+generators \(b,c\) and take the midpoint \(x\) of their segment.
+For any generator \(a\ne x\), let the chord from \(a\) arrive at \(x\).
+The rank-one join argument makes its terminal tangent parallel to
+the tangent of \([b,c]\) at \(x\). Consequently all generator
+logarithms at \(x\) lie on that line. The logarithms of \(b,c\) have
+opposite signs, so the extremal signed logarithms of the finite set
+bracket zero. The affine subsegment identities and opposite-logarithm
+gluing place all generators on the segment joining these two extrema.
+This contradicts the hypothesis on \(S\).
+
+The compact set \(Q\) with interior has boundary of Hausdorff
+dimension at least three. After a linear coordinate change, project
+onto three coordinates. Each fibre through an interior point
+contains a boundary point, obtained by maximizing the remaining
+coordinate on the compact fibre. The boundary projection thus
+contains an open set. In contrast, the finitely many generator
+segments are Lipschitz images of intervals, so
+\(\dim_{\mathrm H}H_1\le1\). A boundary point outside \(H_1\) is
+omitted by the exact hull formula.
+
+\begin{sloppypar}
+\texttt{EinsteinHullNonclosed.lean} checks this deduction, including
+the common trapping radius and the ambient minimizing comparison.
+The hypothesis is a good compatible four-jet of the given metric.
+The realization in Section~\ref{sec:full-four-jet-realization}
+produces nearby metrics with good marked jets at the same Einstein
+constant.
+\end{sloppypar}
+
+For the realization argument, Lean derives the Gaussian constraint
+residuals and the tangential evolution equation directly from the
+coordinate Levi-Civita connection of \(dt^2+h(t)\). It identifies the
+spatial Ricci expression with the Ricci tensor of the fixed-time
+slice. For the constraints, it checks the affine dependence on the
+four selected normal derivatives, the analytic inverse near the
+identity metric, and the first-order system in \((u,u_s,u_{x^2},u_{x^3},q)\).
+Lean proves that compatible initial data keep the auxiliary
+variables equal to their defining derivatives. For the centered
+Cauchy system it constructs the multivariate coefficients by normal
+degree, proves the traveling majorant bound, and obtains a jointly
+analytic sum. The checked derivative and substitution identities
+give the analytic differential equation on a smaller ball. Translation
+of the base point and addition of the initial extension restore the
+original data. This proves first-order Cauchy--Kowalevski existence
+for the constraint system with arbitrarily many finite passive
+parameter coordinates. The resulting analytic spatial metric and
+second form satisfy the Gaussian constraints on one common
+neighborhood. The checked tangential evolution uses compatible
+first spatial derivatives and verifies the tangential Ricci
+equations of the resulting Gaussian metric. Lean derives the differential
+and contracted Bianchi identities in coordinates, checks the homogeneous
+equations for the remaining Einstein defects, and proves their vanishing
+from the initial constraints by analytic uniqueness on each time line.
+The same normal-degree induction proves uniqueness and finite matching.
+In the spatial constraint system it identifies the error of the
+first-order equations with the inverse normal symbol applied to
+the reconstructed residual. Vanishing through order two gives agreement
+through order four for the corrected spatial metric and through order
+three for the second form. In the Gaussian evolution it identifies the
+second-form equation error with the tangential Einstein defect and
+verifies equality of the full mixed metric four-jets. The checked
+inverse-chart pullback transfers that equality to the original coordinates
+and gives equality of the second covariant curvature derivatives at
+the marked point. Lean also checks the nonlinear Ricci pullback
+identity and its two applications. The trial Einstein defect
+vanishes through order two in the Gaussian chart, and the evolved
+Einstein equation holds after return to the original coordinates.
+The module \texttt{EinsteinTrialRealization.lean} now combines these
+steps. Its input is a jointly analytic trial family in dimension four
+whose central metric is Einstein. At each nearby marked point the
+trial Einstein defect must vanish through order \(m\). The proof
+derives the constraint residual jets from the Gauss--Codazzi
+contractions, corrects the trial hypersurface data, evolves them, and
+returns to the original coordinates by the inverse Gaussian charts.
+On one common parameter and spatial neighborhood the resulting
+family is jointly analytic and Einstein. It recovers the central
+metric and matches each trial metric through order \(m+2\) at the
+marked point. For \(m=1\) the checked specialization preserves the
+marked metric, curvature, and first covariant curvature derivative.
+The theorem \nolinkurl{realize_compatible_first_jets} in
+\texttt{EinsteinPrescribedOneJet.lean} takes a compatible algebraic
+curvature one-jet near the reference jet as its parameter. It checks
+that the reference
+Einstein metric has a compatible jet, uses coordinates on the space
+of their differences, and adds the quadratic and cubic corrections
+for that difference to the reference metric. The resulting trial
+family satisfies the first Einstein prolongation and feeds the
+checked Gaussian construction. The theorem realizes the exact
+prescribed jet on the same neighborhood and recovers the reference
+metric at the central parameter. The starting analytic normal
+coordinates are supplied by the written argument.
+
+\subsection{Common-neighborhood realization of the full four-jet slice}
+\label{sec:full-four-jet-realization}
+
+Every compatible normalized four-jet sufficiently close to the
+reference jet is realized by a member of one jointly analytic
+Einstein family on a fixed neighborhood.
+Fix a real-analytic Einstein metric $g_*$ in coordinates with
+$g_*(0)=I$ and $\partial g_*(0)=0$, and fix its Einstein constant $\lambda$.
+Take analytic parameters $\theta$ on the compatible four-jet slice
+centered at the four-jet of $g_*$. Write $\Delta A_\theta$,
+$\Delta C_\theta$ and $\Delta B_\theta$ for the differences in the
+second, third and fourth metric partials. Set
+\[
+ g^{\rm trial}_\theta(x)=g_*(x)
+   +\tfrac12\Delta A_\theta[x^2]
+   +\tfrac16\Delta C_\theta[x^3]
+   +\tfrac1{24}\Delta B_\theta[x^4],
+\]
+where contractions leave the two metric indices free. This family
+recovers $g_*$ at $\theta=0$ and keeps the value and first partials
+of the metric fixed at the origin. The three trace equations are
+equivalent to vanishing of its Einstein defect through order two.
+The order-two Gaussian correction therefore produces a jointly
+analytic family $g_\theta$ on one spatial ball for all sufficiently
+small $\theta$, with $\operatorname{Ric}(g_\theta)=\lambda g_\theta$
+and $g_0=g_*$ on that ball. It preserves the entire prescribed metric
+four-jet at the origin. This argument allows arbitrary compatible
+cubic parts, including a nonzero cubic part of the reference germ.
+
+\begin{sloppypar}
+Lean checks the Taylor coefficients in
+\texttt{EinsteinFourJetTaylor.lean} and the theorem
+\nolinkurl{realize_nearby_four_jets} in
+\nolinkurl{EinsteinFourJetRealization.lean}. The latter identifies the
+parameter ball with a relative neighborhood in the compatible slice.
+It also checks density of good parameters with a nonzero first
+curvature derivative using a signed harmonic cubic direction.
+\end{sloppypar}
+\begin{samepage}
+\paragraph{Local density among four-dimensional Einstein metrics.}
+Let $g_*$ be a real-analytic Einstein germ at the marked point, with
+fixed Einstein constant $\lambda$. In a fixed normalized chart there
+is a common open neighborhood $V$ and a sequence of analytic Einstein
+metrics $g_j$ on $V$, all at $\lambda$, converging to $g_*$ in
+$C^\infty_{\rm loc}(V)$. For each $j$ there is a ball about the marked
+point, contained in $V$, such that every finite noncollinear set in
+that ball has a nonclosed ordinary minimizing-geodesic hull. Its
+closure $Q$ is compact, has nonempty interior, and satisfies
+$H=\operatorname{int}Q\cup H_1$ and $\partial Q\setminus H_1\ne
+\varnothing$ as above.
+\par
+\end{samepage}
+
+The parameter homeomorphism and the open dense jet theorem give
+good parameters tending to zero. The common-domain realization
+gives the corresponding metrics and matches their full marked
+four-jets. Relabeling the Gaussian coordinates by $\mathrm{Fin}(4)$
+preserves the Einstein defect and identifies the realized partials
+with the arrays in the hull criterion. Compactness of a smaller
+closed coordinate ball gives uniform convergence there of every
+mixed spatial derivative. For each metric the hull theorem supplies
+one trapping radius for all its finite noncollinear configurations.
+Shrinking that radius puts the closed hull in $V$, and the
+minimizing comparison is with curves in $V$.
+
+\begin{sloppypar}
+Lean checks the coordinate transport in
+\texttt{EinsteinFourJetCoordinates.lean}
+and the common-domain density and sequence statements in
+\texttt{EinsteinFourHullDensity.lean}.
+The convergence uses one fixed domain for the entire sequence.
+The trapping radius may depend on the sequence member.
+\end{sloppypar}
+
+\subsection{Higher-dimensional realization and local density}
+
+\paragraph{Higher-dimensional Gaussian constraints.}
+In ambient dimension \(n\), the Hamiltonian constraint has
+right-hand side \((n-2)\lambda\):
+\[
+ \operatorname{Scal}(h)+|K|_h^2-(\operatorname{tr}_h K)^2
+   =(n-2)\lambda.
+\]
+This coefficient follows by taking the metric trace of the
+Einstein defect and subtracting twice its normal--normal entry.
+In the spatial solve direction \(s=x^1\), choose \(u=h_{22}\)
+and \(q=(K_{22},K_{12},\ldots,K_{1,n-1})\). At \(h=I\)
+the coefficient of \(u_{ss}\) in the scalar row is \(-1\).
+The momentum component for \(x^1\) has coefficient \(-1\) on
+\((K_{22})_s\), and each remaining momentum component has
+coefficient \(+1\) on its \((K_{1j})_s\). This gives the
+normal symbol \(\operatorname{diag}(-1,-1,1,\ldots,1)\).
+
+Lean checks this symbol and its analytic inverse near the identity.
+For \(n=5\), it checks the target \(3\lambda\) and the five-row
+diagonal \((-1,-1,1,1,1)\). The theorem
+\texttt{solve\_spatial\_constraints} applies the analytic Cauchy
+theorem in arbitrary finite spatial dimension with the two
+distinguished directions. It preserves the auxiliary tangential
+derivatives and verifies the original intrinsic equations for
+the reconstructed positive metric and symmetric second form.
+For normalized analytic data it uses one spatial and parameter
+neighborhood.
+
+\paragraph{Matching the trial data.}
+On the initial spatial hypersurface, let the trial metric and second
+form be analytic in the spatial coordinates and parameters, with the
+metric equal to the identity at the joint center. Use the trial free
+entries and the trial traces of \(u,u_s,q\) on \(s=0\) in the constraint
+solve. Suppose that, at a marked parameter, all mixed spatial
+derivatives of the trial constraint residual of order at most \(m\)
+vanish at the marked point. Then the corrected spatial metric has the
+same \((m+2)\)-jet as the trial metric, and the corrected second form
+has the same \((m+1)\)-jet as the trial second form.
+
+Indeed, if \(M\) denotes the normal symbol evaluated on the trial
+metric, the difference between the trial normal derivatives
+\((u_{ss},q_s)\) and those prescribed by the solved system is
+\(M^{-1}\) times the trial constraint residual. The remaining
+first-order state equations hold identically for the trial state
+\((u,u_s,\partial_{x^a}u,q)\) by commutation of the mixed partials.
+The full state agrees on \(s=0\). Differentiating the solved equations
+therefore matches all mixed derivatives of the state through order
+\(m+1\). For a derivative of \(u\) that includes \(\partial_s\), move
+that derivative to the inside and use the matched jet of \(u_s\).
+Purely tangential derivatives of \(u\) agree by the initial trace.
+
+Lean verifies this argument in \nolinkurl{EinsteinHigherTrialMatching.lean}
+on the actual intrinsic constraints at fixed parameter, in every
+finite dimension covered by the symbol. In dimension five, taking
+\(m=1\) preserves the spatial metric three-jet and the second-form
+two-jet.
+
+\paragraph{Gaussian evolution and the curvature one-jet.}
+Start with a jointly analytic trial family in Gaussian coordinates
+\(g_\theta=dt^2+h_\theta(t,x)\), normalized by \(h_0(0,0)=I\),
+and fix the Einstein constant \(\lambda\). The first-order spatial
+constraint correction is applied to the induced metric and to
+\(K_\theta=\tfrac12\partial_t h_\theta\) at \(t=0\).
+Both intrinsic constraints are contractions of the ambient Einstein
+defect on that slice. Thus if the ambient trial defect and all its
+first physical derivatives vanish at the marked point, the trial
+initial constraints vanish there through first spatial order.
+
+The analytic Gaussian evolution from the corrected data solves
+the tangential Einstein equations. The contracted Bianchi identity
+propagates the vanishing initial constraints, yielding an Einstein
+family on one neighborhood for the physical and parameter variables.
+At each compatible parameter the corrected data have the trial
+spatial metric three-jet and second-form two-jet. The differentiated
+evolution equations then determine the time and mixed derivatives
+of the metric through order three, using the vanishing first jet of
+the trial tangential defect. The metrics therefore agree at the
+marked point in curvature and its first covariant derivative.
+
+Lean checks the evolution and this curvature conclusion in
+\nolinkurl{EinsteinHigherTrialEvolution.lean}, with an explicit theorem
+in dimension five and a general theorem in ambient dimension at
+least three.
+
+\paragraph{Realization in the original coordinates.}
+In dimension five or six, start with a jointly analytic trial metric family
+in normalized coordinates. Assume that the central metric is Einstein
+and that the trial Einstein defect vanishes through first physical order
+at each nearby marked point. The analytic unit normal and its geodesic
+flow give a parameter-preserving Gaussian chart fixing the initial
+hypersurface. The inverse is analytic near the joint center. Ricci
+naturality transfers the defect and its first derivatives into the
+Gaussian chart.
+
+The same Gaussian solution matches the trial metric to every order
+at the central parameter, where the trial Einstein defect vanishes
+identically. Analyticity gives equality of the two metrics there on a
+neighborhood. At the other compatible parameters, the matched metric
+three-jets pull back by the same analytic inverse chart. Hence the
+resulting Einstein family recovers the reference metric and has the
+prescribed curvature and first covariant curvature derivative at the
+marked point in the original coordinates. Lean checks this composition
+in \texttt{EinsteinTrialRealization.lean}. The Gaussian constraint solve,
+evolution, propagation, central recovery, and pullback are indexed by
+a finite spatial type. The dimension-six specialization uses five
+spatial coordinates together with Gaussian time.
+
+\subsubsection{Prescribing compatible algebraic one-jets}
+\label{sec:higher-compatible-one-jets}
+
+In either dimension five or dimension six, every compatible
+algebraic curvature one-jet sufficiently close to that of the
+reference germ is realized in one jointly analytic Einstein family
+on a common neighborhood.
+Let \(g\) be an analytic Einstein reference metric with constant
+\(\lambda\), in analytic coordinates with \(g(0)=I\) and
+\(\partial g(0)=0\). Write \(J_0\) for its lowered curvature one-jet.
+An algebraic target \(J\) has the curvature symmetries and the
+differential Bianchi identity, with Ricci contraction \(\lambda I\)
+and zero contraction of the covariant curvature derivative.
+Thus \(J-J_0\) belongs to the linear space of homogeneous Einstein
+variations, with both Ricci contractions zero.
+
+Use linear coordinates \(\theta\) on that space and write
+\((U_\theta,V_\theta)\) for the corresponding variation. The trial
+family in the original coordinates is
+\[
+ t_{ij}(\theta,x)=g_{ij}(x)
+   -\frac13\sum_{a,b}(U_\theta)_{iajb}x^a x^b
+   -\frac16\sum_{m,a,b}(V_\theta)_{miajb}x^m x^a x^b .
+\]
+Its central member is \(g\). The quadratic and cubic terms give
+the exact variation of the lowered curvature and its first covariant
+derivative at \(x=0\). The two vanishing contractions make the
+Einstein defect vanish through first physical order there. Applying
+the original-coordinate realization gives one analytic Einstein
+family at the same constant \(\lambda\), through \(g\) on a
+neighborhood. Continuity of the linear parameter coordinates gives
+a ball in the ambient jet norm such that every compatible target
+in that ball is attained. The Lean module
+\texttt{EinsteinPrescribedOneJet.lean} checks this construction in both
+dimensions, including \nolinkurl{realize_compatible_first_jets_six}.
+
+\paragraph{Local density in dimensions five and six.}
+\begin{proposition}\label{prop:five-einstein-density}
+Let \(g\) be a smooth Riemannian Einstein metric of dimension five or six,
+\(p\) a point, and \(v,w\) a \(g_p\)-orthonormal pair. There is a
+relatively compact coordinate neighborhood \(V\) of \(p\) and a
+sequence of Einstein metrics on \(V\) with the same Einstein constant
+and the same inner product at \(p\). The sequence
+converges to \(g|_V\) in \(C^k\) on compact subsets of \(V\) for every
+\(k\). For each metric in the sequence the radial triples formed
+at \(p\) using \(v,w\) have nonclosed ordinary geodesic hulls for
+all sufficiently small positive radii. Their closures are compact
+and have nonempty interior.
+\end{proposition}
+
+\begin{proof}
+Use Einstein regularity in harmonic coordinates
+\cite[Theorem~5.2]{DeTurckKazdan}, followed by analytic normal
+coordinates at \(p\). The construction in
+Section~\ref{sec:higher-compatible-one-jets} gives a
+jointly analytic Einstein family through
+\(g\), with metric value at \(p\) independent of the parameter. In the
+linear parameter coordinates, its jet at \(p\) is the reference jet
+plus the corresponding homogeneous Einstein variation. This identity
+holds for all parameters near zero. Shrink the spatial ball so that
+its closure and a neighborhood of the zero parameter lie in a
+product contained in the joint domain. Each finite spatial derivative
+is continuous on that product and converges uniformly on the closed
+spatial ball as the parameter tends to zero.
+
+Theorem~\ref{thm:generic-einstein-jets} gives an open dense set of jets
+with cyclicity and no common transverse residual zero. The affine
+jet map of the realized family restricts to a homeomorphism of the
+parameter neighborhood onto its image, which is open in the
+compatible jet space. Choose parameters converging to zero in the
+inverse image of the open dense set, keeping the generator pair
+fixed. Proposition~\ref{prop:criterion} applied to each resulting
+metric gives the hull conclusion.
+\end{proof}
+
+\paragraph{Formal verification in dimension five.}
+In \texttt{EinsteinFiveDensity.lean}, let \(M\) be the matrix whose
+first two rows are the normal \(\nu\) and chord direction \(U\).
+A seed in the adapted frame is transported into the fixed coordinates
+by applying \(M^{\mathsf T}\) in each of the four curvature and five
+covariant-derivative slots. Slot permutations commute with transport,
+so it preserves both Bianchi identities. Each Ricci contraction
+reduces the sum over two matrix factors to a Kronecker delta, so
+both contractions stay zero. Applying \(M\) in all slots recovers
+the seed. Since the three remaining rows are orthogonal to \(\nu,U\),
+they read the projected Jacobi residuals as these same tensor
+components. Lean verifies that the transported seed matrix is
+\(I_6\) for every adapted frame.
+
+The theorem \texttt{open\_dense\_good} combines these six residual
+directions with the five test-pair constraints in the
+ten-dimensional ambient pair space and checks the open dense locus.
+The theorem \texttt{realize\_good\_five} gives arbitrarily small
+parameters passing both tests in a common Einstein family, with
+uniform convergence of every finite coordinate derivative on a
+fixed smaller ball. The module \texttt{EinsteinFiveHull.lean} identifies the two
+contractions of the actual coordinate connection with the marked
+curvature and its covariant derivative. The determinant gives the
+Jacobi span needed for a regular contact. Compactness of the normalized
+test directions gives a whole neighborhood in which the contact
+cannot lie inside a nontrivial chord. Finite-stage exclusion then
+makes the ordinary hull nonclosed. The same theorem checks that
+the short segments minimize in the local metric domain. The theorem
+\texttt{realize\_nonclosed\_five} applies the geometric result to
+arbitrarily small parameters of the common analytic Einstein family
+for the fixed coordinate generators.
+
+\paragraph{Formal verification in dimension six.}
+The theorem \texttt{realize\_good\_six} in
+\nolinkurl{EinsteinSixDensity.lean} applies the checked incidence theorem
+to the exact affine jet map of the realized Einstein metrics. The
+family retains the reference metric at parameter zero and the inner
+product at the marked point. Every finite coordinate derivative
+converges uniformly on a single smaller closed ball, and good jets
+occur arbitrarily close to the central parameter.
+
+The pointwise criterion in \texttt{EinsteinRadialHull.lean} uses the
+coordinate connection and gives nonclosed hulls whose closures are
+compact and have nonempty interior. Lean checks that the chords minimize
+in the metric domain.
+In \texttt{EinsteinSixHull.lean}, the two projected residuals of the
+actual curvature one-jet exclude a supported chord. The cyclic columns
+span the five directions complementary to \(v\), and adjoining
+\(v\) gives the full span used to obtain a regular contact.
+The theorem \texttt{realize\_nonclosed\_six} combines these facts for
+every fixed orthonormal generator pair in the normalized analytic
+chart. The reduction from a smooth Einstein metric to this chart
+uses the classical analytic regularity cited above.
+
+\section{An extreme contact in the equal-curvature surface product}
+\label{sec:equal-curvature-contact}
+
+Let \(\Sigma_\kappa\) be a surface of constant curvature \(\kappa\ne0\).
+The local product \(\Sigma_\kappa\times\Sigma_\kappa\) is Einstein
+with Einstein constant \(\kappa\), and its curvature is parallel.
+The following construction uses a triple with noncollinear projections
+in both factors. All segments are the unique minimizing segments of a
+sufficiently small strongly convex neighborhood.
+
+\begin{proposition}\label{prop:equal-curvature-contact}
+Fix a point \(p\) and orthonormal factor frames \(e_1,e_2\) and
+\(f_1,f_2\) at \(p\). Set
+\[
+ (c_1,s_1)=(4/5,3/5),\qquad (c_2,s_2)=(12/13,5/13),\qquad
+ \ell_i=c_i e_i+s_i f_i,\qquad n_i=-s_i e_i+c_i f_i .
+\]
+For all sufficiently small \(r>0\), the ordinary hull \(H_r\) of
+\(p,\exp_p(r\ell_1),\exp_p(r\ell_2)\) has compact closure \(Q_r\)
+and is nonclosed. More precisely, the variational maximizers used
+below are extreme points of \(Q_r\) outside \(H_r\).
+\end{proposition}
+
+\begin{proof}
+Write \(L=\operatorname{span}(\ell_1,\ell_2)\) and \(N=L^\perp\),
+and use normal coordinates at \(p\). In the closed metric ball of
+radius \(r\), the metric in coordinates is \(I+O(r^2)\) and the
+Christoffel symbols are \(O(r)\). The ball is geodesically convex
+for small \(r\). Interpolation is continuous there, so \(Q_r\) is
+compact and geodesically convex. Each factor sees two nonzero
+orthogonal radial vectors at its projected base point, hence
+its projected triple is noncollinear.
+
+There is a constant \(C\) such that
+\(\|P_N x\|\le Cr^2\) on \(Q_r\). Indeed, for \(i=1,2\), the
+functions \(x\mapsto \pm\langle x,n_i\rangle+\|x\|^2\) are
+geodesically convex in a common small neighborhood of zero.
+At zero their Riemannian Hessians equal \(2I\), so this follows
+by continuity. Their values at the three generators are \(\le r^2\),
+and this bound extends by interpolation and closure.
+
+Take the midpoint of the two nonzero generators, then move two
+thirds of the way from zero to this midpoint. The resulting point
+\(z_r\) is in \(H_r\) and its projection \(y_r=P_Lz_r\) satisfies
+\(y_r=r(\ell_1+\ell_2)/3+O(r^3)\). For the midpoint estimate,
+the whole segment lies at distance \(O(r)\) from zero and its speed
+on the unit time interval is \(O(r)\), so coordinate acceleration
+is \(O(r^3)\). Radial interpolation from zero is linear in these
+coordinates. In particular \(y_r\) has planar distance at least
+\(2\delta r\) from the sides of the coordinate triangle for some
+fixed \(\delta>0\) and all small \(r\).
+
+Fix \(M>C+1\), put \(d=M(n_1+n_2)\), and take \(A>0\) so large
+that \((C+\|d\|)/\sqrt A<\delta\). Let \(q_r\) be any maximizer on
+\(Q_r\) of
+\[
+ F_r(x)=\|P_N x-r^2d\|^2-Ar^2\|P_Lx-y_r\|^2 .
+\]
+The competitor \(z_r\) gives \(F_r(q_r)>0\), so
+\(\|P_Lq_r-y_r\|<\delta r\). The planar ball of radius \(\delta r\)
+about \(P_Lq_r\) lies in the coordinate triangle. This also places
+\(q_r\) away from the generators. The differential \(dF_r(q_r)\)
+is an outward support of the closed tangent cone \(K_r\) of \(Q_r\)
+at \(q_r\), by the first variation along geodesics in \(Q_r\).
+Its Euclidean coordinate gradient is
+\[
+ 2(P_Nq_r-r^2d)-2Ar^2(P_Lq_r-y_r).
+\]
+It has size \(O(r^2)\), and each of its two \(N\)-coordinates
+is at most \(-2(M-C)r^2\). The Riemannian gradient differs
+from the displayed vector by \(O(r^4)\). Thus its normalized
+Riemannian representative \(\nu_r\) has both \(N\)-coordinates
+bounded away from zero in absolute value.
+
+In fact every outward unit support \(m\) of \(K_r\) satisfies
+\(\|P_Lm\|=O(r)\), with the bound uniform over the supports and the
+maximizers. Write \(a_i\) for the three generator coordinates.
+The coordinate representation of \(\log_{q_r}a_i\) is
+\(a_i-q_r+O(r^3)\), by the same uniform acceleration estimate as
+for the midpoint. Since these logarithms belong to \(K_r\),
+the support inequalities give
+\(\langle P_Lm,a_i-P_L q_r\rangle\le O(r^2)\) for each \(i\).
+Their maximum is at least \(\delta r\|P_Lm\|\), because the
+planar triangle contains the ball of radius \(\delta r\).
+
+Suppose there is a sequence \(r_j\to0\) with a nonconstant chord of
+\(Q_{r_j}\) through the corresponding \(q_{r_j}\) in its open
+interior. Write \(U_j\) for its unit tangent at the contact.
+The second derivative of \(F_{r_j}\) along the chord is nonpositive.
+Its Euclidean Hessian contributes
+\(2\|P_NU_j\|^2-2Ar_j^2\|P_LU_j\|^2\). The acceleration term
+is \(O(r_j^3)\) since \(dF_{r_j}=O(r_j^2)\) and the unit-speed
+coordinate acceleration is \(O(r_j)\). Consequently
+\(\|P_NU_j\|=O(r_j)\), with a bound independent of the length of
+the chord. After passing to a subsequence, \(U_j\to U\in L\)
+and \(\nu_{r_j}\to\nu\in N\), both unit at \(p\).
+Both coordinates of \(\nu\) in the \(n_i\) basis are nonzero.
+
+We use the signed Jacobi inequality at the actual chord
+\cite[Key Lemma 2.1(i)]{LP}. In an inner product space, write
+\(K^\circ=\{m:\langle m,v\rangle\le0\ \forall v\in K\}\) for the
+outward polar of a closed convex cone \(K\). For the self-adjoint
+Jacobi operator \(J\) at the chord, the inequality says
+\(\langle m,Jv\rangle\le0\) whenever \(m\in K^\circ\), \(v\in K\)
+and \(\langle m,v\rangle=0\). If \(\epsilon>0\) and
+\(\epsilon\|J\|<1\), then \(R_\epsilon=(I-\epsilon J)^{-1}\)
+preserves \(K\). To see this, let \((I-\epsilon J)y\in K\),
+let \(b\) be the metric projection of \(y\) to \(K\), and set
+\(z=y-b\). The projection inequality and conicity give
+\(z\in K^\circ\) and \(\langle z,b\rangle=0\). Hence
+\[
+ 0\ge\langle z,(I-\epsilon J)y\rangle
+   =\|z\|^2-\epsilon\langle z,Jz\rangle-\epsilon\langle z,Jb\rangle
+   \ge(1-\epsilon\|J\|)\|z\|^2 .
+\]
+Thus \(z=0\). Self-adjointness of \(R_\epsilon\) implies
+\(R_\epsilon(K^\circ)\subset K^\circ\) as well.
+
+Put \(J_j=J_{U_j}\) at \(q_{r_j}\) and \(J=J_U\) at \(p\), in
+the common chart trivialization. Smoothness of the metric gives
+\(J_j\to J\). For each fixed sufficiently small \(\epsilon>0\),
+the vectors \((I-\epsilon J_j)^{-1}\nu_{r_j}\) are bounded
+outward supports, so their \(L\)-projections tend to zero. The
+inverse matrices converge and therefore
+\(w_\epsilon=(I-\epsilon J)^{-1}\nu\in N\). As
+\(\epsilon\downarrow0\), \(w_\epsilon\to\nu\). Since
+\[
+ Jw_\epsilon=(w_\epsilon-\nu)/\epsilon\in N,
+ \qquad
+ J^2w_\epsilon=(Jw_\epsilon-J\nu)/\epsilon\in N
+\]
+where \(J\nu\in N\) by the first limit, it follows that both
+\(J\nu\) and \(J^2\nu\) are in \(N\).
+
+Write \(U=x\ell_1+y\ell_2\), \(\nu=a n_1+b n_2\), and
+\(T=-y\ell_1+x\ell_2\). Use subscripts for projections to the
+two surface factors. In oriented orthonormal factor frames
+write \(\Delta_i=\det(U_i,\nu_i)\) and
+\(t_i=\det(U_i,T_i)\). On a surface the Jacobi operator is
+\(\kappa\|U_i\|^2\) times orthogonal projection onto \(U_i^\perp\).
+The two pairings with \(T\) give
+\[
+ \sum_{i=1}^2 \Delta_i t_i=0,\qquad
+ \sum_{i=1}^2 \|U_i\|^2\Delta_i t_i=0 .
+\]
+Here we cancelled \(\kappa\) and \(\kappa^2\), respectively.
+Since \(x^2+y^2=1\), the choices of \(c_i,s_i\) give
+\(\|U_1\|^2>\|U_2\|^2\), \(t_1=c_1c_2\) and \(t_2=s_1s_2\).
+It follows that \(\Delta_1=\Delta_2=0\). Explicitly,
+\[
+ 65\Delta_1=36ya-20xb,\qquad 65\Delta_2=36xb-20ya.
+\]
+Their determinant in the variables \(ya,xb\) is \(896\), so
+\(ya=xb=0\). As \(a,b\ne0\), this contradicts \(x^2+y^2=1\).
+
+There is consequently no such chord through a maximizer for all
+small \(r\). Any ordinary hull point other than a generator lies
+in the open interior of a nonconstant joining segment at its
+first finite stage. The maximizers are away from the generators
+and admit no such segment in \(Q_r\), so they belong to \(Q_r\setminus H_r\).
+\end{proof}
+
+\paragraph{Formal verification.}
+Lean checks the projection argument, the preservation of the outward
+polar, the two inverse-step limit identities, and the product Jacobi
+calculation with the rational mixing coefficients in
+\texttt{ProductHullContact.lean}. The normal-coordinate estimates and
+their application to the actual product hulls are the geometric
+part of the written proof.
+
+\subsection{A pointwise neighborhood of the product curvature}
+\label{sec:product-curvature-neighborhood}
+
+The preceding cone proof separates the geometry of the contact from
+a test of the curvature tensor at \(p\). To state the test, let
+\(\ell_1,\ell_2,n_1,n_2\) be any orthonormal frame at a point of a
+smooth Riemannian four-manifold. Let \(L=\operatorname{span}(\ell_1,\ell_2)\)
+and \(N=L^\perp\). Write \(J_U v=R_p(v,U)U\) and use
+\(J_U^2=J_U\circ J_U\).
+
+\begin{proposition}\label{prop:polar-pointwise}
+Suppose that for every unit \(U\in L\) and unit \(\nu\in N\) with
+\(\lvert\langle \nu,n_i\rangle\rvert\ge 1/2\) for \(i=1,2\), at
+least one of \(J_U\nu,J_U^2\nu\) lies outside \(N\). Then the triples
+\(p,\exp_p(r\ell_1),\exp_p(r\ell_2)\) have nonclosed ordinary hulls
+with compact closure for all sufficiently small \(r>0\).
+\end{proposition}
+
+\begin{proof}
+The trapping ball, slab estimate, stage-two competitor, and uniform
+support estimate in Proposition~\ref{prop:equal-curvature-contact}
+use only smooth normal coordinates and geodesic convexity.
+Use the same objective with \(d=M(n_1+n_2)\) and the stronger
+choice \(M>10(C+1)\). At any sequence of maximizers as \(r\to0\),
+a limiting normalized gradient \(\nu\) is in \(N\). Its two
+normal coordinates have absolute values at least
+\[
+ \frac{M-C}{\sqrt{2}M+C} > \frac12 .
+\]
+Indeed the gradient divided by \(2r^2\) differs from \(-d\) by a
+vector whose normal part has norm \(\le C+o(1)\) and whose planar
+part is \(o(1)\).
+
+If chords passed through maximizers at radii tending to zero,
+the objective's second derivative would put a limit of their
+unit tangents in \(L\). The uniform confinement of all supporting
+normals and the signed Jacobi inequality along each actual chord
+would put both \(J_U\nu,J_U^2\nu\) in \(N\), by the same resolvent
+argument. This uses \(J_{U_j}(q_{r_j})\to J_U(p)\) and applies
+without a parallel-curvature hypothesis. The assumed test gives
+a contradiction. The maximizing point is separated from the
+generators in planar projection. Finite-stage exclusion therefore
+places it in the closed hull outside the ordinary hull.
+\end{proof}
+
+\begin{corollary}\label{cor:near-product-curvature}
+Fix \(\kappa\ne0\) and a product tensor \(\overline R_\kappa\)
+on a metric four-space split orthogonally into two planes, with
+sectional curvature \(\kappa\) on each factor. Identify \(T_pM\)
+with this space by a linear isometry. Use the mixed frame of
+Proposition~\ref{prop:equal-curvature-contact}, and write
+\(\overline J_U v=\overline R_\kappa(v,U)U\).
+If
+\[
+ \sup_{\substack{U\in L\\ \|U\|=1}}
+ \|J_U-\overline J_U\|_{\rm op}\ \le\ |\kappa|/10000 ,
+ \tag{*}\label{eq:product-jacobi-neighborhood}
+\]
+then the same exponential triples have nonclosed ordinary hulls
+for every sufficiently small positive radius. In particular the
+strict version of \eqref{eq:product-jacobi-neighborhood} gives a
+relative open neighborhood of \(\overline R_\kappa\) in the
+algebraic Einstein curvature tensors at fixed Einstein constant
+\(\kappa\). The geometric conclusion applies to each smooth
+metric with such a tensor at its marked point.
+\end{corollary}
+
+\begin{proof}
+For \(U=x\ell_1+y\ell_2\), \(T=-y\ell_1+x\ell_2\) and
+\(\nu=a n_1+b n_2\), use \(d_i=\|U_i\|^2\),
+\(p_1=\Delta_1 t_1\), and \(p_2=\Delta_2 t_2\), with
+\(\Delta_i,t_i\) as in Proposition~\ref{prop:equal-curvature-contact}.
+The two paired residuals of \(B=\overline J_U/\kappa\) are
+\(p_1+p_2\) and \(d_1p_1+d_2p_2\).
+Their maximum absolute value is at least \(1/1000\)
+whenever \(x^2+y^2=1\) and \(|a|,|b|\ge1/2\).
+Indeed, \(0\le d_i\le1\) and \(d_1-d_2\ge7/25\). If both
+residuals had magnitude less than \(1/1000\), elimination would
+give \(|p_1|,|p_2|<1/100\). The values \(t_1=48/65\),
+\(t_2=3/13\) then give \(|\Delta_1|,|\Delta_2|<1/20\).
+The inverse of the two equations for \(65\Delta_i\) has
+absolute row sums \(65/16\) when applied to \((\Delta_1,\Delta_2)\).
+Thus \(|ya|,|xb|<1/4\), which would imply \(|x|,|y|<1/2\).
+
+Put \(D=J_U/\kappa-B\) and \(e=1/10000\). The product formula gives
+\(\|B\|_{\rm op}\le1\), and \eqref{eq:product-jacobi-neighborhood}
+gives \(\|D\|_{\rm op}\le e\). For unit \(\nu,T\) the first
+residual changes by at most \(e\), and the second changes by at
+most \(2e+e^2\), since
+\[
+ (B+D)^2-B^2=D(B+D)+BD .
+\]
+These changes preserve the nonvanishing of the pair. Since
+\(\kappa\ne0\), undoing the normalization preserves it as well.
+Proposition~\ref{prop:polar-pointwise} now applies. The displayed
+supremum is continuous as a function of the tensor in the fixed
+frame, since the operator differences are linear in the tensor and
+the unit circle in \(L\) is compact. Its value at the product is
+zero.
+\end{proof}
+
+At fixed \(\kappa\), a nearby algebraic Einstein curvature tensor
+can be paired with zero first covariant curvature derivative. This
+is a compatible curvature one-jet. The realization through a
+prescribed analytic metric from
+Section~\ref{sec:parametric-einstein-realization} applies with the
+analytic product metric as reference. Consequently all sufficiently
+nearby tensors in this open neighborhood occur in actual local
+Einstein metrics at the same constant. The hull conclusion is
+local through the specified point, with the small-radius threshold
+allowed to depend on the metric.
+
+\paragraph{Formal verification.}
+Lean verifies the \(1/1000\) residual gap and its preservation under
+the normalized operator perturbation \(1/10000\) in
+\texttt{ProductHullContact.lean}. The geometric pointwise criterion
+and its application to smooth metrics are proved above in the
+manuscript.
+
+\section{Generator planes for Einstein four-tensors}
+\label{sec:einstein-polar-planes}
+
+\subsection{The selected-normal criterion}
+
+For a two-plane \(L\) in a Euclidean four-space and \(N=L^\perp\),
+the polar criterion has the following selected-normal form. It
+suffices to find one unit \(\nu_*\in N\) such that for every unit
+\(U\in L\),
+\begin{equation}\label{eq:selected-normal-polar}
+  J_U\nu_*\notin N \quad\text{or}\quad J_U^2\nu_*\notin N .
+\end{equation}
+In fact the maximum of the norms of the two projected vectors
+has a positive minimum on the unit circle in \(L\). Thus
+\eqref{eq:selected-normal-polar} holds uniformly on a sufficiently
+small neighborhood of \(\nu_*\) in the unit circle of \(N\).
+Choose \(\eta>0\) so that the spherical \(\eta\)-ball about
+\(\nu_*\) lies in that neighborhood. In
+Proposition~\ref{prop:polar-pointwise}, use \(d=-M\nu_*\)
+with \(M>\max\{C+1,2C/\eta\}\), where \(C\) is the slab
+constant, and then choose \(A\) as in the objective construction.
+The stage-two competitor satisfies
+\(F_r(z_r)=\|P_N z_r-r^2d\|^2\ge r^4(M-C)^2>0\).
+Each limit \(u\) of the gradient divided by \(2r^2\) lies in
+\(N\) and satisfies \(\|u-M\nu_*\|\le C\). Consequently
+\(\|u/\|u\|-\nu_*\|\le 2C/M<\eta\). The chord and resolvent estimates of that
+proposition apply with this choice of \(d\). In particular a plane
+and a selected normal satisfying \eqref{eq:selected-normal-polar}
+give arbitrarily small nonclosed three-point hulls centered at
+the point with the specified curvature.
+
+\begin{theorem}\label{thm:einstein-polar-planes}
+Let \(R\) be an algebraic Einstein curvature tensor on an oriented
+Euclidean four-space. A generator plane and a selected normal
+satisfying \eqref{eq:selected-normal-polar} exist exactly in the
+following cases.
+\begin{enumerate}
+ \item Both Weyl blocks are nonzero.
+ \item One Weyl block is zero and the other has three distinct
+ eigenvalues.
+\end{enumerate}
+Thus if \(W\ne0\) the sole obstruction to this two-power test
+is a vanishing Weyl block with repeated spectrum in the other.
+At every point of a smooth Einstein four-manifold in either of
+the two cases, the generator plane supplies arbitrarily small
+ordinary three-point hulls with compact closure and a missing
+extreme point.
+\end{theorem}
+
+\begin{proof}
+Identify the oriented Euclidean space with the quaternions
+\(\mathbb H\), and write \(A,B\) for \(W^+,W^-\) acting on
+imaginary quaternions. For \(\operatorname{Ric}=\lambda g\) the
+curvature operator on the two Hodge summands has blocks
+\(A+\lambda I/3\) and \(B+\lambda I/3\)
+\cite[\S3.2]{CatinoMastroliaWeyl}. For unit \(U\), the isometry
+\(v\mapsto vU\) from \(\operatorname{Im}\mathbb H\) to \(U^\perp\)
+reads the Jacobi operator as
+\begin{equation}\label{eq:quaternion-jacobi-compression}
+ M_U=\lambda I/3+\tfrac12\bigl(A+Q_U B Q_U^{-1}\bigr),
+ \qquad Q_U b=U b\overline U .
+\end{equation}
+Indeed the normalized two-forms for the two Hodge summands are
+the forms of left and right multiplication by an orthonormal
+imaginary basis divided by \(\sqrt2\). Their values on
+\((vU,U)\) identify the two components with
+\(-v/\sqrt2\) and \(-Q_U^{-1}v/\sqrt2\).
+Pairing the curvature operator on these components gives
+\eqref{eq:quaternion-jacobi-compression}.
+
+Suppose first that \(A,B\ne0\). Choose an imaginary unit \(a\)
+with \(Aa\) not parallel to \(a\), and choose \(c\) along the
+nonzero projection of \(Aa\) onto \(a^\perp\). Complete
+\(a,c\) to a positively oriented orthonormal basis \(a,c,d\).
+Choose a unit eigenvector \(b\) of \(B\) so that the remaining
+eigenvalues \(\beta_1,\beta_2\) are distinct. This is possible
+for every nonzero trace-free symmetric \(B\), including
+a double eigenvalue by taking \(b\) in its eigenspace.
+An oriented eigenbasis beginning with \(b\) can be sent to
+\(a,c,d\) by \(Q_{U_0}\) for a unit quaternion \(U_0\).
+Set \(L=\operatorname{span}(U_0,aU_0)\).
+Every unit direction in \(L\) is
+\(U_\theta=(\cos\theta+a\sin\theta)U_0\), with perpendicular unit
+tangent \(T_\theta=aU_\theta\). Conjugation by
+\(\cos\theta+a\sin\theta\) fixes \(a\) and rotates its imaginary
+perpendicular plane by \(2\theta\). Thus the first column of
+\(M_{U_\theta}\) in \(a,c,d\) has constant transverse entries
+\((\rho,0)\), where \(\rho=\langle Aa,c\rangle/2\ne0\).
+The transverse off-diagonal entry is
+\[
+ h(\theta)=\tfrac12\langle Ac,d\rangle+
+           \tfrac14(\beta_1-\beta_2)\sin(4\theta).
+\]
+Take the two phases with \(\cos\theta=4/5\) and
+\(\sin\theta=\pm3/5\). Their rotations give opposite corrections
+\(\pm84(\beta_1-\beta_2)/625\), so at least one phase \(\theta_*\)
+has \(h(\theta_*)\ne0\).
+
+Choose \(\nu_*=dU_{\theta_*}\in N\). The first pairing at \(U\) is
+\(\langle J_U\nu_*,aU\rangle=\rho\langle\nu_*,cU\rangle\).
+Left multiplication by \(c\) sends the orthonormal basis
+\((U_0,aU_0)\) of \(L\) to \((cU_0,-dU_0)\), an orthonormal
+basis of \(N\).
+Consequently the first pairing vanishes for exactly the two
+opposite directions \(U=\pm U_{\theta_*}\).
+At \(U_{\theta_*}\) the second pairing is \(\rho h(\theta_*)\):
+in \(a,c,d\) the \(a,d\) entry of \(M_{U_{\theta_*}}^2\) is
+the product of its \(a,c\) and \(c,d\) entries.
+At the opposite direction the pairing changes sign since
+\(J_{-U}=J_U\) and \(T_{-U}=-T_U\). This proves the selected-normal
+test through the entire circle.
+
+Now suppose \(B=0\) and \(A\) has three distinct eigenvalues.
+Choose a unit \(a\) with nonzero coordinates in all three
+eigenlines and take \(L=\operatorname{span}(U_0,aU_0)\).
+The three vectors \(a,Aa,A^2 a\) span the imaginary space by
+the Vandermonde determinant. The same span is obtained using
+\(M_U\) and \(M_U^2\) because \(M_U=\lambda I/3+A/2\).
+For any unit normal \(\nu\in N\), its left coordinate
+\(\nu\overline U\) is perpendicular to \(a\). If both residual
+pairings with \(aU\) vanish, self-adjointness makes
+\(\nu\overline U\) perpendicular to \(M_Ua\) and \(M_U^2a\) as
+well, an impossibility. Thus every unit normal of this plane
+passes the test. Reversing orientation covers \(A=0\) with
+\(B\) of simple spectrum.
+
+Finally, if \(B=0\) and the nonzero block \(A\) has repeated
+spectrum, then \(A\) is a scalar plus a rank-one matrix along
+a unit imaginary axis \(b\). For any \(L\) and any unit
+\(\nu\in N\), \(U\mapsto\langle\nu,bU\rangle\) is a real
+linear functional on \(L\), so there is a unit \(U\) in its
+kernel. Equation~\eqref{eq:quaternion-jacobi-compression} then
+makes \(\nu\) an eigenvector of \(J_U\). Every power of that
+operator maps \(\nu\) into \(N\). The same argument applies
+with the blocks interchanged. When both blocks are zero,
+\(J_U\) is scalar on \(U^\perp\) and the test also fails.
+This characterizes the algebraic obstruction to
+\eqref{eq:selected-normal-polar}. The hull assertion follows
+from the selected-normal form of Proposition~\ref{prop:polar-pointwise}.
+\end{proof}
+
+\paragraph{An exact Ricci-flat example.}
+Set \(\lambda=0\) and take the Weyl blocks in the imaginary basis
+\((i,j,k)\) to be
+\[
+ A=\begin{pmatrix}1/2&3/2&0\\3/2&1/2&0\\0&0&-1\end{pmatrix},
+ \qquad B=\operatorname{diag}(-1,2,-1).
+\]
+Both have spectrum \(2,-1,-1\). With \(L=\operatorname{span}(1,i)\),
+write \(U=x+yi\), \(T=iU\), and take
+\(\nu_*=(3j+4k)/5\). The first pairing is
+\((x^2+y^2)(9x-12y)/20\). The zeros on the unit circle are
+\((x,y)=\pm(4/5,3/5)\), and the second pairing at these directions
+is \(\pm189/625\). This tensor cannot belong to the quantitative
+product neighborhood of Corollary~\ref{cor:near-product-curvature}
+for any \(\kappa\ne0\), even after an orthogonal change of
+splitting. For each unit \(U\) the two Jacobi operators have traces
+\(0\) and \(\kappa\), respectively, on \(U^\perp\), so their
+operator-norm distance is at least \(|\kappa|/3\).
+Proposition~\ref{prop:realized-einstein-jets} realizes the example
+by an analytic Ricci-flat germ, with zero first covariant curvature
+derivative if desired.
+
+\paragraph{Formal verification.}
+Lean checks the two-phase algebra, the exclusion on the full
+direction circle, the simple-block calculation, and the linear
+kernel used in the repeated-spectrum case. For the rational
+example, it checks the algebraic Bianchi identity, the zero Ricci
+contraction, both nonzero blocks, and the actual curvature
+contractions giving \(9x-12y\) and \(\pm189/625\). These results
+are in \texttt{EinsteinPolarPlane.lean}. The quaternionic
+identification for arbitrary tensors and the geometric application
+are proved in the manuscript.
+
+\section{The one-sided repeated Weyl spectrum}
+\label{sec:repeated-weyl-hulls}
+
+The algebraic obstruction in Theorem~\ref{thm:einstein-polar-planes}
+leaves one curvature direction invisible at a single point. On an
+actual boundary chord, the polar is parallel, and the Jacobi operators
+at different points act on that same cone. This gives a further test
+when the distinguished curvature direction rotates.
+
+\begin{theorem}\label{thm:repeated-weyl-hulls}
+Let \(g\) be a smooth Einstein metric on a four-manifold. Suppose that
+on a neighborhood of \(p\), one Weyl block vanishes and the other is
+nonzero with exactly two distinct eigenvalues. After possibly reversing
+orientation, write \(W^+\) for the nonzero block and set
+\(f=\tfrac13\log |W^+|_g\).
+If \(df_p\ne0\), there is an orthonormal pair \(\ell_1,\ell_2\) at
+\(p\) such that, for all sufficiently small \(r>0\), the ordinary hull of
+\(p,\exp_p(r\ell_1),\exp_p(r\ell_2)\) has compact closure and omits an
+extreme point of that closure.
+\end{theorem}
+
+\begin{proof}
+Since \(g\) is Einstein, \(\delta W^+=0\). Derdzi\'nski's
+Proposition~5 gives a local orthogonal complex structure \(I\)
+from the simple Weyl eigenline and makes \(e^{2f}g\) K\"ahler,
+up to a constant factor \cite{DerdzinskiWeyl}. Formula
+\eqref{eq:quaternion-jacobi-compression} gives
+\[
+ J_U|_{U^\perp}=c\,\mathrm{id}+\alpha\,w\otimes w,
+ \qquad w=IU
+\]
+for a unit \(U\). If \(\operatorname{Ric}=\kappa g\) and the simple
+and repeated eigenvalues are \(\lambda_s\) and \(\lambda_r\), then
+\(c=\kappa/3+\lambda_r/2\) and \(\alpha=(\lambda_s-\lambda_r)/2\).
+In particular \(\alpha\ne0\) and has constant sign after shrinking
+the neighborhood. Put
+\(G=\operatorname{grad}_g f\). The conformal connection formula and
+\(\widehat\nabla I=0\) give, for unit \(U\),
+\begin{equation}\label{eq:repeated-weyl-axis-velocity}
+ (\nabla_U I)U=-df(IU)U+df(U)IU-IG
+             =-P_{\{U,IU\}^\perp}IG .
+\end{equation}
+Indeed, if \(C(X,Y)=(\widehat\nabla-\nabla)_X Y\), then
+\(C(X,Y)=df(X)Y+df(Y)X-g(X,Y)G\) and
+\((\nabla_X I)Y=I C(X,Y)-C(X,IY)\).
+For an affine geodesic of speed \(s>0\), the derivative of
+the pulled-back axis is \(s\) times the pullback of
+\eqref{eq:repeated-weyl-axis-velocity}.
+
+At \(p\), let \(e=G/\|G\|\), \(n=(e-Ie)/\sqrt{2}\), and
+\(z=In=(e+Ie)/\sqrt{2}\). Choose a unit \(u\perp\{n,z\}\)
+and put \(w_*=Iu\). Take
+\[
+ \ell_1=u,\qquad \ell_2=(w_*+z)/\sqrt{2},\qquad
+ L=\operatorname{span}(\ell_1,\ell_2),\qquad N=L^\perp.
+\]
+Then \(n\in N\), \(I\ell_2=(-u-n)/\sqrt{2}\), and
+\(\|P_L IU\|=1/\sqrt{2}\) for every unit \(U\in L\).
+The cap can be taken to have radius \(1/4\) in the Euclidean
+norm at \(p\). Write \(k=1/\sqrt{2}\), \(s=\|G\|\), and
+\(U=x\ell_1+y\ell_2\) with \(x^2+y^2=1\). For \(\nu\in N\)
+with \(\|\nu-n\|\le 1/4\) and \(\langle\nu,IU\rangle=0\),
+the identity \(\langle n,IU\rangle=-ky\) gives
+\(|ky|\le 1/4\). Hence \(y^2\le 1/8\) and \(|kxy|\le 1/4\).
+Writing \(D(U)=(\nabla_U I)U\), the two pairings are
+\[
+ \langle\ell_2,D(U)\rangle=\frac{s}{2}(y^2+kxy-1)<0,
+ \qquad
+ \langle\nu,D(U)\rangle=-\langle\nu,IG\rangle
+ \ge s(k-1/4)>0 .
+\]
+The first equality uses \(df(U)=sy/2\), \(df(IU)=-sy/2\),
+and \(\langle\ell_2,IG\rangle=s/2\). For the second, the
+terms along \(U\) and \(IU\) vanish, and
+\(\langle n,IG\rangle=-sk\). In particular, on this cap,
+\begin{equation}\label{eq:repeated-weyl-cap}
+ \langle\nu,IU\rangle=0
+ \quad\Longrightarrow\quad
+ \langle\nu,D(U)\rangle\ne0\quad\text{and}\quad D(U)\notin N .
+\end{equation}
+
+Use the trapping ball and the maximizers \(q_r\) of
+Proposition~\ref{prop:equal-curvature-contact}, with the selected
+normal choice \(d=-Mn\) of Section~\ref{sec:einstein-polar-planes}.
+The geometric estimates used here are the slab estimate, planar
+depth, and support confinement, all independent of product
+curvature. The maximizers are separated from the generators in
+planar projection. Their chosen unit outward normals \(\nu_r\)
+have all limits in the cap if \(M\) is large enough. Every unit
+outward normal at \(q_r\) has planar component \(O(r)\).
+If an open chord passes through \(q_r\), its unit tangent has
+normal component \(O(r)\), by the second derivative of \(F_r\)
+along that chord. This estimate is independent of chord length.
+
+Suppose such chords exist for a sequence \(r_j\to0\).
+Use unit-speed chord parameters with contact at \(t=0\).
+Write \(U_j\), \(\nu_j\) for the contact vectors and take a
+subsequence converging in normal coordinates to a unit \(U\in L\)
+and a unit \(\nu\in N\) in the cap. Calibrate the chord's
+starting frame by transporting the frame at \(p\) along the short
+radial geodesic, and then transport it along the chord. Both the
+comparison map and its inverse tend to the identity in operator
+norm, uniformly in the affine chord parameter. The unit tangent
+in this frame is constant and the outward polar is a single
+closed cone \(C_j\subset U_j^\perp\), by
+\cite[Key Lemma 2.1]{LP}. Write \(w_j(t)\) for the transported
+\(IU_j\), with \(U_j\) understood as the parallel chord tangent.
+At every internal time the resolvent
+\((\mathrm{id}-\epsilon J_{U_j})^{-1}\) preserves this cone,
+as in Proposition~\ref{prop:equal-curvature-contact}.
+Fixing time and taking powers divided by the largest resolvent
+eigenvalue to the same power shows that the top spectral projection
+on \(U_j^\perp\) preserves \(C_j\). Indeed both resolvent eigenvalues
+are positive for small \(\epsilon>0\), their ratio in increasing
+order is less than one, and \(C_j\) is a closed cone.
+
+If \(\alpha>0\), this projection is onto \(\mathbb Rw_j(t)\).
+For large \(j\), neither unit vector \(\pm w_j(0)\) belongs to
+\(C_j\), since \(\|P_L IU\|=1/\sqrt{2}\) at the limit and all
+unit supports at the contact have planar component \(O(r_j)\).
+In the fixed parallel space the same exclusion holds for
+\(\pm w_j(t)\) on an open interval around zero, by continuity
+and closedness. Hence \(\langle\nu_j,w_j(t)\rangle=0\) there.
+At \(t=0\) this equation and its derivative give in the limit
+\(\langle\nu,IU\rangle=\langle\nu,D(U)\rangle=0\), contradicting
+\eqref{eq:repeated-weyl-cap}.
+
+If \(\alpha<0\), the top projection is
+\(P_j(t)=\mathrm{id}-w_j(t)\otimes w_j(t)\) on \(U_j^\perp\).
+Put \(m_j=P_j(0)\nu_j\in C_j\). Uniform support confinement
+also applies to bounded unnormalized supports, so the limit of
+\(m_j\) is in \(N\). The difference \(\nu_j-m_j\) tends to
+\(\langle\nu,IU\rangle IU\), which is therefore in \(N\).
+As \(P_L IU\ne0\), this forces \(\langle\nu,IU\rangle=0\)
+and \(m_j\to\nu\). In particular \(D(U)\ne0\) by
+\eqref{eq:repeated-weyl-cap}.
+
+For fixed sufficiently large \(j\), work on the first projection
+plane \(E_j=U_j^\perp\cap w_j(0)^\perp\). For small \(t>0\)
+within the chord write \(v_j(t)=P_j(0)w_j(t)\). On \(E_j\),
+\[
+ P_j(0)P_j(t)P_j(0)=\mathrm{id}-v_j(t)\otimes v_j(t).
+\]
+Since the chord is geodesic and \(w_j(t)\) is a unit vector,
+\(v_j'(0)=D_j:=(\nabla_{U_j}I)U_j\) at the contact,
+and \(D_j\to D(U)\ne0\). Thus \(0<\|v_j(t)\|<1\)
+for all sufficiently small positive \(t\) at each such \(j\).
+All three projections preserve \(C_j\). Iterating their product
+on \(m_j\) multiplies its \(v_j(t)\) component by
+\(1-\|v_j(t)\|^2\) each time. The limiting projection away from
+\(v_j(t)\) still lies in \(C_j\). Now let \(t\downarrow0\)
+with \(j\) fixed. Closedness of \(C_j\) gives
+\[
+  m_j-\langle m_j,\widehat D_j\rangle\widehat D_j\in C_j,
+  \qquad \widehat D_j=D_j/\|D_j\|.
+\]
+Finally let \(j\to\infty\) and use support confinement again.
+It would put \(\nu-\langle\nu,\widehat D(U)\rangle
+\widehat D(U)\) in \(N\). This is impossible since \(\nu\in N\),
+\(\langle\nu,D(U)\rangle\ne0\), and \(D(U)\notin N\).
+The order of the limits uses only an open interval through each
+contact, with no uniform lower bound on its length.
+
+In either sign the contradiction makes every sufficiently small
+contact extreme in the compact closure. A point first appearing
+at a positive interpolation stage lies inside a nonconstant chord
+with endpoints in the preceding stage. Since \(q_r\) is distinct
+from the three generators, it lies outside the ordinary hull.
+\end{proof}
+
+\begin{corollary}\label{cor:einstein-four-hull-rigidity}
+Let \(p\) be a point of a smooth Einstein four-manifold with
+\(W(p)\ne0\). Every neighborhood of \(p\) contains arbitrarily
+small triples whose ordinary minimizing hulls are nonclosed and
+have compact closure in the neighborhood. In particular, if every
+point of a connected smooth Einstein four-manifold has a neighborhood
+in which all three-point hulls are compact, the metric has constant
+sectional curvature.
+\end{corollary}
+
+\begin{proof}
+If points satisfying Theorem~\ref{thm:einstein-polar-planes}
+accumulate at \(p\), use that theorem in any given neighborhood.
+Otherwise choose a connected oriented ball about \(p\) where
+\(W\ne0\) and Theorem~\ref{thm:einstein-polar-planes} does not
+apply. The closed sets where \(W^+=0\) and where \(W^-=0\) are
+disjoint and cover the ball. By connectedness one is empty.
+Reverse the orientation if needed, so that \(W^-=0\) and \(W^+\)
+has repeated spectrum throughout. If this neighborhood contains
+points with \(df\ne0\)
+arbitrarily close to \(p\), apply
+Theorem~\ref{thm:repeated-weyl-hulls} at those points.
+
+In the remaining case \(f\) is constant on a smaller connected
+neighborhood. The Derdzi\'nski complex structure is then
+\(g\)-parallel. The rank-one Jacobi formula shows that the
+holomorphic sectional curvature is independent of direction,
+and it is constant in space because the Einstein constant and
+the two Weyl eigenvalues are constant. The local complex-space-form
+theorem gives a local isometry to a rescaling of
+\(\mathbb{CH}^2\) or \(\mathbb{CP}^2\)
+\cite[Ch.~IX, \S7]{KobayashiNomizu}.
+The zero-curvature complex space form is excluded by \(W^+\ne0\).
+Choose a small strongly convex ball in the isometry domain
+whose image is also a strongly convex ball in the model.
+The ambient minimizing chords between its points are unique
+and stay in the ball, so each finite interpolation stage is
+preserved by the isometry, as is the closure inside a slightly
+larger chart. Each model has triples with nonclosed ordinary minimizing hull and
+compact closure contained in any prescribed neighborhood of its
+center. This is the nonplanar case of the companion theorem on
+three-point hulls in \(\mathbb{CH}^2\) and in closed strongly convex
+balls of radius less than \(\pi/4\) in \(\mathbb{CP}^2\) with
+the unit-lift normalization~\cite[Theorem~20]{ComplexHullCompanion}.
+The exact small-triple existence statements for both models
+are also checked in \nolinkurl{SmallComplexModelHulls.lean}.
+Choose such a triple in the model ball and pull it back by the
+local isometry.
+
+The trapping balls in all three cases can have compact closure
+in the given neighborhood and can be taken sufficiently small
+that their local minimizing chords are the unique ambient
+minimizing chords. Thus the construction proves the assertion
+for ordinary ambient hulls. If all three-point hulls are compact,
+it forces \(W=0\) everywhere. The Einstein curvature
+decomposition then gives constant sectional curvature.
+This is Conjecture~1.3 of \cite{LP} restricted to Einstein
+four-manifolds.
+\end{proof}
+
+\paragraph{Formal verification.}
+The short-chord transport proof in \texttt{ShortChordCones.lean}
+exports convexity of the actual transported tangent cone.
+\texttt{EinsteinPolarChord.lean} derives both spectral projections
+on its outward polar from the signed Jacobi inequality. The
+negative branch proves the one-sided velocity projection in the
+same closed cone before taking the limit of the contacts. The
+positive branch differentiates the vanishing axis pairing.
+The integrated theorem \nolinkurl{no_confined_shortHull_chord_family}
+rules out both branches for chords in closures of actual
+finite-stage hulls, given the stated confinement and curvature
+data. In affine segment time the axis derivative carries a
+speed factor that can tend to zero. Lean removes that factor
+before taking limits. It also checks that parallel transport
+preserves the metric pairing and that the gradient at a
+variational maximum supports the closed tangent cone.
+
+\texttt{MaximizingHullContact.lean} constructs the maximizing
+contact in the compact closure of the actual based radial hull.
+Lean derives the quadratic slab and a competitor whose planar
+projection agrees with the centroid to first order. It checks
+that the maximizer is distinct from the generators and has a
+unit outward support in any prescribed cap about the selected
+normal. The three moving logarithms bound every outward
+support's planar component by \(Dr\) times its norm. The
+second-variation estimate bounds the normal component of
+each unit chord tangent by a constant times \(r\), independently
+of the length of that chord. Lean extracts a common converging
+subsequence whose unit normal and tangent lie in \(N\) and \(L\),
+respectively. The confinement bound transfers to frames that
+converge to the identity in operator norm, and the coordinate
+parallel transports along shrinking chords satisfy that convergence.
+
+\texttt{EinsteinRepeatedJacobi.lean} derives the rank-one formula
+from the coordinate curvature of the metric. It checks the
+reconstruction from the surviving Hodge block, the norm and
+orthogonality of the axis, and the operator in any supplied
+metric-orthonormal comparison frame. With affine speed \(s\),
+both coefficients acquire the factor \(s^2\). The checked
+diagonal examples \((2,-1,-1)\) and \((-2,1,1)\) give
+\(\alpha=3/2\) and \(\alpha=-3/2\) at unit speed, with leading
+polar projections onto the axis and its orthogonal complement,
+respectively.
+
+\texttt{EinsteinChordCalibration.lean} constructs the reference
+frames by radial parallel transport from the marked point. The
+composition with chord transport preserves the metric pairing
+exactly. The comparison map and its inverse converge to the
+identity in operator norm uniformly in time on shrinking chords.
+Lean checks eventual preservation of orientation, constructs the
+transported orthonormal basis used in the Weyl calculation, and
+identifies the metric normal with the pulled-back support covector.
+
+\texttt{EinsteinKahlerAxis.lean} derives the conformal connection
+change from metric compatibility and torsion freeness. Lean
+identifies the conformally parallel axis with the one used in the
+Jacobi formula and proves \eqref{eq:repeated-weyl-axis-velocity}. It
+checks the affine-speed factor in the calibrated chord frame
+and the limit of the speed-normalized derivative.
+
+\texttt{EinsteinWeylEigenline.lean} constructs a smooth signed
+unit eigenform from the repeated block in a supplied smooth frame.
+For the nonzero gap \(d=\lambda_s-\lambda_r\), the spectral projector is
+\(W^+/d+\mathrm{Id}/3\), with \(d=3\operatorname{tr}((W^+)^3)/
+\operatorname{tr}((W^+)^2)\). \texttt{EinsteinHarmonicWeylAxis.lean}
+differentiates the repeated block, contracts the frame Bianchi
+identity with zero covariant Ricci trace, and derives the conformal
+parallelism equation for \(f=\tfrac13\log|d|\).
+
+\nolinkurl{EinsteinWeylFrameDerivative.lean} identifies that frame
+derivative with the actual covariant Weyl derivative. In an
+orthonormal frame parallel to first order, the Einstein scalar
+subtraction has zero derivative. The derivative of the repeated
+Weyl block is therefore the lowered covariant curvature derivative.
+Lean derives its differential Bianchi and zero-trace identities
+and obtains the conformal parallelism equation in the frame.
+
+\nolinkurl{EinsteinHodgeFrameTransport.lean} checks that an oriented
+orthogonal frame change preserves both Hodge subspaces. For a
+basis form \(\Omega_i^\sigma\), the Pfaffian of
+\(Q^\top\Omega_i^\sigma Q\) is \(\sigma\det Q\).
+The row norms then give the sum of squares that identifies the
+pulled-back form's chirality. The induced changes of Hodge basis
+are orthogonal. In the one-sided Einstein case Lean checks that
+the positive Weyl block is conjugated by the induced change
+\(U\), the negative and mixed blocks vanish, and the same
+signed eigenform has coefficients \(Un\), with its gap preserved.
+
+\texttt{EinsteinConformalMetric.lean} constructs the rescaled
+metric and its torsion-free compatible connection.
+\texttt{EinsteinRepeatedKahler.lean} constructs the orthonormal
+comparison frames along short lines. Each change of frame starts
+at the identity, so its determinant stays positive nearby.
+The local theorem obtains the conformal K\"ahler data from the
+Einstein and repeated-Weyl hypotheses in an orthonormal chart.
+This checks the local consequence of Derdzi\'nski's
+Proposition~5 used by the hull argument.
+
+\texttt{EinsteinKahlerCap.lean} constructs the generator plane
+and checks both mixed-pairing conditions on the closed cap
+of radius \(1/4\). \texttt{EinsteinRepeatedHull.lean} combines
+the cap with the actual hull contacts, the calibrated chord
+frames, and the signed polar exclusion. In the normalized
+metric chart, Lean proves that every sufficiently small
+triple in the constructed family has compact hull closure
+and an extreme point outside the finite-stage hull.
+\nolinkurl{EinsteinRepeatedMinimizingHull.lean} identifies that hull
+with the finite-stage hull under affine geodesics minimizing
+piecewise-\(C^1\) length in the metric domain.
+
+\texttt{EinsteinRepeatedWeylHull.lean} proves
+Theorem~\ref{thm:repeated-weyl-hulls} in the normalized metric
+domain directly from the chart Einstein and repeated-Weyl
+hypotheses and the noncriticality of \(\tfrac13\log|W^+|_g\).
+In the normalized Hodge basis, the checked identity
+\(\lVert W^+\rVert_g=\sqrt{2/3}\,|d|\) identifies the two
+logarithmic scale derivatives. Lean derives continuity of the
+metric gradient from the twice continuously differentiable
+scale, proves its nonvanishing at the base, and obtains a
+locally constant sign of \(d\). It constructs the short exponential
+and proves that for every sufficiently small positive radius
+the hull has compact closure inside the metric domain and
+omits an extreme point of that closure.
+\texttt{ManifoldLength.lean} proves the exit estimate in a
+Hausdorff metric atlas. In a fixed normalized chart choose a closed
+coordinate ball of radius \(R\) on which metric speed is at least
+one half of Euclidean coordinate speed. An ambient piecewise-\(C^1\)
+competitor starting at coordinate \(a\) inside the ball must spend
+at least \((R-\lVert a\rVert)/2\) in length before its first exit.
+On overlaps the metric identity gives equal lengths in the two
+charts. The same identity and the torsion-free, metric-compatible
+connection give the affine geodesic change-of-coordinates formula,
+checked in \texttt{ManifoldAffineChord.lean}. For endpoints close
+enough to the center, the chart chord is shorter than the exit
+bound and is the unique ambient minimizing chord with affine
+parameter.
+
+\nolinkurl{EinsteinRepeatedAmbientHull.lean} then proves
+Theorem~\ref{thm:repeated-weyl-hulls} for the ambient minimizing
+hull. For sufficiently small positive radii all pairs of points
+of the closed chart hull lie in the uniform endpoint neighborhood.
+The interpolation stages agree under the inverse chart. Compactness
+identifies the ambient closure with the image of the chart closure,
+and the same chord comparison transfers the omitted extreme point.
+
+In the constant-gap branch write \(d=\lambda_s-\lambda_r\),
+so the signed Weyl eigenvalues are \(2d/3,-d/3,-d/3\).
+\texttt{EinsteinConstantGap.lean} proves that the recovered complex
+structure is parallel for the original Einstein connection. It then
+uses curvature commutation with the complex structure to obtain
+\(\kappa=d\), in the convention \(\operatorname{Ric}=\kappa g\).
+For a unit vector \(U\) and \(V\perp U\), the checked Jacobi formula is
+\[
+ R(V,U)U=\frac{d}{6}\bigl(V+3g(JU,V)JU\bigr).
+\]
+\texttt{ComplexSpaceFormJacobi.lean} computes the Jacobi operators
+of the negative-line and Hopf affine metrics at their centers.
+Their totally real and holomorphic curvatures are \((-1,-4)\)
+and \((1,4)\), respectively. In a matching unitary tangent frame,
+\texttt{EinsteinConstantGapModel.lean} identifies the Einstein
+Jacobi operator with \(|d|/6\) times that of the selected normalized
+model. The corresponding metric multiplier is \(6/|d|\).
+The constant-gap local isometry in
+Corollary~\ref{cor:einstein-four-hull-rigidity} is formalized in Lean.
+Along each radial geodesic, a parallel frame makes the calibrated Jacobi
+operator constant. Uniqueness for the endpoint-variation equation with
+initial data \((0,w)\) identifies the derivatives of the two exponential
+maps in those frames. It follows that the radial pullback metrics agree.
+\texttt{ComplexSpaceFormMetric.lean} uses the actual affine Hermitian
+metrics for the two complex models.
+\nolinkurl{ComplexTangentIdentification.lean} constructs the tangent
+identification and the resulting local \(C^1\) metric isometry on open
+chart neighborhoods.
+
+The affine length-to-ray distance comparison is checked for both signs.
+A horizontal unit homogeneous lift of a ray chord satisfies
+\(X''=-\epsilon\ell^2X\), where \(\epsilon=1\) on the projective model,
+\(\epsilon=-1\) on the hyperbolic model, and \(\ell\) is the ray
+distance between the endpoints. On a center affine chart write
+\(X=(a,b)\) and \(z=b/a\). Differentiation gives
+\(z''=-2(a'/a)z'\), and horizontality gives
+\[
+ \frac{a'}a=-\frac{\epsilon\langle z,z'\rangle}{1+\epsilon\|z\|^2}.
+\]
+These are the checked affine geodesic equation and, using the lift's
+squared speed, the affine speed calibration. The hyperbolic length
+metric uses the positive-density domain \(\|z\|<1\).
+\nolinkurl{ComplexModelRayDistance.lean} proves equality with the model
+ray distance on an endpoint neighborhood by short-geodesic uniqueness
+and minimization. In the projective case all compared chords lie below
+the cut distance \(\pi/2\).
+
+\nolinkurl{ConstantGapRayHull.lean} identifies the affine parameter of
+every sufficiently short ambient minimizing chord with its model ray
+parameter. It transfers the ordinary hull, compactness of its
+closure, and nonclosedness whenever the model hull closure lies in
+the comparison neighborhood. \nolinkurl{SmallComplexModelHulls.lean}
+supplies a nonclosed triple in an arbitrarily small trapping ball in
+each model. These results combine in
+\nolinkurl{EinsteinConstantGapAmbientHull.lean} to give an ambient
+nonclosed three-point minimizing hull with compact closure from the
+constant nonzero repeated-Weyl gap in a center-normalized metric chart.
+
+\section*{Disclosure on AI Use}
+I used ChatGPT Pro (OpenAI) to explore the signed Jacobi comparison and symbolic tests for the harmonic-cubic family. I used Astra (OpenAI) and Claude Fable (Anthropic) to check curvature signs and develop repairs to the endpoint-cone and Einstein rigidity arguments. I used Codex (OpenAI) to assist with Lean formalization and Gemini 4 Neon (Google) for editorial review. I take responsibility for all mathematical claims and content.
+
+\begin{thebibliography}{14}
+\bibitem{AA}
+S.~Aksteiner and L.~Andersson,
+\emph{Gravitational instantons and special geometry},
+\href{https://arxiv.org/abs/2112.11863}{arXiv:2112.11863}.
+\bibitem{ChenTeo}
+Y.~Chen and E.~Teo, \emph{A new AF gravitational instanton},
+Phys. Lett. B \textbf{703} (2011), 359--362.
+\href{https://arxiv.org/abs/1107.0763}{arXiv:1107.0763}.
+\bibitem{GH}
+G.~W. Gibbons and S.~W. Hawking,
+\emph{Gravitational multi-instantons},
+Phys. Lett. B \textbf{78} (1978), 430--432.
+\href{https://doi.org/10.1016/0370-2693(78)90478-1}{DOI}.
+\bibitem{DT}
+M.~Dunajski and P.~Tod,
+\emph{Conformal geodesics on gravitational instantons}, \S3.1.
+\href{https://arxiv.org/abs/1906.08375}{arXiv:1906.08375}.
+\bibitem{LP}
+A.~Lytchak and A.~Petrunin,
+\emph{About every convex set in any generic Riemannian manifold},
+J. Reine Angew. Math. \textbf{782} (2022), 235--245.
+\href{https://arxiv.org/abs/2103.15189}{arXiv:2103.15189}.
+\bibitem{CatinoMastroliaWeyl}
+G.~Catino and P.~Mastrolia, \emph{Bochner type formulas for the Weyl
+tensor on four dimensional Einstein manifolds}, \S3.2.
+\href{https://cvgmt.sns.it/media/doc/paper/3250/Einstein4D_2018.pdf}{Preprint}.
+\bibitem{KS}
+K.~Krasnov and A.~Shaw,
+\emph{Kerr metric from two commuting complex structures},
+Classical Quantum Gravity \textbf{42} (2025), 065013.
+\href{https://arxiv.org/abs/2408.04389}{arXiv:2408.04389}.
+\bibitem{GasquiEinstein}
+J.~Gasqui, \emph{Sur la r\'esolubilit\'e locale des \'equations d'Einstein},
+Compositio Math. \textbf{47} (1982), 43--69.
+\href{https://archive.numdam.org/item/CM_1982__47_1_43_0/}{Numdam}.
+\bibitem{GoldschmidtIntegrability}
+H.~Goldschmidt,
+\emph{Integrability criteria for systems of non-linear partial differential equations},
+J. Differential Geom. \textbf{1} (1967), 269--307.
+\href{https://doi.org/10.4310/jdg/1214428094}{DOI}.
+\bibitem{JentschJet}
+T.~Jentsch, \emph{The jet isomorphism theorem of Riemannian geometry},
+\href{https://arxiv.org/abs/1509.08269}{arXiv:1509.08269}, version 2.
+\bibitem{DeTurckKazdan}
+D.~M. DeTurck and J.~L. Kazdan,
+\emph{Some regularity theorems in Riemannian geometry},
+Ann. Sci. ENS \textbf{14} (1981), 249--260.
+\href{https://doi.org/10.24033/asens.1405}{DOI}.
+\bibitem{AmmannMoroianu}
+B.~Ammann, A.~Moroianu and S.~Moroianu,
+\emph{The Cauchy problems for Einstein metrics and parallel spinors},
+Comm. Math. Phys. \textbf{320} (2013), 173--198.
+\href{https://arxiv.org/abs/1106.2066}{arXiv:1106.2066}.
+\bibitem{DerdzinskiWeyl}
+A.~Derdzi\'nski,
+\emph{Self-dual K\"ahler manifolds and Einstein manifolds of dimension four},
+Compositio Math. \textbf{49} (1983), 405--433, Proposition~5.
+\href{https://www.numdam.org/item/CM_1983__49_3_405_0/}{Numdam}.
+\bibitem{KobayashiNomizu}
+S.~Kobayashi and K.~Nomizu, \emph{Foundations of Differential
+Geometry}, vol.~II, Wiley, 1969, Ch.~IX, \S7.
+\bibitem{ComplexHullCompanion}
+F.~A.~Foy,
+\emph{Three-point geodesic hulls and constant sectional curvature},
+preprint (2026).
+\end{thebibliography}
+\end{document}

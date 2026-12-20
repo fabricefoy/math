@@ -1,0 +1,447 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{conv}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A cubic test for nonclosed three-point hulls}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={A cubic test for nonclosed three-point hulls},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prescribed tangent pair with nonzero transverse curvature, every sufficiently small radial triple has a nonclosed ordinary geodesic hull whose compact closure has an extreme point outside the hull. Compactness of all ordinary three-point hulls near each point is equivalent to constant sectional curvature on connected smooth Riemannian manifolds of dimension at least three. The forward implication proves Lytchak--Petrunin Conjecture~1.3, which assumes compactness for every triple. It also answers Innami's 1983 question on triples. If every sufficiently small three-point hull equals its second interpolation stage, then the hull is compact, so the manifold has constant sectional curvature. For smooth torsion-free affine connections in dimension at least three, compactness of local hulls for all sufficiently small triples anchored at each point is equivalent to local projective flatness.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+Lytchak and Petrunin~\cite[Conjecture~1.3]{lytpetrunin} conjectured that on a connected smooth Riemannian manifold of dimension at least three,
+compactness of every ordinary three-point hull forces constant sectional curvature. Corollary~\ref{cor} proves the conjecture using a weaker hypothesis.
+At each point $p$, it suffices that the ordinary hull of $\{p,b,c\}$ be closed for all $b,c$ in some neighborhood of $p$.
+Compact hulls are closed. Constant sectional curvature gives compact hulls for sufficiently small triples.
+
+In 1983 Innami proved that local two-stage stabilization for four-point hulls forces constant sectional curvature in dimensions greater than three.
+He asked whether three points suffice~\cite[p.~86]{innami}. The hypothesis that each sufficiently small three-point hull equals its second stage gives an affirmative answer in dimensions at least three.
+
+For the short geodesics of a smooth torsion-free affine connection, Proposition~\ref{prop:projective} gives the corresponding characterization of local projective flatness.
+
+Let $M$ be a smooth Riemannian manifold of dimension $n\ge 3$. A convex set contains every minimizing segment between its points. Write $H(S)$ for the least convex set containing $S$, called the ordinary hull. Write $Q(S)=\overline{H(S)}$. A point of a convex set is extreme if it lies in the interior of no nonconstant minimizing segment contained in the set. Use
+\[
+ R(A,B)C=\nabla_A\nabla_B C-\nabla_B\nabla_A C-\nabla_{[A,B]}C,
+ \qquad J_U V=R(V,U)U .
+\]
+\begin{theorem}\label{th}
+Fix $p\in M$ and independent $a,b\in T_pM$. Put $L=\operatorname{span}(a,b)$, $N=L^\perp$.
+Suppose
+\[
+                  P_N R_p(a,b)|_L\ne 0.                     \tag{1}
+\]
+For every sufficiently small positive $r$, the triple
+$S_r=\{p,\exp_p(ra),\exp_p(rb)\}$ has a compact hull closure $Q(S_r)$ with an extreme point outside $H(S_r)$. In particular, its ordinary hull is nonclosed. The radius threshold may depend on the pair.
+\end{theorem}
+\begin{corollary}\label{cor}
+Let $M$ be a connected smooth Riemannian manifold of dimension at least three. Suppose each $p\in M$ has a neighborhood $U_p$ such that $H(\{p,b,c\})$ is closed for every $b,c\in U_p$. Then $M$ has constant sectional curvature. Conversely, if $M$ has constant sectional curvature, every $p$ has a neighborhood in which the ordinary hull of any three points is compact.
+\end{corollary}
+\begin{proof}
+If (1) held on a two-plane through $p$, Theorem~\ref{th} would give a nonclosed hull of $\{p,b,c\}$ with both $b,c$ in $U_p$. Hence (1) fails on every two-plane at $p$. For unit $U$ every $T\perp U$ satisfies $J_U T\in\operatorname{span}(U,T)\cap U^\perp$. Thus the restriction of $J_U$ to $U^\perp$ is scalar. For orthogonal unit vectors the two scalars agree by sectional symmetry. Any two unit vectors admit a common perpendicular, so all sectional curvatures at $p$ agree. Schur's lemma makes their common value constant on $M$.
+
+For the converse, use the real projective model with $q(x)=1+k|x|^2$ and metric $g_x(u,v)=q^{-1}\ip{u}{v}-kq^{-2}\ip{x}{u}\ip{x}{v}$ near $0$. Its Christoffel term is $-kq^{-1}(\ip{x}{u}v+\ip{x}{v}u)$ and its curvature is $k$. Along radial geodesics, parallel transport reduces the Jacobi equation in both metrics to the same initial-value problem. This identifies the radial metrics and gives local projective coordinates on $M$. On a single smaller ball the coordinate chords are the unique ambient minimizers. Along each chord $(\dot{x}/q(x))'=0$, so its trace is the entire straight segment. Every hull stage therefore stays in the Euclidean convex hull of the three coordinates. The coordinate image of the ordinary hull is convex and contains the three vertices, so it equals the compact Euclidean triangle.
+\end{proof}
+\textbf{Idea.} Three ways of forming the same Euclidean centroid have different normal heights at order $r^3$. A quadratic correction to height matches all three edges. A small strictly convex perturbation then puts a maximizing contact over the interior of the limiting triangle. The first Jacobi operator forces any possible chord into a single limiting line. The sign of the height can be chosen to make the corrected objective strictly convex in precisely that direction.
+
+\textbf{Scope.} The proof needs neither a smooth boundary nor an interior point of the hull in $M$. When (1) vanishes on a particular plane, the test makes no prediction about that triangle. The corollary makes no assertion about large triples on quotients of space forms.
+
+\smallskip\noindent\textbf{Innami corollary (three points).} Let $M$ be a connected smooth Riemannian manifold of dimension at least three. Suppose each $p$ has a sufficiently small strongly convex normal neighborhood in which $H(S)=H_2(S)$ for every triple $S$. Then $M$ has constant sectional curvature.
+
+\textit{Proof.} Set $H_0(S)=S$. Using the unique ambient minimizing segments in the neighborhood, each of the next two stages is a continuous image of the preceding compact stage squared times $[0,1]$. Hence $H(S)$ is compact and closed. The anchored implication of Corollary~\ref{cor} applies.\hfill$\square$
+
+Here $H_2$ means two successive joins starting from $H_0=S$. Innami's Theorem 2 separately uses the union of two second-stage hulls obtained by splitting a side at its midpoint.
+\par Bessenyei and Kert\'esz~\cite[Lemma~1 and Theorem~4, pp.~7, 9]{bessenyei-kertesz} characterize constant sectional curvature on complete Riemannian manifolds of dimension at least three by the local Peano property, local drop completeness, or locally two-dimensional triangles. Their Lemma~1 equates drop completeness with the Peano property and identifies it with the hull being a single fan from any vertex to the opposite edge. The second interpolation stage also joins independently chosen points of different edges. Applying their characterization to Innami's hypothesis would require showing that a vertex fan fills the hull or that the hull satisfies their two-dimensionality condition.
+\section{Cubic height and edge estimates}\label{sec:height} The proof of Theorem~\ref{th} begins with the scaled triangle and its height estimates.
+\subsection{Scaled normal coordinates and height}\label{sec:scale}
+Work in $T_pM$ with its Euclidean inner product. Choose $D>\max(1,|a|^2,|b|^2)$ and use coordinates $X=r^{-1}\log_p q$ in $|X|\le\sqrt D$. For small $r$ this closed ball in scaled coordinates is compact and strongly convex, with unique ambient minimizing chords. Indeed take a fixed relatively compact strongly convex normal ball first, and shrink inside it where squared radial distance is strictly convex. A curve exiting the fixed ball costs more than the short local chord between points in the shrinking ball.
+
+Write $g_r=r^{-2}(\exp_p(r\,\cdot))^*g$. Let $H_r$ and $Q_r$ denote the ordinary hull and its closure in these coordinates. Starting with $H_{r,0}=\{0,a,b\}$, take all chords between points of the previous stage to get $H_{r,k+1}$. Their increasing union is convex and equals $H_r$. Interpolation is continuous, so $Q_r$ is compact and convex.
+
+For an affinely parametrized $g_r$-geodesic with velocity $V=X'$ in this ball,
+\[
+ g_r=I+O(r^2),\qquad
+ X''=-\tfrac23 r^2 R_p(X,V)V+O(r^3)|V|^2.                   \tag{2}
+\]
+Indeed, let $A(X;V,W)=D\Gamma_0[X](V,W)$ in unscaled normal coordinates. Straight radial geodesics give $A(X;V,V)+2A(V;X,V)=0$ by polarization. Since $\Gamma_0=0$, we have $R_p(X,V)V=A(X;V,V)-A(V;X,V)$. Taylor expansion of $r\Gamma(rX)$ gives (2). All bounds below are uniform on the indicated fixed ball or on $Q_r$.
+
+Write $X=xa+yb+Z$, $Z\in N$, so $x,y$ are linear coordinates, even for an oblique pair. Put $\Delta=\co_{\R}\{0,a,b\}$, the Euclidean triangle. Uniformly on $Q_r$,
+\[
+  \dist(X,\Delta)=O(r^2),\qquad |Z|=O(r^2),\qquad
+  s\ge -C_0r^2\quad(s=x,\ y,\ 1-x-y).                         \tag{3}
+\]
+In fact $\ip{e}{X}+C r^2|X|^2$ is geodesically convex for every Euclidean unit $e$, with one $C$ by (2). Its maximum on the hull is bounded by the maximum on the generators, by induction and closure. The support inequalities for $\Delta$ yield (3).
+
+Choose a unit $\nu\in N$ with $(u,v)\ne(0,0)$, where
+\[
+ u=\tfrac13\ip{\nu}{R_p(a,b)a},\qquad
+ v=\tfrac13\ip{\nu}{R_p(a,b)b},\qquad \gamma=v-u .
+\]
+Use the sign of $\nu$ for which $\gamma uv\ge 0$. If the product is zero either sign works. Set
+\[
+                  z=r^{-2}\ip{\nu}{Z},\qquad f=z-\gamma xy .
+\]
+Writing $V=\xi a+\eta b+W$, $W\in N$, equation (2) and (3) give on $Q_r$
+\begin{align}
+ f''&=P(x,y,\xi,\eta)+O(r|V|^2+|W|\,|V|),                   \tag{4}\\
+ P&=-2(x\eta-y\xi)(u\xi+v\eta)-2\gamma\xi\eta .             \notag
+\end{align}
+Here $z$ is the physical normal coordinate divided by $r^3$. The last term of $P$ accounts for differentiating $-\gamma xy$ twice. Terms involving $x''$ or $y''$ there are $O(r^2)|V|^2$.
+
+\subsection{An edge estimate independent of the number of stages}
+For each $s=x,y,1-x-y$, the polynomial $P$ vanishes when $s=0$ and $s'=0$. For instance, on the third edge $\eta=-\xi$ and $x+y=1$, so its two terms cancel. By projecting onto the two affine constraints in the position and velocity variables, or by expansion, on our bounded ball
+\[
+ |P|\le C\bigl(|s||V|^2+|s'|\,|V|\bigr).
+\]
+We claim that for any $r_j\downarrow0$ and $X_j\in Q_{r_j}$ tending to a point of the relative boundary of $\Delta$,
+\[
+                              f(X_j)\longrightarrow 0 .        \tag{5}
+\]
+Here and below $f$ depends on $r$. Take a slack $s$ vanishing on the limiting edge. For $\delta>0$ and positive $K,M$, consider both choices of sign in
+\[
+ G=\pm f+(\delta+Ks)(|X|^2-D)+M\bigl(s(s-1)+|Z|^2\bigr).
+\]
+The generator values are nonpositive. We prove convexity along every chord of $Q_r$. By (2), $(|X|^2)''=2|V|^2+O(r^2)|V|^2$ and $s'',Z''=O(r^2)|V|^2$. The product rule and (4) therefore give
+\begin{align*}
+ G''\ \ge\ &
+ \big[2\delta+2Ks-C|s|-Cr-C(\delta+K+M)r^2\big]|V|^2\\
+ &+2M\big((s')^2+|W|^2\big)
+       -C\big((1+K)|s'|+|W|\big)|V|.
+\end{align*}
+Here $C$ is independent of the three parameters. Choose $K=C+1$ and set $S=C^2((1+K)^2+1)$ and $M=(S+1)/\delta$. Completing both squares costs at most $S|V|^2/(8M)\le(\delta/2)|V|^2$. By (3), if $s\ge -C_0r^2$, then $2Ks-C|s|\ge -(2K+C)C_0r^2$. Set $A_0=C(\delta+K+M)+(2K+C)C_0$ and take $0<r<\min\{1,\delta/[2(C+A_0+1)]\}$. The remaining loss $Cr+A_0r^2$ is at most $\delta/2$. Thus $G''\ge\delta|V|^2$. The choices work for either sign and all three slacks.
+
+Convexity along the chords of $Q_r$ gives $G\le0$ by induction through all stages and continuity on the closure. With $\delta$ fixed, $s(X_j),Z(X_j)\to0$ gives $\limsup |f(X_j)|\le\delta D$. Then let $\delta\downarrow0$ to obtain (5).
+
+\subsection{An interior competitor for either sign}\label{sec:centroid}
+A segment $X(t)$, $0\le t\le1$, with fixed endpoints $A,B$ in $\Delta$ equals the straight segment up to $O(r^2)$ in $C^1$, by bounded scaled speed and (2). In the $(a,b)$ coordinates let $d=B-A$, $\omega(A,B)=x_Ay_B-y_Ax_B$. Equation (2) gives
+\[
+ z(t)=t(1-t)\,\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+For scaled endpoints moving by $O(r^2)$ from $A,B$, add $(1-t)z(0)+tz(1)$ on the right, using their actual heights. Indeed $z''=-2\omega(A,B)(u d_x+v d_y)+O(r)$, and the error after subtracting the interpolation and the quadratic term vanishes at both endpoints.
+
+From each vertex go two thirds of the way to the midpoint of the opposite side. The three resulting points lie in $H_{r,2}$ and tend to $(a+b)/3$. Their limiting $z$-values in vertex order $0,a,b$ are $\gamma/6,(v-2u)/18,(2v-u)/18$. Subtracting $\gamma/9$ gives
+\[
+                   \lim f=\tfrac1{18}\big(\gamma,\ -v,\ u\big).           \tag{6}
+\]
+These three numbers sum to zero and are not all zero. Their maximum $h$ is positive for the sign already chosen.
+
+\section{Extreme points omitted by the hull}\label{sec:exclude}
+\subsection{The supporting cone at a maximizing contact}
+We adapt the maximizing contact, support confinement and resolvent argument from~\cite[Propositions~17--18, pp.~33--35]{companion}. The cubic height, three centroid tests and edge barriers are additional arguments.
+Fix $0<\varepsilon<h/(2D)$. Maximize on $Q_r$ the function
+\[
+                     F=f+\varepsilon |X|^2+r^{-2}|Z|^2.
+\]
+Let $q_r$ be any maximizer. By (3), (5), and (6), every subsequential limit of $q_r$ as $r\to0$ is in the relative interior of $\Delta$. In fact the last term is uniformly $O(r^2)$ and an edge limit would give $\limsup F\le\varepsilon D<h$, whereas (6) gives $\liminf F\ge h$.
+
+Let $K_r$ be the closure of the initial velocities of $g_r$-geodesics that start at $q_r$ and stay in $Q_r$ for short positive time. Geodesic convexity of $Q_r$ makes $K_r$ a convex cone~\cite[Section~2]{lytpetrunin}. Write $K_r^\circ$ for the covectors nonpositive on $K_r$. First variation gives $m_r=r^2dF(q_r)\in K_r^\circ$. These covectors tend to $m_0=\ip{\nu}{\,\cdot\,}$, since $r^2dF=\ip{\nu}{dZ}+O(r^2)$ on $Q_r$. Moreover,
+\[
+        \text{every limit of outward covectors annihilates }L.    \tag{7}
+\]
+To see this, pass to a subsequence with $q_r\to q$. The velocities $\log^{g_r}_{q_r} A$ for $A=0,a,b$ lie in $K_r$ and tend to $A-q$ by (2). A limiting support pairs nonpositively with each $A-q$. Their positive barycentric combination is zero, so all three pairings vanish. They span $L$.
+
+\subsection{The Jacobi constraint on chord directions}\label{sec:line}
+Suppose that along some $r_j\to0$ each chosen $q_r$ lies inside a nonconstant geodesic in $Q_r$. Normalize its coordinate velocity $V$ at $q_r$ to have Euclidean norm one. At the maximum,
+\[
+ 0\ge F''=P+O(r+|W|)+2\varepsilon+2r^{-2}|W|^2+O(r^2),       \tag{8}
+\]
+since $r^{-2}\ip{Z}{Z''}=O(r^2)$. Thus $W=O(r)$ and a subsequence has $V\to U=\xi_0 a+\eta_0 b\in L$ of length one. No chord-length bound entered this argument.
+
+Let $J_r=r^{-2}R^{g_r}(\,\cdot\,,V)V$ at $q_r$. In our coordinates $J_r\to J_U$ at $p$, since the two velocity factors in the pullback supply $r^2$. The estimate of Lytchak and Petrunin~\cite[Key Lemma~2.1(i)]{lytpetrunin} gives, after positive rescaling,
+\[
+ m\in K_r^\circ,\ w\in K_r,\ m(w)=0
+ \quad\Longrightarrow\quad m(J_rw)\le0 .
+\]
+Indeed the Jacobi image is tangent to the cone at $w$. This applies at an interior point of any such geodesic, including a point with many supports.
+
+Fix $t>0$ with $t\|J_r\|<1$ in the Euclidean chart norm, uniformly for small $r$. If $(I-tJ_r)y\in K_r$, project $y$ onto the closed convex cone in this norm. Write $y=b_0+z_0$ with $b_0\in K_r$ and $z_0$ orthogonal to $b_0$. The covector $\ip{z_0}{\,\cdot\,}$ belongs to $K_r^\circ$, so the signed inequality gives
+\[
+ 0\ge\ip{z_0}{(I-tJ_r)y}\ge(1-t\|J_r\|)|z_0|^2 .
+\]
+Hence $y=b_0$ and the inverse preserves $K_r$. Thus $m_r\circ(I-tJ_r)^{-1}\in K_r^\circ$. By (7), $m_0\circ(I-tJ_U)^{-1}$ vanishes on $L$. Subtract $m_0$ on $L$, divide by the fixed $t$, and then let $t\downarrow0$. This gives $m_0\circ J_U|_L=0$. By self-adjointness at $p$, this is $J_U\nu\in N$.
+
+\subsection{Chord exclusion at the maximum}
+For any $T\in L$ independent of $U$, using the determinant in the ordered basis $a,b$ gives
+\[
+ 0=\ip{J_U\nu}{T}
+   =\ip{\nu}{R_p(T,U)U}
+   =3\omega(T,U)(u\xi_0+v\eta_0).
+\]
+Consequently $(\xi_0,\eta_0)=\lambda(v,-u)$ for a nonzero real $\lambda$. The first term of $P$ in (4) vanishes at this limit, and the second is
+\[
+                -2\gamma \xi_0\eta_0=2\lambda^2\gamma uv\ge0 .
+\]
+By (8) this implies $\liminf F''\ge 2\varepsilon>0$, a contradiction. This includes $uv\gamma=0$ because the strictly positive term is independent of the sign choice.
+
+The centroid competitor beats the three generator values, which are bounded by $\varepsilon D$. Every nongenerator in $H_r$ first appears inside a nonconstant chord from the preceding stage, so the extreme contact lies in $Q_r\setminus H_r$. On the trapping ball the chart chords are the unique ambient minimizers. Thus each stage, the compact closure, and its omitted extreme point transfer to the manifold.\hfill$\square$
+
+\section{Riemannian consequences}\label{sec:conseq}
+\textbf{Typical directions at a fixed point.} At a point of nonconstant sectional curvature across planes, (1) holds for an open dense, full-measure set of orthonormal two-frames. The sum of squares of the two normal projections is a polynomial on the orthonormal frame manifold. It is nonzero somewhere by the proof of Corollary~\ref{cor}. This manifold is connected for $n\ge3$, so the real-analytic zero set is null and has empty interior. The conclusion for each frame allows its own radius threshold.
+
+\textbf{Reading curvature from three averages.} Write $q_0,q_a,q_b$ for the three points constructed in Subsection~\ref{sec:centroid}, in scaled coordinates, and $\bar q=(q_0+q_a+q_b)/3$ for their Euclidean mean. By (6) the correction cancels on centering, so
+\[
+ \begin{aligned} r^{-2}P_N(q_b-\bar q)&=\tfrac1{54}P_N R_p(a,b)a+O(r),\\
+ r^{-2}P_N(q_a-\bar q)&=-\tfrac1{54}P_N R_p(a,b)b+O(r).\end{aligned}
+\]
+The centroid expansion holds for every test normal, directly by (2). Thus these two order effects recover the entire normal component in (1). This observation concerns exact small-scale data. No noise stability claim is made.
+
+
+\textbf{Scope of the cubic test.} Nonempty ambient interior, detailed boundary descriptions, classification of large prescribed triangles, and conclusions for every finite noncollinear configuration do not follow from this proof. Those stronger statements merit separate treatment.
+
+
+\section{Local affine hulls and projective flatness}\label{sec:affine}
+The cubic height argument extends to torsion-free affine connections using the short geodesics selected by a local endpoint inverse. The Jacobi argument then uses covectors on the tangent cone, so it applies without a metric and also gives a curvature result in arbitrary metric signature.
+
+\subsection{The cubic obstruction in an affine trap}\label{sec:trap}
+Fix two short endpoint inverses near the resting phase for the same connection in the given coordinates. Appendix~\ref{app:traps} gives a common compact ball on which their selected geodesics agree.
+
+\begin{proposition}\label{prop:trap}
+Let $\Gamma$ be a torsion-free affine connection with $C^2$ symbols in centered normal coordinates. Let $a,b$ be independent and $L=\operatorname{span}(a,b)$. If either $R_0(a,b)a$ or $R_0(a,b)b$ projects nontrivially to the quotient by $L$, then for every sufficiently small $r>0$ the ordinary local affine hull of $\{0,ra,rb\}$ has compact closure and omits a chord-extreme point of its closure. With the common trap of Appendix~\ref{app:traps}, this hull and the omitted point apply to both short-segment charts and to every neighborhood containing the trap.
+\end{proposition}
+
+\begin{proof}
+Use an auxiliary Euclidean norm on the coordinates, and take a common closed trap of radius $Br$ with $B>\max(|a|,|b|)$. After scaling by $r$, denote the common hull and its closure by $H_r$ and $Q_r$. The endpoint inverse and the short geodesic flow depend $C^1$ on their inputs near rest, so the unscaled coordinate speed is $O(r)$ on $[0,1]$ for chords in the trap. The scaled speed is therefore bounded. The centered coordinates give $\Gamma(0)=0$ and $\Gamma(X)(X,X)=0$ near zero. The polarization and Taylor argument in Subsection~\ref{sec:scale} gives the acceleration formula (2) for the affine equation. Its proof uses only the connection. The support and barrier estimates (3)--(5) and the centroid calculation (6) therefore hold on this trap. The norm and orthogonal splitting $X=xa+yb+Z$ are used to measure the estimates.
+
+Choose a height covector $m_0$ annihilating $L$ and detecting one of the two curvature vectors. As before put $u=m_0(R_0(a,b)a)/3$, $v=m_0(R_0(a,b)b)/3$, and $\gamma=v-u$. Choose its sign so that $\gamma uv\ge0$. The positive centroid maximum and edge estimates put every limit of maximizing contacts of the corrected objective $F$ over the strict interior of the limiting triangle. The maximum has outward covector $m_r=r^2dF(q_r)\to m_0$. The generator rays at $q_r$ give (7) for any limiting outward covector, by the same affine chord estimates.
+
+If maximizing contacts lie on open chords for a sequence $r\to0$, (8) gives a subsequential limit $U=\xi a+\eta b$ of the unit coordinate velocities, with $|U|=1$. In scaled coordinates set $J_r=r^{-2}R^{(r)}(\,\cdot\,,V)V$, where $R^{(r)}$ is the curvature of the scaled connection. Then $J_r\to J_U=R_0(\,\cdot\,,U)U$. Appendix~\ref{app:signed} gives the signed Jacobi inequality for every outward covector on the actual tangent cone of $Q_r$, including at singular contacts. The cone is convex by differentiating short segment interpolation at the diagonal. The primal projection and fixed-resolvent argument of Subsection~\ref{sec:line} applies in the auxiliary Euclidean norm. It yields $m_0(J_U T)=0$ for all $T\in L$. This uses the covector equation directly and requires no self-adjointness of $J_U$.
+
+For $T\in L$ independent of $U$, the last equation reads
+\[
+             0=3\det\nolimits_{(a,b)}(T,U)(u\xi+v\eta).
+\]
+Thus $(\xi,\eta)=\lambda(v,-u)$. The limiting polynomial in (4) is $2\lambda^2\gamma uv\ge0$. The term $2\varepsilon>0$ in (8) contradicts maximality. Consequently, for all sufficiently small $r$, no maximizing contact is in an open nonconstant chord of $Q_r$. The positive centroid comparison excludes the generators from the maximum. Any other point of the ordinary hull first appears in an open nonconstant chord at a finite stage. The maximum is therefore a chord-extreme point omitted by $H_r$. Appendix~\ref{app:traps} gives the same finite stages and closure in both charts and in every containing neighborhood.
+\end{proof}
+
+
+
+
+\subsection{Compact local hulls and projective flatness}\label{sec:weyl}
+
+\begin{proposition}\label{prop:projective}
+Let $\nabla$ be a smooth torsion-free affine connection on an $n$-manifold, $n\ge3$. Use the short segments selected by the endpoint inverse in each chart. If all sufficiently small triples anchored at $p$ have compact ordinary hulls, the projective Weyl tensor vanishes at $p$. Consequently, the local compactness property at every point is equivalent to local projective flatness.
+\end{proposition}
+
+\begin{proof}
+Write $q$ for a coordinate change from symbols $\Lambda$ to symbols $\Gamma$, and $J=Dq$. Its connection law is
+\[
+    D^2q_x(a,b)+\Gamma_{q(x)}(J_xa,J_xb)=J_x\Lambda_x(a,b).
+\]
+The phase map $(x,v)\mapsto(q(x),J_xv)$ intertwines the sprays. Trapping and ODE uniqueness identify the selected short segments, with their affine parameters. Thus $q$ commutes with finite interpolation near the center. Its inverse transfers compactness to the exponential chart. By Subsection~\ref{sec:trap}, $R(a,b)b\in\operatorname{span}(a,b)$: a height covector detecting a transverse value would give a nonclosed hull. Dependent pairs give zero by alternation.
+
+The connection law gives $D_a^\Gamma(JY)=J D_a^\Lambda Y$ for covariant differentiation in constant source directions. Commuting the two derivatives cancels the mixed second derivatives of $q$ and yields
+\[
+      R^\Gamma_{q(x)}(J_xa,J_xb)J_xc=J_x R^\Lambda_x(a,b)c .
+\]
+Since $J_0=I$ in the exponential chart, the plane condition holds in the original coordinates.
+
+For the pointwise algebra put $\rho(b,c)=\operatorname{tr}[a\mapsto R(a,b)c]$ and
+\[
+ \begin{aligned} P(b,c)&=\frac{n\rho(b,c)+\rho(c,b)}{n^2-1},\\
+ W(a,b)c&=R(a,b)c-\bigl(P(b,c)a-P(a,c)b\\&\quad -(P(a,b)-P(b,a))c\bigr).\end{aligned}
+\]
+The trace of the subtracted term in the first slot is $nP(b,c)-P(c,b)=\rho(b,c)$. This sign convention allows nonsymmetric Ricci. The subtracted tensor preserves planes and satisfies the first Bianchi identity. Hence $W$ also preserves planes, satisfies Bianchi, and has zero Ricci contraction. Alternation and Bianchi then give $\operatorname{tr}[c\mapsto W(a,b)c]=0$.
+
+Fix $b\ne0$. The map $a\mapsto W(a,b)b$ kills $b$ and induces a map on the quotient by $\R b$ preserving every line. Testing independent vectors and their sum shows the induced map is scalar. Since its trace is zero, that scalar is zero. Thus $W(a,b)b\in\R b$ for all $a,b$.
+
+Fix $a$ and $b\ne0$ and write $W(a,b)b=k b$. Polarizing the quadratic map $c\mapsto W(a,c)c$ at $b$ gives $L(c)=W(a,b)c+W(a,c)b$. This map is $kI$ modulo $\R b$. For independent $b,c$, that coefficient follows by testing the quadratic map at $b+c$ and $b-c$ and comparing the two coefficients with their values at $b$ and $c$. For $c$ proportional to $b$ the assertion holds directly. Also $L(b)=2kb$. The trace of $L$ is $(n+1)k$, while the two zero curvature contractions give $\operatorname{tr} L=0$. Thus $W(a,b)b=0$. Polarization makes $W$ antisymmetric in its last two slots, and Bianchi then gives $W=0$.
+
+If compactness holds at every point, $W$ vanishes throughout each chart. Appendix~\ref{app:tractor} constructs local straight-path charts by the projective flatness argument of Burstall and Rawnsley~\cite[Theorem~5.6]{burstall}. Conversely, in a small convex neighborhood of such a chart the short chord traces are straight segments. The ordinary hull is the image of the Euclidean triangle, hence compact.
+\end{proof}
+
+
+
+
+
+\subsection{Compact affine hulls in arbitrary signature}\label{sec:signature}
+
+\begin{corollary}
+Let $(M,g)$ be a connected smooth pseudo-Riemannian manifold of dimension $n\ge3$. For each $p$, use local affine chords of the Levi-Civita connection selected by the short endpoint inverse. Suppose the ordinary affine hull of $\{p,b,c\}$ is compact for every $b,c$ sufficiently close to $p$. There is a single $k\in\R$ such that
+\[
+ R(a,b)c=k\bigl(g(b,c)a-g(a,c)b\bigr)
+\]
+at every point. In particular, every nondegenerate two-plane has sectional curvature $k$.
+\end{corollary}
+
+\begin{proof}
+Subsection~\ref{sec:weyl} gives $W=0$ on every chart. The affine construction uses an auxiliary Euclidean norm for the geodesic estimates and applies in any metric signature. Write $P$ for the projective Schouten form with the convention of that subsection. Define $S$ by $g(Sb,c)=P(b,c)$ using nondegeneracy. Skew symmetry of $R(a,b)$ for $g$, the formula for $R$ when $W=0$, and nondegeneracy give
+\[
+ P(b,c)a-P(a,c)b+g(a,c)Sb-g(b,c)Sa-2(P(a,b)-P(b,a))c=0 .
+\]
+Take the trace as an identity of endomorphisms in $a$. The result is
+\[
+ (n+2)P(b,c)-2P(c,b)=(\operatorname{tr} S)g(b,c).
+\]
+Interchanging $b,c$ proves $P$ is symmetric and hence $P=kg$, where $k=(\operatorname{tr}S)/n$. Substitution gives the claimed curvature tensor. On a nondegenerate plane with basis $a,b$, the sectional curvature is
+\[
+ \frac{g(R(a,b)b,a)}{g(a,a)g(b,b)-g(a,b)^2}=k.
+\]
+
+The flat tractor of Appendix~\ref{app:tractor} gives the Codazzi identity $\nabla_aP(b,c)=\nabla_bP(a,c)$ from its vector-to-scalar component. The factor $k$ is smooth locally, since $k=P(b,c)/g(b,c)$ for fixed coordinate vectors $b,c$ with $g(b,c)\ne0$ on a neighborhood. As $\nabla g=0$, Codazzi gives
+\[
+ dk(a)g(b,c)=dk(b)g(a,c).
+\]
+By nondegeneracy $dk(a)b=dk(b)a$. Tracing in $b$ gives $(n-1)dk(a)=0$, so $k$ is locally constant. The tensorial coordinate change and nondegeneracy identify the local factors on overlaps. Connectedness gives one constant on $M$.
+\end{proof}
+
+This is the pseudo-Riemannian Beltrami conclusion applied to the compact-hull hypothesis. For the classical projective implication, see \v{C}ap, Gover and Macbeth~\cite[Corollary~3.4]{cap}.
+
+
+
+
+\paragraph{Formal verification.}
+In Lean~4.19.0, \texttt{CubicHullTheorem} checks the prescribed-pair Riemannian theorem under explicit normal-chart hypotheses. The result at an arbitrary point is assembled from the checked normal-chart theorem and the separate results on normal atlases and transport of curvature and hulls. The smooth metric atlas development checks both the anchored closed-hull implication and the local compactness equivalence. The Innami corollary uses a classical deduction. The affine checks include the cubic obstruction in centered normal coordinates, the implication from compactness to projective Weyl vanishing, and the straight-chart construction and converse. These results supply components of the manifold arguments above.
+
+\appendix
+\section{A signed Jacobi test at a singular contact}\label{app:singular}
+On $\R^3$ with coordinates $(x,y,z)$, take the torsion-free affine connection with $\Gamma^z_{xx}=y$ and all other symbols zero. For endpoints $p_0,p_1$, write $\Delta x=x_1-x_0$ and $\Delta y=y_1-y_0$. The affinely parametrized chord has $x,y$ linear in $t$ and
+\[
+ z(t)=(1-t)z_0+tz_1+(\Delta x)^2
+   \left(\tfrac{y_0}{2}t(1-t)+\tfrac{\Delta y}{6}t(1-t^2)\right).
+\]
+The geodesic equation gives $x''=y''=0$ and $z''=-y(x')^2$. These equations and the two ends determine the chord uniquely. For $0\le t\le1$, the bracket is
+\[
+ \tfrac{t(1-t)}{6}\big((2-t)y_0+(1+t)y_1\big).
+\]
+Consequently $Q=\{y\ge0,\ z\ge0\}$ is convex for these affine chords. Its tangent cone at the origin is $Q$ itself. The $x$-axis is an open chord through this singular contact, and the coordinate frame is parallel along it.
+
+Put $U=e_x$, $w=e_y$, and $m=-dz$. With the sign convention of Section~\ref{sec:intro}, the coordinate curvature gives $J_Uv=v_y e_z$. Thus $w\in T_0Q$, $m$ is an outward polar covector, and
+\[
+                         m(w)=0,\qquad m(J_Uw)=-1.
+\]
+Let $\gamma(s)=(s,0,0)$, and write $M$ for the affine midpoint just computed. The map $\Phi_\varepsilon(q)=M(\gamma(-\varepsilon),M(\gamma(2\varepsilon),q))$ fixes the origin. In each of its two midpoint factors, the differential in the moving endpoint is $I/2+\varepsilon^2 J_U/4$. Since $J_U^2=0$, the chain rule gives the exact operator identity
+\[
+                         4 D\Phi_\varepsilon(0)=I+\varepsilon^2 J_U .
+\]
+In particular, $4D\Phi_\varepsilon(0)e_y=e_y+\varepsilon^2e_z$.
+
+
+
+
+\section{Two affine midpoints along a short chord}\label{app:midpoint}
+Let $\Gamma$ be a $C^2$ torsion-free connection in a finite-dimensional coordinate chart. Use the short segment selected by the local inverse of the endpoint map. Fix an interior point $q=\gamma(0)$ of a sufficiently short affine chord, where the affine parameter has been shifted to put $q$ at time zero. Put $U=\dot\gamma(0)$ and $J_U w=R(w,U)U$. For $\varepsilon$ near zero define
+\[
+ \Phi_\varepsilon(z)=M\bigl(\gamma(-\varepsilon),M(\gamma(2\varepsilon),z)\bigr),
+\]
+where $M$ denotes the affinely parametrized midpoint. Affine reparametrization and uniqueness identify the two unperturbed subchords. The inner midpoint sends $q$ to $\gamma(\varepsilon)$ and the outer midpoint sends this point to $q$. In operator norm on the tangent space at $q$,
+\[
+                  4D\Phi_\varepsilon(q)=I+\varepsilon^2J_U+o(\varepsilon^2).
+\]
+
+Use one parallel frame along $\gamma$. On an affine subinterval of signed parameter length $l$, let $Y$ be the derivative field when the second endpoint varies by $w$ in this frame. On the unit time interval it satisfies $Y''=-l^2 B(t)Y$, $Y(0)=0$, $Y(1)=w$, with $B$ the transported Jacobi operator of the unscaled chord. Freeze the operator at the contact, writing $B_0=B(q)$ in this frame. The comparison field is
+\[
+                tw+\tfrac{l^2}{6}(t-t^3) B_0 w .
+\]
+For $\|B(t)\|\le K$, $\|B(t)-B_0\|\le\delta$ and $2l^2K\le1/2$, the midpoint error from this comparison is at most
+\[
+                         2l^2(4l^2K^2+\delta)\,\|w\|.
+\]
+The boundary estimate first controls $Y-tw$ and then the difference from the comparison field. In each midpoint factor $l^2=4\varepsilon^2$. The uniform error is $o(\varepsilon^2)\|w\|$ by continuity of the transported operator. Each factor therefore contributes $\varepsilon^2 B_0/4$ in addition to $I/2$. Composing in the same frame gives the displayed expansion after multiplication by four. Conjugation by the frame at $q$ gives the same identity in the original coordinates.
+
+\textbf{Checks.} For the flat connection the two-midpoint derivative equals $I/4$ exactly. For the connection $D+\alpha\otimes I+I\otimes\alpha$ with $\alpha$ constant, one has
+\[
+ J_U w=\alpha(U)^2w-\alpha(U)\alpha(w)U.
+\]
+Along each actual segment $x(t)$, the quantity $e^{2\alpha(x(t))}\dot x(t)$ is constant, so $e^{2\alpha(x(t))}$ interpolates its endpoint values affinely. This gives an exact check of the affine parameter. For $w\in\ker\alpha$, the second-order coefficient of $4D\Phi_\varepsilon(q)w$ is $\alpha(U)^2w$. Appendix~\ref{app:singular} gives a separate exact check in which the signed value is strict.
+
+
+
+
+\section{The signed inequality at an affine contact}\label{app:signed}
+Keep the affine chart and the chord of Appendix~\ref{app:midpoint}. Suppose a set $Q$ contains the chord near $q=\gamma(0)$ and contains the midpoint of every pair of its points for which the chart selects a short segment. Let $T_q Q$ be the closure of the velocities $c'(0)$ of differentiable arcs with $c(0)=q$ and $c(s)\in Q$ for sufficiently small $s>0$. An outward polar covector is a linear functional $m$ with $m(v)\le0$ for $v\in T_qQ$.
+
+\begin{proposition}
+For every outward polar covector $m$ and every $w\in T_qQ$ with $m(w)=0$, one has
+\[
+                              m(J_Uw)\le0 ,
+ \qquad U=\dot\gamma(0),\quad J_Uw=R(w,U)U .
+\]
+This includes contacts with more than one supporting covector.
+\end{proposition}
+
+\begin{proof}
+For sufficiently small $\varepsilon$, the outer fixed endpoint $\gamma(-\varepsilon)$ and the inner fixed endpoint $\gamma(2\varepsilon)$ both lie in $Q$. The endpoint domain is open, and each unperturbed pair is in that domain for small $\varepsilon$. Continuity of the inner midpoint therefore allows both midpoints to be taken for variable points $z$ near $q$. The midpoint property of $Q$ gives $\Phi_\varepsilon(z)\in Q$ whenever such a $z$ belongs to $Q$.
+
+Write $D_\varepsilon=D\Phi_\varepsilon(q)$. For any one-sided arc $c$ defining a velocity at $q$, the composite $\Phi_\varepsilon\circ c$ is another such arc because $\Phi_\varepsilon(q)=q$. Its derivative is $D_\varepsilon c'(0)$. By continuity of the linear map $D_\varepsilon$, passing to the closure gives $D_\varepsilon T_qQ\subseteq T_qQ$. In particular $m(D_\varepsilon w)\le0$.
+
+By Appendix~\ref{app:midpoint}, $E_\varepsilon=4D_\varepsilon-I-\varepsilon^2J_U$ satisfies $\lVert E_\varepsilon\rVert=o(\varepsilon^2)$. Since $m(w)=0$, for sufficiently small $\varepsilon>0$,
+\[
+     m(J_Uw)+\frac{m(E_\varepsilon w)}{\varepsilon^2}
+                 =\frac{4m(D_\varepsilon w)}{\varepsilon^2}\le0 .
+\]
+The operator-norm remainder makes the second term on the left tend to zero. This proves the claimed sign.
+\end{proof}
+
+
+
+
+\section{Compact traps and agreement under shrinking}\label{app:traps}
+Fix a $C^1$ affine connection in a finite-dimensional coordinate neighborhood of $p$ and equip the coordinates with an auxiliary Euclidean norm. The short-geodesic endpoint inverse exists near the resting phase $(p,0)$ and selects the chord with its affine time on $[0,1]$. Two independently chosen endpoint charts for the same connection select the same chord for pairs sufficiently close to $(p,p)$. Indeed, on a single phase neighborhood where the spray is Lipschitz, both solutions with the same small initial phase stay in that neighborhood throughout $[0,1]$. ODE uniqueness identifies their paths and hence their endpoint maps near rest. The endpoint inverses then identify the affine parametrizations of the selected chords.
+
+For a sufficiently short selected chord $x(t)$, write $v=\dot x$ in the auxiliary Euclidean coordinates. Shrink the phase neighborhood to ensure $\|x-p\|\|\Gamma_x\|\le 1/2$ along the chord. The geodesic equation gives
+\[
+ \frac{d^2}{dt^2}\|x(t)-p\|^2
+  =2\bigl(\|v(t)\|^2-\langle x(t)-p,\Gamma_{x(t)}(v(t),v(t))\rangle\bigr)
+  \ \ge\ \|v(t)\|^2 .
+\]
+Thus every sufficiently small closed coordinate ball centered at $p$ is a trap for the selected chords. For endpoints in the ball, convexity of the squared norm bounds it along the chord by the larger endpoint value. The radius can be made small enough that the ball is inside a prescribed neighborhood of $p$ and both endpoint charts select the same chord for every pair in the ball. The ball is compact by finite dimensionality.
+
+If the generators lie in this common ball, all finite interpolation stages stay there. To compare hulls in two neighborhoods containing the ball, retain the short segments whose entire traces lie in the respective neighborhoods. Induction on the stage number gives equality: both constructions start from the same generators, and at each stage both add the same segments entirely inside the common trap. The ordinary hulls agree by taking the union over the finite stages. Their common closure is compact, and continuity of segment evaluation makes it closed under the common segments.
+
+
+
+
+\section{From Weyl vanishing to straight chord traces}\label{app:tractor}
+Here is the local chart construction used in Proposition~\ref{prop:projective}. Work in one coordinate neighborhood where $W=0$, and retain the sign of $P$ from Subsection~\ref{sec:weyl}. In dimension $n\ge3$, put $\tau(a)=\operatorname{tr}(\Gamma(a,\cdot))/(n+1)$. On the trivial bundle with fiber $\R\oplus E$, use the connection $D=d+A$ with
+\[
+ A(a)(s,v)=\bigl(-P(a,v)-\tau(a)s,\ \Gamma(a,v)+s a-\tau(a)v\bigr).
+\]
+This is the local projective tractor connection in a coordinate density trivialization. The trace of the curvature formula gives $d\tau(a,b)=P(b,a)-P(a,b)$. Substitution in $dA+A\wedge A$ leaves zero in the scalar-to-scalar and vector-to-vector blocks, and torsion-freeness kills the scalar-to-vector block. Write the remaining vector-to-scalar block as $C(a,b)v$. The vector component of the exterior Bianchi identity, applied to $(s,v)$, now reads
+\[
+ a\,C(b,c)v+b\,C(c,a)v+c\,C(a,b)v=0 .
+\]
+For arbitrary $a,b$ take a nonzero auxiliary Euclidean perpendicular $c$. Pairing with $c$ gives $C(a,b)v=0$. Hence $D$ is flat.
+
+Construct a local gauge $H$ by radial transport, with $H(p)=I$ and the right-acting transport ODE $\dot H=H A(\dot x)$. Along $x(t)=p+tv$, the parameter variation $t w$ yields a variation $K(t)$ of the transported operator. The difference $B(t)=K(t)-H(t)A_{x(t)}(tw)$ has $B(0)=0$. Differentiating gives
+\[
+ B'(t)=B(t)A_{x(t)}(v)+H(t)R^D_{x(t)}(tw,v)=B(t)A_{x(t)}(v).
+\]
+Uniqueness gives $B=0$, which is the connection equation $dH(a)=H A(a)$ at the endpoint. The construction uses a single smooth local flow near the resting phase. Thus it gives smooth dependence on the endpoint on one neighborhood.
+
+Put $(s(x),y(x))=H(x)(1,0)$ and $q(x)=y(x)/s(x)$. At $p$ the lift is $(1,0)$, and $Dq_p=I$ by the equation for $dH$. Shrink where $s\ne0$ and apply the inverse function theorem. On any short selected affine chord $x(t)$ in this neighborhood with velocity $v(t)$, set $Y=H(x)(1,0)$ and $Z=H(x)(0,v)$. The geodesic equation cancels the term $\Gamma(v,v)$ in $Z'$, leaving
+\[
+ Y'=Z-\tau(v)Y,\qquad Z'=-P(v,v)Y-\tau(v)Z .
+\]
+Writing $Y=(Y_0,Y_1)$ and $Z=(Z_0,Z_1)$, the vector $L=Y_0Z_1-Z_0Y_1$ satisfies $L'=-2\tau(v)L$ and $(q\circ x)'=L/Y_0^2$. This gives a positive scalar multiple of the fixed vector $L(0)$, even when $L(0)=0$. Integrating the positive coefficient gives a strictly increasing scalar parameter, so the image of the closed time interval is the full Euclidean segment between the chart endpoints. The short flow stays in the chosen neighborhood for all sufficiently near endpoint pairs.
+
+
+
+
+\clearpage
+\section*{Disclosure on AI Use}
+I used ChatGPT Pro (OpenAI) in December 2026 to generate an exploratory draft of the prescribed-pair cubic argument, including the centroid calculation and the edge barriers. I used Astra (OpenAI) and Claude Fable (Anthropic) for mathematical review, Codex (OpenAI) to assist with Lean formalization, and Gemini 4 Neon (Google) for editorial review. I take responsibility for all mathematical claims and content.
+
+\begin{thebibliography}{9}
+\bibitem{lytpetrunin} A. Lytchak and A. Petrunin, \emph{About every convex set in any generic Riemannian manifold}, J. Reine Angew. Math. \textbf{782} (2022), 235--245. \href{https://arxiv.org/abs/2103.15189}{arXiv:2103.15189}.
+\bibitem{companion} F.~A.~Foy, \emph{Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds}, preprint (2026).
+\bibitem{innami} N. Innami, \emph{The axiom of $n$-planes and convexity in Riemannian manifolds}, J. Math. Soc. Japan \textbf{35} (1983), 85--91. \href{https://doi.org/10.2969/jmsj/03510085}{doi:10.2969/jmsj/03510085}.
+\bibitem{bessenyei-kertesz} M. Bessenyei and D. Cs. Kert\'esz, \emph{Peano property, two dimensional triangles, constant curvature}, J. Math. Anal. Appl. \textbf{526} (2023), no.~1, 127205. \href{https://doi.org/10.1016/j.jmaa.2023.127205}{doi:10.1016/j.jmaa.2023.127205}.
+\bibitem{burstall} F. Burstall and J. Rawnsley, \emph{Affine connections with $W=0$}, \href{https://arxiv.org/abs/math/0702032}{arXiv:math/0702032} (2007).
+\bibitem{cap} A. \v{C}ap, A. R. Gover and H. R. Macbeth, \emph{Einstein metrics in projective geometry}, Geom. Dedicata \textbf{168} (2014), 235--244. \href{https://arxiv.org/abs/1207.0128}{arXiv:1207.0128}.
+\end{thebibliography}
+\end{document}

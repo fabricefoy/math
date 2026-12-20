@@ -1,0 +1,2311 @@
+% The full prescribed-family results remain in
+% ../archive/nonclosed-three-point-hulls-baseline-2026-12-02.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[hidelinks,pdftitle={Three-point geodesic hulls and constant sectional curvature},pdfauthor={Fabrice A. Foy}]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\hull}{\operatorname{conv}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arctanh}{\operatorname{artanh}}
+
+\title{Three-point geodesic hulls and constant sectional curvature}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a smooth Riemannian three-manifold, every neighborhood of a point
+where sectional curvature is anisotropic contains a triple whose
+ordinary geodesic hull is nonclosed and has compact closure.
+Consequently, in dimension three, compactness of all sufficiently small
+three-point hulls characterizes constant sectional curvature on each connected component.
+In every dimension at least three, compactness of all sufficiently small
+three-point hulls together with Hausdorff dimension at most three implies constant sectional curvature on each connected component. Because a
+three-point hull equal to its second interpolation stage is compact and has Hausdorff dimension at most three, this answers Innami's three-point question.
+The three-dimensional proof follows a boundary chord through the
+finite interpolation stages to a generator edge, where the signed
+Jacobi inequality for the tangent cone is violated.
+In \(\HH^2\times\RR\), lifting the vertices of a nondegenerate isosceles triangle to equal base heights and a different apex height gives a nonclosed ordinary hull with compact closure.
+The family includes the triple used by Bessenyei, Kert\'esz, and Lovas to show that segments from the apex to the opposite edge can miss points of the hull.
+Together with examples in the complex hyperbolic plane, the product family shows that a symmetric Hadamard manifold of dimension at least three
+has constant sectional curvature exactly when all three-point hulls are compact.
+In complex hyperbolic space and in strongly convex projective balls
+of radius less than \(\pi/4\) in the unit-lift normalization, a triple
+has compact hull exactly when it lies in a complex geodesic or a
+totally real totally geodesic plane. In complex dimension two, a
+nonplanar hull consists of the interior of its closure and the joins
+from each vertex to the opposite edge. Each finite stage is strictly
+smaller than the next. Reflected triples in both models give explicit
+points in the fourth stage outside the third. The product
+construction gives three
+positive-definite integer matrices whose finite weighted geometric
+means form a nonclosed set.
+\end{abstract}
+
+\section{Introduction}
+
+We work with unique minimizing segments in a strongly convex normal
+ball or in a Hadamard manifold. The ordinary geodesic hull \(\hull S\)
+is the smallest set containing \(S\) and closed under taking these
+segments. Set \(H_0=S\) and let \(H_{j+1}\) be the union of segments
+with endpoints in \(H_j\). Then \(\hull S=\bigcup_{j\ge0}H_j\).
+The first stage of a hull point is the least \(j\) with that point in
+\(H_j\). In a finite-dimensional Hadamard manifold a finite set has hull
+in a compact convex ball. The question is whether the hull is closed.
+
+Lytchak and Petrunin~\cite[Conjecture 1.3]{LP} conjecture that a Riemannian
+manifold of dimension at least three in which every three-point hull is
+compact has constant sectional curvature. Theorem~\ref{thm:dimension-three}
+proves the dimension-three implication in local form. A separate cubic argument gives local rigidity in every dimension at least three~\cite[Corollary~2]{FoyCubic}.
+Innami~\cite[Theorem 1 and the question following it]{Innami}
+proved rigidity in dimension greater than three when all sufficiently
+small four-point hulls are generated in two stages, and asked whether
+three points suffice.
+Theorem~\ref{thm:innami-dimension} and Corollary~\ref{cor:innami-two-stages}
+give the three-point implication.
+\par Bessenyei, Kert\'esz, and Lovas~\cite[Theorem~3]{BKL} found a point in the second interpolation stage of a triple in \(\HH^2\times\RR\) that lies outside the union of segments from the apex to the opposite edge.
+Theorem~\ref{thm:family} proves that the full ordinary hull of their triple is nonclosed with compact closure.
+For any curvature \(-\kappa<0\), the theorem covers every nondegenerate isosceles projection with equal heights at the base vertices and a different height at the apex.
+\par Lytchak~\cite{LytchakCAT} gives a triple with noncompact
+closed convex hull in a general \(\mathrm{CAT}(0)\) space. The examples
+here have compact closure.
+Qiu~\cite{Qiu} constructs convex bodies with a geodesic segment
+in their boundary, answering Lytchak and Petrunin's Question~B.1
+in dimensions three and four. Here the boundary chords arise under
+an assumption of finite generation and lead to a curvature obstruction.
+
+Theorem~\ref{thm:complex-three-point-classification} classifies compact
+three-point hulls in the complex hyperbolic and projective planes.
+For a nonplanar triple, the boundary analysis identifies the attained
+points on the closure's boundary as points of the three vertex fans.
+Proposition~\ref{prop:complex-hull-interior} locates the first stage
+with nonempty interior and proves that the hull attains the entire
+interior of its closure. In higher complex dimension the compactness
+and stage criteria follow by restricting to the complex span of the
+three homogeneous lifts.
+
+\begin{theorem}\label{thm:dimension-three}
+Let \(M\) be a smooth Riemannian three-manifold and let \(p\in M\).
+If \(\operatorname{Ric}_p\) is nonscalar, every neighborhood of \(p\)
+contains three points whose ordinary geodesic hull is nonclosed and has
+compact closure. The assertion holds intrinsically in a sufficiently
+small strongly convex normal ball. It also holds for the ambient
+minimizing-geodesic hull, by taking the trapping convex ball small
+enough.
+Consequently, on a connected three-manifold, compactness of all
+sufficiently small three-point hulls near every point is equivalent
+to constant sectional curvature.
+\end{theorem}
+
+\begin{theorem}\label{thm:innami-dimension}
+Let \(M\) be a smooth Riemannian manifold of dimension at least three.
+Suppose each point has a strongly convex normal neighborhood in which
+every ordinary three-point hull is compact and has Hausdorff dimension
+at most three. Then each connected component of \(M\) has constant
+sectional curvature.
+\end{theorem}
+
+\begin{corollary}[Three-point version of Innami's theorem]
+\label{cor:innami-two-stages}
+Let \(M\) be a smooth Riemannian manifold of dimension at least three.
+If every point of \(M\) has a strongly convex normal neighborhood in
+which every three-point hull equals its second interpolation stage,
+then the conclusion of Theorem~\ref{thm:innami-dimension} holds.
+\end{corollary}
+
+\begin{theorem}\label{thm:classification}
+Let \(M\) be a symmetric Hadamard manifold of dimension at least three.
+The geodesic convex hull of every three-point subset of \(M\) is compact
+if and only if \(M\) has constant sectional curvature. If \(M\) has
+nonconstant sectional curvature, every open ball contains three points
+whose geodesic convex hull is nonclosed and has compact closure.
+\end{theorem}
+
+\begin{theorem}\label{thm:family}
+Let \(a,b,c\) form a nondegenerate isosceles triangle in
+\(\HH^2_{-\kappa}\), where \(\kappa>0\) and \(d(a,b)=d(a,c)\).
+If \(u_0\ne u_1\), then the convex hull of
+\((a,u_0),(b,u_1),(c,u_1)\) in \(\HH^2_{-\kappa}\times\RR\)
+is nonclosed and has compact closure.
+\end{theorem}
+
+\section{The local rigidity theorem in dimension three}
+
+Write \(A\) for the Ricci endomorphism and \(J_T=R(\cdot,T)T\)
+for the Jacobi operator of a unit vector \(T\), extended by zero
+on \(T\). If \(P_T\) is orthogonal projection onto \(T^\perp\), then
+in dimension three
+\begin{equation}\label{eq:ricci-jacobi-compression}
+J_T=P_T A P_T+
+   \left(\langle AT,T\rangle-\tfrac12\tr A\right)P_T.
+\end{equation}
+This follows from the curvature decomposition in dimension three,
+or by evaluating both sides in an orthonormal frame containing \(T\).
+
+Let \(Q\) be closed and geodesically convex in a convex normal
+neighborhood. Write \(K_xQ\) for its closed tangent cone at \(x\)
+and call \(\dim(K_xQ\cap(-K_xQ))\) its rank at \(x\).
+An inward support is a nonzero vector \(\nu\) with
+\(\langle\nu,K_xQ\rangle\ge0\).
+By Lytchak and Petrunin~\cite[Key Lemma 2.1]{LP},
+the tangent cones are parallel along the interior of each chord in
+\(Q\). If \(T\) is tangent to the chord, then \(J_T\) preserves
+the lineality and
+\begin{equation}\label{eq:edge-jacobi-inequality}
+\langle\nu,J_T W\rangle\ge0
+\qquad(W\in K_xQ,\ \langle\nu,W\rangle=0).
+\end{equation}
+Indeed \(J_T W\) is tangent to \(K_xQ\) at \(W\), so the same
+supporting inequality holds on that tangent cone. The parallel
+transport of a support along a chord continues to be a support at
+either endpoint: test it on \(\log_x z\) for each fixed \(z\in Q\)
+and pass to the limit.
+
+\begin{lemma}[Endpoint ranks]\label{lem:endpoint-rank}
+If \(x\) is in the interior of a nonconstant chord \([a,b]\) of \(Q\)
+in a small convex normal ball, the rank at either endpoint is at most
+the rank at \(x\).
+\end{lemma}
+\begin{proof}
+Write \(F(q)=\exp_b(\theta\log_b q)\), with \(0<\theta<1\)
+chosen so that \(F(a)=x\). This map is a dilation in exponential
+coordinates about \(b\). It sends \(Q\) into \(Q\). Differentiating
+the images of segments starting at \(a\), and taking the limits
+that define the tangent cone, gives \(dF_a(K_aQ)\subseteq K_xQ\).
+Its invertible differential thus injects the lineality at \(a\)
+into that at \(x\). It also takes the chord line at \(a\) onto
+the chord line at \(x\). Interchanging \(a,b\) gives the other
+endpoint bound.
+\end{proof}
+
+\begin{lemma}[Rank-one descent]\label{lem:rank-one-stage}
+Let \(H\) be the ordinary hull of a finite set in a sufficiently
+small convex normal ball, and \(Q=\overline H\). Every rank-one
+point of \(Q\) that belongs to \(H\) lies on a segment between
+two generators, or is itself a generator.
+\end{lemma}
+\begin{proof}
+For a rank-one nongenerator in \(H\), take a chord witnessing
+its first finite interpolation stage. Each nongenerator endpoint
+lies inside a chord at an earlier stage, so its rank is at least one.
+Lemma~\ref{lem:endpoint-rank} bounds that rank by one.
+The line of any such earlier chord must be the old chord line:
+its image under the dilation differential is the unique line
+in the cone at the rank-one contact. Continue toward the forward
+endpoint in one direction, then use the same argument in the
+other direction. The stage strictly decreases at each step,
+so two generators are reached on the common geodesic, bracketing
+the original contact. All continued subarcs stay in the small
+normal ball. Take its diameter smaller than a common injectivity
+radius bound for its points. A geodesic staying in this ball cannot
+have length reaching that bound, since it would already have
+traveled farther than the diameter while still minimizing.
+Thus the continued arc is the unique minimizing segment.
+\end{proof}
+
+\begin{lemma}[Length in the trapping ball]\label{lem:trapped-length}
+For all sufficiently small \(r\), every unit-speed geodesic arc in
+\(\overline B(p,r)\) has length at most \(\sqrt{8}\,r\).
+\end{lemma}
+\begin{proof}
+The squared distance \(f=d(p,\cdot)^2\) is smooth in a normal ball
+and \(\operatorname{Hess} f(p)=2g_p\). Shrink the ball so that
+\(\operatorname{Hess} f\ge g\). Along a unit-speed geodesic
+\(\gamma:[0,s]\to\overline B(p,r)\), the function
+\(f(\gamma(t))-t^2/2\) is convex. Hence
+\[
+0\le f(\gamma(s/2))
+\le \tfrac12\bigl(f(\gamma(0))+f(\gamma(s))\bigr)-s^2/8
+\le r^2-s^2/8 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension-three}]
+Choose a unit vector \(n\in T_pM\) such that
+\(W_0=A_p n-\langle A_p n,n\rangle n\ne0\). Set
+\(w=W_0/|W_0|\), and choose a unit \(v\perp n,w\).
+Use normal coordinates \((x_1,x_2,z)\) at \(p\) in the frame
+\((v,w,n)\). Take the three generators
+\[
+a_- = \exp_p(-rv),\qquad a_+ = \exp_p(rv),\qquad b = \exp_p(rw).
+\]
+Their hull \(H\) and its convex closure \(Q\) lie in the compact
+strongly convex ball of radius \(r\) for all sufficiently small \(r\).
+To compare with the ambient hull, work in a fixed larger convex
+normal ball. For small \(r\), a curve between points of the trapping
+ball that leaves the larger ball has length greater than \(2r\).
+Thus iteration gives the same hull in either interpretation.
+
+\smallskip
+\noindent\textit{A regular boundary point with controlled normal.}
+The hull closure has interior. Its cone at \(p\), a contact on
+\([a_-,a_+]\), contains \(v,-v,w\). By Key Lemma~2.1(i),
+\(J_v w\) belongs to the tangent cone of \(K_pQ\) at \(w\).
+Its normal component \(\langle J_v w,n\rangle=|W_0|\) follows
+from \eqref{eq:ricci-jacobi-compression}. Therefore \(K_pQ\)
+spans three dimensions. There are three independent initial
+velocities of actual segments from \(p\) in \(Q\), by the definition
+of the closed cone. Interpolate successively toward their three
+endpoints, using three independent fraction parameters. The
+derivative at zero fractions has those initial directions as
+columns, so the inverse function theorem at nearby positive
+fractions yields an open subset of \(Q\).
+
+Choose a point in \(H\) whose horizontal coordinates are
+\((r/4,r/4)+O(r^2)\). For example, interpolate from \(p\) to \(b\)
+by fraction \(1/3\), then from there toward \(a_+\) by fraction
+\(1/4\). The estimate follows from the smooth geodesic equation:
+throughout the ball, a segment at fixed fraction differs from
+its coordinate linear interpolation by \(O(r^2)\).
+Minimize \(z\) in the nonempty fiber of \(Q\) over this horizontal
+point to get a boundary point \(x_0\).
+Interpolate from \(x_0\) toward an interior point at positive
+fractions tending to zero. The endpoint dilation maps a small
+open ball into \(Q\), so this gives interior points approaching
+\(x_0\). Let \(x\) be a nearest boundary point to one of them.
+By taking the interior point sufficiently close to \(x_0\), arrange
+that the horizontal projection of \(x\) lies within \(r/100\) of
+that of \(x_0\). The associated ball centered at the interior point,
+of radius its distance to the boundary, lies in \(Q\).
+Its tangent cone at \(x\) is a half-space by first variation,
+and is contained in \(K_xQ\). A convex cone containing a half-space
+and a vector strictly outside it is the whole tangent space.
+The boundary cone cannot be the whole tangent space
+\cite[\S2]{LP}, so \(K_xQ\) is exactly a half-space.
+
+The inward unit normal \(\nu\) of this half-space is \(O(r)\)
+from either \(n\) or \(-n\) in chart components. To see this,
+choose \(C>0\) such that \(\pm z+C|(x_1,x_2,z)|^2\) are geodesically
+convex on the small chart. Their sublevel sets through the
+generators give \(|z|\le Cr^2\) on \(Q\).
+For each generator \(g\), \(\log_x g\) differs from the coordinate
+displacement by \(O(r^2)\). The convex hull of the horizontal
+parts of the three log vectors contains a disk of radius \(cr\)
+about zero, for a fixed \(c>0\), since the projected point stays
+uniformly inside the rescaled generator triangle. The vertical
+parts are \(O(r^2)\). Pairing those vectors with the inward unit
+support and taking convex combinations bounds the norm of its
+horizontal covector components by \(O(r)\) times the absolute
+vertical component. The metric tends uniformly to the Euclidean
+inner product as \(r\) tends to zero, proving the claim. The
+horizontal margin also separates \(x\) from all generator edges,
+which are \(O(r^2)\) from their straight coordinate segments.
+
+\smallskip
+\noindent\textit{Finite descent along the boundary chord.}
+At any rank-two contact \(y\) with an inward unit support \(\nu_y\),
+the lineality equals \(\nu_y^\perp\). If \(U\) is a unit
+direction of a chord through \(y\), then \(U\perp\nu_y\) and
+\(J_U\nu_y\) is parallel to \(\nu_y\) by self-adjointness and
+lineality invariance. Equation~\eqref{eq:ricci-jacobi-compression}
+shows that the vector
+\[
+D_y=A_y\nu_y-\langle A_y\nu_y,\nu_y\rangle\nu_y
+\]
+is parallel to \(U\). When \(D_y\ne0\) this determines a unique
+unoriented chord line.
+
+Suppose \(x\in H\). Choose a chord witnessing its first
+interpolation stage and orient it forward toward \(D_x\).
+Its initial unit tangent is \(\sigma w+O(r)\), where
+\(\nu_x=\sigma n+O(r)\) and \(\sigma\in\{-1,1\}\).
+Every prefix already constructed is a single unit-speed geodesic in
+\(\overline B(p,r)\), so its length is at most \(\sqrt{8}\,r\)
+by Lemma~\ref{lem:trapped-length}. The geodesic and parallel transport
+equations on that prefix give \(U_y=\sigma w+O(r)\) and
+\(\nu_y=\sigma n+O(r)\), with constants independent of the number of
+joins. Since \(D_y=\sigma W_0+O(r)\), for small \(r\) we have
+\(|D_y|\ge |W_0|/2\) and \(\langle D_y,U_y\rangle>0\).
+These bounds apply to the incoming prefix before selecting any
+further chord.
+
+At the forward endpoint \(y\) of this prefix, the transported
+normal still supports. If \(y\) is off the generator edges,
+its first interpolation stage supplies an earlier chord
+through \(y\). Its rank is positive and at most two by the
+inherited support. Lemma~\ref{lem:rank-one-stage} rules out rank
+one, so the earlier chord direction is parallel to \(D_y\).
+The arriving direction is also parallel to \(D_y\), by the
+lineality condition in the interior of the incoming chord and
+continuity up to \(y\). Geodesic uniqueness gives a continuation
+of the same oriented geodesic up to the earlier chord's forward
+endpoint. The overlap behind \(y\) identifies the old parallel
+support with the one along the earlier chord. Each forward
+endpoint has strictly smaller first interpolation stage. The
+descent therefore stops on a generator edge or at a generator.
+
+The same estimates give \(|x_1'|=O(r)\), so the change in \(x_1\)
+is \(O(r^2)\). Since the initial projection lies within
+\(r/100+O(r^2)\) of \((r/4,r/4)\), the stop has
+\(0<x_1<r/2\) and is in the open part of an edge.
+The edge tangent is uniformly transverse to \(U_y\).
+Indeed, the limiting directions of the edges in these coordinates
+are \(v\) and the two diagonals spanned by \(w\pm v\).
+The same geodesic equation estimate bounds the deviations of the
+actual unit edge directions from those limiting lines by \(O(r)\).
+
+\smallskip
+\noindent\textit{The curvature sign at the edge.}
+At the stopping point \(y\), let \(T\) be a unit edge tangent
+and \(U\) the continuing unit tangent pointing toward \(y\).
+Then \(\pm T\in K_yQ\) and \(-U\in K_yQ\), so the inward
+support \(\nu_y\) annihilates \(T\), and it annihilates \(U\)
+by parallel transport along the arrival chord. Apply
+\eqref{eq:edge-jacobi-inequality} on the open generator edge with
+\(W=-U\). This requires \(\langle\nu_y,J_T(-U)\rangle\ge0\).
+The positive orientation gives \(D_y=|D_y|U\).
+Since \(\nu_y\) is orthogonal to both \(U\) and \(T\), the scalar
+term in \eqref{eq:ricci-jacobi-compression} has zero pairing with
+\(\nu_y\) on \(-U\). Self-adjointness of \(A_y\) gives
+\[
+\langle\nu_y,J_T(-U)\rangle
+=\langle A_y\nu_y,-U+\langle U,T\rangle T\rangle
+=-|D_y|\bigl(1-\langle U,T\rangle^2\bigr)<0,
+\]
+by transversality. Thus \(x\notin H\), and the hull is nonclosed.
+
+If all sufficiently small hulls are compact near every point,
+\(A\) is scalar everywhere. Equation~\eqref{eq:ricci-jacobi-compression}
+gives pointwise isotropic sectional curvature, and Schur's theorem
+makes it constant on each connected component. Conversely,
+small projective charts of a constant-curvature metric send the
+unique local geodesic segments to straight segments, so a
+three-point hull is a compact triangle, possibly degenerate.
+\end{proof}
+
+\paragraph{Formal checks.}
+The declaration \texttt{transverse\_edge\_ricci\_pairing} in
+\texttt{LocalHullAlgebra.lean} verifies the inner-product identity
+and the strict sign at the terminating edge under the stated
+orthogonality and transversality hypotheses. \texttt{ShortChordCones.lean}
+checks parallel cone transport, terminal cone inclusion and
+the signed Jacobi inequality for the actual short segments in a
+coordinate chart. \texttt{WeylFlatJoin.lean} applies these results
+to a join using the Weyl-flat Ricci compression, which in dimension
+three is \eqref{eq:ricci-jacobi-compression}. It verifies collinearity
+and a backward overlap when the oriented Ricci pairing is positive.
+\texttt{HullStageDescent.lean} verifies the finite-stage induction
+given a geometric continuation rule. The written contact construction
+and descent give the proof above. Lean~4.19.0 also verifies
+Theorem~\ref{thm:dimension-three} by a separate argument in the
+smooth Riemannian atlas model. The combined result in
+\nolinkurl{CubicHullDimensionThree.lean} includes nonclosedness and
+compact closure for the intrinsic and ambient hulls and the connected
+constant-curvature equivalence.
+
+\section{The dimension bound and Innami's question}
+
+Work in a strongly convex normal neighborhood \(V\), taken sufficiently
+small that \(\log_y z\) and \(S_t(y,z)=\exp_y(t\log_y z)\) are smooth in
+the endpoints. Shrinking to a smaller convex neighborhood leaves the
+hull of its points unchanged, since every stage stays in the smaller
+neighborhood.
+
+\begin{lemma}\label{lem:innami-patch}
+Let \(Q\subset V\) be a nonempty geodesically convex set, and set
+\[
+ d=\max_{x\in Q}\dim\operatorname{span}(\log_x Q).
+\]
+Every point of \(Q\) is a limit of points near which \(Q\) agrees with
+a smooth embedded totally geodesic \(d\)-dimensional submanifold.
+Moreover, \(d=\dim_{\mathrm H}Q\).
+\end{lemma}
+
+\begin{proof}
+If \(d=0\), \(Q\) is a singleton. Otherwise choose \(x\in Q\) attaining
+the maximum and a basis \(v_1,\ldots,v_d\) of
+\(\operatorname{span}(\log_x Q)\) from \(\log_x Q\).
+Starting with \(F_1=\exp_x(t_1v_1)\), set
+\[
+ F_i=S_{1/i}\bigl(F_{i-1},\exp_x(t_iv_i)\bigr),\qquad 2\le i\le d .
+\]
+For small nonnegative \(t_i\) all these points belong to \(Q\).
+At \((x,x)\) the endpoint derivatives of \(S_s\) are
+\((1-s)\mathrm{id}\) and \(s\mathrm{id}\). The derivative in the
+second endpoint follows from \(\exp_x(s\log_x z)\) at \(z=x\),
+and the first follows from \(S_s(z,z)=z\).
+Thus \(D F_d(0)\) takes the \(i\)-th coordinate vector to \(v_i/d\).
+At a nearby strictly positive parameter it still has rank \(d\).
+The constant rank theorem on a small parameter ball produces an
+embedded \(d\)-disk \(D\subset Q\).
+Also \(Q\subset \exp_x(\operatorname{span}(\log_x Q)\cap\log_x V)\),
+which gives the opposite Hausdorff dimension bound.
+
+For \(p\in Q\) and \(0<s<1\), the radial contraction
+\(z\mapsto\exp_p(s\log_p z)\) is a diffeomorphism onto its image
+and sends \(D\) to an embedded \(d\)-disk \(D_s\subset Q\).
+At any point \(y\) of \(D_s\), differentiating \(\log_y\) along curves
+in the disk gives
+\[
+ T_yD_s\subseteq \operatorname{span}(\log_y Q).
+\]
+Maximality of \(d\) gives equality. In the \(\log_y\) chart \(Q\)
+lies in this linear space. The inverse function theorem on \(D_s\)
+gives an open neighborhood of \(0\) in the space contained in
+\(\log_y D_s\). Hence \(Q\) and \(D_s\) coincide near \(y\),
+and geodesics with sufficiently short tangent initial data at \(y\)
+remain in the local patch. Applying this at every point of the disk
+proves total geodesy. Letting \(s\) tend to zero brings such points
+arbitrarily close to \(p\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:innami-dimension}]
+Fix \(p\in M\) and orthonormal \(u,v\in T_pM\). For small \(r>0\)
+put \(a=\exp_p(ru)\), \(b=\exp_p(rv)\) and \(Q=\hull\{p,a,b\}\)
+inside a neighborhood \(V\) as in the hypothesis.
+At regular patch points \(y\to p\), the vectors \(\log_y a,\log_y b\)
+are tangent to the patch, since the segments to \(a,b\) start in it.
+In a local frame they converge to \(ru,rv\), so they are independent
+near \(p\). The patch dimension is therefore two or three.
+
+In the three-dimensional case take a small intrinsically strongly
+convex ball \(B\) about \(y\) in the embedded patch. Take it inside
+\(V\) and small enough that the intrinsic segments have length below
+a common ambient normal radius on \(B\). By total geodesy these are
+ambient geodesics, and the length bound and ambient normal coordinates
+identify them with the unique short ambient minimizing segments.
+For any triple in \(B\), induction on the stages gives identical
+intrinsic and ambient hulls as subsets of \(V\). Every stage stays
+in \(B\) by intrinsic convexity. The inclusion of \(B\) is a
+topological embedding, so ambient compactness of that hull implies
+compactness in \(B\).
+Theorem~\ref{thm:dimension-three} applied to \(B\) gives isotropic
+sectional curvature at \(y\). In the two-dimensional case the
+intrinsic curvature tensor is pointwise isotropic by dimension.
+
+Orthonormalize the two tangent vectors at \(y\) to obtain \(u_y,v_y\).
+Total geodesy identifies the intrinsic curvature tensor with the
+ambient curvature on tangent vectors, and hence
+\(R_y(v_y,u_y)u_y\in\mathbb R v_y\). Passing to \(p\) gives
+\(R_p(v,u)u\in\RR v\). This holds for every orthonormal pair.
+Linearity makes the Jacobi operator scalar on each \(u^\perp\).
+Sectional symmetry identifies these scalars for orthogonal unit
+directions, and any two unit directions have a common perpendicular
+in dimension at least three. Schur's theorem gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:innami-two-stages}]
+The first stage is the union of the three generator segments.
+For each ordered pair of generator segments, the map
+\[
+ (s,t,\lambda)\longmapsto S_\lambda(\gamma_i(s),\gamma_j(t))
+\]
+on \([0,1]^3\) joins the points on the parametrized segments
+\(\gamma_i,\gamma_j\). The union of these images is the second stage.
+These images are compact and have Hausdorff dimension at most
+three by smoothness on the compact parameter cubes. The theorem
+applies when the hull equals the second stage.
+\end{proof}
+
+The three-point case of Innami's Lemma~1 uses a dimension bound of
+two, and his Theorem~2 uses a midpoint-splitting hypothesis.
+\par Bessenyei and Kert\'esz~\cite[Theorem~4, p.~9]{BK} characterize constant sectional curvature on complete Riemannian manifolds of dimension at least three by the local Peano property, local drop completeness, or locally two-dimensional triangles. Their Lemma~1~\cite[p.~7]{BK} equates drop completeness of the interval structure with the Peano property and equivalently requires the hull of every triple to be a single fan from any chosen vertex to the opposite edge. The second interpolation stage \(H_2\) also joins independently chosen points of different edges. Applying their characterization to Innami's hypothesis \(H=H_2\) would require showing that a vertex fan fills the hull or that the hull satisfies their two-dimensionality condition.
+
+Here the local three-dimensional rigidity theorem handles the
+three-dimensional patches. The proof also shows that in dimension
+four, let \(u,v\in T_pM\) be orthonormal. If all nearby triple hulls are
+compact and \(R_p(v,u)u\notin\RR v\), then every sufficiently small
+radial triple \(\{p,\exp_p(ru),\exp_p(rv)\}\) in those directions
+has a hull with nonempty ambient interior.
+
+\paragraph{Formal checks.}
+\texttt{HullStageDescent.lean} checks equality of the stages under a
+segment-preserving embedding, transfer of compactness of the ordinary
+hull, and the implication \(H_3=H_2\Rightarrow\hull S=H_2\).
+The totally geodesic patch construction, the minimizing-segment
+identification and the curvature argument are classical.
+
+\section{Transfer to higher rank}
+
+\begin{lemma}\label{lem:root}
+Every nonflat symmetric Hadamard manifold of rank at least two contains,
+through any prescribed point, a complete totally geodesic submanifold
+isometric to \(\HH^2_{-\kappa}\times\RR\) for some \(\kappa>0\).
+\end{lemma}
+
+\begin{proof}
+Split off the Euclidean de Rham factor and work first in the noncompact
+factor. Use a Cartan decomposition
+\(\mathfrak g=\mathfrak k\oplus\mathfrak p\) with involution \(\theta\),
+and a maximal abelian subspace \(\mathfrak a\subset\mathfrak p\).
+We use the restricted-root notation of~\cite[\S2]{Burstall}.
+Choose a nonzero restricted root \(\alpha\) and
+\(0\ne E\in\mathfrak g_\alpha\). Set \(H=[\theta E,E]\),
+\(U=E-\theta E\), and \(V=E+\theta E\). The element \(H\) lies in
+\(\mathfrak g_0\cap\mathfrak p=\mathfrak a\). For \(S\in\mathfrak a\),
+invariance of the Killing form \(B_{\mathfrak g}\) gives
+\[
+B_{\mathfrak g}(H,S)=-\alpha(S)B_{\mathfrak g}(\theta E,E).
+\]
+Thus \(H\) is a positive multiple of the vector dual to \(\alpha\)
+in its simple factor, and \(\alpha(H)>0\). The brackets are
+\[
+[H,U]=\alpha(H)V,\qquad [H,V]=\alpha(H)U,\qquad [U,V]=-2H .
+\]
+This Cartan-stable subalgebra has tangent space
+\(\operatorname{span}\{H,U\}\) in \(\mathfrak p\).
+The curvature formula \(R(X,Y)Z=-[[X,Y],Z]\) gives
+\(R(H,U)U=-2\alpha(H)H\), so its complete symmetric surface is a
+hyperbolic plane. The use of a single vector \(E\) permits any root
+multiplicity.
+
+If \(\dim\mathfrak a\ge2\), take \(0\ne S\in\ker\alpha\subset\mathfrak a\).
+It commutes with \(H,U,V\) and is perpendicular to \(H,U\). Indeed,
+restricted-root components are perpendicular to \(\mathfrak a\), and
+the symmetric-space metric is a positive multiple of the Killing
+metric on each irreducible noncompact factor. The Lie triple system
+\(\operatorname{span}\{H,U,S\}\) has the orthogonal product structure
+of the hyperbolic plane and a line. If \(\dim\mathfrak a=1\), the total
+rank assumption instead supplies a line in the Euclidean factor.
+The correspondence between Lie triple systems and totally geodesic
+submanifolds yields the complete copy. Its exponential description
+at the chosen point and the ambient Hadamard property show that it
+is embedded and closed.
+\end{proof}
+
+This proves Theorem~\ref{thm:classification} in the nonflat case of rank
+at least two. Indeed, choose the copy from Lemma~\ref{lem:root}.
+In its hyperbolic factor choose nondegenerate
+isosceles triangles of arbitrarily small diameter and choose
+arbitrarily small nonzero height differences. The triples can be
+taken in \(B(o,\varepsilon)\). The copy is closed and convex in the
+ambient manifold: geodesic uniqueness identifies intrinsic and
+ambient segments. Therefore the hull and its closure agree with
+their ambient counterparts. Theorem~\ref{thm:family} gives the
+assertion.
+
+\section{Reflection-symmetric triples in the complex hyperbolic plane}
+
+Use the projective ball model of \(\CC\HH^2\), with holomorphic
+sectional curvature \(-4\) and Hermitian form
+\[
+  \langle Z,W\rangle=-Z_0\overline{W_0}
+                   +Z_1\overline{W_1}+Z_2\overline{W_2}
+\]
+linear in the first entry. Write \(P\) for the real plane and
+\(\pi(z)\) for the midpoint of \(z\) and \(\bar z\). For
+\(z=x+iy\), with real \(x,y\), put
+\[
+  \pi(z)=x+k(z)y,\qquad
+  k(z)=\frac{\operatorname{Im}(1-z\cdot z)}
+             {|1-z\cdot z|+\operatorname{Re}(1-z\cdot z)} .
+\tag{*}\label{eq:projection}
+\]
+Here the dot product is complex bilinear. To obtain this expression, put
+\(\theta=\arg(1-z\cdot z)\). The affine lifts \(Z=(1,z)\) and
+\(e^{i\theta}\bar Z\) have equal negative norm and negative real pairing,
+so \([Z+e^{i\theta}\bar Z]\) represents the midpoint
+\cite[\S2]{BG}. The real coordinates of \(P\) are Klein coordinates.
+
+We use the parallelism of tangent cones along the interior of a geodesic
+segment in a closed convex set \(Q\) \cite[Key Lemma 2.1]{LP}.
+In particular, outward supporting covectors transport along such an
+interior. A transported covector that converges at an endpoint is
+supporting there as well. Indeed, for each \(z\in Q\) its pairing with
+the logarithm of \(z\) at the base point is nonpositive in the
+interior and remains so by continuity at the endpoint.
+
+\begin{lemma}[Descent of signed support contacts]\label{lem:signed}
+Let \(Q\) be closed and geodesically convex, with
+\(0\in Q\subseteq\{\operatorname{Re}z_1\leq0\}\).
+Suppose \(z\in Q\) has \(\operatorname{Re}z_1=0\) and
+\(\operatorname{Im}z_1\ne0\). If \(z\) lies in the interior of a
+nonconstant geodesic segment in \(Q\), the real part of the first coordinate
+vanishes at both endpoints and its imaginary part has the sign of
+\(\operatorname{Im}z_1\) at one or both endpoints. Consequently, if \(Q\)
+contains a finitely generated hull and \(z\) belongs to it, one generator
+has the same two support and sign properties.
+\end{lemma}
+
+\begin{proof}
+Let \(E_0=(1,0,0)\), \(A=(0,1,0)\), and write the radial unit lift from
+the origin to \(z\) as \(Z_t=c_tE_0+s_tW\), where \(c_t=\cosh t\),
+\(s_t=\sinh t\), \(W_0=0\), \(\langle W,W\rangle=1\), and
+\(W_1=i\alpha\) with \(\alpha\in\RR\setminus\{0\}\).
+Write \(T>0\) for the parameter at \(z\).
+On horizontal tangent lifts at \(Z_t\), the differential of
+\(f(z)=\operatorname{Re}z_1\) is represented, up to the positive factor
+\(1/c_t\), by
+\[
+ B_t=A-i\alpha(s_t/c_t)E_0 .
+\]
+This follows by differentiating the real part of the projective
+coordinate \(Z_1/Z_0\). Since \(f([Z_t])=0\), the differential
+supports \(Q\). The parallel translate of \(A\) along the radial
+geodesic is
+\[
+ \widetilde A_t=A+i\alpha W-i\alpha\dot Z_t .
+\]
+The first two terms lie in the constant horizontal orthogonal
+complement of the complex span of \(E_0,W\), and
+\(i\dot Z_t\) is parallel by the K\"ahler property
+\cite[\S2]{BG}. On \(0<t<T\), transport \(B_s\) from \(s\) to \(t\)
+and let \(s\downarrow0\). This proves that \(\widetilde A_t\)
+supports \(Q\) for \(0<t<T\), hence also at \(T\) by endpoint
+continuity.
+
+Let \(V\) be a horizontal unit lift of the chord tangent at \(Z_T\).
+The real pairings of \(V\) with \(B_T\) and \(\widetilde A_T\)
+vanish because both signs of the tangent lie in the cone. Since
+\[
+ B_T-\widetilde A_T=i\alpha(1-1/c_T)\dot Z_T ,
+\]
+\(\langle V,\dot Z_T\rangle\) is real. Together with
+\(\langle V,Z_T\rangle=0\), this implies that \(V_0\) is real
+by inverting the real hyperbolic rotation between \(E_0,W\)
+and \(Z_T,\dot Z_T\). The equation for \(B_T\) then gives
+\(\operatorname{Re}V_1=0\).
+Along the chord the lift is \(Z_T\cosh r+V\sinh r\), with real
+nonzero first lift coordinate and purely imaginary second lift
+coordinate. In ball coordinates the chord is therefore an
+ordinary straight segment in \(f=0\). Indeed, the real two-plane
+spanned by these lifts meets the chart \(Z_0=1\) in a real affine
+line. The intermediate value of the imaginary coordinate on that
+straight segment has the claimed sign at one or both endpoints.
+Repeat this argument at the first finite stage at which the point
+appears, choosing a sign-preserving parent at an earlier stage,
+until a generator is reached.
+\end{proof}
+
+\begin{lemma}[An inward projection at a support contact]\label{lem:strict}
+Let \(Q\) be closed, geodesically convex, and invariant under conjugation.
+Suppose \(0\in Q\) and
+\(Q\cap P\subseteq\{x_1\leq0\}\). If
+\(\operatorname{Re}z_1=0\) and \(\pi(z)_1<0\) for some \(z\in Q\),
+then \(Q\cap\pi^{-1}(0)=\{0\}\).
+\end{lemma}
+
+\begin{proof}
+Radial geodesics from \(0\) are straight diameters. From the
+derivative of \(\pi\) at \(0\), which by \eqref{eq:projection} is
+real projection, it follows that \(\operatorname{Re}w_1\leq0\)
+for all \(w\in Q\). Suppose the fiber contains a nonzero point.
+Its midpoint with its conjugate is \(0\), so its conjugate is
+its negative and it lies on an imaginary diameter. There is
+thus a two-sided normal chord in \(Q\) with lifts
+\[
+  Z_t=c_t E_0+i s_t U
+\]
+for a real unit spatial vector \(U\) and all \(t\) in some neighborhood
+of zero. Set \(\alpha=A\cdot U\) in the spatial coordinates and
+\(B=A-\alpha U\). The outward normal \(A\) at \(0\) transports
+along this chord to \(B+\alpha(c_t U-i s_t E_0)\).
+For \(u=z\cdot U\) and \(d=z\cdot B\), the outward log pairing with
+this vector has the sign of
+\[
+  \alpha\operatorname{Re}u+c_t\operatorname{Re}d
+  +s_t\operatorname{Im}(d\bar u).
+\tag{**}\label{eq:normal-transport}
+\]
+Indeed, phase the affine lift \((1,z)\) to have negative real pairing
+with \(Z_t\). The sign is the real part of
+\((d+\alpha(c_tu-i s_t))\overline{(c_t+i s_tu)}\),
+which expands to \eqref{eq:normal-transport}.
+By cone transport this expression is nonpositive for small
+positive and negative \(t\).
+
+Write \(z=(i\eta,\xi+i\zeta)\) with real \(\eta,\xi,\zeta\).
+Equation \eqref{eq:projection} and \(\pi(z)_1<0\) imply
+\(\eta\xi\zeta\ne0\). The expression in
+\eqref{eq:normal-transport} is zero at \(t=0\), so its derivative
+there is zero. This derivative is
+\(\operatorname{Im}(d\bar u)=U_2\eta\xi\). Thus \(U_2=0\).
+The fiber would then contain \((ir,0)\) for both signs of small
+nonzero \(r\). The affine lifts of \((ir,0)\) and \(z\) have
+negative real pairing, so their geodesic traces their affine
+segment. At the point
+\[
+ w_\theta=\bigl(i((1-\theta)r+\theta\eta),\theta(\xi+i\zeta)\bigr),
+\quad 0<\theta<1,
+\]
+\(k(w_\theta)\) has the sign of \(-\xi\zeta\).
+Choose \(r\) of that sign. Then for small \(\theta>0\),
+\(\pi(w_\theta)_1>0\), contrary to \(w_\theta\in Q\).
+\end{proof}
+
+\begin{theorem}\label{thm:complex}
+Let \(X,Y\in\RR^2\) be linearly independent with \(X\cdot Y\ne0\).
+If \(b=X+iY\) is in the complex unit ball, the convex hull of
+\(0,b,\bar b\) in \(\CC\HH^2\) is nonclosed.
+\end{theorem}
+
+\begin{proof}
+Write \(H\) for the hull, \(Q=\overline H\), and \(C=Q\cap P\).
+The closed hull is compact and reflection invariant, so
+\(\pi(Q)=C\). The projection of \([0,b]\) contains
+\(t(X+k(tb)Y)\) for \(0\leq t\leq1\).
+Here \(k(0)=0\) and \(k(b)\ne0\) by \(X\cdot Y\ne0\).
+By linear independence, some projected point lies off the line
+through \(0\) and \(\pi(b)\). Choose a real linear functional
+vanishing on that line and positive at that point. Its maximum
+on \(C\) is positive. Thus its supporting face \(F\) has a line
+\(L\) disjoint from the projections of all three generators.
+Take an endpoint \(p\) of \(F\), allowing a singleton face.
+This point is extreme in \(C\).
+
+Apply a real projective isometry so that \(p=0\),
+\(L=\{x_1=0\}\) in \(P\), and \(C\subseteq\{x_1\leq0\}\).
+The three generators in the new coordinates are a real point
+and a conjugate pair. Their projections have strictly negative
+first coordinate. As in the proof of Lemma~\ref{lem:strict},
+\(f(z)=\operatorname{Re}z_1\leq0\) throughout \(Q\).
+
+If \(p\notin H\), the hull is nonclosed. Otherwise, since \(p\) is
+a nongenerator, it first arises at a finite stage as an interior
+point of a nonconstant segment.
+Choose two nearby opposite points on this segment about \(0\).
+Their projections are also opposite, and extremality in \(C\)
+forces both projections to be \(0\). Thus the segment through
+\(p\) lies on an imaginary diameter and its fiber is nontrivial.
+By Lemma~\ref{lem:strict}, all three generators satisfy \(f<0\).
+If the diameter had first coordinate nonzero, its nearby
+finite-stage points would have \(f=0\) and nonzero imaginary first
+coordinate. Lemma~\ref{lem:signed} would give a tight generator.
+The diameter is therefore
+\[
+  \gamma(t)=(0,i\tanh t).
+\]
+By compactness let \(q=\gamma(T)\) for the largest \(T>0\)
+such that \(\gamma(T)\in Q\).
+
+We claim that \(q\) is extreme in the slice
+\(Q\cap S\), where \(S=\{z_1=0\}\) is the complex geodesic containing
+\(\gamma\). Indeed \(\pi(S)=L\), and on \(S\) the sign of
+\(\pi(z)_2\) is the sign of \(\operatorname{Re}z_2\).
+For \(z_2=u+iv\), this follows from \eqref{eq:projection}, because
+\(\pi(z)_2=u(1-2v^2/(|1-z_2^2|+\operatorname{Re}(1-z_2^2)))\)
+and \(\operatorname{Re}(1-z_2^2)>2v^2\) in the ball.
+Since \(p\) is an endpoint of \(F\),
+\(\pi(Q\cap S)\subseteq F\) lies to one side of \(p\) on \(L\).
+Hence \(Q\cap S\) is in one closed hyperbolic half-plane of \(S\)
+bounded by \(\gamma\). A geodesic in this slice with \(q\) in its
+interior must lie along \(\gamma\), which is impossible by the
+choice of \(q\).
+
+Conjugation gives \(\gamma(-T)=\bar q\in Q\), so \(0\) is an interior
+point of the chord \(\gamma([-T,T])\subset Q\).
+Along \(\gamma\) the constant horizontal lift \(A\) is parallel.
+It supports \(Q\) at \(0\), so it supports at \(q\) by cone transport
+along the interior and continuity at the endpoint.
+The boost taking \(q\) to \(0\) fixes the
+first spatial lift coordinate and takes the initial lift coordinate
+to \(c_T Z_0+i s_T Z_2\). It sends the covector represented by \(A\)
+to the one represented by \(A\) at \(0\). Thus the support condition
+in the new chart is \(\operatorname{Re}z'_1\leq0\), with
+\[
+ z'_1=\frac{z_1}{c_T+i s_T z_2},\qquad
+ \operatorname{Re}z'_1=
+ \frac{c_T\operatorname{Re}z_1+s_T\operatorname{Im}(z_1\bar z_2)}
+ {|c_T+i s_T z_2|^2}.
+\]
+At the real generator the numerator is strictly negative.
+For the conjugate pair the two numerators have strictly negative
+sum, namely \(2c_T\operatorname{Re}z_1\) at either member.
+Consequently at most one generator has zero real first coordinate
+in the new chart.
+
+The point \(q\) is a nongenerator because it has \(f(q)=0\).
+If \(q\in H\), then it is interior to a nonconstant segment
+of finite-stage points. The segment cannot be in \(S\)
+by the slice extremality just proved. The boost preserves \(S\).
+Centered at \(q\), the segment's
+geodesic is radial and the real first coordinate is zero along
+it, since the segment stays on the supporting side. Its two
+endpoints have nonzero imaginary first coordinates of opposite
+sign. Lemma~\ref{lem:signed} in this chart gives two generators
+with zero real first coordinates and opposite imaginary signs.
+This contradicts the count of tight generators. Thus \(q\in Q\setminus H\).
+\end{proof}
+
+For example, Theorem~\ref{thm:complex} applies to
+\(b=((1+i)/4,1/4)\). For this triple
+\(\pi(b)=((1-\mu)/4,1/4)\) with \(\mu=(\sqrt{229}-15)/2\), so the
+supporting functional in the proof can be taken to be
+\(x_1-(1-\mu)x_2\). The theorem also applies to
+\(\varepsilon(1+i,1)\) for every sufficiently small \(\varepsilon>0\).
+In particular the nonclosed-hull examples occur at arbitrarily
+small scales in \(\CC\HH^2\).
+
+\begin{corollary}\label{cor:isosceles}
+Let \(n\geq2\) and let \(a,b,c\in\CC\HH^n\) satisfy
+\(d(a,b)=d(a,c)\). Their geodesic convex hull is compact if and
+only if they lie in a complex geodesic or a totally real totally
+geodesic plane.
+\end{corollary}
+
+\begin{proof}
+If the vertices lie in either plane, its intrinsic and ambient
+geodesic segments agree. In Klein coordinates its hull is a compact
+triangle or segment.
+
+For the converse, put \(a=0\) by a holomorphic isometry of the ball.
+The equality of the two distances gives \(\|b\|=\|c\|\), since the
+distance from \(0\) to \(z\) is \(\arctanh\|z\|\). If \(b,c\) are
+complex dependent, the three points lie in a complex geodesic.
+Otherwise restrict to the ball in their two-dimensional complex
+span, which is a complete totally geodesic copy of \(\CC\HH^2\).
+This restriction preserves the hull and its closure.
+
+On this span define the conjugate-linear map
+\[
+  \sigma(\alpha b+\beta c)=\bar\alpha c+\bar\beta b.
+\]
+It is an involution. Equality of the diagonal entries of the
+Hermitian Gram matrix and conjugate symmetry of its off-diagonal
+entries imply that \(\sigma\) conjugates the Hermitian product.
+The vectors \(b+c\) and \(i(b-c)\) are fixed and form a complex
+basis. Their Hermitian products are real, so orthonormalizing them
+over \(\RR\) gives unitary coordinates in which \(\sigma\) is
+ordinary conjugation.
+
+Write \(b=X+iY\) and \(c=X-iY\) in these coordinates. The real
+vectors \(X,Y\) are independent because \(b,c\) are complex
+independent. If \(X\cdot Y=0\), the real span of the affine lifts
+\((1,0),(1,b),(1,c)\) has real Hermitian pairings and signature
+\((-++)\). Its projectivization meets the ball in a totally real
+totally geodesic plane. If \(X\cdot Y\ne0\),
+Theorem~\ref{thm:complex} gives a nonclosed hull in the copy of
+\(\CC\HH^2\), hence a noncompact hull in \(\CC\HH^n\).
+\end{proof}
+
+\section{Completion of the symmetric-space classification}
+
+In Euclidean and real hyperbolic space the hull of a triple is an
+ordinary compact triangle or segment in affine or Klein coordinates.
+For nonconstant curvature the higher-rank case was proved above.
+The rank-one classification leaves the complex hyperbolic spaces
+of complex dimension at least two, the quaternionic hyperbolic
+spaces of quaternionic dimension at least two, and the Cayley
+hyperbolic plane. Each contains a complete totally geodesic
+rescaled copy of \(\CC\HH^2\) \cite[Table 1]{RV}.
+These copies are closed and convex. Geodesic uniqueness therefore
+identifies the finite interpolation stages and their closure with
+the corresponding ambient sets. Theorem~\ref{thm:complex} gives
+examples at arbitrarily small scales in the copy. Homogeneity puts
+such examples in any prescribed open ball. This completes the
+proof of Theorem~\ref{thm:classification}.
+
+\section{A reflected triple in the Fubini--Study plane}
+\label{sec:fubini-study-hulls}
+
+Use the Fubini--Study metric of holomorphic sectional curvature \(4\)
+and the positive Hermitian form on \(\CC^3\), linear in the first
+variable. The unit-sphere quotient gives the horizontal unit
+geodesic lift \(Z\cos t+V\sin t\) when \(Z,V\) are Hermitian
+orthonormal. The distance between unit lifts is
+\(\arccos|\langle Z,W\rangle|\), with a unique minimizing segment
+when the distance is less than \(\pi/2\) \cite[\S4.5]{BZ}.
+Use affine coordinates \(z_j=Z_j/Z_0\) and write \(0=[E_0]\).
+
+\begin{lemma}[Positive-chart signed support descent]
+\label{lem:fs-signed}
+Let \(Q\) be a closed geodesically convex set containing \(0\),
+contained in the closed ball of radius \(R<\pi/4\) about \(0\),
+and satisfying \(\operatorname{Re}z_1\le0\).
+Suppose \(z\in Q\) lies in the interior of a minimizing chord in
+\(Q\), with \(\operatorname{Re}z_1=0\) and
+\(\operatorname{Im}z_1\ne0\). Both endpoints are tight for
+\(\operatorname{Re}z_1\le0\), and at least one inherits the
+strict imaginary sign of \(z_1\).
+Consequently, if a tight point with nonzero imaginary first coordinate
+is in the ordinary hull of a finite generating set in \(Q\), some
+generator is tight with that same sign.
+\end{lemma}
+
+\begin{proof}
+Let \(Z_t=c_tE_0+s_tW\) be the unit radial lift from \(0\) to \(z\),
+where \(c_t=\cos t\), \(s_t=\sin t\), \(W\perp E_0\) is unit,
+\(W_1=i\alpha\) with \(\alpha\in\RR\setminus\{0\}\), and
+\(T=d(0,z)>0\) is the terminal parameter.
+With \(A=(0,1,0)\), the differential of \(\operatorname{Re}z_1\)
+at \([Z_t]\), up to the positive factor \(1/c_t\), has horizontal
+representative \(B_t=A+i\alpha(s_t/c_t)E_0\).
+Every point of this radial segment is tight, so \(B_t\) supports
+\(Q\). By tangent-cone transport on the open segment
+\cite[Key Lemma 2.1]{LP}, letting the initial point tend to \(0\)
+and then passing to the terminal point, the parallel translate
+\[
+ \widetilde A_t=A+i\alpha W-i\alpha\dot Z_t
+\]
+also supports at \(t=T\). In the unit-sphere Hopf submersion,
+the horizontal lift of the covariant derivative is the projection
+of the ambient derivative onto \(Z_t^\perp\) in the Hermitian
+product. The constant term \(A+i\alpha W\) is horizontal and the
+derivative of \(-i\alpha\dot Z_t\) is \(i\alpha Z_t\), whose
+projection vanishes. The endpoint limit preserves support by
+continuity of the short logarithms to each point of \(Q\).
+
+In the Hopf chart this support transport also follows directly
+from short geodesic convexity. In the midpoint frame \((M,U)\), let
+\(L=M\cos h-U\sin h\) and \(R=M\cos h+U\sin h\) be the two lifts,
+and put \(d=\cos(2h)>0\). For a short outgoing unit-speed chord
+\(R(u)\) from \(R\), consider the homogeneous lift
+\(Y(u)=dL+\langle L,R(u)\rangle R(u)\). Its ray is in
+\(Q\) for small \(u\ge0\) by phase alignment, and
+\(Y(0)=2d\cos h\,M\). If \(N=P+ikU\) supports at \(M\), with
+\(P\) orthogonal to \(M,U\) and \(k\) real, differentiating the
+homogeneous support inequality
+\(\operatorname{Re}(\langle N,Y(u)\rangle
+ \overline{\langle M,Y(u)\rangle})\le 0\)
+gives support at \(R\) for
+\(dP+ik\cos h\,(-M\sin h+U\cos h)\).
+Over \(n\) equal steps starting in the open radial segment the
+two multipliers are \(\cos(2h)^n\) and \(\cos(h)^n\), with \(h\)
+equal to the transported length divided by \(n\). Both converge
+to \(1\), so the resulting support is the Hopf parallel translate.
+Starting with \(B_t\) and letting \(t\) decrease to \(0\) gives
+the asserted support at \(T\).
+
+Let \(V\) be the horizontal unit tangent of the incoming chord
+at \(Z_T\). Its real pairings with \(B_T\) and
+\(\widetilde A_T\) vanish because both signs of the tangent are in
+the cone. The difference is
+\[
+ B_T-\widetilde A_T=i\alpha(1-1/c_T)\dot Z_T .
+\]
+Since \(0<c_T<1\), \(\langle V,\dot Z_T\rangle\) is real.
+Using \(E_0=c_TZ_T-s_T\dot Z_T\) and
+\(\langle V,Z_T\rangle=0\), we obtain \(V_0\in\RR\).
+The pairing with \(B_T\) gives \(\operatorname{Re}V_1=0\).
+
+Write the entire chord, with parameter centered at \(z\), as
+\([Z_T\cos u+V\sin u]\). Its zeroth lift coordinate
+\(D(u)=c_T\cos u+V_0\sin u\) is real. Since the chord is in the
+ball, the distance formula gives \(|D(u)|\ge\cos R>0\)
+at every parameter including the endpoints. Continuity and
+\(D(0)=c_T>0\) give \(D(u)\ge\cos R\) everywhere on the chord.
+An independent bound follows from
+\(|V_0|=|\langle V,E_0-c_TZ_T\rangle|\le s_T\).
+It gives \(D(u)\ge\cos(T+|u|)>0\) when \(T+|u|<\pi/2\).
+For the reflected triple below, \(T\) and \(|u|\) are each at most
+\(2\rho\), so this bound applies uniformly on every chord.
+Thus its affine first coordinate is purely imaginary. For signed
+parameters \(u_-<0<u_+\) of the endpoints we have
+\(|u_\pm|<\pi/2\), since the full chord length is at most \(2R\).
+The imaginary numerator is
+\(s_T\alpha\cos u+\operatorname{Im}V_1\sin u\).
+Both endpoint cosines are positive and the endpoint sines have
+opposite signs. At one endpoint the sine term either contributes
+the sign of \(\alpha\) or is zero, giving the claimed strict sign.
+At a nongenerator of the ordinary hull, apply this step to a segment
+from the preceding stage and repeat with the sign-preserving endpoint.
+\end{proof}
+
+\begin{theorem}\label{thm:fubini-study-triple}
+For every \(0<\varepsilon<\tan(\pi/8)/\sqrt3\), the ordinary geodesic
+hull of
+\[
+ 0,\qquad b=\varepsilon(1+i,1),\qquad \bar b
+\]
+in \(\CC\mathbb P^2\) is nonclosed and has compact closure.
+\end{theorem}
+
+\begin{proof}
+Choose \(\arctan(\sqrt3\,\varepsilon)<\rho<\pi/8\), so that the
+generators lie in the ball of radius \(\rho\) about \(0\). This closed
+ball is strongly convex. Indeed,
+two of its points are at distance at most \(2\rho<\pi/2\), and
+each point of their minimizing segment is at distance at most
+\(2\rho\) from \(0\) by using the closer endpoint. Along a unit
+horizontal lift \(Z\cos t+V\sin t\) put
+\(F(t)=|Z_0\cos t+V_0\sin t|^2\).
+Then \(F>1/2\) along the segment and
+\(F''+4F=2(|Z_0|^2+|V_0|^2)\le2\) by Hermitian
+orthonormality. Concavity gives \(F\ge\cos^2\rho\) throughout.
+Write \(H\) for the ordinary hull and \(Q=\overline H\).
+The closed ball traps \(Q\), which is compact, convex by continuous
+segment interpolation, and invariant under conjugation. Every
+chart centered at a point of \(Q\) places the whole hull within
+radius \(2\rho<\pi/4\) of its center.
+
+Let \(P\) be the real locus and \(\pi(z)\) the midpoint of \(z\)
+and \(\bar z\) in a chart given by real orthogonal homogeneous
+coordinates. For real \(x,y\), phasing the lift of \(\bar z\) by
+\((1+z\cdot z)/|1+z\cdot z|\) gives, for \(z=x+iy\),
+\[
+ \pi(z)=x+k(z)y,\qquad
+ k(z)=\frac{\operatorname{Im}(1+z\cdot z)}
+             {|1+z\cdot z|+\operatorname{Re}(1+z\cdot z)} .
+\]
+All these charts have \(\|z\|<1\), so the denominator is positive.
+The dot denotes the complex bilinear product. We have
+\(C=Q\cap P=\pi(Q)\). The real set \(C\) is affine convex in
+this chart, because its real short geodesics trace affine segments.
+On the radial edge \(tb\), the argument of \(1+(tb)\cdot(tb)
+=1+t^2\varepsilon^2(1+2i)\) increases strictly for \(0<t\le1\).
+Thus \(\pi(b/2)\) is off the line through \(0,\pi(b)\).
+Choose a real linear functional vanishing on that line and positive
+at \(\pi(b/2)\), and let \(p\) be an endpoint of its maximizing
+face on \(C\). Then \(p\) is extreme in \(C\), and all three
+projected generators lie strictly below the supporting line.
+
+By a real orthogonal change of homogeneous coordinates put \(p=0\)
+and the support line at \(x_1=0\) with \(C\subseteq\{x_1\le0\}\).
+In the original chart, if the maximizing functional is
+\(mx_2-x_1\) and its maximum is \(c\), the new first axis is the
+normalization of \((-c,-1,m)\). The new second axis is the normalized
+projection of \((0,m,1)\) perpendicular to \((1,p_1,p_2)\).
+These vectors form an orthonormal frame with the normalized lift of
+\(p\). Real unit lifts in the small ball have positive pairings with
+the unit lift of \(p\), so the affine normalization preserves both
+inequalities used in selecting the face endpoint.
+For every \(z\in Q\), radial interpolation gives \(tz\in Q\) for
+\(0\le t\le1\). Since \(\pi(tz)=t\operatorname{Re}z+O(t^3)\),
+we have \(\operatorname{Re}z_1\le0\) in \(Q\).
+
+We first show that if \(w\in Q\) has \(w_1=i\eta\) and
+\(\pi(w)_1<0\), then \(Q\cap\pi^{-1}(0)=\{0\}\).
+Write \(w=(i\eta,\xi+i\zeta)\). The midpoint formula gives
+\(\eta\xi\zeta\ne0\). A nontrivial fiber would give a two-sided
+imaginary diameter: a point of the fiber and its conjugate have
+midpoint \(0\), so they lie on opposite radial rays and are negatives
+of each other. Write its lift \(Z_t=c_tE_0+i s_tU\) with \(U\)
+a real unit spatial vector. Put \(\alpha=U_1\), \(B=A-\alpha U\),
+\(u=w\cdot U\), and \(d=w\cdot B\). The support \(A\) at \(0\)
+transports to \(P_t=B+\alpha(c_tU+i s_tE_0)\).
+To compute its sign on the logarithm to \(w\), phase the lift
+\((1,w)\) to have positive pairing with \(Z_t\). The sign is that
+of
+\[
+ \operatorname{Re}\big((d+\alpha(c_tu-i s_t))(c_t+i s_t\bar u)\big)
+ =\alpha\operatorname{Re}u+c_t\operatorname{Re}d
+       -s_t\operatorname{Im}(d\bar u).
+\]
+This expression is nonpositive for both signs of small \(t\) by
+support transport and vanishes at \(0\). Its derivative gives
+\(0=\operatorname{Im}(d\bar u)=U_2\eta\xi\), so \(U_2=0\).
+Now the fiber contains \((ir,0)\) for either sign of sufficiently
+small \(r\). The lifts of \((ir,0)\) and \(w\) have positive real
+pairing \(1+r\eta\), so their short geodesic traces the affine
+segment. Along it at fraction \(\theta>0\), the imaginary first
+coordinate is \((1-\theta)r+\theta\eta\), and \(k\) has the sign
+of \(\xi\zeta\) since its imaginary numerator is
+\(2\theta^2\xi\zeta\). Choosing \(r\) of that sign gives
+\(\pi(z)_1>0\) for small positive \(\theta\), a contradiction.
+
+If \(p\in H\), it is a nongenerator and lies inside a chord produced
+at a finite stage. Its nearby opposite radial points project to
+opposite real points, by \(\pi(-z)=-\pi(z)\). Extremality of \(p\)
+forces both projections to be \(0\). Thus the fiber is nontrivial,
+and the preceding argument implies all three generators satisfy the
+strict inequality \(\operatorname{Re}z_1<0\), since their
+projections lie strictly below the supporting line.
+Lemma~\ref{lem:fs-signed} now forces the imaginary diameter of
+the chord through \(p\) to have first coordinate zero, since
+otherwise finite-stage points on it would give a tight generator.
+
+In this case let \(q=(0,i\tan T)\) be the positive terminal point
+of that diameter in \(Q\), with \(T>0\). It exists by compactness.
+The point \(q\) lies inside no nontrivial chord of the slice
+\(Q\cap S\) for \(S=\{z_1=0\}\). Indeed, on \(S\) the real
+coordinate of \(\pi(z)_2\) has the sign of \(\operatorname{Re}z_2\)
+by the midpoint formula. For \(z_2=x+iy\), it gives
+\[
+  \pi(z)_2
+  =x\left(1+\frac{2y^2}{|1+z_2^2|+\operatorname{Re}(1+z_2^2)}\right).
+\]
+The endpoint property of \(p\) puts \(\pi(Q\cap S)\) on one side
+of \(0\) in the support line. To see the chord obstruction directly,
+write the terminal lift as \((1,0,iy)/n\), with \(y>0\) and
+\(n=\sqrt{1+y^2}\). In the slice, a horizontal tangent whose second
+spatial coordinate is \(b\) has zeroth coordinate \(iyb\).
+With \(c=\cos u/n\), the two lift coordinates along the chord are
+\(c+iyb\sin u\) and \(iyc+b\sin u\).
+The real part of their affine quotient has numerator
+\(c\sin u(1+y^2)\operatorname{Re}b\) after multiplication by the
+conjugate denominator. The one-sided bound for both signs of \(u\)
+forces \(\operatorname{Re}b=0\). The imaginary coordinate then changes
+from \(y\) by
+\[
+ \frac{(1+y^2)\operatorname{Im}b\,\sin u}
+      {c-y\operatorname{Im}b\,\sin u}.
+\]
+The denominator is positive for small \(|u|\) and \(b\ne0\), so
+one side exceeds the terminal value.
+
+Transport \(A\) from \(0\) along the diameter to \(q\), using
+conjugation to place \(0\) in its open part. The transported support
+is the same constant horizontal vector \(A\). The unitary rotation
+taking \(q\) to \(0\) fixes \(A\) and induces
+\[
+ z'_1=\frac{z_1}{c_T-i s_T z_2},\qquad
+ \operatorname{Re}z'_1=
+ \frac{c_T\operatorname{Re}z_1-s_T\operatorname{Im}(z_1\bar z_2)}
+ {|c_T-i s_T z_2|^2}.
+\]
+The denominator before squaring has real part at least
+\(c_T-s_T\tan(2\rho)\ge\cos(4\rho)/\cos(2\rho)>0\) on \(Q\).
+In the new chart the support at the origin makes
+\(\operatorname{Re}z'_1\le0\) throughout \(Q\) by radial
+interpolation. At the real generator the numerator is strictly
+negative. The two numerators at the conjugate pair have strictly
+negative sum, so at most one generator is tight in the new chart.
+
+Since all generators were strictly below the old support,
+\(q\) is a nongenerator. If \(q\in H\), a generating chord through
+it must leave \(S\) by the slice argument. In the new chart the
+chord is radial through the origin, and the support forces its
+first coordinate to be purely imaginary. Its endpoints have
+nonzero opposite imaginary signs. Lemma~\ref{lem:fs-signed},
+applied to each endpoint in this same chart, requires two distinct
+tight generators, a contradiction. Thus either \(p\) or \(q\)
+lies in \(Q\setminus H\).
+\end{proof}
+
+\paragraph{Formal checks.}
+Theorem~\ref{thm:fubini-study-triple} is formalized in
+\texttt{FubiniStudyFace.lean}. The proof uses the Fubini--Study
+metric on the complex projective quotient.
+\texttt{FubiniStudyChord.lean} verifies its unique short minimizing chords.
+The Lean proof assumes the finite-stage hull is closed and applies
+compactness to that hull. It checks the small-ball trapping,
+conjugation symmetry, selection and recentering of the supporting
+face, the imaginary fiber obstruction, and the terminal-point
+contradiction by signed descent. It also verifies compactness of
+the closure. The Hopf connection is represented by the horizontally
+projected derivative in \texttt{FubiniStudyHopf.lean}.
+The identification of this formula with the abstract Levi--Civita
+connection uses the classical Riemannian submersion formula.
+
+\subsection{Boundary chords for a general complex-space triple}
+
+Work intrinsically in \(\CC\mathbb P^2\) or \(\CC\HH^2\), with
+holomorphic sectional curvature \(4\sigma\), where \(\sigma=1\) or
+\(-1\), respectively. In the projective case use a strongly convex
+normal ball on which the two-point logarithm is smooth. Let \(Q\)
+be a closed geodesically convex set with interior containing a triple
+\(A,B,C\) in neither a complex geodesic nor a totally real geodesic
+plane. Let \(D\) consist of the generator edges and the segments
+from each vertex to its opposite edge. An open fan point belongs
+to \((B,Z)\) with \(Z\in(A,C)\), or to an analogous interval after
+relabeling.
+
+\begin{lemma}\label{lem:complex-fan-chords}
+If \(q\in(B,Z)\cap\partial Q\) is an open fan point and the chord
+from \(q\) to a distinct point \(w\in D\) has an open point on
+\(\partial Q\), then the chord is contained in \([B,Z]\).
+\end{lemma}
+
+\begin{proof}
+Identify tangent spaces along a chord by parallel transport.
+By Lytchak and Petrunin~\cite[Key Lemma 2.1]{LP}, the cone \(K\) on
+the open chord is constant and its lineality is Jacobi-invariant.
+The cone at either endpoint is contained in \(K\). Indeed, the
+transported logarithm of each \(y\in Q\) belongs to \(K\) on the
+open chord and tends to the corresponding endpoint logarithm.
+Closedness and nonnegative scaling give the inclusion. If an
+open chord point is on the boundary, \(K\) is proper. A nonzero
+polar of \(K\) gives an inward support along the chord and, by the
+endpoint inclusion, at both ends. In a compact coordinate chart
+one can construct the initial support by projecting exterior
+points onto the coordinate image of \(Q\). Normalize the inward
+displacements and take a convergent subsequence. The one-sided
+first variation at the nearest points and continuity of the
+two-point logarithm show that the limit supports every logarithmic
+direction at the boundary point.
+If an endpoint
+cone is a half-space, equality holds, since adding any vector
+outside a half-space to a convex cone containing it would give
+the whole tangent space. Its inward unit normal therefore
+transports as a support to the other endpoint.
+
+Use a Hermitian form \(h\) linear in the first slot. Align the
+lifts \(A,C,Z\) on their real geodesic, and phase \(B\) with \(Z\).
+The imaginary parts of \(h(B,A),h(B,C)\) are both nonzero. They
+cancel in the positive real combination for \(Z\), and if they
+both vanished the three independent lifts would have a real
+Gram matrix and would lie in a totally real plane.
+At \(Z\), let \(T\) be the edge tangent and \(U\) the unit tangent
+toward \(B\). The imaginary pairings give \(g(T,IU)\ne0\), and
+complex independence gives \(T\notin\operatorname{span}_{\RR}(U,IU)\).
+Transport the open \(BZ\) chord cone to \(Z\). Its lineality
+contains \(U\) and, by endpoint inclusion, \(T\). It is invariant
+under the endpoint limit of the Jacobi operators. The expression
+\(\sigma(V-g(V,U)U+3g(V,IU)IU)\) for \(J_UV\) puts \(IU\) in the
+lineality. The cone has interior, by taking logarithms of an open
+subset of \(Q\). It is proper and contains a hyperplane, hence it
+is a half-space. The inward normal lifts to a constant horizontal
+vector \(N\perp_h B,Z\) along \(BZ\). Its pairings with \(A,C\)
+are purely imaginary because it is real-orthogonal to \(T\).
+
+The new chord from \(q\) inherits this cone and normal. By
+self-adjointness and Jacobi invariance, its initial unit velocity
+\(V\) satisfies \(h(V,N)=0\) or \(V=\pm iN\).
+In the first case the minimizing lift stays in
+\(P=N^{\perp_h}=\operatorname{span}_{\CC}(B,Z)\) and \(N\) stays
+constant. The projectivization of \(P\) meets the generator edges
+only at \(B,Z\), by independence of the three lifts. If \(w\) has
+an open fan representation, its half-space normal agrees with
+the transported normal. A change of unit lift multiplies the
+horizontal lift of that normal by the same phase, so the normal
+kernel is independent of this choice. The apex and foot must
+lie in \(P\), forcing the original apex \(B\) and a foot lift
+\(F=\lambda Z\). Both \(h(F,B)\) and \(h(Z,B)\) are real with sign
+\(\sigma\), so \(\lambda>0\). Thus the positive endpoint
+combinations parametrize the original segment \([B,Z]\).
+Indeed the sine or hyperbolic sine weights are
+\(S_\sigma(L-t)/S_\sigma(L)\) and \(S_\sigma(t)/S_\sigma(L)\).
+Their ratios sweep out all nonnegative projective weights on
+\([0,L]\), including the endpoints. Uniqueness of the minimizing
+segment makes the chord between \(q\) and \(w\) a subsegment of
+\([B,Z]\). This also rules out distinct open fan representations
+at a boundary point. Degenerate fan parameters give points on the
+generator edges.
+
+In the second case write \(W=qC_\sigma(s)+iNS_\sigma(s)\) and
+\(N_W=NC_\sigma(s)+\sigma iqS_\sigma(s)\) for the endpoint and
+transported normal lifts at nonzero signed distance \(s\).
+Here \((C_+,S_+)=(\cos,\sin)\) and
+\((C_-,S_-)=(\cosh,\sinh)\). These horizontal lifts follow from
+the Hopf or pseudo-Hopf model, with \(N_W=-iW'\).
+In the negative-line model the distance is
+\(d([X],[Y])=\operatorname{arcosh}|h(Y,X)|\) for negative unit lifts,
+with holomorphic sectional curvature \(-4\)~\cite[\S2]{BG}.
+For \(Y\) aligned with \(q\), write
+\(Y=\cosh(\ell)q+\sinh(\ell)V\), where \(V\) is the initial unit tangent
+and \(\ell=d([q],[Y])>0\). The inward support test is then
+\[
+ -\operatorname{Re}\bigl(h(Y,N)\overline{h(Y,q)}\bigr)
+   =\cosh(\ell)\sinh(\ell)\operatorname{Re}h(V,N).
+\]
+An arbitrary unit lift of \(Y\) gives the same test. For a characteristic
+chord the pairing is constant as \((q,N)\) moves to \((W,N_W)\).
+In the ordered pair \((q,iN)\) the change of basis is a
+hyperbolic rotation of determinant one. The corresponding circular
+rotation gives the projective identity. Thus a characteristic support
+retains its sign all the way to the endpoint.
+The pairing \(h(N_W,B)\) is nonzero. For \(E=A,C\),
+\(h(N_W,E)\) has nonzero real part because \(h(N,E)\) is purely
+imaginary and \(\operatorname{Im}h(q,E)\ne0\). Thus the endpoint
+cannot be an open fan point. Also
+\(\operatorname{Im}(h(W,B)\overline{h(W,Z)})=0\).
+On \(BE\) away from \(B\), align \(E\) with \(B\). A positive
+linear combination of these lifts pairs real and nontrivially
+with \(B\), and its pairing with \(Z\) has nonzero imaginary part.
+On \(AC\) the test vanishes only at \(Z\), by the nonzero real
+linear functional \(\operatorname{Im}h(\cdot,B)\) with kernel
+\(\RR Z\) on the real edge plane. Finally
+\(\operatorname{span}_{\CC}(q,N)\cap P=\CC q\) excludes \(B,Z\).
+This eliminates the second direction.
+\end{proof}
+
+\paragraph{Formal checks and scope.}
+\texttt{ComplexHullBoundary.lean} checks the endpoint half-space
+implication on the short-chord interface and the linear kernel
+intersection on an edge plane.
+
+\texttt{ComplexHullCharacteristic.lean}
+checks the fan-foot identity
+\(\operatorname{Im}(\bar k h(B,T))=\sigma\operatorname{Im}h(v,w)\)
+for the real horizontal projection coefficient. It checks the
+signed lift and normal pairings and proves, for both curvature signs,
+that the characteristic formula misses every aligned edge and
+that its normal pairs nontrivially with all three possible fan
+apexes. The edge tests allow arbitrary nonzero homogeneous
+rescalings. An explicit scalene example uses
+\([1:0:0],[1:1/10:0],[1:i/10:1/5]\).
+It checks the signatures, the strict ordering of the three
+normalized squared pairings in each model, and the same
+exclusion for the two signed formulas.
+
+\texttt{ComplexHyperbolicChord.lean} constructs the metric on all
+negative projective lines. It proves phase-aligned lift existence,
+distance parametrization, uniqueness by equality in the triangle
+inequality, and the homogeneous edge representation on these
+minimizing segments.
+
+\texttt{ComplexHyperbolicSupport.lean} proves the
+projected derivative and support sign identities, and applies the
+characteristic exclusions to the resulting parallel support at any
+nonzero signed distance.
+
+\texttt{ComplexProjectiveCharacteristic.lean} checks the signed
+Fubini--Study minimizing lift and parallel normal. In both models
+the characteristic support test is constant.
+
+The identification of horizontal projection with the quotient
+Levi--Civita derivative and the passage from general hull contact to
+the aligned fan data use classical geometry here. For a triple in
+higher complex dimension, the lemma applies in its intrinsic complex
+two-plane.
+Bridson and Haefliger~\cite[II.2 and Proposition
+II.10.12]{BHmetrics} discuss full dimension for generic complex
+hyperbolic three-point hulls and the planar comparison cases.
+Et-Taoui~\cite{EtTaoui}
+detects the two planar projective cases by intersection of
+medians, and Kim~\cite{KimBoundary} studies triples of ideal
+points. The boundary-chord lemma here concerns interior vertices
+and the geometry of the chords used in finite interpolation.
+
+\subsection{The attained boundary of a three-point hull}
+
+Let \(H_n\) be the \(n\)-th finite interpolation stage, with \(H_0\)
+the three vertices and with \(H_{n+1}\) obtained by adjoining all
+segments between points of \(H_n\). Put \(H=\bigcup_n H_n\) and
+\(Q=\overline H\). In the Fubini--Study case assume that \(Q\) is
+trapped in a strongly convex normal neighborhood as above. This
+holds for sufficiently small triples. In the hyperbolic case segments
+and two-point logarithms are global. In both cases \(Q\) is convex
+by continuity of interpolation.
+
+\begin{lemma}\label{lem:complex-distinct-edge-join}
+For a triple in neither of the two types of totally geodesic planes,
+an open chord between interior points of two distinct generator
+edges lies in \(\operatorname{int}Q\).
+\end{lemma}
+
+\begin{proof}
+Use the common vertex as the affine origin. With its unit lift
+\(A\), write the other two vertex rays as \([A+v],[A+w]\) with
+\(v,w\perp_h A\), \(h(A,A)=\sigma\), and
+\(\operatorname{Im}d\ne0\) for \(d=h(v,w)\).
+Indeed \(A,v,w\) are complex independent, and if \(d\) were real,
+their real span would define a totally real plane. Lift the first
+chord endpoint to \(X=\rho(A+a v)\) with \(\rho>0\), and the second
+to \(Y=\lambda(A+bw)\) with \(a,b>0\) and unit signature.
+Alignment makes \(\lambda\) a nonzero real multiple of
+\(h(X,A+bw)=\rho(\sigma+ab d)\). In particular
+\(\operatorname{Im}\lambda\ne0\). Write the chord lift and its velocity as
+\[
+ Z_\tau=C_\sigma(\tau)X+S_\sigma(\tau)U,\qquad
+ Z'_\tau=-\sigma S_\sigma(\tau)X+C_\sigma(\tau)U.
+\]
+If \(L>0\) is the chord length, then
+\(U=(Y-C_\sigma(L)X)/S_\sigma(L)\). The quantity \(h(v,X)\)
+is real and
+\(\operatorname{Im}h(v,Y)=b\operatorname{Im}(\bar\lambda d)\ne0\),
+since \(\operatorname{Im}(\overline{\sigma+ab d}\,d)
+=\sigma\operatorname{Im}d\). Thus \(\operatorname{Im}h(v,U)\ne0\).
+
+If an open chord point lies on the boundary, its cone is proper.
+An inward unit support of that cone transports to both endpoints
+by open-chord cone parallelism and endpoint inclusion. Since the
+support annihilates the tangent, its lift has the form
+\(N_\tau=P+i k Z'_\tau\), where \(k\in\RR\) and
+\(P\perp_h X,U\). At every such chord position the ray test
+\(\sigma\operatorname{Re}\bigl(h(W,N_\tau)\overline{h(W,Z_\tau)}\bigr)\)
+is nonnegative on \(Q\) and vanishes at \(W=X\). Nearby points of the
+first generator edge have lifts \(W=X+\epsilon v\) for either sign
+of \(\epsilon\). The linear term of the unsigned test is therefore
+zero. Its value before imposing vanishing is
+\[
+ \sigma\left(C_\sigma(\tau)\operatorname{Re}h(v,P)
+              +k\operatorname{Im}h(v,U)\right).
+\]
+This follows from \(C_\sigma^2+\sigma S_\sigma^2=1\). Testing
+\(\tau=0\) and any \(0<\tau<L\) makes
+\(\operatorname{Re}h(v,P)=0\) and \(k=0\).
+
+At \(Y\), the same test along \(Y+\epsilon\lambda w\) gives
+\(\operatorname{Re}h(\lambda w,P)=0\). Orthogonality to \(X,Y\)
+implies \(a h(v,P)=b h(w,P)=-h(A,P)\).
+It follows that \(h(w,P)\) is purely imaginary, and the nonreal
+phase of \(\lambda\) forces it to vanish. Thus \(P\) is orthogonal
+to the whole complex span of \(A,v,w\), contrary to the unit
+normal. This argument applies regardless of the dimension of
+the open chord cone.
+\end{proof}
+
+\begin{proposition}\label{prop:complex-attained-boundary}
+For the triples of Lemma~\ref{lem:complex-distinct-edge-join},
+let \(D\) be the union of the three generator fans, including their
+edges. Then
+\[
+     H\cap\partial Q=H_2\cap\partial Q=D\cap\partial Q .
+\]
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:complex-distinct-edge-join} supplies an interior
+point of \(Q\), so Lemma~\ref{lem:complex-fan-chords} applies.
+Suppose that a boundary point first appears at stage \(n+1\).
+It is an open point of a nonconstant chord with endpoints in \(H_n\).
+Both endpoints lie on \(\partial Q\): the endpoint cone is included
+in the proper cone along the open chord. Inductively, both
+endpoints belong to \(D\).
+
+If one endpoint is off the generator edges, it is an open fan point
+and Lemma~\ref{lem:complex-fan-chords} puts the chord in that fan.
+If both endpoints lie on edges, endpoints on the same edge give a
+subsegment of that edge. If one is a vertex, the chord is an edge
+or a vertex-to-opposite-edge segment. The remaining case has both
+endpoints in distinct open edges and is excluded by
+Lemma~\ref{lem:complex-distinct-edge-join}. This proves
+\(H\cap\partial Q\subseteq D\cap\partial Q\), and
+\(D\subseteq H_2\subseteq H\) gives the equalities.
+\end{proof}
+
+\begin{theorem}\label{thm:complex-three-point-classification}
+The ordinary hull of three points of \(\CC\HH^2\) is closed,
+equivalently compact, if and only if the points lie in a totally
+geodesic complex line or a totally real hyperbolic plane. The same classification holds
+in \(\CC\mathbb P^2\), with a real projective plane in place of a
+real hyperbolic plane, for a triple trapped in a closed strongly
+convex ball of radius less than \(\pi/4\) in the unit-lift
+Fubini--Study normalization. In either setting a nonplanar
+triple has a nonclosed hull with compact closure and nonempty
+interior. A planar hull is compact and is attained by stage two.
+\end{theorem}
+
+\begin{proof}
+In the hyperbolic case, a closed metric ball containing the triple is
+compact and geodesically convex. In the projective case the stated
+ball confines all stages and their closure. In particular all pairs
+in the projective ball are below the cut distance.
+
+For each choice of first vertex, the three lifts can be written
+as \(A,A+v,A+w\), with \(v,w\) Hermitian-orthogonal to \(A\).
+The complex span of these lifts has dimension at most two
+exactly when the rays lie in a complex line, allowing repeated
+vertices. Otherwise \(A,v,w\) are a complex basis. If
+\(h(v,w)\) is real, their real span is a real form on which
+\(h\) is real-valued. Its real Gram matrix has the same
+signature as the ambient Hermitian form, so its projectivization
+gives a totally real plane. Conversely, for rays in a totally real
+plane these affine representatives can be chosen in the defining
+real form, so \(h(v,w)\) is real. For arbitrary nonzero lifts
+\(X,Y,Z\) of the vertices, the cyclic
+Gram product \(h(X,Y)h(Y,Z)h(Z,X)\) is multiplied by
+\(|k\ell m|^2\) when the lifts are rescaled by \(k,\ell,m\).
+A cyclic permutation fixes the product and a transposition
+conjugates it. In the affine lifts based at \(A\), its imaginary
+part is a positive multiple of \(\operatorname{Im}h(v,w)\).
+The affine span and nonreal pairing hypotheses therefore hold
+at every ordering of a nonplanar triple.
+
+For a nonplanar triple, Lemma~\ref{lem:complex-distinct-edge-join}
+gives nonempty interior of \(Q\). A compact set with interior in an
+open four-dimensional chart has frontier of Hausdorff dimension at
+least three. To see this, project the chart onto three of its real
+coordinates. Every fiber over the projection of the interior has a
+point of maximal fourth coordinate in the compact chart image.
+Such a point lies on the frontier. Thus a Lipschitz projection of the
+frontier contains a nonempty open set in \(\RR^3\). Use the global
+negative-line affine chart in the hyperbolic case and the affine chart
+of the trapping ball's center in the projective case.
+
+In either chart the generator fans have Hausdorff dimension at most
+two. To account for phases at a change of chord endpoints, let
+\(X,Y\) be any nonzero lifts of two points and write \(h\) with
+the first slot linear and \(\sigma\in\{-1,1\}\) for the signature
+of the normalized endpoint lifts. The chord is parametrized by the
+rays of
+\[
+      (1-t)X+t\sigma h(X,Y)Y,\qquad 0\le t\le1.
+\]
+Indeed \(\sigma h(X,Y)Y\) is positively aligned with \(X\).
+After an overall rescaling and a change of the positive weight ratio,
+this agrees with the sine or hyperbolic-sine endpoint formula.
+Under changes \(X\mapsto kX\), \(Y\mapsto lY\) the two summands
+acquire the common factor \(k\), and the second acquires the
+additional factor \(|l|^2\). Two joins give a polynomial map on
+two real parameters before taking rays, and the affine coordinate
+map is smooth wherever its denominator is nonzero. Such locally
+Lipschitz images, and their finite union, have Hausdorff dimension
+at most two. If \(H\) were closed, Proposition~\ref{prop:complex-attained-boundary}
+would put the whole frontier of \(Q=H\) in that union. The
+dimension bounds contradict this.
+
+For the planar cases use the straight-segment models in dimension
+two. A totally real hyperbolic plane uses the Klein disk, and a real
+projective plane uses the affine chart of an open hemisphere of its
+spherical cover. A complex line is a constant-curvature surface,
+with the Klein disk in negative curvature and the gnomonic chart of
+an open hemisphere of the round sphere in positive curvature. For
+the positive-curvature chart on a complex line, project a unit lift
+of the trapping center orthogonally onto the defining complex
+two-space and normalize. Every point of \(Q\) lies on this line.
+Projection preserves the pairing with each of its unit lifts,
+and normalization can only increase the modulus of that pairing.
+Thus \(Q\) lies within distance \(\pi/4\) of the new center and
+hence in an open hemisphere of the round sphere of radius \(1/2\).
+In the real case, normalize the other two lifts \(B,C\) by
+\(h(B,A)=h(C,A)=\sigma\). The pairing between the two rays is
+nonzero, by negativity in the hyperbolic model and by the
+cut-distance bound in the projective model. The real number
+\(h(B,C)\) has the same sign as \(\sigma\). Otherwise
+\(d=\sigma h(B,C)<0\), and the
+positive combination \((-d)B+dC\) of \(B\) and \(dC\) represents
+a point of the chord whose pairing with \(A\) vanishes. A negative
+ray cannot be orthogonal to a negative unit lift. In the projective
+case the vanishing would put the chord point at distance \(\pi/2\)
+from the first vertex, contradicting the trapping ball's diameter
+bound. In the resulting affine chart the three lifts bound a
+Euclidean triangle. The strictly signed real Gram condition
+persists under convex combinations in each slot and makes its
+straight segments the minimizing chords. In each
+straight-segment model the Euclidean triangle is compact and
+the fan from one vertex attains the entire triangle. For a collinear
+triple the same argument reduces to its outer edge.
+\end{proof}
+
+\paragraph{The ambient hyperbolic classification.}
+The compactness and closedness equivalences of
+Theorem~\ref{thm:complex-three-point-classification} hold in
+\(\CC\HH^n\) for every finite \(n\ge2\). The complex span of the
+three negative lifts has dimension at most three. It contains a
+negative line, whose Hermitian orthogonal complement is positive
+definite. Extend the span to a complex three-space of signature
+\((1,2)\) if its dimension is smaller. Its negative rays form an
+intrinsic \(\CC\HH^2\). The inclusion preserves distance because
+the distance between negative unit rays is
+\(\operatorname{arcosh}|h(X,Y)|\) in both spaces. For each chord
+parameter, the two distances to the endpoints determine a unique
+point. The inclusion therefore preserves the minimizing chord at
+that parameter.
+
+It follows by induction that the ambient interpolation stages are the
+images of the intrinsic stages. Taking their union gives the same
+identity for the ordinary hull. The inclusion is a topological
+embedding, so compactness is equivalent in the two spaces. The
+ambient closure is compact by the finite-triple trapping argument,
+giving the closedness equivalence. The test on the ambient lifts is
+complex span of dimension at most two or a real cyclic Hermitian product.
+In rank three, reality of this product gives the totally real plane. The finite-stage
+criterion also transfers: at any stage \(j\ge2\), equality with the
+ordinary hull holds exactly in the two planar cases. Interior and
+boundary statements for a nonplanar triple use the topology of its
+intrinsic \(\CC\HH^2\).
+
+\paragraph{The ambient projective classification.}
+The same compactness, closedness and finite-stage equivalences hold in
+\(\CC\mathbb P^n\) for every finite \(n\ge2\), under the stated trapping
+hypotheses. Let \(W\) be a complex three-space containing the three lifts,
+and let \(O\) be a unit lift of the ambient ball's center. Because the ball
+meets \(\mathbb P(W)\) at distance less than \(\pi/2\), the orthogonal
+projection \(O_W\) of \(O\) onto \(W\) is nonzero. For a unit lift
+\(Z\in W\), the Fubini--Study distance satisfies
+\[
+  \cos d([O],[Z])=|h(O,Z)|
+    =\|O_W\|\cos d([O_W],[Z]).
+\]
+Thus the intersection of the ambient closed ball of radius \(r\) with
+\(\mathbb P(W)\) is exactly the intrinsic closed ball centered at
+\([O_W]\) of radius
+\[
+  \rho=\arccos\!\left(\frac{\cos r}{\|O_W\|}\right)\le r .
+\]
+The inequality is strict if the center lies outside \(\mathbb P(W)\).
+
+The inclusion preserves Fubini--Study distance on \(\mathbb P(W)\).
+Throughout the trap all pairs have distance less than \(\pi/2\), so the
+two endpoint distances determine the same unique minimizing chord in the
+intrinsic and ambient spaces. In particular the slice inherits short
+convexity from the ambient ball and the inclusion identifies all interpolation
+stages. The ordinary hull is compact precisely in the two planar cases.
+The ambient projective space is compact, so this also gives the closedness
+criterion. Every closed ball of radius less than \(\pi/8\) satisfies the
+short-convexity hypothesis in the normalization used here.
+
+\begin{proposition}\label{prop:complex-hull-interior}
+In the settings of Theorem~\ref{thm:complex-three-point-classification},
+a nonplanar triple has \(\operatorname{int}H_j=\varnothing\) for
+\(j=0,1,2\) and \(\operatorname{int}H_3\ne\varnothing\).
+For every triple, \(\operatorname{int}\overline H=\operatorname{int}H\).
+\end{proposition}
+
+\begin{proof}
+Every point of \(H_2\) lies on a chord whose two endpoints
+are on generator edges, allowing degenerate edges. A choice of
+the two ordered edges therefore gives three real parameters.
+The signed homogeneous chord formula used above gives a smooth map
+of these parameters into affine coordinates wherever the denominator
+is nonzero. Finitely many edge pairs cover \(H_2\), so the chart
+image has Hausdorff dimension at most three. It has empty interior
+in the four-dimensional chart, and the earlier stages are subsets.
+
+For the reverse bound take the affine lifts \(A,A+v,A+w\) at
+the first vertex, with \(h\) linear in the first argument.
+Write \(\delta=\sigma h(v,w)\). Nonplanarity gives
+\(\operatorname{Im}\delta\ne 0\), and \(v,w\) are a complex basis
+of the horizontal space at \(A\). Choose \(A+a v\) and \(A+b w\)
+on the two edges from \(A\), with \(0<a,b<1\). Join their rays
+with the positive weight ratio \(u>0\) in the phase-aligned
+formula. The signed pairing of these lifts is \(1+ab\delta\),
+so their join has lift
+\[
+   A+a v+R(A+b w),\qquad R=u(1+ab\delta).
+\]
+Now join its ray back to \(A\), taking the affine radial fraction
+\(0<\ell<1\). The resulting point belongs to \(H_3\).
+Its two complex coordinates in the basis \(v,w\) are
+\[
+   z_1=\frac{\ell a}{1+R},\qquad
+   z_2=\frac{\ell bR}{1+R}.
+\]
+These formulas cover a neighborhood of the value at
+\((a,b,u,\ell)=(1/2,1/2,1,1/2)\). Indeed the two imaginary
+parts are nonzero there. Near this value recover \(P=\ell a\)
+and \(T=\ell b\) by
+\[
+  P=\operatorname{Re}z_1-
+        \frac{\operatorname{Im}z_1}{\operatorname{Im}z_2}\operatorname{Re}z_2,
+  \qquad
+  T=\operatorname{Re}z_2-
+        \frac{\operatorname{Im}z_2}{\operatorname{Im}z_1}\operatorname{Re}z_1.
+\]
+Recover \(R=(P/T)z_2/z_1\), and put
+\(V=\operatorname{Im}R/\operatorname{Im}\delta\) and
+\(u=\operatorname{Re}R-V\operatorname{Re}\delta\).
+At the chosen point \(V=1/4\) and \(u=1\). The recovered values
+\(\ell=\sqrt{PTu/V}\), \(a=P/\ell\), and \(b=T/\ell\)
+satisfy the strict parameter bounds on a neighborhood
+by continuity. Substitution gives the original coordinates.
+
+To prove interior attainment, the closed cases are immediate.
+Otherwise fix \(p\in\operatorname{int}\overline H\) and use the
+affine chart centered at \(p\). In the projective case the chart
+contains the entire trapping ball since its diameter is less
+than \(\pi/2\). Choose the chart coordinates \(x\) of an interior
+point of \(H\). For a sufficiently small \(a>0\), the coordinate
+\(-ax\) lies in the chart image of
+\(\operatorname{int}\overline H\).
+By density choose a point of \(H\) with coordinate \(y\) near
+\(-ax\), so close that \(-y/a\) is still the coordinate
+of an interior point of \(H\). The two affine lifts with
+displacements \(y\) and \(-y/a\) have real pairing.
+The signed pairing is positive by the adverse-phase argument
+above. Their minimizing chord therefore passes through the
+chart origin \(p\). Both endpoints belong to \(H\), hence so
+does \(p\). Since \(\operatorname{int}\overline H\) is open,
+this gives the claimed equality of interiors.
+\end{proof}
+
+\begin{corollary}\label{cor:complex-three-point-hull-formula}
+Let \(H\) be the ordinary three-point hull in either setting of
+Theorem~\ref{thm:complex-three-point-classification}, and let \(D\) be
+the union of the three generator fans, including their edges. Then
+\[
+   H=\operatorname{int}\overline H\ \cup\ D .
+\]
+For a planar triple, \(H=D\).
+\end{corollary}
+
+\begin{proof}
+For a nonplanar triple, Proposition~\ref{prop:complex-hull-interior}
+puts the entire interior of \(\overline H\) in \(H\), and each fan
+lies in \(H_2\subseteq H\). A point of \(H\) outside that interior
+lies on \(\partial\overline H\), so
+Proposition~\ref{prop:complex-attained-boundary} puts it in \(D\).
+In the planar cases the straight-segment coordinates from the
+classification send the hull to a Euclidean triangle, which is
+covered by the segments from its first vertex to the opposite
+edge. These segments pull back to a generator fan, also when the
+triangle degenerates to a segment or a point. Thus \(H=D\) in
+these cases.
+\end{proof}
+
+\begin{corollary}\label{cor:complex-three-point-finite-stages}
+In either setting of Theorem~\ref{thm:complex-three-point-classification},
+every \(H_n\) is compact. For every \(n\geq 2\), the equality
+\(H_n=H\) holds exactly in the planar cases of that theorem.
+For a nonplanar triple, \(H_n\subsetneq H_{n+1}\) for every \(n\).
+In particular, \(H_3\) has nonempty interior and is strictly
+smaller than \(H\).
+\end{corollary}
+
+\begin{proof}
+Let \(K\) be the compact hull closure in \(\CC\HH^2\) or
+the compact trapping ball in \(\CC\mathbb P^2\). The generators
+form a compact set. Given compactness of \(H_n\), consider the
+closed subset of \(H_n^2\times[0,1]\times K\) consisting of
+\((a,b,t,z)\) such that
+\[
+       d(a,z)=t\,d(a,b),\qquad d(z,b)=(1-t)\,d(a,b).
+\]
+The two equations characterize the point at fraction \(t\)
+on the unique minimizing segment from \(a\) to \(b\), including
+the constant segment. All projective endpoint pairs are below
+the cut distance. Projection onto \(z\) gives the compact set
+of new chord points, and adjoining \(H_n\) preserves compactness.
+
+For a planar triple the preceding corollary gives
+\(H=D\subseteq H_2\subseteq H\). For a nonplanar triple, equality
+with any compact \(H_n\) would make \(H\) closed, contrary to
+Theorem~\ref{thm:complex-three-point-classification}. Equality
+\(H_n=H_{n+1}\) would make \(H_n\) closed under interpolation
+and hence equal to \(H\). This proves strict increase, and
+Proposition~\ref{prop:complex-hull-interior} gives the stage-three
+interior statement.
+\end{proof}
+
+\begin{proposition}\label{prop:reflected-stage-four}
+For the reflected affine triples \(0,r(1+i,1),r(1-i,1)\), with
+\(r=1/4\) in \(\CC\HH^2\) and \(r=1/5\) in \(\CC\mathbb P^2\),
+there are explicit rational affine coordinates in \(H_4\setminus H_3\).
+\end{proposition}
+
+\begin{proof}
+Write the three vertices as \(A,B,C\) in the order given.
+For the sign \(\sigma=-1\) in the hyperbolic model and \(+1\) in the
+projective model, define
+\[
+  J_t(z,w)=\frac{(1-t)z+t d w}{1-t+t d},
+  \qquad d=1+\sigma(z_1\overline w_1+z_2\overline w_2).
+\]
+This is the affine form of the phase-aligned minimizing chord.
+Set \([X,Y]_k=J_{k/64}(X,Y)\), \(U_k=[A,B]_k\), and \(V_k=[B,C]_k\).
+The respective points are
+\[
+\begin{aligned}
+ P_-&=\bigl[\ [[U_{38},C]_{55},U_{35}]_9,\
+                [[U_{39},C]_{26},U_{25}]_{38}\ \bigr]_{29},\\
+ P_+&=\bigl[\ [[U_{40},A]_{25},[U_{40},C]_{26}]_{25},\
+                [[U_{38},C]_{57},[U_{34},V_{25}]_2]_8\ \bigr]_{33}.
+\end{aligned}
+\]
+The join expressions put both points in \(H_4\).
+
+A join of two points on the same generator edge stays on that edge.
+Thus \(H_2\) consists of three families, one for each pair of
+different edges. Every point of \(H_3\) lies on a join between
+two of these families, giving six unordered choices and seven
+real parameters for each choice. On each parameter cube,
+use the homogeneous join formula and write its result \(W\).
+In the projective case the entire hull lies in the short-convex
+ball of radius \(\arctan(\sqrt3/5)<\pi/8\) around \(A\). Thus in
+both cases \(W_0\ne0\) and \(z_2=W_2/W_0\).
+
+A Lean-checked integer Bernstein subdivision certificate verifies
+\[
+   T|W_0|^2-\sigma\operatorname{Im}(W_2\overline W_0)>0
+\]
+on each of the six closed cubes in each model, using \(T=53/25600\)
+in the hyperbolic case and \(T=253/250000\) in the projective case.
+The checker computes the Bernstein coefficients from the chart
+polynomials, takes integer lower bounds, and verifies midpoint subdivision
+and endpoint dominance on the closed cubes. Exact rational evaluation of the two displayed joins
+gives \(\sigma\operatorname{Im}(P_\sigma)_2>T\).
+This excludes both points from \(H_3\).
+\end{proof}
+
+\paragraph{Formal verification.}
+Lean checks the complex-space classifications, preservation of stages
+under the model inclusions, the attained boundary and interior
+formulas, and the two explicit fourth-stage witnesses. The projective
+classification uses the same short-convex trapping hypothesis as
+Theorem~\ref{thm:complex-three-point-classification}. The model
+comparisons and the scope of the individual results appear in
+Appendix~\ref{app:formal-complex-models}.
+
+\section{Isosceles triples in the product}
+
+Rescaling the metric of the hyperbolic factor by a positive constant
+and making an invertible affine change of the height preserve the
+parameterized segments in the product, where the parameter is the
+fraction of the distance between the endpoints. We can therefore work
+with curvature \(-1\) and generators \(A=(a,0), B=(b,1), C=(c,1)\).
+Let \(H=\hull\{A,B,C\}\) and \(Q=\overline H\). The closed hyperbolic
+triangle \(T\) with vertices \(a,b,c\) gives the compact convex container
+\(T\times[0,1]\). Continuity of segment interpolation proves that \(Q\)
+is convex.
+
+Suppose \(H=Q\). Write \(r\) for the midpoint of \([b,c]\), \(L=d(a,r)\),
+and \(D=d(a,b)=d(a,c)>L\). Reflection in the complete line through
+\([a,r]\) exchanges \(b,c\) and fixes \(a\). In the product its fixed plane
+is totally geodesic and flat. Use coordinates \((s,h)\) on this plane,
+with \(s\) the signed arclength from \(a\) toward \(r\) and \(h\) the
+height. The section of \(Q\) contains the segment from \(A\) to \((r,1)\).
+Let \(\ell(s)\) be the minimum height above \(s\) in that section, for
+\(0\le s\le L\). It exists by compactness and is convex by convexity of
+the section.
+
+At every interpolation stage, points whose horizontal projections
+are on the line through \(b,c\) have height \(1\).
+This holds for the generators. For the induction, use the Klein model
+in the hyperbolic factor. The line through \(b,c\) supports \(T\).
+An interior point of a segment with projection on that line forces both
+endpoint projections onto the line. The same conclusion holds when
+the horizontal projection of the segment is constant. Heights along
+the segment interpolate linearly. Since \(H=Q\), this proves
+\(\ell(L)=1\). Also \(\ell(0)=0\). The function \(\ell\) is lower
+semicontinuous by compactness of the section and satisfies
+\(0\le\ell(s)\le s/L\). These facts give continuity at both endpoints.
+The closed convex epigraph \(h\ge d(a,x)/D\) contains the generators,
+since distance to \(a\) is a convex function of \(x\) in the hyperbolic
+plane. Thus \(\ell(s)\ge s/D\). In particular the left derivative
+\(m=\ell'_-(s)\) satisfies \(m\ge\ell(s)/s\ge 1/D>0\) for \(0<s<L\).
+
+There is an interior point at which \(\ell(s)<s/L\). To see this, take
+points at fraction \(t\) along \([A,B]\) and \([A,C]\) and take their
+midpoint. Its height is \(t\), and its projection in the hyperbolic
+plane has axial coordinate \(s(t)\). In the hyperboloid model, use
+\(a=(1,0,0)\), \(r=(\cosh L,\sinh L,0)\), and let \(R=d(r,b)>0\).
+The first two coordinates of \(b\) are
+\(\cosh R(\cosh L,\sinh L)\), so \(\cosh D=\cosh R\cosh L\).
+The foot on the axis of a hyperboloid point \(x\) has coordinate
+\(\arctanh(x_1/x_0)\), as follows by taking the midpoint with its
+reflection. The initial velocity along \([a,b]\) at fraction parameter
+\(t\) is \(D(b-\cosh D\,a)/\sinh D\). Hence
+\[
+s'(0)=D\frac{\cosh R\sinh L}{\sinh D}
+     =D\frac{\tanh L}{\tanh D}>L.
+\]
+The last inequality follows because \(x/\tanh x\) is strictly
+increasing for \(x>0\), by \(\sinh x\cosh x>x\).
+For small \(t>0\) we have \(\ell(s(t))\le t<s(t)/L\).
+Consequently \(\ell\) is nonaffine. Choose an interior \(s_*\) where
+\(\ell\) has no affine neighborhood. If every interior point had such a
+neighborhood, connectedness and endpoint continuity would make
+\(\ell\) affine on the entire interval.
+
+\begin{lemma}\label{lem:extreme}
+The point \(p=(s_*,\ell(s_*))\) is extreme in \(Q\).
+\end{lemma}
+
+\begin{proof}
+At \(p\) let \(e_s,e_n,e_h\) be unit tangent vectors along the axis,
+perpendicular to it in the hyperbolic factor, and in the height
+direction. Put \(m=\ell'_-(s_*)>0\) and
+\(N(\xi)=\xi_h-m\xi_s\). Let \(K\) be the closure of the initial
+velocities, with arbitrary nonnegative rescaling, of geodesics in \(Q\)
+starting at \(p\). The map sending a point to the midpoint with its
+reflection preserves \(Q\) and takes values in the fixed plane. Its
+differential at \(p\) is orthogonal projection onto that plane.
+Differentiating the section's supporting line of slope \(m\) gives
+\(N\ge 0\) on \(K\). The one-sided path
+\(\tau\mapsto(s_*-\tau,\ell(s_*-\tau))\) has initial velocity
+\(w=-e_s-me_h\) in \(K\) and \(N(w)=0\). Indeed, convexity puts the
+geodesic secants from \(p\) to points on the path in \(Q\), and their
+rescaled initial velocities converge to \(w\) in normal coordinates.
+
+Suppose a geodesic segment in \(Q\) passes through \(p\) in its interior
+with velocity \(v\) and \(v_n\ne0\). Take endpoints \(z_+,z_-\) on it
+symmetric about \(p\). Let \(\lambda>0\) be the hyperbolic distance
+from the projection of \(p\) to that of either endpoint, and denote
+the product midpoint by \(\mu\). The map
+\[
+\Psi(q)=\mu\bigl(\mu(q,z_+),\mu(q,z_-)\bigr)
+\]
+preserves \(Q\) and fixes \(p\). Let \(w_\perp\) be the projection of
+the horizontal component of \(w\) onto the perpendicular to
+\(v_{\HH}=v_s e_s+v_n e_n\). Then
+\begin{equation}\label{eq:midpoint}
+D\Psi_p(w)=\frac{w-w_\perp}{2}+
+            \frac{w_\perp}{2\cosh^2(\lambda/2)}.
+\end{equation}
+Indeed the longitudinal and vertical derivatives are \(1/2\), by
+interpolation in the product of the projected chord line and the height
+line. In the hyperboloid model the midpoint of \(x,y\) is
+\((x+y)/\sqrt{-\langle x+y,x+y\rangle}\) for the Minkowski form
+\(\langle\cdot,\cdot\rangle\).
+A normal perturbation is orthogonal to the span of the projected
+chord and contributes zero to the derivative of each denominator.
+Each inner midpoint has normal factor \(1/(2\cosh(\lambda/2))\).
+The two projected inner midpoints are at distance \(\lambda\) and
+have equal normal perturbations, using the constant normal vector
+along the hyperboloid geodesic. The outer normal factor is
+\(1/\cosh(\lambda/2)\). This gives~\eqref{eq:midpoint}.
+
+Since \(N(w_\perp)=m v_n^2/\|v_{\HH}\|^2>0\),
+\[
+N(D\Psi_p(w))=-\tfrac12\tanh^2(\lambda/2)\,N(w_\perp)<0.
+\]
+The image under \(\Psi\) of the one-sided path with velocity \(w\) is
+a path in \(Q\) starting at \(p\), so this contradicts \(N\ge0\) on \(K\).
+Thus any chord through \(p\) must stay in the fixed plane.
+A vertical chord is excluded by minimality of \(\ell(s_*)\) in its
+fiber. A nonvertical chord has affine height in \(s\) and is above
+\(\ell\), with equality at \(s_*\). Convexity then forces \(\ell\) to
+agree with the affine height on an interval around \(s_*\), contrary
+to the choice of \(s_*\).
+\end{proof}
+
+The transverse-chord exclusion in Lemma~\ref{lem:extreme} is also a
+special case of the tangent-cone condition of Lytchak and
+Petrunin~\cite[Key Lemma 2.1]{LP}. At an interior point of a chord with
+velocity \(v\), that condition gives \(N(R(w,v)v)\geq 0\) when \(w\in K\)
+and \(N(w)=0\). In the product geometry the value is \(-m v_n^2\).
+The explicit midpoint computation gives a direct proof of this
+exclusion in the present setting.
+
+The point \(p\) is distinct from the three generators. Every
+nongenerator in \(H\) first appears at a finite stage as an interior
+point of a nonconstant segment between points of an earlier stage.
+It cannot be extreme in \(Q\). This contradicts \(H=Q\) and proves
+Theorem~\ref{thm:family}.
+
+\section{Three positive-definite matrices}
+
+In the upper half-plane, the isosceles triangle with vertices
+\(a=(0,3), b=(4,5), c=(-4,5)\) is the example of~\cite{BKL}.
+It is nondegenerate since \(a\) lies off the geodesic through \(b,c\),
+the semicircle with center \(0\) and radius \(\sqrt{41}\). Theorem
+\ref{thm:family} applies with their original heights \(0,1,1\).
+
+\begin{corollary}\label{cor:matrix}
+The three matrices
+\[
+\begin{pmatrix}9&0\\0&1\end{pmatrix},\qquad
+\begin{pmatrix}41&4\\4&1\end{pmatrix},\qquad
+\begin{pmatrix}41&-4\\-4&1\end{pmatrix}
+\]
+generate a nonclosed set under finite applications of weighted matrix
+geometric means, allowing every real weight in \([0,1]\).
+The set has compact closure in the positive-definite cone.
+\end{corollary}
+
+\begin{proof}
+For positive-definite matrices the trace metric has geodesics
+\(P\#_t Q=P^{1/2}(P^{-1/2}QP^{-1/2})^tP^{1/2}\)
+\cite{BH,DP}. In size two, write
+\[
+P=e^u M(x,y),\qquad
+M(x,y)=\frac1y\begin{pmatrix}x^2+y^2&x\\x&1\end{pmatrix},\qquad y>0.
+\]
+The determinant of \(M\) is \(1\). These coordinates give the trace
+metric \(2\,du^2+2(dx^2+dy^2)/y^2\): the cross term vanishes
+because \(\tr(M^{-1}dM)=0\), and the determinant-one metric follows
+by direct differentiation. Thus the three matrices above have the
+listed hyperbolic coordinates and heights \(\log 3,\log 5,\log 5\).
+Theorem~\ref{thm:family} applies because constant scaling of the
+factor metrics preserves the fraction parameter on each segment.
+The iterated weighted means are exactly the finite interpolation
+stages of their geodesic convex hull.
+\end{proof}
+
+\appendix
+\section{Formal models and geodesic comparisons}
+\label{app:formal-complex-models}
+Lean checks the interior results in \texttt{ComplexHullInterior.lean}.
+The proof uses the stage-two dimension bound, the explicit local
+inverse at stage three, and the opposite-displacement argument
+in both metric models. The first-stage theorem uses the nonplanarity
+predicates from the classification. The file also checks the hull formula
+by combining interior attainment with the attained-boundary
+theorems and the straight-segment description of planar hulls.
+
+\texttt{ComplexHullFiniteStages.lean} checks compactness of every finite
+stage and the stabilization criterion. It uses the distance equations
+on compact sets and the closedness classification.
+
+\texttt{ComplexHullStageWitness.lean} checks the rational coordinate
+evaluations, membership in stage four, and the six-chart reduction.
+\texttt{ComplexHullStageCertificate.lean} proves both
+\(H_4\setminus H_3\) statements. Lean identifies the integer polynomials
+with the geometric chart scores and proves that the coefficient conversion
+and subdivision checks imply positivity. The twelve finite checks use
+\texttt{native\_decide}. The supplementary certificate gives the explicit subdivision data.
+
+\texttt{ThreePointHullDimension.lean} checks hyperbolic compact
+trapping, the four-dimensional frontier lower bound, and the
+two-dimensional upper bound for the actual generator fans in both
+metric models. It derives nonclosedness from the affine span and
+nonreal Gram conditions of the boundary theorem. The same file
+checks compactness of real lifted triangles in the two models
+from a common affine normalization and a strictly signed real
+Gram matrix.
+
+\texttt{ComplexHullClassification.lean} checks
+the geometric case split, including repeated vertices, the
+permutation and lift-scaling rules for the cyclic Gram product,
+and the signed affine lift construction in both models. It
+exports the closedness and compactness equivalences. The geometric
+predicates use complex two-planes and real forms in the
+homogeneous lift space.
+
+\texttt{ComplexHyperbolicPlaneTransfer.lean} constructs an intrinsic
+complex two-plane through any triple of negative rays in finite
+complex dimension at least two. It checks preservation of the actual
+global minimizing chords, equality of the intrinsic images and
+ambient stages and hull, and the ambient compactness, closedness,
+and finite-stage equivalences.
+
+\texttt{FubiniStudyPlaneTransfer.lean} proves the corresponding
+ambient projective theorems. It checks the exact projected-center ball,
+the strict radius decrease for an off-plane center, inheritance of
+short convexity, and chord preservation below the projective cut
+distance. It then transfers the stages, ordinary hull and both planar
+exceptions.
+
+\texttt{ComplexLineHull.lean} checks the straightening of actual
+minimizing chords in a complex line. In a signed orthonormal frame
+with sign \(\sigma\), the homogeneous quadratic lift is
+\[
+ (z_0,z_1)\longmapsto
+ \bigl(|z_0|^2-\sigma|z_1|^2,\;2\overline{z_0}z_1\bigr).
+\]
+Dividing the second entry by the first gives the straight
+coordinate. The checked identities take sine and hyperbolic-sine
+weights at twice the original chord length. The hyperbolic
+theorem is global in a signed frame. The Fubini--Study theorem
+also checks projection of an ambient trapping center onto the
+complex line, so the original center can lie outside the line.
+
+\texttt{ComplexHullStages.lean} checks the boundary induction from
+endpoint inheritance and the edge and fan chord rules.
+\texttt{ComplexHullEdgeSupport.lean} checks the first-variation
+identity, the two-position elimination of the characteristic
+component, and the nonreal-phase test for the constant component.
+\texttt{ComplexHullModelSupport.lean} supplies the signed normal
+formulas and the ray-test comparison for both models. It extends a
+given ray support to the endpoint by continuity.
+
+\texttt{ComplexHullTransportedPolar.lean} constructs a nonzero
+transported covector from a frontier point on the short-chord
+coordinate interface. It also compares the model ray test with the
+pairing against the initial horizontal direction.
+\texttt{ComplexHullFan.lean} checks unit-normal uniqueness in a
+common lift, recovery of the original apex and positively aligned
+foot, and containment of the resulting minimizing subchord in the
+old fan in each metric model.
+
+\texttt{ComplexHyperbolicAffineChart.lean} checks that for every
+negative unit lift \(X\) the map
+\[
+ [Y]\longmapsto -\frac{Y}{h(Y,X)}-X
+\]
+is a homeomorphism from the global negative-line metric space
+onto \(\{v\in X^{\perp_h}:h(v,v)<1\}\), with inverse \(v\mapsto[X+v]\).
+The target has the topology inherited from the lift space. For
+continuity at a ray \([X]\), a nearby ray at distance \(t\) has an
+aligned unit lift \(\cosh(t)X+\sinh(t)U\). Unit horizontal \(U\)
+are bounded in the ambient norm by a constant depending only on
+\(X\). The aligned lifts therefore approach \(X\). The inverse
+is continuous by positive unit normalization and the distance
+formula. The chart preserves frontiers and sends this entire
+minimizing line to \(t\mapsto\tanh(t)U\).
+
+The moving logarithm in the negative-line model is
+\((L/\tanh L)\phi_X([Y])\) in the horizontal space at \(X\), where
+\(L=d([X],[Y])\), with value zero on the diagonal.
+\texttt{ComplexHyperbolicAffineCalculus.lean} checks that its
+image by the chart differential is the initial velocity of the
+minimizing segment on the unit parameter interval. The coordinate
+logarithm is jointly continuous in both endpoints.
+
+In the fixed chart with negative unit base \(A\), write
+\(a=-h(X,A)\), \(q=X/a\), and \(\rho=-h(q,q)\).
+The chart differential on a lift velocity \(V\) is
+\(T_X V=a^{-1}(V+h(V,A)q)\). For chart tangent vectors the
+connection and its metric are
+\[
+\begin{split}
+ \Gamma_q(U,W)&=\frac{h(U,q)}{\rho}W+
+                  \frac{h(W,q)}{\rho}U,\\
+ g_q(U,W)&=\operatorname{Re}\left(
+ \frac{h(U,W)}{\rho}+\frac{h(U,q)h(q,W)}{\rho^2}\right).
+\end{split}
+\]
+The metric is the pairing of the corresponding horizontal lifts.
+The affine metric calculation in Lean checks positivity,
+metric compatibility, and uniqueness of the symmetric connection.
+Along a horizontal unit lift \(X(t)\), a horizontal field \(N(t)\)
+with chart coordinate \(W=T_XN\) satisfies
+\[
+ W'+\Gamma_q(q',W)=T_X\!\left(N'+h(N',X)X\right).
+\]
+\texttt{ComplexHyperbolicAffineConnection.lean} checks this
+identity, its parallel-transport equivalence, and the affine
+geodesic equation for the minimizing lifts.
+
+\texttt{ComplexHyperbolicHullCone.lean} identifies the closed
+one-sided tangent cone in the fixed chart with the closure of
+\(\{\lambda\log_p y:\lambda\geq0,\ y\in Q\}\) in chart coordinates,
+for every geodesically convex \(Q\) containing \(p\). In the
+chart centered at \(p\), a displacement is a nonnegative
+multiple of the logarithm. In the fixed chart, the ratio of
+the two affine denominators is a scalar tending to \(1\)
+as \(y\to p\), after applying the transition differential.
+Thus differentiable arcs into \(Q\) have velocities in the
+closed logarithm cone, and minimizing chords give the reverse
+inclusion. \texttt{ComplexHyperbolicHullMix.lean} proves that
+closure preserves geodesic convexity and applies the identity
+to \(Q=\overline H\) for the ordinary geodesic hull \(H\).
+
+There is a direct way to obtain the three lineality directions
+at an open hyperbolic fan point. Write its negative unit lift as
+\(X=(aB+gZ)/c\), with \(a,g,c>0\) and \(h(B,Z)=-d<0\).
+Let \(Z(s)\) be the unit edge lift through \(Z\) with tangent \(T\).
+For \(0\leq\delta<g/a\), the ray of \(B+\delta Z\) belongs to
+the old radial chord. Join it to the moving foot \(Z(s)\) with raw lift
+\[
+ a(B+\delta Z)-
+   \frac{g-a\delta}{d+\delta}\,h(B+\delta Z,Z(s))Z(s).
+\]
+At \(s=0\) this lift is \(cX\). Since \(h(Z,T)=0\), its
+centered chart derivative, up to the positive factor
+\((g-a\delta)/c\), is
+\[
+ \Pi_X\!\left(T-\frac{h(B,T)}{d+\delta}Z\right),
+ \qquad \Pi_X V=V+h(V,X)X .
+\]
+Both signs occur because the foot is interior to its edge.
+Varying \(g\) yields both signs of \(\Pi_XZ\). Taking the
+difference of the derivatives at \(\delta=0\) and at a positive
+\(\delta\), and using \(\operatorname{Im}h(B,T)\ne0\), yields
+\(i\Pi_XZ\) in the lineality. The remaining derivative then
+puts \(\Pi_XT\) there. Write \(V=\Pi_XZ\) and \(W=\Pi_XT\).
+The independence of the three generator lifts makes \(V,W\)
+a complex basis of \(X^{\perp_h}\).
+For \(W_\perp=W-h(W,V)V/h(V,V)\), the normal \(iW_\perp\)
+is Hermitian-orthogonal to \(B,Z\). Its real kernel in
+\(X^{\perp_h}\) is exactly \(\CC V+\RR W\).
+
+\texttt{ComplexHyperbolicFanFrontier.lean} proves properness
+in \(X^{\perp_h}\) at a frontier point by projecting exterior
+points onto a compact local cut in spatial coordinates.
+The support obtained there bounds slopes of all incoming arcs.
+\texttt{ComplexHyperbolicFanHalfspace.lean} checks the basis
+and normal and chooses the inward sign on the original edge.
+For \(Y=\cosh(s)Z+\sinh(s)T\) with small \(s>0\), its centered
+displacement pairs with the normal as \(-h(Y,N)/h(Y,X)\).
+The numerator is purely imaginary and nonzero, and the
+denominator has nonzero imaginary part. Hence the real
+pairing is nonzero. The cone contains the wall and this
+strictly signed ray, so properness gives the inward half-space.
+Lean checks this conclusion at an aligned open fan point of
+the closure of the ordinary three-point hull.
+The hyperbolic descent proof pulls the polar at an interior chord point
+back to an endpoint by varying that endpoint in a positive join. In the
+horizontal decomposition \(N=P+ikU_t\), an anchor at distance \(r>t\)
+from the initial endpoint gives the pullback
+\(P+ik\cosh(r-t)U/\cosh r\). Two distinct anchors give different
+coefficients. At an open fan point the polar ray is unique, so one of
+the two components must vanish. Lean also checks endpoint inheritance
+for boundary chords and excludes joins between open portions of
+distinct generator edges. The finite-stage theorem uses the actual
+metric interpolation and its identification with the ordinary hull.
+The resulting boundary equality in Proposition~\ref{prop:complex-attained-boundary}
+is checked in \texttt{ComplexHyperbolicFanBoundary.lean} in the global
+negative-line model, under the following algebraic hypotheses. For each
+ordering of the distinct generators, the two affine displacements
+\(v,w\) at the first unit lift \(A\) satisfy
+\(\operatorname{Im}h(v,w)\ne0\), and \(A,v,w\) span the complex
+ambient lift space. The proof constructs the endpoint lift representations
+and transports the terminal support kernel across changes of unit phase.
+In the projective model, \texttt{FubiniStudyAffineChart.lean}
+constructs the affine homeomorphism onto the horizontal complex plane
+and checks the chart differential and the radial \(\tan\) formula for
+short minimizing chords. A positive phase-aligned join gives a
+continuously varying scaled chord direction in the fixed chart. At the
+center this direction is exactly the affine displacement. The
+Euclidean exterior projection argument therefore produces a
+horizontal Hopf support at any frontier point of a closed short hull.
+
+\texttt{FubiniStudyBoundaryChord.lean} transports this support to
+both endpoints and proves the open-fan chord rule with aligned endpoint
+lift data. For the initial split it uses a symmetric Hopf step
+back to the starting point. The constant and characteristic components
+receive the respective factors \(\cos(2h)\) and \(\cos h\). At
+an open fan, the radial and edge tests put all supporting normals on one
+real line, so one of these components vanishes.
+\texttt{FubiniStudyEdgeGeometry.lean} checks every generator-edge join.
+\texttt{FubiniStudyFanIncidence.lean} constructs the aligned frame at
+the initial fan point and the edge or fan certificate at the terminal
+point, including the change of unit phase in its support kernel.
+It proves the boundary equality of Proposition~\ref{prop:complex-attained-boundary}
+in the Fubini--Study metric for triples satisfying the affine span and
+imaginary-pairing hypotheses above in a short-convex closed ball of radius
+\(r\) with \(2r<\pi/2\). The formal corollary for \(r<\pi/8\)
+supplies convexity from the checked small-ball result.
+
+\clearpage
+\section*{Disclosure on AI Use}
+I used Astra (OpenAI) in developing the disk-contraction argument for the Innami corollary. I used Astra, Claude Fable (Anthropic), and Gemini (Google) to develop and check the endpoint and fan arguments in the complex-space classification. I used Codex (OpenAI) to assist with Lean formalization and Gemini 4 Neon (Google) for editorial review. I take responsibility for all mathematical claims and content.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BK}
+M.~Bessenyei and D.~Cs.~Kert\'esz,
+\emph{Peano property, two dimensional triangles, constant curvature},
+J. Math. Anal. Appl. \textbf{526} (2023), 127205.
+\href{https://doi.org/10.1016/j.jmaa.2023.127205}{doi:10.1016/j.jmaa.2023.127205}.
+
+\bibitem{BKL}
+M.~Bessenyei, D.~Cs.~Kert\'esz, and R.~L.~Lovas,
+\emph{A sandwich with segment convexity},
+J. Math. Anal. Appl. \textbf{500} (2021), 125108.
+\href{https://doi.org/10.1016/j.jmaa.2021.125108}{doi:10.1016/j.jmaa.2021.125108}.
+
+\bibitem{BH}
+R.~Bhatia and J.~Holbrook,
+\emph{Riemannian geometry and matrix geometric means},
+Linear Algebra Appl. \textbf{413} (2006), 594--618.
+\href{https://doi.org/10.1016/j.laa.2005.08.025}{doi:10.1016/j.laa.2005.08.025}.
+
+\bibitem{BHmetrics}
+M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften \textbf{319},
+Springer, 1999.
+
+\bibitem{BG}
+H.~C.~Bot\'os and C.~H.~Grossi,
+\emph{Complete totally geodesic subsets of the complex hyperbolic plane:
+an elementary classification},
+preprint (2024).
+\href{https://arxiv.org/abs/2404.09859}{arXiv:2404.09859}.
+
+\bibitem{BZ}
+I.~Bengtsson and K.~\.{Z}yczkowski,
+\emph{Geometry of Quantum States}, Cambridge University Press, 2006.
+
+\bibitem{Burstall}
+F.~E.~Burstall, \emph{Harmonic Riemannian submersions between
+Riemannian symmetric spaces of noncompact type},
+Bull. Lond. Math. Soc. \textbf{56} (2024), 3634--3642.
+\href{https://doi.org/10.1112/blms.13155}{doi:10.1112/blms.13155}.
+
+\bibitem{DP}
+A.~Dolcetti and D.~Pertici,
+\emph{Differential properties of spaces of symmetric real matrices},
+Rend. Sem. Mat. Univ. Politec. Torino \textbf{77} (2019), 25--43.
+
+\bibitem{EtTaoui}
+B.~Et-Taoui,
+\emph{On the medians of a triangle in two-point homogeneous spaces},
+J. Geom. \textbf{110} (2019), article 32.
+\href{https://doi.org/10.1007/s00022-019-0486-y}{doi:10.1007/s00022-019-0486-y}.
+
+\bibitem{FoyCubic}
+F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls}, preprint.
+
+\bibitem{Innami}
+N.~Innami,
+\emph{The axiom of \(n\)-planes and convexity in Riemannian manifolds},
+J. Math. Soc. Japan \textbf{35} (1983), 85--91.
+\href{https://doi.org/10.2969/jmsj/03510085}{doi:10.2969/jmsj/03510085}.
+
+\bibitem{KimBoundary}
+Y.~Kim,
+\emph{The convex hull of three boundary points in complex hyperbolic space},
+Bull. Korean Math. Soc. \textbf{58} (2021), 721--727.
+\href{https://doi.org/10.4134/BKMS.b200492}{doi:10.4134/BKMS.b200492}.
+
+\bibitem{LytchakCAT}
+A.~Lytchak,
+\emph{Non-compact convex hulls in CAT(0) spaces revisited},
+preprint (2026).
+\href{https://arxiv.org/abs/2609.12189}{arXiv:2609.12189}.
+
+\bibitem{LP}
+A.~Lytchak and A.~Petrunin,
+\emph{About every convex set in any generic Riemannian manifold},
+J. Reine Angew. Math. \textbf{782} (2022), 235--245.
+\href{https://doi.org/10.1515/crelle-2021-0058}{doi:10.1515/crelle-2021-0058}.
+
+\bibitem{Qiu}
+H.~Qiu, \emph{Riemannian convex bodies with a boundary geodesic segment},
+preprint (2026).
+\href{https://arxiv.org/abs/2611.02355v2}{arXiv:2611.02355v2}.
+
+\bibitem{RV}
+A.~Rodr\'iguez-V\'azquez,
+\emph{Totally geodesic submanifolds in products of rank-one symmetric spaces},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. \textbf{27} (2026), 817--841.
+\href{https://doi.org/10.2422/2036-2145.202301_012}{doi:10.2422/2036-2145.202301\_012}.
+\end{thebibliography}
+\end{document}
