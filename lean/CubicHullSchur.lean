@@ -137,16 +137,16 @@ private theorem diff_transition_injective (A : MetricAtlas ι E M) {i j : ι} {x
   simp only [hu,map_zero,ContinuousLinearMap.zero_apply] at he
   exact (A.positive i x hx u hne).ne' he.symm
 
-/-- Closedness of sufficiently small three-point hulls containing each
+/-- Closedness of sufficiently small distinct three-point hulls containing each
 marked point forces one sectional curvature constant across the atlas. -/
-theorem constant_curvature_of_local_closed_triples (A : MetricAtlas ι E M)
+theorem constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι E M)
     (hdim : 2 < Module.finrank ℝ E)
     (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).Γ x)
     (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).g x)
     (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
       ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
     (hnormal : ∀ p : M, ∃ i, NormalAt A i p)
-    (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U,
+    (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U, b ≠ p → c ≠ p → c ≠ b →
       IsClosed (EinsteinRepeatedAmbientHull.hull A ({p,b,c} : Set M))) :
     ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target → ∀ a b c : E,
       riemann (A.metric i).Γ x a b c =
@@ -170,12 +170,34 @@ theorem constant_curvature_of_local_closed_triples (A : MetricAtlas ι E M)
       have hh := hcont.tendsto.comp ht
       rw [hj.symm_zero] at hh
       exact hh.eventually hU
-    have hCh (a b : E) : ∀ᶠ r : ℝ in 𝓝[>] 0,
-        IsClosed (EinsteinRepeatedAmbientHull.hull A ((A.chart j).symm '' radialGenerators r a b)) := by
-      filter_upwards [hb a,hb b] with r ha hb
+    have htarget (v : E) : ∀ᶠ r : ℝ in 𝓝[>] 0, r • v ∈ (A.chart j).target := by
+      have hf : Continuous (fun r : ℝ => r • v) := by fun_prop
+      have ht := hf.continuousAt (x := (0 : ℝ))
+        ((A.chart j).open_target.mem_nhds (show (0 : ℝ) • v ∈ (A.chart j).target by
+          simpa only [zero_smul] using h0))
+      exact eventually_nhdsWithin_of_eventually_nhds ht
+    have hCh (a b : E) (ha : a ≠ 0) (hsep : ∀ k : ℝ, b ≠ k • a) :
+        ∀ᶠ r : ℝ in 𝓝[>] 0,
+          IsClosed (EinsteinRepeatedAmbientHull.hull A ((A.chart j).symm '' radialGenerators r a b)) := by
+      filter_upwards [hb a, hb b, htarget a, htarget b, self_mem_nhdsWithin] with r hUa hUb hTa hTb hr
+      have hr0 : r ≠ 0 := (show 0 < r from hr).ne'
+      have hnz (v : E) (hv : v ≠ 0) (hvT : r • v ∈ (A.chart j).target) :
+          (A.chart j).symm (r • v) ≠ p := by
+        intro he
+        have he' := congrArg (A.chart j) he
+        rw [(A.chart j).right_inv hvT, hj.center] at he'
+        exact hv (by simpa only [smul_zero] using
+          smul_right_injective E hr0 (show r • v = r • (0 : E) by simpa using he'))
+      have hba : (A.chart j).symm (r • b) ≠ (A.chart j).symm (r • a) := by
+        intro he
+        have he' := congrArg (A.chart j) he
+        rw [(A.chart j).right_inv hTb, (A.chart j).right_inv hTa] at he'
+        exact hsep 1 (by simp [smul_right_injective E hr0 he'])
+      have hb0 : b ≠ 0 := by simpa only [zero_smul] using hsep 0
       simpa only [radialGenerators,image_insert_eq,image_singleton,hj.symm_zero] using
-        hCU ((A.chart j).symm (r • a)) ha ((A.chart j).symm (r • b)) hb
-    obtain ⟨k,hk⟩ := space_form_at_center_of_closed_hulls A j hdim g
+        hCU ((A.chart j).symm (r • a)) hUa ((A.chart j).symm (r • b)) hUb
+          (hnz a ha hTa) (hnz b hb0 hTb) hba
+    obtain ⟨k,hk⟩ := space_form_at_center_of_closed_independent_hulls A j hdim g
       (hΓ j 0 h0) hj.zero_connection hj.radial h0 hj.inner_at_center (hg j 0 h0) hCh
     refine ⟨k,?_⟩
     intro i x hx hxp a b c
@@ -244,6 +266,25 @@ theorem constant_curvature_of_local_closed_triples (A : MetricAtlas ι E M)
     simpa only [mem_preimage,Function.comp_apply,(A.chart i).left_inv hyi] using h
   obtain ⟨k,hk⟩ := hloc.exists_eq_const
   exact ⟨k,fun i x hx a b c => by simpa only [hk,Function.const_apply] using hmodel i hx a b c⟩
+
+/-- Closedness of sufficiently small three-point hulls containing each
+marked point forces one sectional curvature constant across the atlas. -/
+theorem constant_curvature_of_local_closed_triples (A : MetricAtlas ι E M)
+    (hdim : 2 < Module.finrank ℝ E)
+    (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).Γ x)
+    (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).g x)
+    (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
+      ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
+    (hnormal : ∀ p : M, ∃ i, NormalAt A i p)
+    (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U,
+      IsClosed (EinsteinRepeatedAmbientHull.hull A ({p,b,c} : Set M))) :
+    ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target → ∀ a b c : E,
+      riemann (A.metric i).Γ x a b c =
+        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) :=
+  constant_curvature_of_local_distinct_closed_triples A hdim hΓ hg htrans hnormal (by
+    intro p
+    obtain ⟨U, hU, hclosedU⟩ := hclosed p
+    exact ⟨U, hU, fun b hb c hc _ _ _ => hclosedU b hb c hc⟩)
 
 /-- Rigidity under local compactness of all small three-point hulls. -/
 theorem constant_curvature_of_local_compact_triples (A : MetricAtlas ι E M)

@@ -175,7 +175,7 @@ variable {M ι : Type*} [TopologicalSpace M] [T2Space M]
 
 /-- The closedness hypothesis rules out a normal component of the
 Jacobi operator at the center of a normal chart. -/
-theorem space_form_at_center_of_closed_hulls (A : MetricAtlas ι E M) (i : ι)
+theorem space_form_at_center_of_closed_independent_hulls (A : MetricAtlas ι E M) (i : ι)
     (hdim : 2 < Module.finrank ℝ E)
     (g : ShortExponential (christoffelAcceleration (A.metric i).Γ) (0 : E))
     (hΓ : ContDiffAt ℝ 2 (A.metric i).Γ 0) (hzero : (A.metric i).Γ 0 = 0)
@@ -183,7 +183,7 @@ theorem space_form_at_center_of_closed_hulls (A : MetricAtlas ι E M) (i : ι)
     (hcenter : (0 : E) ∈ (A.chart i).target)
     (hmetric : ∀ a b : E, (A.metric i).g 0 a b = ⟪a,b⟫_ℝ)
     (hg : ContDiffAt ℝ 2 (A.metric i).g 0)
-    (hclosed : ∀ a b : E, ∀ᶠ r : ℝ in 𝓝[>] 0,
+    (hclosed : ∀ a b : E, a ≠ 0 → (∀ k : ℝ, b ≠ k • a) → ∀ᶠ r : ℝ in 𝓝[>] 0,
       IsClosed (EinsteinRepeatedAmbientHull.hull A ((A.chart i).symm '' radialGenerators r a b))) :
     ∃ k : ℝ, ∀ a b c : E,
       riemann (A.metric i).Γ 0 a b c = k • (⟪b,c⟫_ℝ • a - ⟪a,c⟫_ℝ • b) := by
@@ -223,7 +223,7 @@ theorem space_form_at_center_of_closed_hulls (A : MetricAtlas ι E M) (i : ι)
     have hfail := eventually_ambientHull_nonclosed_of_transverse A i g hΓ hzero hRad hcenter
       (fun X => (hmetric X X).trans (real_inner_self_eq_norm_sq X)) a b ha hsep
       ⟨height,hna',hnb',Or.inl htest⟩
-    obtain ⟨r,hr,hc⟩ := (hfail.and (hclosed a b)).exists
+    obtain ⟨r,hr,hc⟩ := (hfail.and (hclosed a b ha hsep)).exists
     exact hr.2.1 hc
   have hplanar : B = c.x B • a + c.y B • b := by simpa [hN] using hplane B
   have horth : ⟪B,a⟫_ℝ = 0 := by
@@ -236,6 +236,22 @@ theorem space_form_at_center_of_closed_hulls (A : MetricAtlas ι E M) (i : ι)
       real_inner_comm a b,hab,mul_zero,add_zero,real_inner_self_eq_norm_sq] at horth
     exact (mul_eq_zero.mp horth).resolve_right (pow_ne_zero _ (norm_ne_zero_iff.mpr ha))
   exact ⟨c.y B,by simpa [hcoef] using hplanar⟩
+
+/-- The normal-center criterion with closedness for all radial triples. -/
+theorem space_form_at_center_of_closed_hulls (A : MetricAtlas ι E M) (i : ι)
+    (hdim : 2 < Module.finrank ℝ E)
+    (g : ShortExponential (christoffelAcceleration (A.metric i).Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 (A.metric i).Γ 0) (hzero : (A.metric i).Γ 0 = 0)
+    (hRad : ∀ᶠ X in 𝓝 (0 : E), (A.metric i).Γ X X X = 0)
+    (hcenter : (0 : E) ∈ (A.chart i).target)
+    (hmetric : ∀ a b : E, (A.metric i).g 0 a b = ⟪a,b⟫_ℝ)
+    (hg : ContDiffAt ℝ 2 (A.metric i).g 0)
+    (hclosed : ∀ a b : E, ∀ᶠ r : ℝ in 𝓝[>] 0,
+      IsClosed (EinsteinRepeatedAmbientHull.hull A ((A.chart i).symm '' radialGenerators r a b))) :
+    ∃ k : ℝ, ∀ a b c : E,
+      riemann (A.metric i).Γ 0 a b c = k • (⟪b,c⟫_ℝ • a - ⟪a,c⟫_ℝ • b) :=
+  space_form_at_center_of_closed_independent_hulls A i hdim g hΓ hzero hRad hcenter
+    hmetric hg (fun a b _ _ => hclosed a b)
 
 /-- Compactness implies the closedness used in the normal-center theorem. -/
 theorem space_form_at_center_of_compact_hulls (A : MetricAtlas ι E M) (i : ι)

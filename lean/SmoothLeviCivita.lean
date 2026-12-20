@@ -18,15 +18,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private noncomputable def metricOperator (m : MetricConnection E) (x : E) : E →L[ℝ] E :=
   InnerProductSpace.continuousLinearMapOfBilin (m.g x)
 
-private theorem metricOperator_invertible (m : MetricConnection E) {x : E}
-    (h : ∀ v ≠ 0, 0 < m.g x v v) : (metricOperator m x).IsInvertible := by
-  let L := metricOperator m x
+private theorem metricOperator_invertible (g : E →L[ℝ] E →L[ℝ] ℝ)
+    (h : ∀ v ≠ 0, 0 < g v v) :
+    (InnerProductSpace.continuousLinearMapOfBilin g).IsInvertible := by
+  let L := InnerProductSpace.continuousLinearMapOfBilin g
   have hi : Function.Injective L := by
     apply (LinearMap.ker_eq_bot.mp ?_ : Function.Injective L.toLinearMap)
     apply LinearMap.ker_eq_bot'.mpr
     intro v hv
     by_contra hne
-    have he : m.g x v v = 0 := by
+    have he : g v v = 0 := by
       rw [← InnerProductSpace.continuousLinearMapOfBilin_apply]
       change ⟪L v,v⟫_ℝ = 0
       rw [show L v = 0 from hv, inner_zero_left]
@@ -35,6 +36,60 @@ private theorem metricOperator_invertible (m : MetricConnection E) {x : E}
     LinearMap.surjective_of_injective (show Function.Injective L.toLinearMap from hi)
   exact ⟨ContinuousLinearEquiv.ofBijective L (LinearMap.ker_eq_bot.mpr hi)
     (LinearMap.range_eq_top.mpr hs), rfl⟩
+
+/-- The torsion-free metric connection derived from a positive symmetric
+metric in an open coordinate domain. The Koszul formula determines its symbols. -/
+noncomputable def ofPositiveMetric (U : Set E) (hU : IsOpen U)
+    (g : E → E →L[ℝ] E →L[ℝ] ℝ)
+    (hd : ∀ x ∈ U, DifferentiableAt ℝ g x)
+    (hsym : ∀ x ∈ U, ∀ u v, g x u v = g x v u)
+    (hpos : ∀ x ∈ U, ∀ v ≠ 0, 0 < g x v v) : MetricConnection E := by
+  let dg := fderiv ℝ g
+  let K (x : E) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
+    (1 / 2 : ℝ) • (dg x + (dg x).flip -
+      (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp
+        (dg x).flip)
+  let raise (x : E) : (E →L[ℝ] ℝ) →L[ℝ] E :=
+    (InnerProductSpace.continuousLinearMapOfBilin (g x)).inverse.comp
+      (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let Γ (x : E) : E →L[ℝ] E →L[ℝ] E :=
+    (ContinuousLinearMap.compL ℝ E (E →L[ℝ] ℝ) E (raise x)).comp (K x)
+  have hK (x u v w : E) :
+      K x u v w = (1 / 2 : ℝ) * (dg x u v w + dg x v u w - dg x w u v) := rfl
+  have hder (x : E) (hx : x ∈ U) : HasFDerivAt g (dg x) x := by
+    exact DifferentiableAt.hasFDerivAt (𝕜 := ℝ) (E := E) (F := E →L[ℝ] E →L[ℝ] ℝ)
+      (f := g) (x := x) (hd x hx)
+  have hsymD (x : E) (hx : x ∈ U) (w u v : E) : dg x w u v = dg x w v u := by
+    have h := hder x hx
+    have h₁ := (h.clm_apply (hasFDerivAt_const (x := x) (c := u))).clm_apply
+      (hasFDerivAt_const (x := x) (c := v))
+    have h₂ := (h.clm_apply (hasFDerivAt_const (x := x) (c := v))).clm_apply
+      (hasFDerivAt_const (x := x) (c := u))
+    have he : (fun y => g y u v) =ᶠ[𝓝 x] fun y => g y v u :=
+      Filter.eventually_of_mem (hU.mem_nhds hx) fun y hy => hsym y hy u v
+    have ha := congrArg (fun L : E →L[ℝ] ℝ => L w)
+      (h₁.fderiv.symm.trans (he.fderiv_eq.trans h₂.fderiv))
+    simpa [dg] using ha
+  have hgΓ (x : E) (hx : x ∈ U) (u v w : E) :
+      g x (Γ x u v) w = K x u v w := by
+    let L := InnerProductSpace.continuousLinearMapOfBilin (g x)
+    let d := K x u v
+    have hr : L.inverse ((InnerProductSpace.toDual ℝ E).symm d) = Γ x u v := rfl
+    have hp := (metricOperator_invertible (g x) (hpos x hx)).inverse_apply_eq.mp hr
+    rw [← InnerProductSpace.continuousLinearMapOfBilin_apply]
+    change ⟪L (Γ x u v),w⟫_ℝ = d w
+    rw [← hp, InnerProductSpace.toDual_symm_apply]
+  refine ⟨U,g,Γ,dg,hder,hsym,?_,?_⟩
+  · intro x hx u v
+    have he : K x u v = K x v u := by
+      ext w
+      rw [hK,hK,hsymD x hx w u v,add_comm (dg x u v w)]
+    change raise x (K x u v) = raise x (K x v u)
+    rw [he]
+  · intro x hx u v w
+    rw [hsym x hx v (Γ x u w), hgΓ x hx, hgΓ x hx, hK, hK,
+      hsymD x hx u w v]
+    ring
 
 private noncomputable def koszulCovector (m : MetricConnection E) (x u v : E) : E →L[ℝ] ℝ :=
   let D := m.dg x
@@ -93,7 +148,7 @@ theorem christoffel_smooth (m : MetricConnection E)
   let raise := (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
   have hformula (x : E) (hx : x ∈ m.domain) (u v : E) :
       (L x).inverse (raise (koszulCovector m x u v)) = m.Γ x u v := by
-    apply (metricOperator_invertible m (hp x hx)).inverse_apply_eq.mpr
+    apply (metricOperator_invertible (m.g x) (hp x hx)).inverse_apply_eq.mpr
     apply ext_inner_right ℝ
     intro w
     change ⟪(InnerProductSpace.toDual ℝ E).symm (koszulCovector m x u v),w⟫_ℝ =
@@ -104,7 +159,7 @@ theorem christoffel_smooth (m : MetricConnection E)
     apply ContDiffOn.congr (f := fun x => (L x).inverse (raise (koszulCovector m x u v)))
     · intro x hx
       have hinv : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (L x) :=
-        (metricOperator_invertible m (hp x hx)).contDiffAt_map_inverse
+        (metricOperator_invertible (m.g x) (hp x hx)).contDiffAt_map_inverse
       exact ((hinv.comp x (hL x hx)).clm_apply
         (raise.contDiff.contDiffAt.comp x ((koszulCovector_smooth m hg u v).contDiffAt (hdom.mem_nhds hx)))).contDiffWithinAt
     · intro x hx

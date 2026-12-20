@@ -17,11 +17,11 @@ The [first-batch manifest](preprints/VERSION-MANIFEST.md) identifies the exact p
 Use the [theorem-to-Lean index](THEOREM-LEAN-INDEX.md) to find the declaration for a particular result and see the hypotheses and conclusions it covers. To build the shared project, install the pinned Lean 4.19.0 toolchain and run:
 
 ```sh
-cd KKM/lean
+cd lean
 lake build
 ```
 
-See the [build instructions](KKM/lean/BUILD.md) for the macOS linker settings.
+See the [build instructions](lean/BUILD.md) for the macOS linker settings.
 
 ## Licenses
 

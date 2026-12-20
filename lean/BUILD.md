@@ -1,6 +1,6 @@
 # Local build
 
-From KKM/lean, with Lean 4.19.0 installed, run on Linux:
+From lean, with Lean 4.19.0 installed, run on Linux:
 
 ~~~sh
 lake --no-cache build
