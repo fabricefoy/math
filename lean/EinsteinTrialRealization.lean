@@ -136,16 +136,16 @@ marked point. The central member already solves Einstein. Vanishing
 of the trial Einstein defect through order `m` at each nearby marked
 point yields equality of the original-coordinate metric jets through
 order `m+2` on one common parameter and spatial neighborhood. -/
-private theorem realize_analytic_trial_of_gaussian {p : ℕ}
+private theorem realize_analytic_trial_of_gaussian {p : ℕ} (recover : Prop)
     (solve : ∀ (T : JointOf ι p → Mat ι) (lam : ℝ),
       T 0 = 1 → (∀ᶠ y in 𝓝 0, (T y).PosDef) →
       (∀ i j, AnalyticAt ℝ (fun y => T y i j) 0) →
       (∀ y, (T y).IsHermitian) →
-      (∀ᶠ x in 𝓝 (0 : Space ι), defect (T ∘ atParameter 0) x lam = 0) →
+      (recover → ∀ᶠ x in 𝓝 (0 : Space ι), defect (T ∘ atParameter 0) x lam = 0) →
       ∃ s > 0, ∃ H : JointOf ι p → Mat ι,
         (∀ y ∈ Metric.ball 0 s, (H y).PosDef ∧ ∀ i j, AnalyticAt ℝ (fun z => H z i j) y) ∧
         (∀ θ x, atParameter θ x ∈ Metric.ball 0 s → defect (H ∘ atParameter θ) x lam = 0) ∧
-        EqOn (gaussian (H ∘ atParameter 0)) (gaussian (T ∘ atParameter 0)) (Metric.ball 0 s) ∧
+        (recover → EqOn (gaussian (H ∘ atParameter 0)) (gaussian (T ∘ atParameter 0)) (Metric.ball 0 s)) ∧
         ∀ θ ∈ Metric.ball 0 s, ∀ m,
           (∀ i j, EqJet m 0 (fun y => defect (T ∘ atParameter θ) y lam i j) (fun _ => 0)) →
           ∀ i j, EqJet (m+2) 0 (fun y => gaussian (H ∘ atParameter θ) y i j)
@@ -153,13 +153,13 @@ private theorem realize_analytic_trial_of_gaussian {p : ℕ}
     (g : (MetricFamilyOf ι p)) (lam : ℝ) (m : ℕ)
     (gI : g 0 = 1) (gp : ∀ᶠ y in 𝓝 (0 : (JointOf ι p)), (g y).PosDef)
     (ga : ∀ i j, AnalyticAt ℝ (fun y => g y i j) 0)
-    (gcentral : ∀ᶠ x in 𝓝 (0 : (Space ι)), einsteinDefect (g ∘ atParameter 0) lam x = 0)
+    (gcentral : recover → ∀ᶠ x in 𝓝 (0 : (Space ι)), einsteinDefect (g ∘ atParameter 0) lam x = 0)
     (gdef : ∀ᶠ θ in 𝓝 (0 : Coords (Fin p)), ∀ i j,
       EqJet m 0 (fun x => einsteinDefect (g ∘ atParameter θ) lam x i j) (fun _ => 0)) :
     ∃ r > 0, ∃ G : (MetricFamilyOf ι p),
       (∀ y ∈ Metric.ball 0 r, (G y).PosDef ∧ ∀ i j, AnalyticAt ℝ (fun z => G z i j) y) ∧
       (∀ θ x, atParameter θ x ∈ Metric.ball 0 r → einsteinDefect (G ∘ atParameter θ) lam x = 0) ∧
-      EqOn (G ∘ atParameter 0) (g ∘ atParameter 0) (Metric.ball 0 r) ∧
+      (recover → EqOn (G ∘ atParameter 0) (g ∘ atParameter 0) (Metric.ball 0 r)) ∧
       ∀ θ ∈ Metric.ball 0 r, ∀ i j,
         EqJet (m+2) 0 (fun x => G (atParameter θ x) i j) (fun x => g (atParameter θ x) i j) := by
   obtain ⟨e,a,ha,he0,heD,heInv,he,heθ⟩ := exists_analytic_gaussian_chart gI gp ga
@@ -233,7 +233,7 @@ private theorem realize_analytic_trial_of_gaussian {p : ℕ}
     have hj := (atParameter_mem_ball_finite (ι := ι) hc).mpr ⟨hx,hθ⟩
     have hf := he _ (Metric.ball_subset_ball hca hj)
     exact physicalChart_left_inverse hf.1 hf.2.2
-  have trial_center : ∀ᶠ x in 𝓝 (0 : (Space ι)), defect (T ∘ atParameter 0) x lam = 0 := by
+  have trial_center (hRec : recover) : ∀ᶠ x in 𝓝 (0 : (Space ι)), defect (T ∘ atParameter 0) x lam = 0 := by
     have hθ : (0 : Coords (Fin p)) ∈ Metric.ball 0 c := Metric.mem_ball_self hc
     obtain ⟨hi,_,hqa,hψa,_,hR,_⟩ := hChart 0 hθ
     have hq0 := hi 0 (Metric.mem_ball_self ha) rfl
@@ -244,7 +244,7 @@ private theorem realize_analytic_trial_of_gaussian {p : ℕ}
     have ht : Tendsto (physicalChart e 0) (𝓝 (0 : (Space ι))) (𝓝 0) := by
       have hh := hqa.continuousAt.tendsto
       rwa [hq0] at hh
-    filter_upwards [he', ht.eventually gcentral] with x hx hx'
+    filter_upwards [he', ht.eventually (gcentral hRec)] with x hx hx'
     rw [show defect (T ∘ atParameter 0) x lam = einsteinDefect (gaussian (T ∘ atParameter 0)) lam x from rfl, hx]
     ext i j
     simp [pullback, metricPairing_eq_dotProduct, hx', Matrix.zero_mulVec, dotProduct]
@@ -309,17 +309,23 @@ private theorem realize_analytic_trial_of_gaussian {p : ℕ}
       exact pullback_posDef (block_posDef _ (hreg _ hhs).1)
         (inverse_injective hψ.differentiableAt hq.differentiableAt hP)
     · exact ((einsteinDefect_congr lam (Gon θ x hx)).trans hh).self_of_nhds
-  have Gcentral : G ∘ atParameter 0 =ᶠ[𝓝 (0 : (Space ι))] g ∘ atParameter 0 := by
+  have Gcentral (hRec : recover) : G ∘ atParameter 0 =ᶠ[𝓝 (0 : (Space ι))] g ∘ atParameter 0 := by
     have hz : atParameter (0 : Coords (Fin p)) (0 : (Space ι)) ∈ Metric.ball 0 t := by
       rw [zero_parameter]; exact Metric.mem_ball_self ht
     have hθ : (0 : Coords (Fin p)) ∈ Metric.ball 0 c := Metric.mem_ball_self hc
     obtain ⟨_,_,hqa,hψa,hψ0,hRi,_⟩ := hChart 0 hθ
     have hC' : U ∘ atParameter 0 =ᶠ[𝓝 (0 : (Space ι))] gaussian (T ∘ atParameter 0) :=
-      (show ∀ᶠ y in 𝓝 (0 : (Space ι)), y ∈ Metric.ball 0 s from Metric.ball_mem_nhds _ hs).mono hC
+      (show ∀ᶠ y in 𝓝 (0 : (Space ι)), y ∈ Metric.ball 0 s from Metric.ball_mem_nhds _ hs).mono (hC hRec)
     have hC'' := hC'.trans (gaussian_pullback 0 hθ).symm
     exact (Gon 0 0 hz).trans ((pullback_congr hψa.continuousAt (by rwa [hψ0])).trans
       (AnalyticCurvatureJets.pullback_inverse (g := g ∘ atParameter 0) hψa (by rwa [hψ0]) hRi))
-  obtain ⟨v,hv,hv0⟩ := Metric.eventually_nhds_iff_ball.mp Gcentral
+  classical
+  have hGcentral : ∀ᶠ x in 𝓝 (0 : Space ι), recover →
+      G (atParameter 0 x) = g (atParameter 0 x) := by
+    by_cases hRec : recover
+    · exact (Gcentral hRec).mono fun _ h _ => h
+    · exact .of_forall fun _ h => (hRec h).elim
+  obtain ⟨v,hv,hv0⟩ := Metric.eventually_nhds_iff_ball.mp hGcentral
   obtain ⟨w,hw,hw0⟩ := Metric.eventually_nhds_iff_ball.mp gdef
   let r := min (min t s) (min c (min v w))
   have hr : 0 < r := lt_min (lt_min ht hs) (lt_min hc (lt_min hv hw))
@@ -329,7 +335,7 @@ private theorem realize_analytic_trial_of_gaussian {p : ℕ}
   have hrv : r ≤ v := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hrw : r ≤ w := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   refine ⟨r,hr,G,?_,fun θ x hx => (Gout θ x (Metric.ball_subset_ball hrt hx)).2,
-    fun x hx => hv0 x (Metric.ball_subset_ball hrv hx),?_⟩
+    fun hRec x hx => hv0 x (Metric.ball_subset_ball hrv hx) hRec,?_⟩
   · intro y hy
     have hy' := Metric.ball_subset_ball hrt hy
     have hy'' := htmap _ hy'
@@ -384,8 +390,28 @@ theorem realize_analytic_trial {p : ℕ} (g : MetricFamily p) (lam : ℝ) (m : �
       EqOn (G ∘ atParameter 0) (g ∘ atParameter 0) (Metric.ball 0 r) ∧
       ∀ θ ∈ Metric.ball 0 r, ∀ i j,
         EqJet (m+2) 0 (fun x => G (atParameter θ x) i j) (fun x => g (atParameter θ x) i j) :=
-  realize_analytic_trial_of_gaussian EinsteinTrialEvolution.realize_gaussian_trial
-    g lam m gI gp ga gcentral gdef
+  by
+    obtain ⟨r,hr,G,hreg,hEin,hEq,hJet⟩ := realize_analytic_trial_of_gaussian True
+      (EinsteinTrialEvolution.realize_gaussian_trial_with_recovery True)
+      g lam m gI gp ga (fun _ => gcentral) gdef
+    exact ⟨r,hr,G,hreg,hEin,hEq trivial,hJet⟩
+
+/-- The Einstein equation realizes a compatible trial jet without
+requiring the trial metric itself to be an Einstein germ. -/
+theorem realize_analytic_trial_jet {p : ℕ} (g : MetricFamily p) (lam : ℝ) (m : ℕ)
+    (gI : g 0 = 1) (gp : ∀ᶠ y in 𝓝 (0 : Joint p), (g y).PosDef)
+    (ga : ∀ i j, AnalyticAt ℝ (fun y => g y i j) 0)
+    (gdef : ∀ᶠ θ in 𝓝 (0 : Coords (Fin p)), ∀ i j,
+      EqJet m 0 (fun x => einsteinDefect (g ∘ atParameter θ) lam x i j) (fun _ => 0)) :
+    ∃ r > 0, ∃ G : MetricFamily p,
+      (∀ y ∈ Metric.ball 0 r, (G y).PosDef ∧ ∀ i j, AnalyticAt ℝ (fun z => G z i j) y) ∧
+      (∀ θ x, atParameter θ x ∈ Metric.ball 0 r → einsteinDefect (G ∘ atParameter θ) lam x = 0) ∧
+      ∀ θ ∈ Metric.ball 0 r, ∀ i j,
+        EqJet (m+2) 0 (fun x => G (atParameter θ x) i j) (fun x => g (atParameter θ x) i j) := by
+  obtain ⟨r,hr,G,hreg,hEin,_,hJet⟩ := realize_analytic_trial_of_gaussian False
+    (EinsteinTrialEvolution.realize_gaussian_trial_with_recovery False)
+    g lam m gI gp ga False.elim gdef
+  exact ⟨r,hr,G,hreg,hEin,hJet⟩
 
 
 /-- The order-one trial condition preserves the marked metric,
@@ -440,9 +466,14 @@ theorem realize_higher_analytic_trial {κ : Type} [Fintype κ] [DecidableEq κ] 
       EqOn (G ∘ atParameter 0) (g ∘ atParameter 0) (Metric.ball 0 r) ∧
       ∀ θ ∈ Metric.ball 0 r, ∀ i j,
         EqJet (m+2) 0 (fun x => G (atParameter θ x) i j) (fun x => g (atParameter θ x) i j) :=
-  realize_analytic_trial_of_gaussian
-    (fun T lam hI hp ha _ hc => EinsteinHigherTrialEvolution.realize_gaussian_trial T lam hI hp ha hc)
-    g lam m gI gp ga gcentral gdef
+  by
+    obtain ⟨r,hr,G,hreg,hEin,hEq,hJet⟩ := realize_analytic_trial_of_gaussian True
+      (fun T lam hI hp ha _ hc => by
+        obtain ⟨r,hr,H,hreg,hEin,hEq,hJet⟩ :=
+          EinsteinHigherTrialEvolution.realize_gaussian_trial T lam hI hp ha (hc trivial)
+        exact ⟨r,hr,H,hreg,hEin,fun _ => hEq,hJet⟩)
+      g lam m gI gp ga (fun _ => gcentral) gdef
+    exact ⟨r,hr,G,hreg,hEin,hEq trivial,hJet⟩
 
 /-- Full original-coordinate realization of an Einstein curvature one-jet. -/
 theorem realize_higher_first_jet {κ : Type} [Fintype κ] [DecidableEq κ] {p : ℕ} (g : MetricFamilyOf (EinsteinHigherConstraintNormal.Spatial κ) p) (lam : ℝ)

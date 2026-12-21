@@ -450,6 +450,79 @@ theorem realize_compatible_first_jets (g : Domain → Mat Physical) (lam : ℝ)
   exact ⟨(hJet _ hθ).1,prescribed_target_eq (fun K hK => (hJet K hK).2)
     J (hJ.sub (curvatureOneJet_compatible lam gI gp ga gD ge)) hθ⟩
 
+/-- Every compatible absolute four-dimensional one-jet is realized
+at its fixed Einstein constant. No Einstein reference germ is needed. -/
+theorem realize_absolute_first_jet (lam : ℝ) (J : Jet) (hJ : CompatibleJet lam J) :
+    ∃ r > 0, ∃ g : Domain → Mat Physical,
+      g 0 = 1 ∧ curvatureOneJet g = J ∧
+      ∀ x ∈ Metric.ball 0 r, (g x).PosDef ∧ (∀ i j, AnalyticAt ℝ (fun y => g y i j) x) ∧
+        einsteinDefect g lam x = 0 := by
+  let P := representative J
+  have hPI : P 0 = 1 := by simp [P,representative,correction_zero]
+  have hPa (i j : Physical) : AnalyticAt ℝ (fun y => P y i j) 0 :=
+    perturb_analytic (g := fun _ => 1) J (fun _ _ => analyticAt_const) i j
+  have hPD (k i j : Physical) : D k (fun y => P y i j) 0 = 0 :=
+    (perturb_first (g := fun _ => 1) J (fun _ _ => analyticAt_const) k i j).trans
+      (congrFun (D_const k _) 0)
+  have hPp : ∀ᶠ x in 𝓝 (0 : Domain), (P x).PosDef :=
+    posDef_near_one hPI (.of_forall fun x => Matrix.isHermitian_one.add
+      (correction_symmetric hJ.1 (fun m => .of_constraints (hJ.2.2.1 m)) x))
+      (fun i j => (hPa i j).continuousAt)
+  obtain ⟨hR,hD⟩ := representative_jet hJ.1
+    (fun m => .of_constraints (hJ.2.2.1 m)) hJ.2.2.2
+  have hDef : ∀ i j, EqJet 1 0 (fun x => einsteinDefect P lam x i j) (fun _ => 0) := by
+    apply (defect_jet_iff lam hPI hPp.self_of_nhds hPa hPD).mpr
+    exact ⟨fun b d => by simp only [P,hR]; exact hJ.2.1 b d,
+      fun m b d => by simp only [P,hD]; exact (hJ.2.2.1 m).2.2.2 b d⟩
+  let L : Joint 0 →L[ℝ] Domain := physical 0
+  let T : MetricFamily 0 := P ∘ L
+  have hT (θ : Coords (Fin 0)) : T ∘ atParameter θ = P := by
+    funext x
+    change P (L (atParameter θ x)) = P x
+    apply congrArg P
+    funext i
+    rcases i with _ | i <;>
+      simp [L,atParameter,spatialInclude,physical,lift]
+  have hL : Tendsto L (𝓝 (0 : Joint 0)) (𝓝 (0 : Domain)) := by
+    simpa only [map_zero] using L.continuous.continuousAt.tendsto
+  obtain ⟨r,hr,G,hreg,hEin,hJet⟩ := EinsteinTrialRealization.realize_analytic_trial_jet T lam 1
+    (by simpa only [T,Function.comp_apply,map_zero] using hPI)
+    (hL.eventually hPp)
+    (fun i j => AnalyticAt.comp (f := L) (g := fun y => P y i j)
+      (by simpa only [map_zero] using hPa i j) (L.analyticAt 0))
+    (.of_forall fun θ => by rw [hT]; exact hDef)
+  let g := G ∘ atParameter 0
+  have h0 : (0 : Coords (Fin 0)) ∈ Metric.ball 0 r := Metric.mem_ball_self hr
+  have hjet (i j : Physical) : EqJet 3 0 (fun y => g y i j) (fun y => P y i j) := by
+    have h := hJet 0 h0 i j
+    change EqJet 3 0 (fun y => g y i j) (fun y => (T ∘ atParameter 0) y i j) at h
+    simpa only [hT] using h
+  have hgI : g 0 = 1 := by
+    ext i j
+    exact (hjet i j [] (by simp)).trans (congrFun (congrFun hPI i) j)
+  have hgD (m i j : Physical) : D m (fun y => g y i j) 0 = 0 :=
+    (hjet i j [m] (by simp)).trans (hPD m i j)
+  have hnear : ∀ᶠ y in 𝓝 (0 : Domain), atParameter (0 : Coords (Fin 0)) y ∈ Metric.ball 0 r :=
+    Filter.eventually_of_mem (Metric.ball_mem_nhds (0 : Domain) hr)
+      (fun _ hy => (atParameter_mem_ball_finite hr).mpr ⟨hy,h0⟩)
+  have hga (x : Domain) (hx : atParameter (0 : Coords (Fin 0)) x ∈ Metric.ball 0 r)
+      (i j : Physical) : AnalyticAt ℝ (fun y => g y i j) x :=
+    ((hreg _ hx).2 i j).comp (f := atParameter 0) (atParameter_analytic 0 x)
+  have hmatch (a b c d m : Physical) := EinsteinJetRealization.curvature_one_jet_eq_of_normal_three_jet_eq
+    (hnear.mono fun _ hy => (hreg _ hy).1) hPp
+    (fun i j => (hga 0 hnear.self_of_nhds i j).contDiffAt) (fun i j => (hPa i j).contDiffAt)
+    hgI hPI hgD hPD (fun a b i j => hjet i j [b,a] (by simp))
+    (fun a b c i j => hjet i j [c,b,a] (by simp)) a b c d m
+  refine ⟨r,hr,g,hgI,?_,?_⟩
+  · apply Prod.ext
+    · funext a b c d
+      exact (hmatch a b c d a).1.trans (hR a b c d)
+    · funext m a b c d
+      exact (hmatch a b c d m).2.trans (hD m a b c d)
+  · intro x hx
+    have h := (atParameter_mem_ball_finite hr).mpr ⟨hx,h0⟩
+    exact ⟨(hreg _ h).1,hga x h,hEin 0 x h⟩
+
 abbrev HigherSpatial := EinsteinHigherConstraintNormal.Spatial
 abbrev FiveSpatial := HigherSpatial (Fin 2)
 abbrev SixSpatial := HigherSpatial (Fin 3)
@@ -565,3 +638,5 @@ end KKM.EinsteinPrescribedOneJet
 #print axioms KKM.EinsteinPrescribedOneJet.realize_compatible_first_jets_five
 
 #print axioms KKM.EinsteinPrescribedOneJet.realize_compatible_first_jets_six
+
+#print axioms KKM.EinsteinPrescribedOneJet.realize_absolute_first_jet

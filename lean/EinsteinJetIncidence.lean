@@ -393,19 +393,23 @@ open EinsteinFiveDensity (reindex reindex_variation packCurvature)
 open EinsteinJetGeneralDimension (cyclicCurvature cyclic_variation cyclicMatrix spectrum)
 open EinsteinStationaryFrameTransport (transport transport_add transport_smul)
 
-noncomputable def sixIndex : Option (Fin 5) ≃ Axis 2 :=
-  Fintype.equivOfCardEq (by simp [Axis])
+noncomputable def tailIndex (k : ℕ) : Option (Fin (k + 3)) ≃ Axis k :=
+  Fintype.equivOfCardEq (by simp [Axis,Transverse]; omega)
+
+noncomputable abbrev sixIndex := tailIndex 2
+
+variable {k : ℕ}
 
 /-- An orthonormal frame with (v) first and all complementary coordinates of (w) nonzero. -/
-def CyclicFrame (M : Matrix (Axis 2) (Axis 2) ℝ) (v w : Coords (Axis 2)) : Prop :=
-  M * M.transpose = 1 ∧ M (sixIndex none) = v ∧
-    ∀ a : Fin 5, M (sixIndex (some a)) ⬝ᵥ w ≠ 0
+def CyclicFrame (M : Matrix (Axis k) (Axis k) ℝ) (v w : Coords (Axis k)) : Prop :=
+  M * M.transpose = 1 ∧ M ((tailIndex k) none) = v ∧
+    ∀ a : Fin (k + 3), M ((tailIndex k) (some a)) ⬝ᵥ w ≠ 0
 
-private theorem exists_cyclicFrame {v w : Coords (Axis 2)}
+private theorem exists_cyclicFrame {v w : Coords (Axis k)}
     (hvv : v ⬝ᵥ v = 1) (hww : w ⬝ᵥ w = 1) (hvw : v ⬝ᵥ w = 0) :
     ∃ M, CyclicFrame M v w := by
-  let e : Coords (Axis 2) := Pi.single (sixIndex none) 1
-  let b : Coords (Axis 2) := fun i => if i = sixIndex none then 0 else (Real.sqrt 5)⁻¹
+  let e : Coords (Axis k) := Pi.single ((tailIndex k) none) 1
+  let b : Coords (Axis k) := fun i => if i = (tailIndex k) none then 0 else (Real.sqrt (k + 3 : ℝ))⁻¹
   have hv : Admissible 0 0 (v,w) := by
     simp [Admissible, pairEquations, hvv, hww, hvw]
   have he : Admissible 0 0 (e,b) := by
@@ -413,13 +417,14 @@ private theorem exists_cyclicFrame {v w : Coords (Axis 2)}
     have hee : e ⬝ᵥ e = 1 := by simp [e]
     have hbb : b ⬝ᵥ b = 1 := by
       unfold dotProduct
-      rw [← Equiv.sum_comp sixIndex (fun i => b i * b i)]
+      rw [← Equiv.sum_comp (tailIndex k) (fun i => b i * b i)]
       simp only [Function.comp_apply, b, EmbeddingLike.apply_eq_iff_eq]
       rw [Fintype.sum_option]
       simp only [reduceCtorEq, if_false, if_true, zero_mul, zero_add, Finset.sum_const,
         Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      have h := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
-      field_simp
+      have h := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (k + 3 : ℝ))
+      have hp : 0 < (k + 3 : ℝ) := by positivity
+      field_simp [Real.sqrt_ne_zero'.mpr hp]
     simp [Admissible, pairEquations, hee, hbb, heb]
   obtain ⟨A,hA,ha,hb⟩ := exists_test_frame hv
   obtain ⟨B,hB,hbe,hbb⟩ := exists_test_frame he
@@ -433,7 +438,7 @@ private theorem exists_cyclicFrame {v w : Coords (Axis 2)}
     change (B.transpose * A) * (A.transpose * B) = 1
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc A, hA, Matrix.one_mul,
       Matrix.mul_eq_one_comm.mp hB]
-  have hrowA (i : Axis 2) : A *ᵥ A i = Pi.single i 1 := by
+  have hrowA (i : Axis k) : A *ᵥ A i = Pi.single i 1 := by
     have hi : A.transpose *ᵥ Pi.single i 1 = A i := by rw [Matrix.mulVec_single_one, Matrix.transpose_transpose]
     rw [← hi, Matrix.mulVec_mulVec, hA, Matrix.one_mulVec]
   have hMv : M *ᵥ v = e := by
@@ -449,16 +454,17 @@ private theorem exists_cyclicFrame {v w : Coords (Axis 2)}
   refine ⟨M,hM,?_,?_⟩
   · simpa only [e, Matrix.mulVec_single_one, Matrix.transpose_transpose] using hMv'
   · intro a
-    have h := congrFun hMw (sixIndex (some a))
-    change (M (sixIndex (some a)) ⬝ᵥ w) = _ at h
+    have h := congrFun hMw ((tailIndex k) (some a))
+    change (M ((tailIndex k) (some a)) ⬝ᵥ w) = _ at h
     rw [h]
-    simp [b, not_congr sixIndex.injective.eq_iff, Real.sqrt_ne_zero']
+    have hp : (0 : ℝ) < k + 3 := by positivity
+    simp [b, not_congr (tailIndex k).injective.eq_iff, Real.sqrt_ne_zero'.mpr hp]
 
 /-- Jacobi endomorphism restricted to the five directions perpendicular to the generator. -/
-noncomputable def cyclicBlock (M : Matrix (Axis 2) (Axis 2) ℝ) :
-    Jet 2 →ₗ[ℝ] Matrix (Fin 5) (Fin 5) ℝ where
-  toFun j i a := (transportJet M j).1 (sixIndex (some a)) (sixIndex none)
-    (sixIndex (some i)) (sixIndex none)
+noncomputable def cyclicBlock (M : Matrix (Axis k) (Axis k) ℝ) :
+    Jet k →ₗ[ℝ] Matrix (Fin (k + 3)) (Fin (k + 3)) ℝ where
+  toFun j i a := (transportJet M j).1 ((tailIndex k) (some a)) ((tailIndex k) none)
+    ((tailIndex k) (some i)) ((tailIndex k) none)
   map_add' x y := by
     ext i a
     change transport M (packCurvature x.1 + packCurvature y.1) _ = _
@@ -471,38 +477,38 @@ noncomputable def cyclicBlock (M : Matrix (Axis 2) (Axis 2) ℝ) :
     rfl
 
 /-- Determinant of the cyclic columns for the second generator in this frame. -/
-noncomputable def cyclicDet (M : Matrix (Axis 2) (Axis 2) ℝ) (w : Coords (Axis 2))
-    (j : Jet 2) : ℝ :=
-  Matrix.det (fun i a : Fin 5 => ((cyclicBlock M j ^ a.val).mulVec
-    (fun b => M (sixIndex (some b)) ⬝ᵥ w)) i)
+noncomputable def cyclicDet (M : Matrix (Axis k) (Axis k) ℝ) (w : Coords (Axis k))
+    (j : Jet k) : ℝ :=
+  Matrix.det (fun i a : Fin (k + 3) => ((cyclicBlock M j ^ a.val).mulVec
+    (fun b => M ((tailIndex k) (some b)) ⬝ᵥ w)) i)
 
-theorem cyclicBlock_entry {M : Matrix (Axis 2) (Axis 2) ℝ} {v w : Coords (Axis 2)}
-    (hM : CyclicFrame M v w) (j : Jet 2) (i a : Fin 5) :
-    cyclicBlock M j i a = M (sixIndex (some a)) ⬝ᵥ (EinsteinFiveDensity.raw j
-      (M (sixIndex (some i)),v)).1 := by
-  change (transportJet M j).1 (sixIndex (some a)) (sixIndex none)
-    (sixIndex (some i)) (sixIndex none) = _
+theorem cyclicBlock_entry {M : Matrix (Axis k) (Axis k) ℝ} {v w : Coords (Axis k)}
+    (hM : CyclicFrame M v w) (j : Jet k) (i a : Fin (k + 3)) :
+    cyclicBlock M j i a = M ((tailIndex k) (some a)) ⬝ᵥ (EinsteinFiveDensity.raw j
+      (M ((tailIndex k) (some i)),v)).1 := by
+  change (transportJet M j).1 ((tailIndex k) (some a)) ((tailIndex k) none)
+    ((tailIndex k) (some i)) ((tailIndex k) none) = _
   rw [EinsteinFiveDensity.read_curvature, hM.2.1]
 
-theorem cyclic_span {M : Matrix (Axis 2) (Axis 2) ℝ} {w : Coords (Axis 2)} {j : Jet 2}
+theorem cyclic_span {M : Matrix (Axis k) (Axis k) ℝ} {w : Coords (Axis k)} {j : Jet k}
     (h : cyclicDet M w j ≠ 0) :
-    Submodule.span ℝ (Set.range (fun a : Fin 5 =>
-      (cyclicBlock M j ^ a.val).mulVec (fun b => M (sixIndex (some b)) ⬝ᵥ w))) = ⊤ :=
+    Submodule.span ℝ (Set.range (fun a : Fin (k + 3) =>
+      (cyclicBlock M j ^ a.val).mulVec (fun b => M ((tailIndex k) (some b)) ⬝ᵥ w))) = ⊤ :=
   (Matrix.linearIndependent_cols_of_det_ne_zero h).span_eq_top_of_card_eq_finrank
     (by simp [Module.finrank_pi])
 
-private theorem exists_cyclic_seed {M : Matrix (Axis 2) (Axis 2) ℝ} {v w : Coords (Axis 2)}
+private theorem exists_cyclic_seed {M : Matrix (Axis k) (Axis k) ℝ} {v w : Coords (Axis k)}
     (hM : CyclicFrame M v w) :
-    ∃ seed : Variation 2, cyclicDet M w seed.val ≠ 0 := by
-  obtain ⟨hs,hdet⟩ := cyclic_variation (m := 5) (by decide) hM.2.2
-  let j₀ : Jet 2 := reindex sixIndex.symm (cyclicCurvature (spectrum 5), 0)
-  have hj₀ := reindex_variation sixIndex.symm hs
-  let seed : Variation 2 := ⟨transportJet M.transpose j₀,
+    ∃ seed : Variation k, cyclicDet M w seed.val ≠ 0 := by
+  obtain ⟨hs,hdet⟩ := cyclic_variation (m := k + 3) (by omega) hM.2.2
+  let j₀ : Jet k := reindex (tailIndex k).symm (cyclicCurvature (spectrum (k + 3)), 0)
+  have hj₀ := reindex_variation (tailIndex k).symm hs
+  let seed : Variation k := ⟨transportJet M.transpose j₀,
     transportJet_variation M.transpose (by simpa using hM.1) _ hj₀⟩
-  have hB : cyclicBlock M seed.val = EinsteinJetGeneralDimension.cyclicJacobi (spectrum 5) := by
+  have hB : cyclicBlock M seed.val = EinsteinJetGeneralDimension.cyclicJacobi (spectrum (k + 3)) := by
     ext i a
-    change (transportJet M (transportJet M.transpose j₀)).1 (sixIndex (some a)) (sixIndex none)
-      (sixIndex (some i)) (sixIndex none) = _
+    change (transportJet M (transportJet M.transpose j₀)).1 ((tailIndex k) (some a)) ((tailIndex k) none)
+      ((tailIndex k) (some i)) ((tailIndex k) none) = _
     rw [transportJet_back M hM.1]
     simp [j₀, reindex, EinsteinJetGeneralDimension.cyclicJacobi]
   refine ⟨seed,?_⟩
@@ -510,7 +516,7 @@ private theorem exists_cyclic_seed {M : Matrix (Axis 2) (Axis 2) ℝ} {v w : Coo
   rw [hB]
   simpa only [cyclicMatrix] using hdet
 
-private theorem cyclicDet_continuous (M : Matrix (Axis 2) (Axis 2) ℝ) (w : Coords (Axis 2)) :
+private theorem cyclicDet_continuous (M : Matrix (Axis k) (Axis k) ℝ) (w : Coords (Axis k)) :
     Continuous (cyclicDet M w) := by
   unfold cyclicDet
   apply Continuous.matrix_det
@@ -524,18 +530,18 @@ private theorem cyclicDet_continuous (M : Matrix (Axis 2) (Axis 2) ℝ) (w : Coo
   have h : Continuous (cyclicBlock M) := (cyclicBlock M).toContinuousLinearMap.continuous
   exact (continuous_apply b |>.comp (continuous_apply i) |>.comp (h.pow _)).mul continuous_const
 
-private theorem analytic_cyclic_line (M : Matrix (Axis 2) (Axis 2) ℝ) (w : Coords (Axis 2))
-    (A B : Jet 2) :
+private theorem analytic_cyclic_line (M : Matrix (Axis k) (Axis k) ℝ) (w : Coords (Axis k))
+    (A B : Jet k) :
     AnalyticOnNhd ℝ (fun t : ℝ => cyclicDet M w (A + t • B)) univ := by
-  have hj (i a : Fin 5) (t : ℝ) :
+  have hj (i a : Fin (k + 3)) (t : ℝ) :
       AnalyticAt ℝ (fun s : ℝ => cyclicBlock M (A + s • B) i a) t := by
     simp only [map_add, map_smul, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     exact analyticAt_const.add (analyticAt_id.mul analyticAt_const)
-  have hpow (n : ℕ) (i a : Fin 5) (t : ℝ) :
+  have hpow (n : ℕ) (i a : Fin (k + 3)) (t : ℝ) :
       AnalyticAt ℝ (fun s : ℝ => (cyclicBlock M (A + s • B) ^ n) i a) t := by
     induction n generalizing i a with
     | zero => simpa only [pow_zero] using
-        (analyticAt_const (v := (1 : Matrix (Fin 5) (Fin 5) ℝ) i a))
+        (analyticAt_const (v := (1 : Matrix (Fin (k + 3)) (Fin (k + 3)) ℝ) i a))
     | succ n ih =>
       simp only [pow_succ, Matrix.mul_apply]
       exact Finset.analyticAt_sum _ fun b _ => (ih i b).mul (hj b a t)
@@ -546,42 +552,42 @@ private theorem analytic_cyclic_line (M : Matrix (Axis 2) (Axis 2) ℝ) (w : Coo
   intro σ _
   have hp := Finset.analyticAt_prod Finset.univ fun i (_ : i ∈ Finset.univ) =>
     Finset.analyticAt_sum Finset.univ fun b (_ : b ∈ Finset.univ) =>
-      (hpow i.val (σ i) b t).mul (analyticAt_const (v := M (sixIndex (some b)) ⬝ᵥ w))
+      (hpow i.val (σ i) b t).mul (analyticAt_const (v := M ((tailIndex k) (some b)) ⬝ᵥ w))
   simpa only [Units.smul_def, ← Int.cast_smul_eq_zsmul ℝ] using
     hp.fun_const_smul (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))
 
-private theorem cyclicDet_smul_eq_zero {M : Matrix (Axis 2) (Axis 2) ℝ}
-    {w : Coords (Axis 2)} {A : Jet 2} {t : ℝ} (ht : t ≠ 0) :
+private theorem cyclicDet_smul_eq_zero {M : Matrix (Axis k) (Axis k) ℝ}
+    {w : Coords (Axis k)} {A : Jet k} {t : ℝ} (ht : t ≠ 0) :
     cyclicDet M w (t • A) = 0 ↔ cyclicDet M w A = 0 := by
   unfold cyclicDet
   rw [map_smul]
-  let K : Matrix (Fin 5) (Fin 5) ℝ := fun i j =>
-    ((cyclicBlock M A ^ j.val).mulVec (fun b => M (sixIndex (some b)) ⬝ᵥ w)) i
-  have hK : (fun i j : Fin 5 => (((t • cyclicBlock M A) ^ j.val).mulVec
-      (fun b => M (sixIndex (some b)) ⬝ᵥ w)) i : Matrix (Fin 5) (Fin 5) ℝ) =
+  let K : Matrix (Fin (k + 3)) (Fin (k + 3)) ℝ := fun i j =>
+    ((cyclicBlock M A ^ j.val).mulVec (fun b => M ((tailIndex k) (some b)) ⬝ᵥ w)) i
+  have hK : (fun i j : Fin (k + 3) => (((t • cyclicBlock M A) ^ j.val).mulVec
+      (fun b => M ((tailIndex k) (some b)) ⬝ᵥ w)) i : Matrix (Fin (k + 3)) (Fin (k + 3)) ℝ) =
       K * Matrix.diagonal (fun j => t ^ j.val) := by
     ext i j
     rw [smul_pow, Matrix.smul_mulVec_assoc, Matrix.mul_diagonal]
     exact mul_comm _ _
   rw [hK, Matrix.det_mul, Matrix.det_diagonal]
-  change K.det * (∏ a : Fin 5, t ^ a.val) = 0 ↔ K.det = 0
-  have hprod : (∏ a : Fin 5, t ^ a.val) ≠ 0 :=
+  change K.det * (∏ a : Fin (k + 3), t ^ a.val) = 0 ↔ K.det = 0
+  have hprod : (∏ a : Fin (k + 3), t ^ a.val) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun a _ => pow_ne_zero a.val ht
   simp [mul_eq_zero,hprod]
 
-private theorem open_dense_cyclic_six {M : Matrix (Axis 2) (Axis 2) ℝ} {v w : Coords (Axis 2)}
-    (hM : CyclicFrame M v w) (base : Jet 2) :
-    IsOpen {j : Variation 2 | cyclicDet M w (base + j.val) ≠ 0} ∧
-    Dense {j : Variation 2 | cyclicDet M w (base + j.val) ≠ 0} := by
+private theorem open_dense_cyclic {M : Matrix (Axis k) (Axis k) ℝ} {v w : Coords (Axis k)}
+    (hM : CyclicFrame M v w) (base : Jet k) :
+    IsOpen {j : Variation k | cyclicDet M w (base + j.val) ≠ 0} ∧
+    Dense {j : Variation k | cyclicDet M w (base + j.val) ≠ 0} := by
   have hc := cyclicDet_continuous M w
-  have htranslate : Continuous (fun j : Variation 2 => base + (j.val : Jet 2)) :=
+  have htranslate : Continuous (fun j : Variation k => base + (j.val : Jet k)) :=
     continuous_const.add continuous_subtype_val
-  have hc' : Continuous (fun j : Variation 2 => cyclicDet M w (base + j.val)) := hc.comp htranslate
+  have hc' : Continuous (fun j : Variation k => cyclicDet M w (base + j.val)) := hc.comp htranslate
   refine ⟨isOpen_ne_fun hc' continuous_const,?_⟩
   obtain ⟨seed,hseed⟩ := exists_cyclic_seed hM
   intro j
   by_contra hj
-  have h0 : ∀ᶠ x : Variation 2 in 𝓝 j, ¬ (x ∈ {j : Variation 2 | cyclicDet M w (base + j.val) ≠ 0}) :=
+  have h0 : ∀ᶠ x : Variation k in 𝓝 j, ¬ (x ∈ {j : Variation k | cyclicDet M w (base + j.val) ≠ 0}) :=
     not_frequently.mp (mt mem_closure_iff_frequently.mpr hj)
   let L (t : ℝ) := j + t • seed
   have hL : Tendsto L (𝓝 0) (𝓝 j) := by
@@ -608,6 +614,23 @@ private theorem open_dense_cyclic_six {M : Matrix (Axis 2) (Axis 2) ℝ} {v w : 
     exact hall _
   exact hseed (tendsto_nhds_unique hlim (tendsto_const_nhds.congr' hzero.symm))
 
+/-- Cyclicity and simultaneous residual exclusion on the affine
+compatible-jet space in every dimension at least four. -/
+theorem open_dense_einstein_jets {v w : Coords (Axis k)}
+    (hvv : v ⬝ᵥ v = 1) (hww : w ⬝ᵥ w = 1) (hvw : v ⬝ᵥ w = 0)
+    (base : Jet k) :
+    ∃ M, CyclicFrame M v w ∧
+      IsOpen {j : Variation k | cyclicDet M w (base + j.val) ≠ 0 ∧
+        ResidualGood v w (base + j.val)} ∧
+      Dense {j : Variation k | cyclicDet M w (base + j.val) ≠ 0 ∧
+        ResidualGood v w (base + j.val)} ∧
+      dimH {j : Variation k | ∃ p, Admissible v w p ∧ residualPair (base + j.val) p = 0} ≤
+        (finrank ℝ (Variation k) - 1 : ℕ) := by
+  obtain ⟨M,hM⟩ := exists_cyclicFrame hvv hww hvw
+  obtain ⟨ho,hd,hDim⟩ := open_dense_residual hvv hww hvw base
+  obtain ⟨hco,hcd⟩ := open_dense_cyclic hM base
+  exact ⟨M,hM,hco.inter ho,hcd.inter_of_isOpen_left hd hco,hDim⟩
+
 /-- At fixed Einstein constant and for any orthonormal generator pair,
 cyclicity and simultaneous exclusion of the two Jacobi residuals hold
 on an open dense set of compatible dimension-six jets. -/
@@ -621,11 +644,12 @@ theorem open_dense_einstein_six {v w : Coords (Axis 2)}
         ResidualGood v w (base + j.val)} := by
   obtain ⟨M,hM⟩ := exists_cyclicFrame hvv hww hvw
   obtain ⟨ho,hd,_⟩ := open_dense_residual hvv hww hvw base
-  obtain ⟨hco,hcd⟩ := open_dense_cyclic_six hM base
+  obtain ⟨hco,hcd⟩ := open_dense_cyclic hM base
   exact ⟨M,hM,hco.inter ho,hcd.inter_of_isOpen_left hd hco⟩
 
 end Cyclicity
 
 #print axioms open_dense_einstein_six
+#print axioms open_dense_einstein_jets
 
 end KKM.EinsteinJetIncidence

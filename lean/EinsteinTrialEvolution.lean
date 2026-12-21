@@ -183,16 +183,16 @@ set_option maxRecDepth 2048 in
 /-- Starting with the spatial block of an analytic Gaussian trial
 family, solve the full Einstein equation, recover the central
 metric, and match the trial jets on a common neighborhood. -/
-theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : ℝ)
+theorem realize_gaussian_trial_with_recovery {p : ℕ} (recover : Prop) (g : Joint p → Mat Spatial) (lam : ℝ)
     (gI : g 0 = 1) (gp : ∀ᶠ y in 𝓝 (0 : Joint p), (g y).PosDef)
     (ga : ∀ i j, AnalyticAt ℝ (fun y => g y i j) 0)
     (gs : ∀ y, (g y).IsHermitian)
-    (ge : ∀ᶠ y in 𝓝 (0 : Domain), defect (g ∘ atParameter 0) y lam = 0) :
+    (ge : recover → ∀ᶠ y in 𝓝 (0 : Domain), defect (g ∘ atParameter 0) y lam = 0) :
     ∃ r > 0, ∃ h : Joint p → Mat Spatial,
       (∀ y ∈ Metric.ball 0 r, (h y).PosDef ∧
         ∀ i j, AnalyticAt ℝ (fun z => h z i j) y) ∧
       (∀ θ x, atParameter θ x ∈ Metric.ball 0 r → defect (h ∘ atParameter θ) x lam = 0) ∧
-      EqOn (gaussian (h ∘ atParameter 0)) (gaussian (g ∘ atParameter 0)) (Metric.ball 0 r) ∧
+      (recover → EqOn (gaussian (h ∘ atParameter 0)) (gaussian (g ∘ atParameter 0)) (Metric.ball 0 r)) ∧
       ∀ (θ : Coords (Fin p)), θ ∈ Metric.ball 0 r → ∀ m : ℕ,
         (∀ i j, EqJet m 0 (fun y => defect (g ∘ atParameter θ) y lam i j) (fun _ => 0)) →
         ∀ i j, EqJet (m+2) 0 (fun y => gaussian (h ∘ atParameter θ) y i j)
@@ -256,14 +256,14 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
     rw [he]
     exact (ha i j).contDiffAt.comp z
       ((spatialLift : Coords Spatial →L[ℝ] Domain).contDiff.add contDiff_const).contDiffAt
-  have GC0 : ∀ᶠ z in 𝓝 (0 : Coords Spatial),
+  have GC0 (hRec : recover) : ∀ᶠ z in 𝓝 (0 : Coords Spatial),
       spatialConstraints (G ∘ EinsteinConstraintCauchy.atParameter 0)
         (L ∘ EinsteinConstraintCauchy.atParameter 0) z lam = 0 := by
-    filter_upwards [central_constraints g lam gp ga ge,
+    filter_upwards [central_constraints g lam gp ga (ge hRec),
       Metric.ball_mem_nhds (0 : Coords Spatial) hd] with z hz hzd
     exact (data_congr 0 (Metric.mem_ball_self hd) hzd).trans hz
   obtain ⟨s,hs,H,K,hI,hsol,hcs,hcenter,hmatch⟩ :=
-    EinsteinTrialCorrection.correct_trial_constraints G L lam gG0 ghp gGa gKa hLs GC0
+    EinsteinTrialCorrection.correct_trial_constraints_with_recovery recover G L lam gG0 ghp gGa gKa hLs GC0
   let H₀ := H ∘ pack p
   let K₀ := K ∘ pack p
   have hs0 : (0 : EinsteinConstraintCauchy.Domain p) ∈ EinsteinConstraintCauchy.window 0 s := by
@@ -282,7 +282,12 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
   obtain ⟨t,h,Kt,_,ht,hreg,hinit,htan⟩ := solve_evolution lam H₀ K₀ hha hka
     (hwin.mono fun _ hy => (hsol _ hy).1.1) (hwin.mono fun _ hy => (hsol _ hy).2.1)
     (by simpa [H₀] using hI)
-  obtain ⟨e,he,hce⟩ := Metric.eventually_nhds_iff_ball.mp ge
+  classical
+  have hcenterG : ∀ᶠ y in 𝓝 (0 : Domain), recover → defect (g ∘ atParameter 0) y lam = 0 := by
+    by_cases hRec : recover
+    · exact (ge hRec).mono fun _ hy _ => hy
+    · exact .of_forall fun _ hy => (hRec hy).elim
+  obtain ⟨e,he,hce⟩ := Metric.eventually_nhds_iff_ball.mp hcenterG
   let r := min (min s t) (min d e)
   have hr : 0 < r := lt_min (lt_min hs ht) (lt_min hd he)
   have hrs : r ≤ s := (min_le_left _ _).trans (min_le_left _ _)
@@ -340,7 +345,8 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
   have heq := EinsteinConstraintPropagation.propagate_evolution hr h hPos hAn hTan
     (fun θ x hx ht => (htComponents θ x hx ht).1) (fun θ x hx ht => (htComponents θ x hx ht).2)
   refine ⟨r,hr,h,fun y hy => ⟨hPos y hy,hAn y hy⟩,heq,?_,?_⟩
-  · have hgp x (hx : x ∈ Metric.ball 0 r) := (gC 0 (Metric.mem_ball_self hd)
+  · intro hRec
+    have hgp x (hx : x ∈ Metric.ball 0 r) := (gC 0 (Metric.mem_ball_self hd)
         (Metric.ball_subset_ball hrd hx)).1
     have hga x (hx : x ∈ Metric.ball 0 r) :=
       (gNear 0 (Metric.mem_ball_self hd) x (Metric.ball_subset_ball hrd hx)).self_of_nhds.2
@@ -353,7 +359,7 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
       have hz' := constraint_window (0 : Coords (Fin p)) z hs (Metric.mem_ball_self hs)
         (Metric.ball_subset_ball hrs hz)
       have hh := hInit 0 (Metric.mem_ball_self hr) hz
-      have hc0 := hcenter z hz'
+      have hc0 := hcenter hRec z hz'
       have hi := hh.1.self_of_nhds.trans (hc0.1.trans (gSlice 0 z))
       have hk := hh.2.self_of_nhds.trans (hc0.2.trans (kSlice 0 (Metric.mem_ball_self hd)
         (Metric.ball_subset_ball hrd hz)))
@@ -364,7 +370,7 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
       exact ⟨hi,hk⟩
     exact EinsteinGaussianMatching.recover_central_parameter hr h (g ∘ atParameter 0)
       hPos hAn hTan hgp hga (fun x hx i j => by
-        rw [hce x (Metric.ball_subset_ball hre hx)]; rfl)
+        rw [hce x (Metric.ball_subset_ball hre hx) hRec]; rfl)
       (fun x hx ht => (hi0 x hx ht).1) (fun x hx ht => (hi0 x hx ht).2)
   intro θ hθ m hv
   have hθd := Metric.ball_subset_ball hrd hθ
@@ -437,6 +443,25 @@ theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : �
           ((initialEmbedding p).analyticAt _))
     (fun w hw i j => (hv (some i) (some j) w hw).trans (jet_zero axis w _))
   exact fun i j w hw => hGaussian w hw i j
+
+/-- Realize the trial jets and recover an exact central Einstein metric. -/
+theorem realize_gaussian_trial {p : ℕ} (g : Joint p → Mat Spatial) (lam : ℝ)
+    (gI : g 0 = 1) (gp : ∀ᶠ y in 𝓝 (0 : Joint p), (g y).PosDef)
+    (ga : ∀ i j, AnalyticAt ℝ (fun y => g y i j) 0)
+    (gs : ∀ y, (g y).IsHermitian)
+    (ge : ∀ᶠ y in 𝓝 (0 : Domain), defect (g ∘ atParameter 0) y lam = 0) :
+    ∃ r > 0, ∃ h : Joint p → Mat Spatial,
+      (∀ y ∈ Metric.ball 0 r, (h y).PosDef ∧
+        ∀ i j, AnalyticAt ℝ (fun z => h z i j) y) ∧
+      (∀ θ x, atParameter θ x ∈ Metric.ball 0 r → defect (h ∘ atParameter θ) x lam = 0) ∧
+      EqOn (gaussian (h ∘ atParameter 0)) (gaussian (g ∘ atParameter 0)) (Metric.ball 0 r) ∧
+      ∀ (θ : Coords (Fin p)), θ ∈ Metric.ball 0 r → ∀ m : ℕ,
+        (∀ i j, EqJet m 0 (fun y => defect (g ∘ atParameter θ) y lam i j) (fun _ => 0)) →
+        ∀ i j, EqJet (m+2) 0 (fun y => gaussian (h ∘ atParameter θ) y i j)
+          (fun y => gaussian (g ∘ atParameter θ) y i j) := by
+  obtain ⟨r,hr,h,hreg,hE,hC,hJ⟩ :=
+    realize_gaussian_trial_with_recovery True g lam gI gp ga gs (fun _ => ge)
+  exact ⟨r,hr,h,hreg,hE,hC trivial,hJ⟩
 
 end KKM.EinsteinTrialEvolution
 

@@ -766,7 +766,7 @@ private theorem horizontal_coordinate_bound {x w : UnitLift E}
 chosen horizontal representative has a positive real denominator on the
 whole chord. The real affine coordinate stays zero, and one endpoint
 inherits the strict imaginary sign. -/
-theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+theorem signed_support_descent_actual_in_chart {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
     {x w : UnitLift E} (hw : ⟪(x : E),(w : E)⟫_ℂ = 0)
     {A : E} {α T σ : ℝ} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
     (hAw : ⟪A,(w : E)⟫_ℂ = (α : ℂ) * Complex.I)
@@ -776,7 +776,9 @@ theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
     {g : ℝ → ℙ ℂ E} (hstart : g 0 = p) (hfinish : g (fsDist p q) = q)
     (hg : ∀ s ∈ Icc 0 (fsDist p q), ∀ t ∈ Icc 0 (fsDist p q), fsDist (g s) (g t) = |s-t|)
     {s : ℝ} (hs₀ : 0 < s) (hsL : s < fsDist p q)
-    (hsize : T + max s (fsDist p q-s) < Real.pi/2)
+    (hTL : T < Real.pi/2)
+    (hchart : T + max s (fsDist p q-s) < Real.pi/2 ∨
+      ∀ t ∈ Icc 0 (fsDist p q), fsDist (ray x) (g t) < Real.pi/2)
     (hL : fsDist p q < Real.pi/2)
     (hcontact : ray (circleLift x w hw T) = g s) :
     ∃ V : UnitLift E, ∃ ho : ⟪circle (x : E) w T,(V : E)⟫_ℂ = 0,
@@ -793,7 +795,6 @@ theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
   have hne : p ≠ q := by
     intro he
     simp [L,he,fsDist_self] at hL₀
-  have hTL : T < Real.pi/2 := by linarith [le_max_left s (L-s)]
   have hsI : s ∈ Icc 0 L := ⟨hs₀.le,hsL.le⟩
   have hα : α ≠ 0 := by intro he; simp [he] at hσ
   have hBcurve (hL : L < Real.pi/2) : ∀ t ∈ Icc 0 L, g t ∈ Q := by
@@ -823,18 +824,56 @@ theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
   let f := fun t : ℝ =>
     (((Real.sin T * α : ℝ) : ℂ) * Complex.I * Real.cos t +
       ⟪A,(V : E)⟫_ℂ * Real.sin t) / D t
-  have hsin := (Real.sin_pos_of_pos_of_lt_pi hT (by linarith [Real.pi_pos])).le
-  have hc := KKM.FubiniStudySupport.project_lifted_chord hT (neg_neg_of_pos hs₀)
-    (sub_pos.mpr hsL) (by simpa only [neg_neg] using hsize)
-    hreal himag (horizontal_coordinate_bound hw hsin V ho) hσ
-  change (∀ t ∈ Icc (-s) (L-s), (D t).im = 0 ∧ 0 < (D t).re ∧ (f t).re = 0) ∧
-    (0 < σ*(f (-s)).im ∨ 0 < σ*(f (L-s)).im) at hc
   have hd (t : ℝ) : ⟪(x : E),circle (B : E) V t⟫_ℂ = D t := by
     rw [circle,inner_add_right,inner_smul_right,inner_smul_right]
     change (Real.cos t : ℂ) * ⟪(x : E),circle (x : E) w T⟫_ℂ +
       (Real.sin t : ℂ) * ⟪(x : E),(V : E)⟫_ℂ = D t
     rw [radial_inner hw]
     dsimp [D]; ring
+  have hc :
+      (∀ t ∈ Icc (-s) (L-s), (D t).im = 0 ∧ 0 < (D t).re ∧ (f t).re = 0) ∧
+        (0 < σ*(f (-s)).im ∨ 0 < σ*(f (L-s)).im) := by
+    rcases hchart with hsize | hchart
+    · have hsin := (Real.sin_pos_of_pos_of_lt_pi hT (by linarith [Real.pi_pos])).le
+      exact KKM.FubiniStudySupport.project_lifted_chord hT (neg_neg_of_pos hs₀)
+        (sub_pos.mpr hsL) (by simpa only [neg_neg] using hsize)
+        hreal himag (horizontal_coordinate_bound hw hsin V ho) hσ
+    · have hre (t : ℝ) : (D t).re = Real.cos T * Real.cos t +
+          (⟪(x : E),(V : E)⟫_ℂ).re * Real.sin t := by
+        simp only [D,Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
+          zero_mul,mul_zero,sub_zero]
+      have him (t : ℝ) : (D t).im = 0 := by simp [D,Complex.mul_im,hreal]
+      have hD (t : ℝ) (ht : t ∈ Icc (-s) (L-s)) : (D t).re ≠ 0 := by
+        have ht' : t + s ∈ Icc 0 L := ⟨by linarith [ht.1],by linarith [ht.2]⟩
+        have hz := hchart (t+s) ht'
+        rw [hcurve (t+s) ht',add_sub_cancel_right] at hz
+        have hp := Real.cos_pos_of_mem_Ioo
+          ⟨by linarith [fsDist_nonneg (ray x) (ray (circleLift B V ho t)),Real.pi_pos],hz⟩
+        rw [cos_fsDist_ray] at hp
+        change 0 < ‖⟪(x : E),circle (B : E) V t⟫_ℂ‖ at hp
+        rw [hd] at hp
+        intro he
+        have hz' : D t = 0 := Complex.ext he (him t)
+        simp [hz'] at hp
+      have hD₀ : 0 < (D 0).re := by
+        rw [hre,Real.cos_zero,Real.sin_zero,mul_one,mul_zero,add_zero]
+        exact Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos],hTL⟩
+      have hcont : Continuous (fun t => (D t).re) := by
+        simp_rw [hre]
+        fun_prop
+      have hpos (t : ℝ) (ht : t ∈ Icc (-s) (L-s)) : 0 < (D t).re := by
+        apply lt_of_not_ge
+        intro hz
+        by_cases hn : t ≤ 0
+        · obtain ⟨u,hu,he⟩ := intermediate_value_Icc hn hcont.continuousOn
+            (show (0 : ℝ) ∈ Icc (D t).re (D 0).re from ⟨hz,hD₀.le⟩)
+          exact hD u ⟨ht.1.trans hu.1,by linarith [hu.2]⟩ he
+        · obtain ⟨u,hu,he⟩ := intermediate_value_Icc' (lt_of_not_ge hn).le hcont.continuousOn
+            (show (0 : ℝ) ∈ Icc (D t).re (D 0).re from ⟨hz,hD₀.le⟩)
+          exact hD u ⟨by linarith [hu.1],hu.2.trans ht.2⟩ he
+      exact KKM.FubiniStudySupport.project_lifted_chord_positive_denominator hT
+        (neg_neg_of_pos hs₀) (sub_pos.mpr hsL) hTL (by linarith) (by linarith) hreal himag
+        (fun t ht => hre t ▸ hpos t ht) hσ
   have hf (t : ℝ) (ht : t ∈ Icc 0 L) : chartCoordinate (x : E) A (g t) = f (t-s) := by
     rw [hcurve t ht,chartCoordinate_ray]
     change ⟪A,circle (B : E) V (t-s)⟫_ℂ / ⟪(x : E),circle (B : E) V (t-s)⟫_ℂ = f (t-s)
@@ -859,6 +898,33 @@ theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
     rw [show g L = q from hfinish] at hL'
     rw [hz,hL']
     exact hc.2
+
+/-- A sufficient angular bound for the positive-chart signed descent. -/
+theorem signed_support_descent_actual {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+    {x w : UnitLift E} (hw : ⟪(x : E),(w : E)⟫_ℂ = 0)
+    {A : E} {α T σ : ℝ} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
+    (hAw : ⟪A,(w : E)⟫_ℂ = (α : ℂ) * Complex.I)
+    (hσ : 0 < σ*α) (hT : 0 < T) (hx : ray x ∈ Q)
+    (hB : ray (circleLift x w hw T) ∈ Q) (hsup : Supports Q (x : E) A)
+    {p q : ℙ ℂ E} (hp : p ∈ Q) (hq : q ∈ Q)
+    {g : ℝ → ℙ ℂ E} (hstart : g 0 = p) (hfinish : g (fsDist p q) = q)
+    (hg : ∀ s ∈ Icc 0 (fsDist p q), ∀ t ∈ Icc 0 (fsDist p q), fsDist (g s) (g t) = |s-t|)
+    {s : ℝ} (hs₀ : 0 < s) (hsL : s < fsDist p q)
+    (hsize : T + max s (fsDist p q-s) < Real.pi/2)
+    (hL : fsDist p q < Real.pi/2)
+    (hcontact : ray (circleLift x w hw T) = g s) :
+    ∃ V : UnitLift E, ∃ ho : ⟪circle (x : E) w T,(V : E)⟫_ℂ = 0,
+      (∀ t ∈ Icc 0 (fsDist p q), g t =
+        ray (circleLift (circleLift x w hw T) V ho (t-s))) ∧
+      (∀ t ∈ Icc 0 (fsDist p q),
+        let z := circle (circle (x : E) w T) V (t-s)
+        (⟪(x : E),z⟫_ℂ).im = 0 ∧ 0 < (⟪(x : E),z⟫_ℂ).re ∧
+          (chartCoordinate (x : E) A (g t)).re = 0) ∧
+      (0 < σ*(chartCoordinate (x : E) A p).im ∨
+        0 < σ*(chartCoordinate (x : E) A q).im) := by
+  exact signed_support_descent_actual_in_chart hQ hw hAx hAw hσ hT hx hB hsup hp hq
+    hstart hfinish hg hs₀ hsL (by linarith [le_max_left s (fsDist p q-s)])
+    (Or.inl hsize) hL hcontact
 
 #print axioms parallelNormal_parallel
 #print axioms signed_support_descent_actual

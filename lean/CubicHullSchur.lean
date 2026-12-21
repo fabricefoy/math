@@ -137,9 +137,9 @@ private theorem diff_transition_injective (A : MetricAtlas ι E M) {i j : ι} {x
   simp only [hu,map_zero,ContinuousLinearMap.zero_apply] at he
   exact (A.positive i x hx u hne).ne' he.symm
 
-/-- Closedness of sufficiently small distinct three-point hulls containing each
-marked point forces one sectional curvature constant across the atlas. -/
-theorem constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι E M)
+omit [PreconnectedSpace M] in
+/-- The space-form coefficient is locally constant without a connectedness assumption. -/
+theorem locally_constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι E M)
     (hdim : 2 < Module.finrank ℝ E)
     (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).Γ x)
     (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).g x)
@@ -148,9 +148,9 @@ theorem constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι 
     (hnormal : ∀ p : M, ∃ i, NormalAt A i p)
     (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U, b ≠ p → c ≠ p → c ≠ b →
       IsClosed (EinsteinRepeatedAmbientHull.hull A ({p,b,c} : Set M))) :
-    ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target → ∀ a b c : E,
+    ∃ κ : M → ℝ, IsLocallyConstant κ ∧ ∀ i x, x ∈ (A.chart i).target → ∀ a b c : E,
       riemann (A.metric i).Γ x a b c =
-        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
+        κ ((A.chart i).symm x) • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
   classical
   have hpoint (p : M) : ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target →
       (A.chart i).symm x = p → ∀ a b c : E,
@@ -264,8 +264,27 @@ theorem constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι 
     filter_upwards [hpre,(A.chart i).open_source.mem_nhds hi] with y hy hyi
     have h := hy.2
     simpa only [mem_preimage,Function.comp_apply,(A.chart i).left_inv hyi] using h
-  obtain ⟨k,hk⟩ := hloc.exists_eq_const
-  exact ⟨k,fun i x hx a b c => by simpa only [hk,Function.const_apply] using hmodel i hx a b c⟩
+  exact ⟨κ, hloc, fun i x hx => hmodel i hx⟩
+
+/-- Closedness of sufficiently small distinct three-point hulls containing each
+marked point forces one sectional curvature constant across the atlas. -/
+theorem constant_curvature_of_local_distinct_closed_triples (A : MetricAtlas ι E M)
+    (hdim : 2 < Module.finrank ℝ E)
+    (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).Γ x)
+    (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).g x)
+    (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
+      ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
+    (hnormal : ∀ p : M, ∃ i, NormalAt A i p)
+    (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U, b ≠ p → c ≠ p → c ≠ b →
+      IsClosed (EinsteinRepeatedAmbientHull.hull A ({p,b,c} : Set M))) :
+    ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target → ∀ a b c : E,
+      riemann (A.metric i).Γ x a b c =
+        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
+  obtain ⟨κ, hκ, hmodel⟩ :=
+    locally_constant_curvature_of_local_distinct_closed_triples A hdim hΓ hg htrans hnormal hclosed
+  obtain ⟨k, hk⟩ := hκ.exists_eq_const
+  exact ⟨k, fun i x hx a b c => by
+    simpa only [hk, Function.const_apply] using hmodel i x hx a b c⟩
 
 /-- Closedness of sufficiently small three-point hulls containing each
 marked point forces one sectional curvature constant across the atlas. -/

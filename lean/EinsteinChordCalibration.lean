@@ -1,5 +1,6 @@
 import EinsteinRepeatedJacobi
 import MaximizingHullContact
+import CubicHullChordExclusion
 
 /-! Orthonormal reference frames obtained by radial parallel transport.
 The composition with chord transport preserves the metric exactly, and both
@@ -11,6 +12,8 @@ open scoped Topology InnerProductSpace
 namespace KKM.EinsteinChordCalibration
 
 open GaussLemma ShortGeodesicChart ParallelJacobi EinsteinRepeatedJacobi MaximizingHullContact
+open EinsteinPolarChord ProductHullContact TangentChord CoordinateCurvature
+open private curvatureOperator_tendsto from CubicHullChordExclusion
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
@@ -293,6 +296,91 @@ theorem calibrated_metric_frame (B : KKM.WeylJacobiCompression.Pairing E) (T : E
   have h (i : Fin 4) : B (e i) w = ⟪b i,T.symm w⟫_ℝ := by
     rw [← hT, T.apply_symm_apply]
   simp only [h,e,← map_smul T,← map_sum T,b.sum_repr',T.apply_symm_apply]
+
+/-- Both powers of the limiting unit-speed Jacobi operator remain normal
+for a sequence of short chords through increasingly confined contacts.
+The self-adjoint representatives come from the metric of each chord. -/
+theorem limiting_chord_polar_powers {ι : Type*} {l : Filter ι} [l.NeBot]
+    {m : MetricConnection E} (g : ShortExponential (christoffelAcceleration m.Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 m.Γ 0) (hΓon : ContinuousOn m.Γ m.domain)
+    (hmetric : ∀ᶠ x in 𝓝 (0 : E), m.domain ∈ 𝓝 x ∧ ContDiffAt ℝ 2 m.g x)
+    (h0 : ∀ v w, m.g 0 v w = ⟪v,w⟫_ℝ)
+    {z : ι → E × E} (hz : Tendsto z l (𝓝 (0,(0 : E))))
+    (Q : ι → Set E) (a : ι → ℝ)
+    (hQ : ∀ᶠ i in l,
+      (∀ ab ∈ g.segmentDomain, ab.1 ∈ Q i → ab.2 ∈ Q i →
+        ∀ t ∈ Icc 0 (1 : ℝ), g.segment ab t ∈ Q i) ∧
+      (∀ t ∈ Icc 0 (1 : ℝ), (g.path (z i) t).1 ∈ Q i) ∧ a i ∈ Ioo 0 1)
+    (P : E →L[ℝ] E) {n : ι → E} {ν U : E} {δ : ι → ℝ}
+    (hn : Tendsto n l (𝓝 ν)) (hδ : Tendsto δ l (𝓝 0))
+    (hU : Tendsto (fun i => ‖(g.path (z i) (a i)).2‖⁻¹ • (g.path (z i) (a i)).2) l (𝓝 U))
+    (hsupport : ∀ᶠ i in l,
+      let K := outward (tangentCone (Q i) (g.path (z i) (a i)).1)
+      n i ∈ K ∧ 0 ≤ δ i ∧ ∀ w ∈ K, ‖P w‖ ≤ δ i * ‖w‖) :
+    let J := curvatureOperator m.Γ 0 U
+    P (J ν) = 0 ∧ P (J (J ν)) = 0 := by
+  let q i := (g.path (z i) (a i)).1
+  let v i := (g.path (z i) (a i)).2
+  let W i := ‖v i‖⁻¹ • v i
+  have hq : Tendsto q l (𝓝 0) := by
+    intro B hB
+    change ∀ᶠ i in l, q i ∈ B
+    filter_upwards [hz.eventually (g.stays_near B hB),hQ] with i hi hQi
+    exact hi _ (Ioo_subset_Icc_self hQi.2.2)
+  have hdom := hmetric.self_of_nhds.1
+  obtain ⟨F,_,hF,hF₀,hR₀⟩ := exists_radial_calibration g hdom hΓon h0
+  let T i := F (q i)
+  let A i := (T i).toContinuousLinearMap
+  let R i := (T i).symm.toContinuousLinearMap
+  have hA : Tendsto A l (𝓝 (ContinuousLinearMap.id ℝ E)) := hF₀.comp hq
+  have hR : Tendsto R l (𝓝 (ContinuousLinearMap.id ℝ E)) := hR₀.comp hq
+  let x i := ContinuousLinearMap.adjoint (A i) (n i)
+  have hx : Tendsto x l (𝓝 ν) := by
+    have hadj := (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := E) (F := E)).continuous.continuousAt.tendsto.comp hA
+    rw [ContinuousLinearMap.adjoint_id] at hadj
+    have happ : Continuous (fun p : (E →L[ℝ] E) × E => p.1 p.2) :=
+      continuous_fst.clm_apply continuous_snd
+    simpa only [x,Function.comp_apply,ContinuousLinearMap.id_apply] using
+      happ.continuousAt.tendsto.comp (hadj.prodMk_nhds hn)
+  obtain ⟨c,hc,hconf⟩ := confinement_under_converging_frames
+    (Q := fun i => tangentCone (Q i) (q i)) (P := P) (T := A) hR hδ
+    (hsupport.mono fun i hi => ⟨(T i).apply_symm_apply,hi.2⟩)
+  let s i := (‖v i‖⁻¹) ^ 2
+  let J i := R i ∘L (curvatureOperator m.Γ (q i) (W i) ∘L A i)
+  have hJ : Tendsto J l (𝓝 (curvatureOperator m.Γ 0 U)) := by
+    have hcomp : Continuous (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) :=
+      continuous_fst.clm_comp continuous_snd
+    have hOp := (curvatureOperator_tendsto hΓ hq hU).prodMk_nhds hA
+    simpa only [J, Function.comp_apply, ContinuousLinearMap.id_comp,
+      ContinuousLinearMap.comp_id] using
+      hcomp.continuousAt.tendsto.comp (hR.prodMk_nhds (hcomp.continuousAt.tendsto.comp hOp))
+  have hEq (i : ι) :
+      s i • (R i ∘L (curvatureOperator m.Γ (q i) (v i) ∘L A i)) = J i := by
+    ext u
+    simp only [s,J,W,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+      curvatureOperator_apply,curvature_smul,map_smul]
+  have hSelf : ∀ᶠ i in l, ∀ u w, ⟪u,J i w⟫_ℝ = ⟪J i u,w⟫_ℝ := by
+    have hsmooth : ∀ᶠ y in 𝓝 (0 : E), ContDiffAt ℝ 2 m.Γ y := hΓ.eventually (by norm_num)
+    filter_upwards [hq.eventually hF,hq.eventually hmetric,hq.eventually hsmooth] with i hi hm hΓi u w
+    change ⟪u,(T i).symm (curvatureOperator m.Γ (q i) (W i) (T i w))⟫_ℝ =
+      ⟪(T i).symm (curvatureOperator m.Γ (q i) (W i) (T i u)),w⟫_ℝ
+    rw [← hi u _,← hi _ w,(T i).apply_symm_apply,(T i).apply_symm_apply,
+      ← riemann_jacobi,← riemann_jacobi]
+    exact (riemann_jacobi_self_adjoint m hm.1 hm.2 (hΓi.differentiableAt (by norm_num))
+      _ _ _).symm
+  have hsym : ∀ᶠ y : E in 𝓝 0, ∀ u w, m.Γ y u w = m.Γ y w u :=
+    eventually_of_mem hdom fun y hy => m.torsion_free y hy
+  refine short_chord_polar_powers_limit g hΓ hsym hz Q a T s
+    (hQ.mono fun i hi => ⟨hi.1,hi.2.1,hi.2.2,sq_nonneg _⟩) P hx hc ?_ ?_ ?_
+  · filter_upwards [hsupport,hconf] with i hi hc'
+    exact ⟨support_under_frame (A i) hi.1,hc'⟩
+  · filter_upwards [hSelf] with i hi u w
+    change ⟪u,(s i • (R i ∘L (curvatureOperator m.Γ (q i) (v i) ∘L A i))) w⟫_ℝ =
+      ⟪(s i • (R i ∘L (curvatureOperator m.Γ (q i) (v i) ∘L A i))) u,w⟫_ℝ
+    rw [hEq i]
+    exact hi u w
+  · change Tendsto (fun i => s i • (R i ∘L (curvatureOperator m.Γ (q i) (v i) ∘L A i))) l _
+    exact hJ.congr' (Eventually.of_forall fun i => (hEq i).symm)
 
 end KKM.EinsteinChordCalibration
 

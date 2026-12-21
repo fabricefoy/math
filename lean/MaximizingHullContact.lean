@@ -125,16 +125,13 @@ theorem outward_at_maximizer {u v d y q : E} (h : OrthonormalPair u v)
 
 /-- Maximizing on the compact hull gives a definite planar depth. The
 comparison point can be any hull point with the chosen planar coordinate. -/
-theorem exists_maximizer {u v d y z : E} {r A C ε : ℝ} {Q : Set E}
-    (hQ : IsCompact Q) (hz : z ∈ Q) (hzY : plane u v z = y)
+theorem maximizer_depth {u v d y z q : E} {r A C ε : ℝ} {Q : Set E}
+    (hz : z ∈ Q) (hzY : plane u v z = y)
     (hslab : ∀ x ∈ Q, ‖normal u v x‖ ≤ C * r ^ 2)
     (hr : 0 < r) (hA : 0 < A) (hε : 0 < ε)
-    (hd : C < ‖d‖) (hdepth : (C + ‖d‖) ^ 2 < A * ε ^ 2) :
-    ∃ q ∈ Q, IsMaxOn (objective u v d y r A) Q q ∧
-      ‖plane u v q - y‖ < ε * r := by
-  have hcont : Continuous (objective u v d y r A) := by unfold objective; fun_prop
-  obtain ⟨q,hq,hmax⟩ := hQ.exists_isMaxOn ⟨z,hz⟩ hcont.continuousOn
-  refine ⟨q,hq,hmax,?_⟩
+    (hd : C < ‖d‖) (hdepth : (C + ‖d‖) ^ 2 < A * ε ^ 2)
+    (hq : q ∈ Q) (hmax : IsMaxOn (objective u v d y r A) Q q) :
+    ‖plane u v q - y‖ < ε * r := by
   have hpos : 0 < objective u v d y r A z := by
     have hn : normal u v z - r ^ 2 • d ≠ 0 := by
       intro he
@@ -156,6 +153,16 @@ theorem exists_maximizer {u v d y z : E} {r A C ε : ℝ} {Q : Set E}
   have hgain := mul_lt_mul_of_pos_right hdepth (pow_pos hr 4)
   unfold objective at hF
   nlinarith only [hupper, hlower, hgain, hF]
+
+theorem exists_maximizer {u v d y z : E} {r A C ε : ℝ} {Q : Set E}
+    (hQ : IsCompact Q) (hz : z ∈ Q) (hzY : plane u v z = y)
+    (hslab : ∀ x ∈ Q, ‖normal u v x‖ ≤ C * r ^ 2)
+    (hr : 0 < r) (hA : 0 < A) (hε : 0 < ε)
+    (hd : C < ‖d‖) (hdepth : (C + ‖d‖) ^ 2 < A * ε ^ 2) :
+    ∃ q ∈ Q, IsMaxOn (objective u v d y r A) Q q ∧ ‖plane u v q - y‖ < ε * r := by
+  have hcont : Continuous (objective u v d y r A) := by unfold objective; fun_prop
+  obtain ⟨q,hq,hmax⟩ := hQ.exists_isMaxOn ⟨z,hz⟩ hcont.continuousOn
+  exact ⟨q,hq,hmax,maximizer_depth hz hzY hslab hr hA hε hd hdepth hq hmax⟩
 
 /-- Three generating arc directions and planar depth bound all support
 vectors by the same constant, including at a singular contact. -/
@@ -466,13 +473,18 @@ private theorem segment_deriv_at_rest
   exact he.congr_of_eventuallyEq heq
 
 omit [FiniteDimensional ℝ E] in
+noncomputable def cornerCompetitor (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
+    (r : ℝ) (u v : E) : E :=
+  g.segment (0,g.segment (g.endpoint (0,r • u),g.endpoint (0,r • v)) (1/2)) (2/3)
+
 /-- The midpoint of the positive edge, followed by two thirds of the
 radial segment from the origin, has the desired first-order centroid. -/
-theorem eventually_corner_competitor
+theorem eventually_corner_competitor_point
     (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
     (hΓ : ContDiffAt ℝ 2 Γ 0) {u v : E} (h : OrthonormalPair u v) :
     ∀ᶠ r : ℝ in 𝓝[>] 0,
-      ∃ z ∈ shortHull g (corner g r u v),
+      let z := cornerCompetitor g r u v
+      z ∈ shortHull g (corner g r u v) ∧
         ‖plane u v z - (r / 3) • (u + v)‖ ≤ r / 24 := by
   let f := fun r : ℝ => g.endpoint (0,r • u)
   let k := fun r : ℝ => g.endpoint (0,r • v)
@@ -530,7 +542,7 @@ theorem eventually_corner_competitor
     (hgen (by simp [G,corner,f])) (hgen (by simp [G,corner,k])) _ (by constructor <;> norm_num)
   have hz : z r ∈ shortHull g G := shortHull_segmentClosed g _ _ hdom₂
     (hgen (by simp [G,corner])) hm _ (by constructor <;> norm_num)
-  refine ⟨z r,hz,?_⟩
+  refine ⟨hz,?_⟩
   have hq : ‖r⁻¹ • (plane u v (z r) - (r/3) • (u+v))‖ < 1/24 := hh
   rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr')] at hq
   rw [← div_eq_inv_mul] at hq
@@ -538,6 +550,13 @@ theorem eventually_corner_competitor
   apply le_of_lt
   convert hh' using 1
   ring
+
+theorem eventually_corner_competitor
+    (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 Γ 0) {u v : E} (h : OrthonormalPair u v) :
+    ∀ᶠ r : ℝ in 𝓝[>] 0,
+      ∃ z ∈ shortHull g (corner g r u v), ‖plane u v z - (r / 3) • (u + v)‖ ≤ r / 24 :=
+  (eventually_corner_competitor_point g hΓ h).mono fun r hz => ⟨cornerCompetitor g r u v,hz⟩
 
 
 omit [FiniteDimensional ℝ E] in
@@ -664,19 +683,21 @@ private theorem not_corner_of_depth
 
 /-- The variational maximizers on the based hull. The constants and the
 support bound are uniform as the radius tends to zero. -/
-theorem eventually_corner_maximizing_contacts
+theorem eventually_all_corner_maximizing_contacts
     (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
     (hΓ : ContDiffAt ℝ 2 Γ 0) {u v n : E} (h : OrthonormalPair u v)
     (hn : ‖n‖ = 1) (hnN : plane u v n = 0) {η : ℝ} (hη : 0 < η) :
     ∃ M > (0 : ℝ), ∃ A > (0 : ℝ), ∃ D ≥ (0 : ℝ), ∃ B ≥ (0 : ℝ),
       ∃ K ≥ (0 : ℝ), ∀ᶠ r : ℝ in 𝓝[>] 0,
         let Q := closure (shortHull g (corner g r u v))
-        ∃ y q ν : E, q ∈ Q ∧ q ∉ corner g r u v ∧
-          plane u v y = y ∧ IsMaxOn (objective u v (-(M • n)) y r A) Q q ∧
-          ‖halfGradient u v (-(M • n)) y r A q‖ ≤ B * r ^ 2 ∧
-          ν ∈ outward (tangentCone Q q) ∧ ‖ν‖ = 1 ∧ ‖ν - n‖ ≤ η ∧
-          (∀ m ∈ outward (tangentCone Q q), ‖plane u v m‖ ≤ D * r * ‖m‖) ∧
-          ∀ q₀ ∈ Q, ‖Γ q₀‖ ≤ K := by
+        let y := plane u v (cornerCompetitor g r u v)
+        Q.Nonempty ∧ IsCompact Q ∧ plane u v y = y ∧
+          ∀ q ∈ Q, IsMaxOn (objective u v (-(M • n)) y r A) Q q →
+            ∃ ν : E, q ∉ corner g r u v ∧
+              ‖halfGradient u v (-(M • n)) y r A q‖ ≤ B * r ^ 2 ∧
+              ν ∈ outward (tangentCone Q q) ∧ ‖ν‖ = 1 ∧ ‖ν - n‖ ≤ η ∧
+              (∀ m ∈ outward (tangentCone Q q), ‖plane u v m‖ ≤ D * r * ‖m‖) ∧
+              ∀ q₀ ∈ Q, ‖Γ q₀‖ ≤ K := by
   obtain ⟨R,hR,C,hC,hs⟩ := eventually_corner_slab g hΓ h
   obtain ⟨D,hD,hlogs⟩ := eventually_corner_log_tests g hΓ h hC
     (hs.mono fun _ hdata => hdata.2)
@@ -708,19 +729,22 @@ theorem eventually_corner_maximizing_contacts
     exact hc (Iio_mem_nhds (show ‖Γ (0 : E)‖ < K by dsimp [K]; linarith))
   obtain ⟨ρ,hρ,hρbound⟩ := Metric.mem_nhds_iff.mp hKnear
   refine ⟨M,hM,A,hA,12*D,by positivity,C+M+1,by positivity,K,hK,?_⟩
-  filter_upwards [hs,hlogs,eventually_corner_competitor g hΓ h,self_mem_nhdsWithin,
+  filter_upwards [hs,hlogs,eventually_corner_competitor_point g hΓ h,self_mem_nhdsWithin,
     eventually_pos_mul_lt (by norm_num : (0:ℝ)<24) A,
     eventually_pos_mul_lt (by norm_num : (0:ℝ)<1/12) B₀,
     eventually_pos_mul_lt hδ 1,eventually_pos_mul_lt hρ R] with r hs hl hz hr ha hrB hrδ hrρ
   have hrp : 0 < r := hr
   let Q := closure (shortHull g (corner g r u v))
-  obtain ⟨z,hz,hdepthz⟩ := hz
+  let z := cornerCompetitor g r u v
+  obtain ⟨hz,hdepthz⟩ := hz
   let y := plane u v z
   have hy : plane u v y = y := h.plane_plane z
   have hDN : ‖-(M • n)‖ = M := by simp [norm_smul,Real.norm_eq_abs,abs_of_pos hM,hn]
-  obtain ⟨q,hq,hmax,hdepthq⟩ := exists_maximizer hs.1 (subset_closure hz) (rfl : plane u v z = y)
+  refine ⟨⟨z,subset_closure hz⟩,hs.1,hy,?_⟩
+  intro q hq hmax
+  have hdepthq := maximizer_depth (subset_closure hz) (rfl : plane u v z = y)
     (fun x hx => (hs.2.2 x hx).2) hrp hA (by norm_num : (0:ℝ) < 1/24)
-    (by rw [hDN]; linarith only [hMC]) (by rwa [hDN])
+    (by rw [hDN]; linarith only [hMC]) (by rwa [hDN]) hq hmax
   have hdeep : ‖plane u v q - (r/3) • (u+v)‖ ≤ r/12 := by
     have he := (norm_sub_le (plane u v q - y) ((r/3) • (u+v) - y))
     rw [sub_sub_sub_cancel_right, norm_sub_rev ((r/3) • (u+v)) y] at he
@@ -757,7 +781,7 @@ theorem eventually_corner_maximizing_contacts
   have hGB : ‖G‖ ≤ (C + M + 1) * r ^ 2 := by
     rw [← hscale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg r),mul_comm]
     exact mul_le_mul_of_nonneg_right hmn (sq_nonneg r)
-  refine ⟨y,q,‖m‖⁻¹ • m,hq,haway,hy,hmax,hGB,hν,hnorm,hnear'.trans hcap, ?_,?_⟩
+  refine ⟨‖m‖⁻¹ • m,haway,hGB,hν,hnorm,hnear'.trans hcap, ?_,?_⟩
   · intro w hw
     exact support_confinement h hrp hdeep (hl q hq) hw
   · intro q₀ hq₀
@@ -765,6 +789,28 @@ theorem eventually_corner_maximizing_contacts
     apply hρbound
     rw [Metric.mem_ball,dist_zero_right]
     exact (hs.2.2 q₀ hq₀).1.trans_lt hrρ
+
+theorem eventually_corner_maximizing_contacts
+    (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 Γ 0) {u v n : E} (h : OrthonormalPair u v)
+    (hn : ‖n‖ = 1) (hnN : plane u v n = 0) {η : ℝ} (hη : 0 < η) :
+    ∃ M > (0 : ℝ), ∃ A > (0 : ℝ), ∃ D ≥ (0 : ℝ), ∃ B ≥ (0 : ℝ),
+      ∃ K ≥ (0 : ℝ), ∀ᶠ r : ℝ in 𝓝[>] 0,
+        let Q := closure (shortHull g (corner g r u v))
+        ∃ y q ν : E, q ∈ Q ∧ q ∉ corner g r u v ∧
+          plane u v y = y ∧ IsMaxOn (objective u v (-(M • n)) y r A) Q q ∧
+          ‖halfGradient u v (-(M • n)) y r A q‖ ≤ B * r ^ 2 ∧
+          ν ∈ outward (tangentCone Q q) ∧ ‖ν‖ = 1 ∧ ‖ν - n‖ ≤ η ∧
+          (∀ m ∈ outward (tangentCone Q q), ‖plane u v m‖ ≤ D * r * ‖m‖) ∧
+          ∀ q₀ ∈ Q, ‖Γ q₀‖ ≤ K := by
+  obtain ⟨M,hM,A,hA,D,hD,B,hB,K,hK,hall⟩ := eventually_all_corner_maximizing_contacts g hΓ h hn hnN hη
+  refine ⟨M,hM,A,hA,D,hD,B,hB,K,hK,hall.mono ?_⟩
+  intro r ⟨hne,hcomp,hy,hbound⟩
+  let y := plane u v (cornerCompetitor g r u v)
+  have hc : Continuous (objective u v (-(M • n)) y r A) := by unfold objective; fun_prop
+  obtain ⟨q,hq,hmax⟩ := hcomp.exists_isMaxOn hne hc.continuousOn
+  obtain ⟨ν,haway,hgrad,hnout,hnorm,hcap,hconf,hΓB⟩ := hbound q hq hmax
+  exact ⟨y,q,ν,hq,haway,hy,hmax,hgrad,hnout,hnorm,hcap,hconf,hΓB⟩
 
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] in

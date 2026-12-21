@@ -1,3 +1,4 @@
+import CubicHullCurvatureOverlap
 import AnalyticCurvatureJets
 import Mathlib.LinearAlgebra.Trace
 
@@ -39,12 +40,6 @@ private theorem d_apply {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   exact congrArg (fun L : (Coords I) →L[ℝ] F => L a) h
 
 omit [DecidableEq I] in
-private theorem d_swap {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [CompleteSpace F] {f : (Coords I) → F} {x : (Coords I)} (ha : AnalyticAt ℝ f x) (a b : (Coords I)) :
-    d a (d b f) x = d b (d a f) x :=
-  jet_permutation id (List.Perm.swap a b []) ha
-
-omit [DecidableEq I] in
 private theorem d_congr {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : (Coords I) → F} {x : (Coords I)} (h : f =ᶠ[𝓝 x] g) (a : (Coords I)) :
     d a f x = d a g x :=
@@ -56,68 +51,11 @@ private theorem d_add {f g : (Coords I) → (Coords I)} {x : (Coords I)}
     d a (fun y => f y + g y) x = d a f x + d a g x :=
   congrArg (fun L : (Coords I) →L[ℝ] (Coords I) => L a) (fderiv_add hf hg)
 
-/-- Covariant differentiation of a vector along a parametrization in a
-constant direction of its domain. -/
-private noncomputable def along (Γ : Symbols (Coords I)) (q : (Coords I) → (Coords I))
-    (a : (Coords I)) (Y : (Coords I) → (Coords I)) (x : (Coords I)) : (Coords I) :=
-  d a Y x + Γ (q x) (d a q x) (Y x)
-
-omit [DecidableEq I] in
-private theorem along_congr {Γ : Symbols (Coords I)} {q : (Coords I) → (Coords I)} {Y Z : (Coords I) → (Coords I)}
-    {x : (Coords I)} (h : Y =ᶠ[𝓝 x] Z) (a : (Coords I)) :
-    along Γ q a Y x = along Γ q a Z x := by
-  simp only [along, d_congr h a, h.self_of_nhds]
-
-omit [DecidableEq I] in
-private theorem along_differentiable {Γ : Symbols (Coords I)} {q Y : (Coords I) → (Coords I)} {x : (Coords I)}
-    (hΓ : DifferentiableAt ℝ Γ (q x)) (hq : AnalyticAt ℝ q x) (hY : AnalyticAt ℝ Y x)
-    (a : (Coords I)) : DifferentiableAt ℝ (along Γ q a Y) x :=
-  (analytic_d hY a).differentiableAt.add
-    (((hΓ.comp x hq.differentiableAt).clm_apply (analytic_d hq a).differentiableAt).clm_apply
-      hY.differentiableAt)
-
-omit [DecidableEq I] in
-private theorem connectionTerm_d {Γ : Symbols (Coords I)} {q Y : (Coords I) → (Coords I)} {x : (Coords I)}
-    (hΓ : DifferentiableAt ℝ Γ (q x)) (hq : AnalyticAt ℝ q x) (hY : AnalyticAt ℝ Y x)
-    (a b : (Coords I)) :
-    d a (fun y => Γ (q y) (d b q y) (Y y)) x =
-      Γ (q x) (d b q x) (d a Y x) + Γ (q x) (d a (d b q) x) (Y x) +
-        fderiv ℝ Γ (q x) (d a q x) (d b q x) (Y x) := by
-  have hΓq : DifferentiableAt ℝ (Γ ∘ q) x :=
-    DifferentiableAt.comp (g := Γ) (f := q) x hΓ hq.differentiableAt
-  have hb := (analytic_d hq b).differentiableAt
-  change d a (fun y => (Γ ∘ q) y (d b q y) (Y y)) x = _
-  rw [d_apply (hΓq.clm_apply hb) hY.differentiableAt, d_apply hΓq hb, d_comp hq.differentiableAt hΓ]
-  simp only [Function.comp_apply, ContinuousLinearMap.add_apply]
-  abel
-
-/-- The commutator on fields along a parametrization is ambient curvature
-evaluated on the two image directions. The two Hessian terms cancel. -/
-private theorem along_commutator {Γ : Symbols (Coords I)} {q Y : (Coords I) → (Coords I)} {x : (Coords I)}
-    (hΓ : DifferentiableAt ℝ Γ (q x)) (hq : AnalyticAt ℝ q x) (hY : AnalyticAt ℝ Y x)
-    (a b : (Coords I)) :
-    along Γ q a (along Γ q b Y) x - along Γ q b (along Γ q a Y) x =
-      riemann Γ (q x) (d a q x) (d b q x) (Y x) := by
-  have hterm (c : (Coords I)) :
-      DifferentiableAt ℝ (fun y => Γ (q y) (d c q y) (Y y)) x :=
-    (((hΓ.comp x hq.differentiableAt).clm_apply (analytic_d hq c).differentiableAt).clm_apply
-      hY.differentiableAt)
-  have hD (u v : (Coords I)) : d u (along Γ q v Y) x =
-      d u (d v Y) x + d u (fun y => Γ (q y) (d v q y) (Y y)) x :=
-    d_add (analytic_d hY v).differentiableAt (hterm v) u
-  change d a (along Γ q b Y) x + Γ (q x) (d a q x) (along Γ q b Y x) -
-    (d b (along Γ q a Y) x + Γ (q x) (d b q x) (along Γ q a Y x)) = _
-  rw [hD a b, hD b a, connectionTerm_d hΓ hq hY, connectionTerm_d hΓ hq hY,
-    d_swap hY a b, d_swap hq a b]
-  simp only [along, map_add, riemann]
-  abel
-
-
 omit [DecidableEq I] in
 /-- The connection identity follows from symmetry and compatibility
 with the pulled-back metric. The derivative of the Jacobian is essential. -/
-private theorem connection_transport (m n : MetricConnection (Coords I)) {q : (Coords I) → (Coords I)}
-    {x : (Coords I)} (hx : x ∈ n.domain) (hqx : q x ∈ m.domain) (hq : AnalyticAt ℝ q x)
+private theorem connection_transport_finite (m n : MetricConnection (Coords I)) {q : (Coords I) → (Coords I)}
+    {x : (Coords I)} (hx : x ∈ n.domain) (hqx : q x ∈ m.domain) (hq : ContDiffAt ℝ 2 q x)
     (hsurj : Function.Surjective (fderiv ℝ q x))
     (hpos : ∀ v : (Coords I), v ≠ 0 → 0 < m.g (q x) v v)
     (hm : ∀ᶠ y in 𝓝 x, ∀ v w, n.g y v w =
@@ -127,24 +65,25 @@ private theorem connection_transport (m n : MetricConnection (Coords I)) {q : (C
   let J := fderiv ℝ q
   let U (a b : (Coords I)) := d a (fun y => J y b) x + m.Γ (q x) (J x a) (J x b)
   let V (a b : (Coords I)) := J x (n.Γ x a b)
-  have hj (b : (Coords I)) : AnalyticAt ℝ (fun y => J y b) x :=
-    ((ContinuousLinearMap.apply ℝ (Coords I) b).analyticAt _).comp hq.fderiv
+  have hj (b : (Coords I)) : DifferentiableAt ℝ (fun y => J y b) x :=
+    (ContinuousLinearMap.apply ℝ (Coords I) b).differentiableAt.comp x
+      ((hq.fderiv_right (m := 1) (by decide)).differentiableAt (by decide))
   have hU (a b : (Coords I)) : U a b = U b a := by
     have he (a b : (Coords I)) : d a (fun y => J y b) x = fderiv ℝ J x a b := by
       let L := ContinuousLinearMap.apply ℝ (Coords I) b
       change fderiv ℝ (L ∘ J) x a = _
-      rw [(L.hasFDerivAt.comp x hq.fderiv.differentiableAt.hasFDerivAt).fderiv]
+      rw [(L.hasFDerivAt.comp x ((hq.fderiv_right (m := 1) (by decide)).differentiableAt (by decide)).hasFDerivAt).fderiv]
       rfl
     unfold U
     rw [he, he, m.torsion_free _ hqx (J x a) (J x b)]
     exact congrArg (fun z => z + m.Γ (q x) (J x b) (J x a))
-      (((hq.contDiffAt (n := (2 : WithTop ℕ∞))).isSymmSndFDerivAt (by simp)).eq a b)
+      (((hq).isSymmSndFDerivAt (by simp)).eq a b)
   have hV (a b : (Coords I)) : V a b = V b a := by unfold V; rw [n.torsion_free _ hx]
   have hder (a b c : (Coords I)) :
       m.g (q x) (U a b) (J x c) + m.g (q x) (J x b) (U a c) =
       m.g (q x) (V a b) (J x c) + m.g (q x) (J x b) (V a c) := by
     have ht := pairing_directional m (q := q) (u := fun y => J y b) (w := fun y => J y c)
-      hqx hq.differentiableAt (hj b).differentiableAt (hj c).differentiableAt a
+      hqx (hq.differentiableAt (by decide)) (hj b) (hj c) a
     have hs := pairing_directional n (q := id) (u := fun _ => b) (w := fun _ => c)
       hx differentiableAt_id (differentiableAt_const b) (differentiableAt_const c) a
     simp [d, fderiv_const] at hs
@@ -172,58 +111,6 @@ private theorem connection_transport (m n : MetricConnection (Coords I)) {q : (C
   change m.g (q x) (U a b - V a b) (J x c) = 0 at he
   rw [hc] at he
   exact (ne_of_gt (hpos _ hne)) he
-
-private theorem along_transport {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
-    {x : (Coords I)} (hq : AnalyticAt ℝ q x)
-    (hΓ : ∀ a b, d a (fun y => fderiv ℝ q y b) x +
-        metricChristoffel g (q x) (fderiv ℝ q x a) (fderiv ℝ q x b) =
-      fderiv ℝ q x (metricChristoffel (pullback g q) x a b))
-    {Y : (Coords I) → (Coords I)} (hY : DifferentiableAt ℝ Y x) (a : (Coords I)) :
-    along (metricChristoffel g) q a (fun y => fderiv ℝ q y (Y y)) x =
-      fderiv ℝ q x (along (metricChristoffel (pullback g q)) id a Y x) := by
-  unfold along
-  rw [d_apply hq.fderiv.differentiableAt hY]
-  have ha : d a id x = a := by simp [d]
-  have hJ : d a (fun y => fderiv ℝ q y (Y x)) x = d a (fderiv ℝ q) x (Y x) := by
-    rw [d_apply hq.fderiv.differentiableAt (differentiableAt_const (Y x))]
-    simp [d]
-  rw [← hJ, ha, id_eq, map_add, ← hΓ]
-  simp only [d, add_assoc]
-
-private theorem curvature_transport {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
-    {x : (Coords I)} (hq : AnalyticAt ℝ q x)
-    (hg : DifferentiableAt ℝ (metricChristoffel g) (q x))
-    (hh : DifferentiableAt ℝ (metricChristoffel (pullback g q)) x)
-    (hconn : ∀ᶠ y in 𝓝 x, ∀ a b, d a (fun z => fderiv ℝ q z b) y +
-        metricChristoffel g (q y) (fderiv ℝ q y a) (fderiv ℝ q y b) =
-      fderiv ℝ q y (metricChristoffel (pullback g q) y a b))
-    (a b c : (Coords I)) :
-    riemann (metricChristoffel g) (q x) (fderiv ℝ q x a) (fderiv ℝ q x b) (fderiv ℝ q x c) =
-      fderiv ℝ q x (riemann (metricChristoffel (pullback g q)) x a b c) := by
-  let Γ := metricChristoffel g
-  let Λ := metricChristoffel (pullback g q)
-  let Y (_ : (Coords I)) := c
-  let Z (y : (Coords I)) := fderiv ℝ q y (Y y)
-  have hY : AnalyticAt ℝ Y x := analyticAt_const
-  have hZ : AnalyticAt ℝ Z x :=
-    ((ContinuousLinearMap.apply ℝ (Coords I) c).analyticAt _).comp hq.fderiv
-  have hfirst (u : (Coords I)) : along Γ q u Z =ᶠ[𝓝 x] fun y => fderiv ℝ q y (along Λ id u Y y) := by
-    filter_upwards [hconn, hq.eventually_analyticAt] with y hy hya
-    exact along_transport hya hy (differentiableAt_const c) u
-  have hnext (u v : (Coords I)) : along Γ q u (along Γ q v Z) x =
-      fderiv ℝ q x (along Λ id u (along Λ id v Y) x) := by
-    rw [along_congr (hfirst v)]
-    exact along_transport hq hconn.self_of_nhds
-      (along_differentiable (by simpa using hh) analyticAt_id hY v) u
-  have houter := along_commutator hg hq hZ a b
-  have hinner := along_commutator (by simpa using hh) analyticAt_id hY a b
-  have ha : d a id x = a := by simp [d]
-  have hb : d b id x = b := by simp [d]
-  rw [ha, hb, id_eq] at hinner
-  change _ = fderiv ℝ q x (riemann Λ x a b c)
-  rw [← hinner, map_sub, ← hnext, ← hnext]
-  exact houter.symm
-
 
 /-- The Ricci tensor in the coordinate coframe. -/
 noncomputable def ricciTensor (g : (Coords I) → Mat I) (x : (Coords I)) : Mat I :=
@@ -284,8 +171,8 @@ private theorem ricci_pair (g : (Coords I) → Mat I) (x v w : (Coords I)) :
 
 set_option maxRecDepth 2048 in
 set_option maxHeartbeats 800000 in
-private theorem ricci_trace_transport {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
-    {x : (Coords I)} (hq : AnalyticAt ℝ q x)
+theorem ricci_trace_transport_finite {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
+    {x : (Coords I)} (hq : ContDiffAt ℝ 3 q x)
     (hg : DifferentiableAt ℝ (metricChristoffel g) (q x))
     (hh : DifferentiableAt ℝ (metricChristoffel (pullback g q)) x)
     (hconn : ∀ᶠ y in 𝓝 x, ∀ a b, d a (fun z => fderiv ℝ q z b) y +
@@ -304,7 +191,20 @@ private theorem ricci_trace_transport {g : (Coords I) → Mat I} {q : (Coords I)
     change J (K a) = a at h
     change J (riemann (metricChristoffel (pullback g q)) x (K a) v w) =
       riemann (metricChristoffel g) (q x) a (J v) (J w)
-    rw [← curvature_transport hq hg hh hconn, h]
+    have ht := CubicHullCurvatureOverlap.riemann_coordinate_change hq hh hg
+      (by
+        filter_upwards [hconn, hq.eventually (by decide)] with y hy hyq
+        intro a b
+        have he (a b : (Coords I)) : d a (fun z => fderiv ℝ q z b) y =
+            fderiv ℝ (fderiv ℝ q) y a b := by
+          let L := ContinuousLinearMap.apply ℝ (Coords I) b
+          have hd : DifferentiableAt ℝ (fderiv ℝ q) y :=
+            (hyq.fderiv_right (m := 1) (by decide)).differentiableAt (by decide)
+          exact congrArg (fun T : (Coords I) →L[ℝ] (Coords I) => T a)
+            (L.hasFDerivAt.comp y hd.hasFDerivAt).fderiv
+        rw [← he a b]
+        exact hy a b) (K a) v w
+    rw [← ht, h]
   have hk : K.toLinearMap * J.toLinearMap = 1 := by
     apply LinearMap.ext
     intro a
@@ -333,56 +233,102 @@ private theorem pullback_posDef_at {g : (Coords I) → Mat I} {q : (Coords I) �
 
 /-- Ricci covariance on a neighborhood of a nonlinear analytic coordinate
 change with an invertible Jacobian there. -/
-theorem ricci_pullback_of_regular {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)} {x : (Coords I)}
-    (hq : AnalyticAt ℝ q x) (ha : ∀ i j, AnalyticAt ℝ (fun y => g y i j) (q x))
+private theorem pullback_regular_finite {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
+    {x : (Coords I)} (hq : ContDiffAt ℝ 3 q x)
+    (hg : ∀ i j, ContDiffAt ℝ 2 (fun y => g y i j) (q x)) (i j : I) :
+    ContDiffAt ℝ 2 (fun y => pullback g q y i j) x := by
+  have hp (a b : I) : ContDiffAt ℝ 2 (fun y => d (axis a) q y b) x :=
+    ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : I => ℝ) b).contDiff.contDiffAt.comp x
+      (((ContinuousLinearMap.apply ℝ (Coords I) (axis a)).contDiff.contDiffAt.comp x
+        (hq.fderiv_right (m := 2) (by decide)))))
+  simp only [pullback, metricPairing_eq_dotProduct, dotProduct, Matrix.mulVec]
+  exact ContDiffAt.sum fun a _ => (hp i a).mul
+    (ContDiffAt.sum fun b _ => ((hg a b).comp x (hq.of_le (by decide))).mul (hp j b))
+
+theorem ricci_pullback_smooth_regular {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)} {x : (Coords I)}
+    (hq : ContDiffAt ℝ 3 q x) (ha : ∀ i j, ContDiffAt ℝ 2 (fun y => g y i j) (q x))
     (hp : ∀ᶠ y in 𝓝 (q x), (g y).PosDef)
     (hJ : ∀ᶠ y in 𝓝 x, ∃ K : (Coords I) →L[ℝ] (Coords I),
       K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) ∧
       (fderiv ℝ q y).comp K = ContinuousLinearMap.id ℝ (Coords I)) :
     ricciTensor (pullback g q) =ᶠ[𝓝 x] pullback (ricciTensor g) q := by
-  have hA : ∀ᶠ y in 𝓝 (q x), ∀ i j, AnalyticAt ℝ (fun z => g z i j) y :=
-    Filter.eventually_all.mpr fun i => Filter.eventually_all.mpr fun j => (ha i j).eventually_analyticAt
+  have hA : ∀ᶠ y in 𝓝 (q x), ∀ i j, ContDiffAt ℝ 2 (fun z => g z i j) y :=
+    Filter.eventually_all.mpr fun i => Filter.eventually_all.mpr fun j => (ha i j).eventually (by decide)
   obtain ⟨O,hO,ho,hOx⟩ := eventually_nhds_iff.mp (hp.and hA)
   let m := coordinateMetricConnection g O ho (fun y hy => (hO y hy).1)
-    (fun y hy i j => ((hO y hy).2 i j).differentiableAt)
+    (fun y hy i j => (((hO y hy).2 i j).differentiableAt (by decide)))
   have hmap : ∀ᶠ y in 𝓝 x, q y ∈ O :=
     hq.continuousAt.tendsto.eventually (ho.mem_nhds hOx)
   have hHb : ∀ᶠ y in 𝓝 x, (pullback g q y).PosDef ∧
-      ∀ i j, AnalyticAt ℝ (fun z => pullback g q z i j) y := by
-    filter_upwards [hmap, hJ, hq.eventually_analyticAt] with y hy hK hya
+      ∀ i j, ContDiffAt ℝ 2 (fun z => pullback g q z i j) y := by
+    filter_upwards [hmap, hJ, hq.eventually (by decide)] with y hy hK hya
     obtain ⟨K,hK,_⟩ := hK
     have hinj : Function.Injective (fderiv ℝ q y) := by
       intro u v hv
       simpa only [← ContinuousLinearMap.comp_apply, hK, ContinuousLinearMap.id_apply] using congrArg K hv
-    exact ⟨pullback_posDef_at m hy rfl (hO _ hy).1 hinj, pullback_analytic hya (hO _ hy).2⟩
+    exact ⟨pullback_posDef_at m hy rfl (hO _ hy).1 hinj, pullback_regular_finite hya (hO _ hy).2⟩
   obtain ⟨P,hP,hpo,hPx⟩ := eventually_nhds_iff.mp hHb
   let n := coordinateMetricConnection (pullback g q) P hpo (fun y hy => (hP y hy).1)
-    (fun y hy i j => ((hP y hy).2 i j).differentiableAt)
+    (fun y hy i j => (((hP y hy).2 i j).differentiableAt (by decide)))
   have hconn : ∀ᶠ y in 𝓝 x, ∀ a b, d a (fun z => fderiv ℝ q z b) y +
       metricChristoffel g (q y) (fderiv ℝ q y a) (fderiv ℝ q y b) =
       fderiv ℝ q y (metricChristoffel (pullback g q) y a b) := by
-    filter_upwards [hmap, hpo.mem_nhds hPx, hJ, hq.eventually_analyticAt] with y hy hyp hK hya
+    filter_upwards [hmap, hpo.mem_nhds hPx, hJ, hq.eventually (by decide)] with y hy hyp hK hya
     obtain ⟨K,_,hK⟩ := hK
     have hsurj (a : (Coords I)) : ∃ b, fderiv ℝ q y b = a :=
       ⟨K a, congrArg (fun L : (Coords I) →L[ℝ] (Coords I) => L a) hK⟩
     have hpos (u : (Coords I)) (hu : u ≠ 0) : 0 < m.g (q y) u u := by
       change 0 < metricPairing g (q y) u u
       simpa only [metricPairing_eq_dotProduct, star_trivial] using (hO _ hy).1.2 u hu
-    exact connection_transport m n hyp hy hya hsurj hpos
+    exact connection_transport_finite m n hyp hy (hya.of_le (by decide)) hsurj hpos
       (Eventually.of_forall fun z u v => pairing_pullback g q z u v)
-  filter_upwards [hmap, hpo.mem_nhds hPx, hJ, hq.eventually_analyticAt, hconn.eventually_nhds]
+  filter_upwards [hmap, hpo.mem_nhds hPx, hJ, hq.eventually (by decide), hconn.eventually_nhds]
     with y hy hyP hK hya hcy
   obtain ⟨K,hKJ,hJK⟩ := hK
   have hΓ := (metricChristoffel_contDiffAt (hO _ hy).1
-    (fun i j => ((hO _ hy).2 i j).contDiffAt)).differentiableAt (by norm_num)
+    (fun i j => (hO _ hy).2 i j)).differentiableAt (by norm_num)
   have hΛ := (metricChristoffel_contDiffAt (hP _ hyP).1
-    (fun i j => ((hP _ hyP).2 i j).contDiffAt)).differentiableAt (by norm_num)
+    (fun i j => (hP _ hyP).2 i j)).differentiableAt (by norm_num)
   ext i j
   change ricci (pullback g q) y (axis i) (axis j) =
     metricPairing (ricciTensor g) (q y) (fderiv ℝ q y (axis i)) (fderiv ℝ q y (axis j))
   rw [← ricci_pair]
-  exact ricci_trace_transport hya hΓ hΛ hcy K hKJ hJK (axis i) (axis j)
+  exact ricci_trace_transport_finite hya hΓ hΛ hcy K hKJ hJK (axis i) (axis j)
 
+
+theorem ricci_pullback_of_regular {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)} {x : (Coords I)}
+    (hq : AnalyticAt ℝ q x) (ha : ∀ i j, AnalyticAt ℝ (fun y => g y i j) (q x))
+    (hp : ∀ᶠ y in 𝓝 (q x), (g y).PosDef)
+    (hJ : ∀ᶠ y in 𝓝 x, ∃ K : (Coords I) →L[ℝ] (Coords I),
+      K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) ∧
+      (fderiv ℝ q y).comp K = ContinuousLinearMap.id ℝ (Coords I)) :
+    ricciTensor (pullback g q) =ᶠ[𝓝 x] pullback (ricciTensor g) q :=
+  ricci_pullback_smooth_regular hq.contDiffAt
+    (fun i j => (ha i j).contDiffAt) hp hJ
+
+omit [DecidableEq I] in
+/-- Local inverse identities imply invertible Jacobians near the base point. -/
+theorem inverse_jacobians_differentiable {q ψ : (Coords I) → (Coords I)} {x : (Coords I)}
+    (hq : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ q y)
+    (hψ : ∀ᶠ y in 𝓝 (q x), DifferentiableAt ℝ ψ y)
+    (hc : ContinuousAt q x)
+    (hL : ψ ∘ q =ᶠ[𝓝 x] id) (hR : q ∘ ψ =ᶠ[𝓝 (q x)] id) :
+    ∀ᶠ y in 𝓝 x, ∃ K : (Coords I) →L[ℝ] (Coords I),
+      K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) ∧
+      (fderiv ℝ q y).comp K = ContinuousLinearMap.id ℝ (Coords I) := by
+  have hR' := hc.tendsto.eventually (hR.fderiv (𝕜 := ℝ))
+  filter_upwards [hq, hc.tendsto.eventually hψ, hL, hL.fderiv (𝕜 := ℝ), hR'] with y hy hyψ hly hlD hrD
+  let K := fderiv ℝ ψ (q y)
+  have hL' : K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) :=
+    ((hyψ.hasFDerivAt.comp y hy.hasFDerivAt).fderiv).symm.trans (by simpa using hlD)
+  have hyq : DifferentiableAt ℝ q (ψ (q y)) := by
+    change ψ (q y) = y at hly
+    rw [hly]
+    exact hy
+  have hR'' := ((hyq.hasFDerivAt.comp (q y) hyψ.hasFDerivAt).fderiv).symm.trans hrD
+  change ψ (q y) = y at hly
+  rw [hly, fderiv_id] at hR''
+  exact ⟨K, hL', hR''⟩
 
 omit [DecidableEq I] in
 /-- An analytic local inverse supplies the two-sided inverses of the
@@ -392,22 +338,36 @@ private theorem inverse_jacobians {q ψ : (Coords I) → (Coords I)} {x : (Coord
     (hL : ψ ∘ q =ᶠ[𝓝 x] id) (hR : q ∘ ψ =ᶠ[𝓝 (q x)] id) :
     ∀ᶠ y in 𝓝 x, ∃ K : (Coords I) →L[ℝ] (Coords I),
       K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) ∧
-      (fderiv ℝ q y).comp K = ContinuousLinearMap.id ℝ (Coords I) := by
-  have hR' := hq.continuousAt.tendsto.eventually (hR.fderiv (𝕜 := ℝ))
-  filter_upwards [hq.eventually_analyticAt, hq.continuousAt.tendsto.eventually hψ.eventually_analyticAt,
-    hL, hL.fderiv (𝕜 := ℝ), hR'] with y hy hyψ hly hlD hrD
-  let K := fderiv ℝ ψ (q y)
-  have hL' : K.comp (fderiv ℝ q y) = ContinuousLinearMap.id ℝ (Coords I) :=
-    ((hyψ.differentiableAt.hasFDerivAt.comp y hy.differentiableAt.hasFDerivAt).fderiv).symm.trans
-      (by simpa using hlD)
-  have hyq : DifferentiableAt ℝ q (ψ (q y)) := by
-    change ψ (q y) = y at hly
-    rw [hly]
-    exact hy.differentiableAt
-  have hR'' := ((hyq.hasFDerivAt.comp (q y) hyψ.differentiableAt.hasFDerivAt).fderiv).symm.trans hrD
-  change ψ (q y) = y at hly
-  rw [hly, fderiv_id] at hR''
-  exact ⟨K,hL',hR''⟩
+      (fderiv ℝ q y).comp K = ContinuousLinearMap.id ℝ (Coords I) :=
+  inverse_jacobians_differentiable
+    (hq.eventually_analyticAt.mono fun _ h => h.differentiableAt)
+    (hψ.eventually_analyticAt.mono fun _ h => h.differentiableAt)
+    hq.continuousAt hL hR
+
+/-- Recover a metric pairing from its pullback by applying the inverse
+Jacobian to both arguments. -/
+theorem metric_pairing_recover {g : (Coords I) → Mat I} {q : (Coords I) → (Coords I)}
+    {x : (Coords I)} (K : (Coords I) →L[ℝ] (Coords I))
+    (hJK : (fderiv ℝ q x).comp K = ContinuousLinearMap.id ℝ (Coords I))
+    (v w : (Coords I)) :
+    metricPairing (pullback g q) x (K v) (K w) = metricPairing g (q x) v w := by
+  rw [pairing_pullback]
+  have h (u : (Coords I)) : fderiv ℝ q x (K u) = u :=
+    congrArg (fun L : (Coords I) →L[ℝ] (Coords I) => L u) hJK
+  rw [h, h]
+
+/-- Ricci covariance for a C³ local coordinate change and a C² metric. -/
+theorem ricci_pullback_smooth {g : (Coords I) → Mat I} {q ψ : (Coords I) → (Coords I)}
+    {x : (Coords I)} (hq : ContDiffAt ℝ 3 q x) (hψ : ContDiffAt ℝ 1 ψ (q x))
+    (hL : ψ ∘ q =ᶠ[𝓝 x] id) (hR : q ∘ ψ =ᶠ[𝓝 (q x)] id)
+    (ha : ∀ i j, ContDiffAt ℝ 2 (fun y => g y i j) (q x))
+    (hp : ∀ᶠ y in 𝓝 (q x), (g y).PosDef) :
+    ricciTensor (pullback g q) =ᶠ[𝓝 x] pullback (ricciTensor g) q := by
+  apply ricci_pullback_smooth_regular hq ha hp
+  exact inverse_jacobians_differentiable
+    ((hq.eventually (by decide)).mono fun _ h => h.differentiableAt (by decide))
+    ((hψ.eventually (by decide)).mono fun _ h => h.differentiableAt (by decide))
+    hq.continuousAt hL hR
 
 /-- The nonlinear Ricci pullback identity for an analytic coordinate
 change and its analytic local inverse. -/
@@ -439,6 +399,18 @@ theorem einstein_defect_pullback {g : (Coords I) → Mat I} {q ψ : (Coords I) �
     (hp : ∀ᶠ y in 𝓝 (q x), (g y).PosDef) :
     einsteinDefect (pullback g q) lam =ᶠ[𝓝 x] pullback (einsteinDefect g lam) q := by
   filter_upwards [ricci_pullback hq hψ hL hR ha hp] with y hy
+  rw [einsteinDefect, hy]
+  exact (pullback_sub_smul (ricciTensor g) g q lam y).symm
+
+/-- The Einstein defect transforms under the same finite regularity hypotheses. -/
+theorem einstein_defect_pullback_smooth {g : (Coords I) → Mat I}
+    {q ψ : (Coords I) → (Coords I)} {x : (Coords I)}
+    (lam : ℝ) (hq : ContDiffAt ℝ 3 q x) (hψ : ContDiffAt ℝ 1 ψ (q x))
+    (hL : ψ ∘ q =ᶠ[𝓝 x] id) (hR : q ∘ ψ =ᶠ[𝓝 (q x)] id)
+    (ha : ∀ i j, ContDiffAt ℝ 2 (fun y => g y i j) (q x))
+    (hp : ∀ᶠ y in 𝓝 (q x), (g y).PosDef) :
+    einsteinDefect (pullback g q) lam =ᶠ[𝓝 x] pullback (einsteinDefect g lam) q := by
+  filter_upwards [ricci_pullback_smooth hq hψ hL hR ha hp] with y hy
   rw [einsteinDefect, hy]
   exact (pullback_sub_smul (ricciTensor g) g q lam y).symm
 
@@ -597,3 +569,10 @@ end KKM.NonlinearRicciPullback
 #print axioms KKM.NonlinearRicciPullback.einstein_back_in_original_chart
 
 #print axioms KKM.NonlinearRicciPullback.gaussian_chart_transfers_einstein
+
+#print axioms KKM.NonlinearRicciPullback.inverse_jacobians_differentiable
+
+#print axioms KKM.NonlinearRicciPullback.ricci_pullback_smooth
+#print axioms KKM.NonlinearRicciPullback.einstein_defect_pullback_smooth
+
+#print axioms KKM.NonlinearRicciPullback.metric_pairing_recover

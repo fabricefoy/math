@@ -165,14 +165,15 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
 /-- Vanishing projective Weyl curvature on an open neighborhood in
 dimension at least three gives a local chart in which the actual short
 affine chords trace the full straight segment between their endpoints. -/
-theorem exists_straight_chart_of_weyl_zero {Γ : Symbols E} {p : E} {W : Set E}
+theorem exists_smooth_straight_chart_of_weyl_zero {Γ : Symbols E} {p : E} {W : Set E}
     (g : ShortExponential (christoffelAcceleration Γ) p)
     (hW : IsOpen W) (hp : p ∈ W) (hd : 2 < Module.finrank ℝ E)
     (hΓ : ∀ x ∈ W, ContDiffAt ℝ ∞ Γ x)
     (hs : ∀ x ∈ W, ∀ a b, Γ x a b = Γ x b a)
     (hzero : ∀ x ∈ W, weyl (curvature Γ x) = 0) :
     ∃ q : PartialHomeomorph E E, p ∈ q.source ∧ q p = 0 ∧
-      ContDiffAt ℝ ∞ q p ∧ ContDiffAt ℝ ∞ q.symm 0 ∧
+      (∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ q x) ∧
+      (∀ᶠ y in 𝓝 (0:E), ContDiffAt ℝ ∞ q.symm y) ∧
       ∀ᶠ ab in 𝓝 (p,p), ab ∈ g.segmentDomain ∧
         (∀ t ∈ I₁, g.segment ab t ∈ q.source) ∧
         (fun t => q (g.segment ab t)) '' I₁ = segment ℝ (q ab.1) (q ab.2) := by
@@ -219,13 +220,36 @@ theorem exists_straight_chart_of_weyl_zero {Γ : Symbols E} {p : E} {W : Set E}
   let idE := ContinuousLinearEquiv.refl ℝ E
   let q := hf₁.toPartialHomeomorph f (f' := idE) hDf (by decide)
   have hpq : p ∈ q.source := hf₁.mem_toPartialHomeomorph_source (f' := idE) hDf (by decide)
-  have hi : ContDiffAt ℝ ∞ q.symm (f p) :=
-    hf.to_localInverse (f' := idE) hDf (WithTop.coe_le_coe.mpr le_top)
-  rw [hfp] at hi
-  refine ⟨q,hpq,hfp,hf,hi,?_⟩
   have hNZ : ∀ᶠ x in 𝓝 p, (lift x).1 ≠ 0 :=
     ((Fst).continuous.continuousAt.comp (hL p hpU).continuousAt).tendsto.eventually
       (isOpen_ne.mem_nhds hs₀)
+  have hqs : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ q x := by
+    filter_upwards [hU.mem_nhds hpU,hNZ] with x hx hn
+    have h₁ := (Fst).contDiff.contDiffAt.comp x (hL x hx)
+    have h₂ := (Snd).contDiff.contDiffAt.comp x (hL x hx)
+    exact (h₁.inv hn).smul h₂
+  have hq0 : q p = 0 := hfp
+  have h0q : (0:E) ∈ q.target := hq0 ▸ q.map_source hpq
+  have hqinv : q.symm 0 = p := by rw [← hq0,q.left_inv hpq]
+  have hf₂ : ContDiffAt ℝ 2 f p := hf.of_le (WithTop.coe_le_coe.mpr le_top)
+  have hDcont : ContinuousAt (fderiv ℝ q) p := (hf₂.fderiv_right (m := 1) (by decide)).continuousAt
+  have hUnit : IsUnit (fderiv ℝ q p) := by
+    change IsUnit (fderiv ℝ f p)
+    rw [hDf.fderiv]
+    exact isUnit_one
+  have hqn : ∀ᶠ x in 𝓝 p, IsUnit (fderiv ℝ q x) :=
+    hDcont.eventually (Units.isOpen.mem_nhds hUnit)
+  have hback : Tendsto q.symm (𝓝 (0:E)) (𝓝 p) := by
+    rw [← hqinv]
+    exact (q.continuousOn_symm.continuousAt (q.open_target.mem_nhds h0q)).tendsto
+  have hqi : ∀ᶠ y in 𝓝 (0:E), ContDiffAt ℝ ∞ q.symm y := by
+    filter_upwards [q.open_target.mem_nhds h0q,hback.eventually hqs,hback.eventually hqn]
+      with y hy hQ hV
+    obtain ⟨u,hu⟩ := hV
+    let L := ContinuousLinearEquiv.ofUnit u
+    have hD : (L : E →L[ℝ] E) = fderiv ℝ q (q.symm y) := hu
+    exact q.contDiffAt_symm hy (hD.symm ▸ (hQ.differentiableAt (by simp)).hasFDerivAt) hQ
+  refine ⟨q,hpq,hfp,hqs,hqi,?_⟩
   have hstay : ∀ᶠ z in 𝓝 (p,(0:E)), ∀ t ∈ I₁,
       (g.path z t).1 ∈ U ∧ (g.path z t).1 ∈ q.source ∧ (lift (g.path z t).1).1 ≠ 0 :=
     g.stays_near _ ((eventually_of_mem (hU.mem_nhds hpU) fun _ hx => hx).and
@@ -277,8 +301,24 @@ theorem exists_straight_chart_of_weyl_zero {Γ : Symbols E} {p : E} {W : Set E}
   have h₁ : x 1 = ab.2 := g.segment_one hab
   simpa only [Y,f,h₀,h₁] using he
 
+/-- The pointwise form of the smooth straight chart result. -/
+theorem exists_straight_chart_of_weyl_zero {Γ : Symbols E} {p : E} {W : Set E}
+    (g : ShortExponential (christoffelAcceleration Γ) p)
+    (hW : IsOpen W) (hp : p ∈ W) (hd : 2 < Module.finrank ℝ E)
+    (hΓ : ∀ x ∈ W, ContDiffAt ℝ ∞ Γ x)
+    (hs : ∀ x ∈ W, ∀ a b, Γ x a b = Γ x b a)
+    (hzero : ∀ x ∈ W, weyl (curvature Γ x) = 0) :
+    ∃ q : PartialHomeomorph E E, p ∈ q.source ∧ q p = 0 ∧
+      ContDiffAt ℝ ∞ q p ∧ ContDiffAt ℝ ∞ q.symm 0 ∧
+      ∀ᶠ ab in 𝓝 (p,p), ab ∈ g.segmentDomain ∧
+        (∀ t ∈ I₁, g.segment ab t ∈ q.source) ∧
+        (fun t => q (g.segment ab t)) '' I₁ = segment ℝ (q ab.1) (q ab.2) := by
+  obtain ⟨q,hpq,hq0,hq,hi,ht⟩ := exists_smooth_straight_chart_of_weyl_zero g hW hp hd hΓ hs hzero
+  exact ⟨q,hpq,hq0,hq.self_of_nhds,hi.self_of_nhds,ht⟩
+
 end
 end KKM.ProjectiveTractor
 
 #print axioms KKM.ProjectiveTractor.projective_system_trace
 #print axioms KKM.ProjectiveTractor.exists_straight_chart_of_weyl_zero
+#print axioms KKM.ProjectiveTractor.exists_smooth_straight_chart_of_weyl_zero

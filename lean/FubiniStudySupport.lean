@@ -93,10 +93,11 @@ theorem endpoint_inherits_sign {l r Dₗ Dᵣ y v sgn : ℝ}
 /-- Project the first two coordinates of the horizontal lift. For the
 whole parameter interval the denominator is real and positive, and the
 first affine coordinate is tight. One endpoint inherits the contact sign. -/
-theorem project_lifted_chord {T l r α : ℝ} {v₀ v₁ : ℂ}
+theorem project_lifted_chord_positive_denominator {T l r α : ℝ} {v₀ v₁ : ℂ}
     (hT : 0 < T) (hl : l < 0) (hr : 0 < r)
-    (hsmall : T + max (-l) r < Real.pi / 2)
-    (hreal : v₀.im = 0) (himag : v₁.re = 0) (hbound : |v₀.re| ≤ Real.sin T)
+    (hTp : T < Real.pi / 2) (hlp : -(Real.pi / 2) < l) (hrp : r < Real.pi / 2)
+    (hreal : v₀.im = 0) (himag : v₁.re = 0)
+    (hp : ∀ t ∈ Icc l r, 0 < Real.cos T * Real.cos t + v₀.re * Real.sin t)
     {sgn : ℝ} (hsign : 0 < sgn * α) :
     let D := fun t : ℝ => (Real.cos T : ℂ) * Real.cos t + v₀ * Real.sin t
     let f := fun t : ℝ =>
@@ -115,11 +116,6 @@ theorem project_lifted_chord {T l r α : ℝ} {v₀ v₁ : ℂ}
         Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
         Complex.I_im, Complex.zero_re, himag, mul_zero, zero_mul, sub_zero, zero_add,
         add_zero, mul_one, one_mul, zero_div]
-  have hbl := le_max_left (-l) r
-  have hbr := le_max_right (-l) r
-  have hp (t : ℝ) (ht : t ∈ Icc l r) : 0 < d t := by
-    have hab : |t| ≤ max (-l) r := abs_le.mpr ⟨by linarith [ht.1], ht.2.trans hbr⟩
-    exact chord_denominator_pos hT.le hbound ((add_le_add_left hab _).trans_lt hsmall)
   refine ⟨fun t ht => ?_, ?_⟩
   · rw [hd, hf]
     exact ⟨rfl, hp t ht, rfl⟩
@@ -128,8 +124,30 @@ theorem project_lifted_chord {T l r α : ℝ} {v₀ v₁ : ℂ}
     have hsgn : 0 < sgn * (Real.sin T * α) := by
       rw [show sgn * (Real.sin T * α) = Real.sin T * (sgn * α) by ring]
       exact mul_pos hsin hsign
-    exact endpoint_inherits_sign (by linarith) hl hr (by linarith)
+    exact endpoint_inherits_sign hlp hl hr hrp
       (hp l ⟨le_rfl, hl.le.trans hr.le⟩) (hp r ⟨hl.le.trans hr.le, le_rfl⟩) hsgn
+
+/-- Project the first two coordinates of the horizontal lift. For the
+whole parameter interval the denominator is real and positive, and the
+first affine coordinate is tight. One endpoint inherits the contact sign. -/
+theorem project_lifted_chord {T l r α : ℝ} {v₀ v₁ : ℂ}
+    (hT : 0 < T) (hl : l < 0) (hr : 0 < r)
+    (hsmall : T + max (-l) r < Real.pi / 2)
+    (hreal : v₀.im = 0) (himag : v₁.re = 0) (hbound : |v₀.re| ≤ Real.sin T)
+    {sgn : ℝ} (hsign : 0 < sgn * α) :
+    let D := fun t : ℝ => (Real.cos T : ℂ) * Real.cos t + v₀ * Real.sin t
+    let f := fun t : ℝ =>
+      (((Real.sin T * α : ℝ) : ℂ) * Complex.I * Real.cos t + v₁ * Real.sin t) / D t
+    (∀ t ∈ Icc l r, (D t).im = 0 ∧ 0 < (D t).re ∧ (f t).re = 0) ∧
+      (0 < sgn * (f l).im ∨ 0 < sgn * (f r).im) := by
+  have hbl := le_max_left (-l) r
+  have hbr := le_max_right (-l) r
+  have hp (t : ℝ) (ht : t ∈ Icc l r) :
+      0 < Real.cos T * Real.cos t + v₀.re * Real.sin t := by
+    have hab : |t| ≤ max (-l) r := abs_le.mpr ⟨by linarith [ht.1],ht.2.trans hbr⟩
+    exact chord_denominator_pos hT.le hbound ((add_le_add_left hab _).trans_lt hsmall)
+  exact project_lifted_chord_positive_denominator hT hl hr (by linarith) (by linarith)
+    (by linarith) hreal himag hp hsign
 
 /-- A property that descends to one parent under a join reaches a generator
 from every finite-stage point of the hull. -/

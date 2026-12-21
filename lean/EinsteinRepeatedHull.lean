@@ -291,6 +291,253 @@ private theorem neq_segment_seed {m : MetricConnection E}
   rwa [hphase,hstay] at hh
 
 set_option maxHeartbeats 1600000 in
+/-- Every objective maximizer is an omitted extreme point when the
+two limiting Jacobi powers cannot both remain normal in the chosen cap. -/
+theorem polar_extreme_corner {m : MetricConnection E}
+    (g : ShortExponential (christoffelAcceleration m.Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 m.Γ 0) (hΓon : ContinuousOn m.Γ m.domain)
+    (hmetric : ∀ᶠ x in 𝓝 (0 : E), m.domain ∈ 𝓝 x ∧ ContDiffAt ℝ 2 m.g x)
+    (h0 : ∀ v w, m.g 0 v w = ⟪v,w⟫_ℝ)
+    {u v n : E} (huv : OrthonormalPair u v) (hn : ‖n‖ = 1) (hnN : plane u v n = 0)
+    {η : ℝ} (hη : 0 < η)
+    (hTest : ∀ U ν : E, ‖U‖ = 1 → ‖ν‖ = 1 → normal u v U = 0 →
+      plane u v ν = 0 → ‖ν - n‖ ≤ η →
+      let J := curvatureOperator m.Γ 0 U
+      plane u v (J ν) ≠ 0 ∨ plane u v (J (J ν)) ≠ 0) :
+    ∃ M : ℝ, 0 < M ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ r : ℝ in 𝓝[>] 0,
+      let H := shortHull g (corner g r u v)
+      let Q := closure H
+      let y := plane u v (cornerCompetitor g r u v)
+      IsCompact Q ∧ Q.Nonempty ∧
+        ∀ q ∈ Q, IsMaxOn (objective u v (-(M • n)) y r A) Q q → q ∉ H ∧
+          ∀ b ∈ Q, ∀ d ∈ Q, b ≠ d → ∀ t ∈ Ioo 0 (1 : ℝ), g.segment (b,d) t ≠ q := by
+  classical
+  let gen r := corner g r u v
+  let Q r := closure (shortHull g (gen r))
+  let Y r := plane u v (cornerCompetitor g r u v)
+  let NoChord r q := ∀ b ∈ Q r, ∀ d ∈ Q r, b ≠ d →
+    ∀ t ∈ Ioo 0 (1 : ℝ), g.segment (b,d) t ≠ q
+  obtain ⟨M,hM,A,hA,D,hD,B,hB,K,hK,hcontact⟩ :=
+    eventually_all_corner_maximizing_contacts g hΓ huv hn hnN hη
+  obtain ⟨R,_,_,_,hslab⟩ := eventually_corner_slab g hΓ huv
+  obtain ⟨ρ,hρ,hρdom⟩ := Metric.mem_nhds_iff.mp hmetric.self_of_nhds.1
+  have hsmall : ∀ᶠ r : ℝ in 𝓝[>] 0, R*r < ρ := by
+    have h := (continuous_const (y := R)).mul continuous_id
+    exact nhdsWithin_le_nhds (h.continuousAt.tendsto.eventually (Iio_mem_nhds (by simpa using hρ)))
+  let Good r := ∀ q ∈ Q r, IsMaxOn (objective u v (-(M • n)) (Y r) r A) (Q r) q → NoChord r q
+  have hgood : ∀ᶠ r in 𝓝[>] 0, Good r := by
+    by_contra hf
+    let Bad : Set ℝ := {r | 0 < r ∧ R*r < ρ ∧
+      (∀ t ∈ Q r, ‖t‖ ≤ R*r) ∧
+      (∀ b ∈ Q r, ∀ d ∈ Q r, (b,d) ∈ g.segmentDomain ∧
+        ∀ t ∈ Icc 0 1, g.segment (b,d) t ∈ Q r) ∧
+      ∃ y q ν : E, q ∈ Q r ∧ plane u v y = y ∧
+        IsMaxOn (objective u v (-(M • n)) y r A) (Q r) q ∧
+        ‖halfGradient u v (-(M • n)) y r A q‖ ≤ B*r^2 ∧
+        ν ∈ outward (tangentCone (Q r) q) ∧ ‖ν‖ = 1 ∧ ‖ν-n‖ ≤ η ∧
+        (∀ w ∈ outward (tangentCone (Q r) q), ‖plane u v w‖ ≤ D*r*‖w‖) ∧
+        (∀ q₀ ∈ Q r, ‖m.Γ q₀‖ ≤ K) ∧
+        ∃ b ∈ Q r, ∃ d ∈ Q r, b ≠ d ∧ ∃ t ∈ Ioo 0 1, g.segment (b,d) t = q}
+    have hfb : ∃ᶠ r in 𝓝[>] 0, ¬ Good r := not_eventually.mp hf
+    have hbad : ∃ᶠ r in 𝓝[>] 0, r ∈ Bad := by
+      apply ((hfb.and_eventually hcontact).and_eventually (hslab.and (hsmall.and self_mem_nhdsWithin))).mono
+      rintro r ⟨⟨hng, hmax⟩, hs, hsmall, hr⟩
+      change ¬ (∀ q ∈ Q r, IsMaxOn (objective u v (-(M • n)) (Y r) r A) (Q r) q → NoChord r q) at hng
+      push_neg at hng
+      obtain ⟨q,hq,hm,hx⟩ := hng
+      obtain ⟨ν,_,hgrad,hout,hnorm,hcap,hconf,hΓK⟩ := hmax.2.2.2 q hq hm
+      change ¬ (∀ b ∈ Q r, ∀ d ∈ Q r, b ≠ d → ∀ t ∈ Ioo 0 (1 : ℝ), g.segment (b,d) t ≠ q) at hx
+      push_neg at hx
+      exact ⟨hr,hsmall,fun t ht => (hs.2.2 t ht).1,fun b hb d hd => hs.2.1 (b,d) hb hd,
+        Y r,q,ν,hq,hmax.2.2.1,hm,hgrad,hout,hnorm,hcap,hconf,hΓK,hx⟩
+    let l := (𝓝[>] (0 : ℝ)) ⊓ 𝓟 Bad
+    haveI : l.NeBot := frequently_mem_iff_neBot.mp hbad
+    obtain ⟨r₀,hr₀⟩ := exists_seq_tendsto l
+    obtain ⟨hrNear,hrBad⟩ := tendsto_inf.mp hr₀
+    obtain ⟨N,hN⟩ := eventually_atTop.mp (tendsto_principal.mp hrBad)
+    let r i := r₀ (i + N)
+    have hr : Tendsto r atTop (𝓝 (0 : ℝ)) :=
+      (hrNear.comp (tendsto_add_atTop_nat N)).mono_right nhdsWithin_le_nhds
+    have hb (i : ℕ) : r i ∈ Bad := hN (i + N) (by omega)
+    have hsize (i : ℕ) (t : E) (ht : t ∈ Q (r i)) : ‖t‖ ≤ R*r i := (hb i).2.2.1 t ht
+    have hdom (i : ℕ) (t : E) (ht : t ∈ Q (r i)) : t ∈ m.domain := by
+      apply hρdom
+      rw [mem_ball,dist_zero_right]
+      exact (hsize i t ht).trans_lt (hb i).2.1
+    choose y q ν hq hy hmax hgrad hout hνnorm hνcap hνconf hΓK hchord using fun i => (hb i).2.2.2.2
+    choose b' hb' d hd hne a ha hhit using hchord
+    have hs (i : ℕ) := (hb i).2.2.2.1 _ (hb' i) _ (hd i)
+    let z i := g.endpointChart.symm (b' i,d i)
+    have hzS (i : ℕ) : z i ∈ g.source := (hs i).1.1.2
+    have hz0 (i : ℕ) : (z i).2 ≠ 0 := neq_segment_seed g (hs i).1 (hne i)
+    have hpath (i : ℕ) (t : ℝ) (ht : t ∈ Icc 0 1) :
+        (g.path (z i) t).1 ∈ Q (r i) := (hs i).2 t ht
+    have hzero {x : ℕ → E} (hx : ∀ i, x i ∈ Q (r i)) : Tendsto x atTop (𝓝 (0 : E)) := by
+      apply tendsto_zero_iff_norm_tendsto_zero.mpr
+      exact squeeze_zero (fun _ => norm_nonneg _) (fun i => hsize i _ (hx i))
+        (by simpa only [mul_zero] using (tendsto_const_nhds (x := R)).mul hr)
+    have hz := base_phase_tendsto g (hzero hb') (hzero hd)
+    let V i := (g.path (z i) (a i)).2
+    let U i := ‖V i‖⁻¹ • V i
+    have hdP : plane u v (-(M • n)) = 0 := by rw [map_neg,map_smul,hnN,smul_zero,neg_zero]
+    have hvel (i : ℕ) : V i ≠ 0 := by
+      obtain ⟨P⟩ := short_geodesic_parallelFrame g (hzS i)
+        hΓon (fun t ht => hdom i _ (hpath i t ht))
+      rw [show V i = (P.P (a i)) (z i).2 from
+        short_chord_velocity_parallel g (hzS i) P (Ioo_subset_Icc_self (ha i))]
+      intro he
+      have h := congrArg (P.Q (a i)) he
+      rw [P.QP _ (Ioo_subset_Icc_self (ha i)),map_zero] at h
+      exact hz0 i h
+    have hbound (i : ℕ) : ‖U i‖ = 1 ∧ ‖ν i‖ = 1 ∧ ‖ν i-n‖ ≤ η ∧
+        ‖plane u v (ν i)‖ ≤ D*r i ∧ ‖normal u v (U i)‖^2 ≤ (A+B*K)*(r i)^2 := by
+      have ht : (g.path (z i) (a i)).1 = q i := hhit i
+      obtain ⟨h₁,h₂⟩ := normalized_chord_bound (hvel i)
+        (short_chord_normal_velocity_bound g huv hdP (hy i) hA.le (hzS i) (ha i)
+          (hpath i) (ht.symm ▸ hmax i) (ht.symm ▸ hgrad i) (hΓK i _ (hpath i _ (Ioo_subset_Icc_self (ha i)))))
+      exact ⟨h₁,hνnorm i,hνcap i,by simpa only [hνnorm i,mul_one] using hνconf i _ (hout i),h₂⟩
+    obtain ⟨φ,U₀,ν₀,hφ,hUl,hνl,hU₀,hν₀,hcap,hνN,hUN⟩ :=
+      subsequence_limiting_contact_directions hr hbound
+    have hpow := limiting_chord_polar_powers g hΓ hΓon hmetric h0
+      (hz.comp hφ.tendsto_atTop) (Q ∘ r ∘ φ) (a ∘ φ)
+      (Eventually.of_forall fun i => ⟨fun b _ h₁ h₂ => ((hb (φ i)).2.2.2.1 b.1 h₁ b.2 h₂).2,
+        hpath (φ i),ha (φ i)⟩) (plane u v) hνl
+      (by simpa only [mul_zero] using (tendsto_const_nhds (x := D)).mul (hr.comp hφ.tendsto_atTop))
+      hUl (Eventually.of_forall fun i => by
+        have ht : (g.path (z (φ i)) (a (φ i))).1 = q (φ i) := hhit (φ i)
+        dsimp only [Function.comp_apply]
+        rw [ht]
+        exact ⟨hout (φ i),mul_nonneg hD (hb (φ i)).1.le,hνconf (φ i)⟩)
+    exact (hTest U₀ ν₀ hU₀ hν₀ hUN hνN hcap).elim (fun h => h hpow.1) (fun h => h hpow.2)
+  refine ⟨M,hM,A,hA,?_⟩
+  filter_upwards [hgood,hslab,hcontact] with r hg hs hc
+  refine ⟨hs.1,hc.1,?_⟩
+  intro q hq hmax
+  have hno := hg q hq hmax
+  obtain ⟨_,haway,_⟩ := hc.2.2.2 q hq hmax
+  exact ⟨KKM.GibbonsHawkingFamily.outside_hull_of_no_chord g (gen r) q haway
+    (fun b hb d hd => (hs.2.1 (b,d) hb hd).1) hno,hno⟩
+
+set_option maxHeartbeats 1200000 in
+/-- For the equal-curvature product tensor the maximizer selected in the
+mixed generator plane is extreme and missing from the short hull. -/
+theorem equal_product_extreme_corner {m : MetricConnection E}
+    (g : ShortExponential (christoffelAcceleration m.Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 m.Γ 0) (hΓon : ContinuousOn m.Γ m.domain)
+    (hmetric : ∀ᶠ x in 𝓝 (0 : E), m.domain ∈ 𝓝 x ∧ ContDiffAt ℝ 2 m.g x)
+    (h0 : ∀ v w, m.g 0 v w = ⟪v,w⟫_ℝ) (F : ProductHullContact.V ≃ₗ[ℝ] E)
+    (hF : ∀ x y, ⟪F x,F y⟫_ℝ = ProductHullContact.pairing x y) {κ : ℝ} (hk : κ ≠ 0)
+    (hJ : ∀ x y, curvatureOperator m.Γ 0 (F x) (F y) = F (ProductHullContact.productJacobi κ x y)) :
+    let u := F (ProductHullContact.plane 1 0)
+    let v := F (ProductHullContact.plane 0 1)
+    let n := -F (ProductHullContact.normal (Real.sqrt 2/2) (Real.sqrt 2/2))
+    ∃ M : ℝ, 0 < M ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ r : ℝ in 𝓝[>] 0,
+      let H := shortHull g (corner g r u v)
+      let Q := closure H
+      let y := plane u v (cornerCompetitor g r u v)
+      IsCompact Q ∧ Q.Nonempty ∧
+        ∀ q ∈ Q, IsMaxOn (objective u v (-(M • n)) y r A) Q q → q ∉ H ∧
+          ∀ b ∈ Q, ∀ d ∈ Q, b ≠ d → ∀ t ∈ Ioo 0 (1 : ℝ), g.segment (b,d) t ≠ q := by
+  let p := ProductHullContact.plane
+  let N := ProductHullContact.normal
+  let Pair := ProductHullContact.pairing
+  let u := F (p 1 0)
+  let v := F (p 0 1)
+  let c := Real.sqrt 2 / 2
+  let n := -F (N c c)
+  have hc₂ : c^2 = 1/2 := by
+    dsimp only [c]
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hc₀ : 0 ≤ c := by dsimp [c]; positivity
+  have hc : 1/8 < c := by nlinarith
+  have huu : ⟪u,u⟫_ℝ = 1 := by norm_num [u,p,hF,pairing_plane]
+  have hvv : ⟪v,v⟫_ℝ = 1 := by norm_num [v,p,hF,pairing_plane]
+  have huv₀ : ⟪u,v⟫_ℝ = 0 := by norm_num [u,v,p,hF,pairing_plane]
+  have huv : OrthonormalPair u v := ⟨huu,hvv,huv₀⟩
+  have hn : ‖n‖ = 1 := by
+    have h : ⟪n,n⟫_ℝ = 1 := by
+      rw [show ⟪n,n⟫_ℝ = c*c + c*c from by simp only [n,N,inner_neg_left,inner_neg_right,neg_neg,hF,pairing_normal]]
+      nlinarith
+    rw [real_inner_self_eq_norm_sq] at h
+    nlinarith [norm_nonneg n]
+  have hnN : plane u v n = 0 := by
+    have h₁ : ⟪u,n⟫_ℝ = 0 := by
+      rw [real_inner_comm]
+      simp only [n,u,N,p,inner_neg_left,hF,plane_normal_orthogonal,neg_zero]
+    have h₂ : ⟪v,n⟫_ℝ = 0 := by
+      rw [real_inner_comm]
+      simp only [n,v,N,p,inner_neg_left,hF,plane_normal_orthogonal,neg_zero]
+    simp [MaximizingHullContact.plane,h₁,h₂]
+  refine polar_extreme_corner g hΓ hΓon hmetric h0 huv hn hnN (η := 1/8) (by norm_num) ?_
+  intro U ν hU hν hUN hνN hcap
+  let x := ⟪u,U⟫_ℝ
+  let y := ⟪v,U⟫_ℝ
+  let a := Pair (F.symm ν) (N 1 0)
+  let b := Pair (F.symm ν) (N 0 1)
+  have hlinear (s t : ℝ) : F (p s t) = s • u + t • v := by
+    have h : p s t = s • p 1 0 + t • p 0 1 := by
+      simp only [p,ProductHullContact.plane,Prod.smul_mk,Prod.mk_add_mk,smul_eq_mul]
+      apply Prod.ext <;> apply Prod.ext <;> ring
+    rw [h,map_add,map_smul,map_smul]
+  have hU' : U = F (p x y) := by
+    rw [hlinear, ← show plane u v U = x • u + y • v from rfl]
+    exact sub_eq_zero.mp hUN
+  have hxy : x^2 + y^2 = 1 := by
+    have h := congrArg (fun z => ⟪z,z⟫_ℝ) hU'
+    change ⟪U,U⟫_ℝ = ⟪F (p x y),F (p x y)⟫_ℝ at h
+    rw [real_inner_self_eq_norm_sq,hU,hF] at h
+    change (1 : ℝ)^2 = ProductHullContact.pairing (ProductHullContact.plane x y)
+      (ProductHullContact.plane x y) at h
+    rw [pairing_plane] at h
+    nlinarith
+  have hproj (z : E) (hz : plane u v z = 0) : ⟪u,z⟫_ℝ = 0 ∧ ⟪v,z⟫_ℝ = 0 := by
+    have h₁ := congrArg (fun w => ⟪u,w⟫_ℝ) hz
+    have h₂ := congrArg (fun w => ⟪v,w⟫_ℝ) hz
+    have hvu : ⟪v,u⟫_ℝ = 0 := (real_inner_comm _ _).trans huv₀
+    exact ⟨by simpa [MaximizingHullContact.plane,inner_add_right,real_inner_smul_right,huu,huv₀] using h₁,
+      by simpa [MaximizingHullContact.plane,inner_add_right,real_inner_smul_right,hvv,hvu] using h₂⟩
+  have hν' : ν = F (N a b) := by
+    have h₁ : Pair (F.symm ν) (p 1 0) = 0 := by
+      exact (hF _ _).symm.trans (by simpa [u,real_inner_comm ν (F (p 1 0))] using (hproj ν hνN).1)
+    have h₂ : Pair (F.symm ν) (p 0 1) = 0 := by
+      exact (hF _ _).symm.trans (by simpa [v,real_inner_comm ν (F (p 0 1))] using (hproj ν hνN).2)
+    have hd := mixed_decomposition (F.symm ν)
+    change p (Pair (F.symm ν) (p 1 0)) (Pair (F.symm ν) (p 0 1)) + N a b = F.symm ν at hd
+    rw [h₁,h₂,show p 0 0 = 0 from by norm_num [p,ProductHullContact.plane],zero_add] at hd
+    rw [hd,F.apply_symm_apply]
+  have hnonzero (s t : ℝ) (hst : (s,t) = (1,0) ∨ (s,t) = (0,1))
+      (hcoef : ⟪ν,F (N s t)⟫_ℝ = if s = 1 then a else b) : (if s = 1 then a else b) ≠ 0 := by
+    have hunit : ‖F (N s t)‖ = 1 := by
+      have hh : ⟪F (N s t),F (N s t)⟫_ℝ = 1 := by
+        rcases hst with h | h <;> obtain ⟨rfl,rfl⟩ := Prod.mk.inj h <;> norm_num [N,hF,pairing_normal]
+      rw [real_inner_self_eq_norm_sq] at hh
+      nlinarith [norm_nonneg (F (N s t))]
+    have hnc : ⟪n,F (N s t)⟫_ℝ = -c := by
+      rcases hst with h | h <;> obtain ⟨rfl,rfl⟩ := Prod.mk.inj h <;> norm_num [n,N,hF,pairing_normal]
+    intro he
+    have hh := abs_real_inner_le_norm (ν-n) (F (N s t))
+    rw [hunit,mul_one,inner_sub_left,hcoef,he,hnc,zero_sub,neg_neg,abs_of_nonneg hc₀] at hh
+    exact (not_lt_of_ge (hh.trans hcap)) hc
+  have ha : a ≠ 0 := by
+    have he : ⟪ν,F (N 1 0)⟫_ℝ = a := by simpa using hF (F.symm ν) (N 1 0)
+    simpa using hnonzero 1 0 (Or.inl rfl) (by simpa using he)
+  have hb : b ≠ 0 := by
+    have he : ⟪ν,F (N 0 1)⟫_ℝ = b := by simpa using hF (F.symm ν) (N 0 1)
+    simpa using hnonzero 0 1 (Or.inr rfl) (by simpa using he)
+  change plane u v (curvatureOperator m.Γ 0 U ν) ≠ 0 ∨
+    plane u v (curvatureOperator m.Γ 0 U (curvatureOperator m.Γ 0 U ν)) ≠ 0
+  simp only [hU',hν',hJ]
+  have hzero (w : ProductHullContact.V) (hw : plane u v (F w) = 0) : Pair w (p (-y) x) = 0 := by
+    have hP := hproj _ hw
+    have hu : ⟪F w,u⟫_ℝ = 0 := (real_inner_comm _ _).trans hP.1
+    have hv : ⟪F w,v⟫_ℝ = 0 := (real_inner_comm _ _).trans hP.2
+    rw [← show ⟪F w,F (p (-y) x)⟫_ℝ = Pair w (p (-y) x) from hF _ _,hlinear,
+      inner_add_right,real_inner_smul_right,real_inner_smul_right,hu,hv,mul_zero,mul_zero,add_zero]
+  by_cases h₁ : plane u v (F (ProductHullContact.productJacobi κ (p x y) (N a b))) = 0
+  · exact Or.inr fun h₂ => two_powers_exclude_mixed_normal hk hxy ha hb (hzero _ h₁) (hzero _ h₂)
+  · exact Or.inl h₁
+
+set_option maxHeartbeats 1600000 in
 /-- In the normalized metric chart of Theorem 21, the two generator directions
 give compact closed hulls with an extreme point missing from the ordinary hull.
 The conformal Kähler structure is the input supplied by the classical theorem. -/
@@ -438,4 +685,6 @@ theorem repeated_weyl_local_hulls {m hat : MetricConnection E} (hdim : Module.fi
 end KKM.EinsteinRepeatedHull
 
 #print axioms KKM.EinsteinRepeatedHull.no_repeated_hull_contact_family
+#print axioms KKM.EinsteinRepeatedHull.polar_extreme_corner
+#print axioms KKM.EinsteinRepeatedHull.equal_product_extreme_corner
 #print axioms KKM.EinsteinRepeatedHull.repeated_weyl_local_hulls

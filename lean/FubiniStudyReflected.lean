@@ -81,48 +81,46 @@ private theorem radial_chart {x w : UnitLift E} (hw : ⟪(x : E),(w : E)⟫_ℂ 
 
 /-- Signed descent all the way to a generator. The angular estimates for
 the actual minimizing chords follow from a single trapping ball. -/
-theorem signed_hull_generator {Q G : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
-    {o : ℙ ℂ E} {ρ : ℝ} (hρ : 4*ρ < Real.pi/2)
-    (htrap : ∀ p ∈ Q, fsDist o p ≤ ρ) (hG : G ⊆ Q)
+theorem signed_short_chord_endpoints {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+    {o : ℙ ℂ E} {ρ : ℝ} (hshort : 2*ρ < Real.pi/2)
+    (htrap : ∀ p ∈ Q, fsDist o p ≤ ρ)
     {x : UnitLift E} (hx : ray x ∈ Q) {A : E} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
     (hs : Supports Q (x : E) A) {sgn : ℝ}
-    {y : ℙ ℂ E} (hy : y ∈ HullStageDescent.hull chordInterp G)
-    (hreal : (chartCoordinate (x : E) A y).re = 0)
-    (hsign : 0 < sgn*(chartCoordinate (x : E) A y).im) :
-    ∃ z ∈ G, (chartCoordinate (x : E) A z).re = 0 ∧
-      0 < sgn*(chartCoordinate (x : E) A z).im := by
-  have hρ₀ : 0 ≤ ρ := (fsDist_nonneg o (ray x)).trans (htrap _ hx)
-  have hshort : 2*ρ < Real.pi/2 := by linarith
-  have hsubset := chordHull_subset hQ hshort htrap hG
+    {a b : ℙ ℂ E} (ha' : a ∈ Q) (hb' : b ∈ Q)
+    (t : Set.Icc (0 : ℝ) 1) (htpos : 0 < (t : ℝ)) (htlt : (t : ℝ) < 1)
+    (hreal : (chartCoordinate (x : E) A (chordInterp a b t)).re = 0)
+    (hsign : 0 < sgn*(chartCoordinate (x : E) A (chordInterp a b t)).im) :
+    (chartCoordinate (x : E) A a).re = 0 ∧ (chartCoordinate (x : E) A b).re = 0 ∧
+      (0 < sgn*(chartCoordinate (x : E) A a).im ∨
+        0 < sgn*(chartCoordinate (x : E) A b).im) := by
   have hd (a b : ℙ ℂ E) (ha : a ∈ Q) (hb : b ∈ Q) : fsDist a b ≤ 2*ρ := by
     have h := fsDist_triangle a o b
     rw [fsDist_comm a o] at h
     linarith [htrap a ha, htrap b hb]
-  let P := fun z => (chartCoordinate (x : E) A z).re = 0 ∧ 0 < sgn*(chartCoordinate (x : E) A z).im
-  apply KKM.FubiniStudySupport.exists_generator_of_join_descent chordInterp G (P := P) _ hy ⟨hreal,hsign⟩
-  intro a ha b hb t ht
-  have ha' := hsubset ha
-  have hb' := hsubset hb
   by_cases he : a = b
-  · left; simpa only [he,chordInterp_same] using ht
-  by_cases ht₀ : t = 0
-  · left; simpa only [ht₀,chordInterp_zero] using ht
-  by_cases ht₁ : t = 1
-  · right; simpa only [ht₁,chordInterp_one] using ht
+  · subst b
+    rw [chordInterp_same] at hreal hsign
+    exact ⟨hreal,hreal,Or.inl hsign⟩
   let L := fsDist a b
   have hL₀ : 0 < L := lt_of_le_of_ne (fsDist_nonneg _ _) (fun hz => he (eq_of_fsDist_zero hz.symm))
   have hL : L < Real.pi/2 := (hd a b ha' hb').trans_lt hshort
-  have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (fun hz => ht₀ (Subtype.ext hz.symm))
-  have htlt : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 (fun hz => ht₁ (Subtype.ext hz))
   let s := (t : ℝ)*L
   have hs₀ : 0 < s := mul_pos htpos hL₀
   have hsL : s < L := by simpa only [one_mul] using mul_lt_mul_of_pos_right htlt hL₀
   let z := chordInterp a b t
-  have hz : z ∈ Q := hsubset (HullStageDescent.hull_segmentClosed chordInterp G a ha b hb t)
+  obtain ⟨v,ho,hef,hinterp⟩ := chordInterp_model hL₀
+  let g := fun r => ray (circleLift (unitRep a) v ho r)
+  have hstart : g 0 = a := by simp only [g,circleLift_zero,ray_unitRep]
+  have hfinish : g L = b := hef
+  have hsQ (u : ℝ) (hu : u ∈ Icc 0 L) : g u ∈ Q := by
+    exact hQ (unitRep a) v ho hL₀ hL (by rwa [ray_unitRep]) (by rw [hef]; exact hb') u hu
+  have hz : z ∈ Q := by
+    change chordInterp a b t ∈ Q
+    rw [hinterp t]
+    exact hsQ s ⟨hs₀.le,hsL.le⟩
   have hz_ne : ray x ≠ z := by
     intro he'
     have hzero : chartCoordinate (x : E) A (ray x) = 0 := by rw [chartCoordinate_ray,hAx,zero_div]
-    have hsign := ht.2
     change 0 < sgn*(chartCoordinate (x : E) A z).im at hsign
     rw [← he',hzero,Complex.zero_im,mul_zero] at hsign
     exact (lt_irrefl _ hsign)
@@ -138,9 +136,9 @@ theorem signed_hull_generator {Q G : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
   have hr : 0 < Real.sin T / Real.cos T := div_pos hsin hcos
   have hco : chartCoordinate (x : E) A z = ((Real.sin T / Real.cos T : ℝ) : ℂ) * u := by
     rw [← hend,radial_chart hw A hAx, Complex.ofReal_div]
-  have hzr := ht.1
+  have hzr := hreal
   change (chartCoordinate (x : E) A z).re = 0 at hzr
-  have hzi := ht.2
+  have hzi := hsign
   change 0 < sgn*(chartCoordinate (x : E) A z).im at hzi
   rw [hco] at hzr hzi
   simp only [Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
@@ -153,27 +151,58 @@ theorem signed_hull_generator {Q G : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
     apply pos_of_mul_pos_left _ hr.le
     convert hzi using 1
     ring
-  obtain ⟨v,ho,hef,hinterp⟩ := chordInterp_model hL₀
-  let g := fun r => ray (circleLift (unitRep a) v ho r)
-  have hstart : g 0 = a := by simp only [g,circleLift_zero,ray_unitRep]
-  have hfinish : g L = b := hef
   have hg : ∀ u ∈ Icc 0 L, ∀ v ∈ Icc 0 L, fsDist (g u) (g v) = |u-v| := by
     intro u hu v hv
     apply fsDist_circleLift ho
     exact (abs_le.mpr ⟨by linarith [hu.1,hv.2],by linarith [hu.2,hv.1]⟩).trans hL.le
-  have hangular : T + max s (L-s) < Real.pi/2 := by
-    have hmax : max s (L-s) ≤ L := max_le hsL.le (by linarith)
-    have hbnd := hd _ _ hx hz
-    change T ≤ 2*ρ at hbnd
-    linarith [hd a b ha' hb']
+  have hchart (u : ℝ) (hu : u ∈ Icc 0 L) : fsDist (ray x) (g u) < Real.pi/2 :=
+    (hd _ _ hx (hsQ u hu)).trans_lt hshort
   have hcontact : ray (circleLift x w hw T) = g s := hend.trans (hinterp t)
-  obtain ⟨_,_,_,hall,hsign'⟩ := signed_support_descent_actual hQ hw hAx hAw hsgn hT₀ hx
-    (hend ▸ hz) hs ha' hb' hstart hfinish hg hs₀ hsL hangular hL hcontact
+  obtain ⟨_,_,_,hall,hsign'⟩ := signed_support_descent_actual_in_chart hQ hw hAx hAw hsgn hT₀ hx
+    (hend ▸ hz) hs ha' hb' hstart hfinish hg hs₀ hsL hT (Or.inr hchart) hL hcontact
   have h₀ := (hall 0 ⟨le_rfl,hL₀.le⟩).2.2
   have h₁ := (hall L ⟨hL₀.le,le_rfl⟩).2.2
   rw [hstart] at h₀
   rw [hfinish] at h₁
+  exact ⟨h₀,h₁,hsign'⟩
+
+/-- Descent to a generator in the full short-convex radius range. -/
+theorem signed_hull_generator_of_short_ball {Q G : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+    {o : ℙ ℂ E} {ρ : ℝ} (hshort : 2*ρ < Real.pi/2)
+    (htrap : ∀ p ∈ Q, fsDist o p ≤ ρ) (hG : G ⊆ Q)
+    {x : UnitLift E} (hx : ray x ∈ Q) {A : E} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
+    (hs : Supports Q (x : E) A) {sgn : ℝ}
+    {y : ℙ ℂ E} (hy : y ∈ HullStageDescent.hull chordInterp G)
+    (hreal : (chartCoordinate (x : E) A y).re = 0)
+    (hsign : 0 < sgn*(chartCoordinate (x : E) A y).im) :
+    ∃ z ∈ G, (chartCoordinate (x : E) A z).re = 0 ∧
+      0 < sgn*(chartCoordinate (x : E) A z).im := by
+  have hsubset := chordHull_subset hQ hshort htrap hG
+  let P := fun z => (chartCoordinate (x : E) A z).re = 0 ∧ 0 < sgn*(chartCoordinate (x : E) A z).im
+  apply KKM.FubiniStudySupport.exists_generator_of_join_descent chordInterp G (P := P) _ hy ⟨hreal,hsign⟩
+  intro a ha b hb t ht
+  by_cases ht₀ : t = 0
+  · left; simpa only [ht₀,chordInterp_zero] using ht
+  by_cases ht₁ : t = 1
+  · right; simpa only [ht₁,chordInterp_one] using ht
+  have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (fun hz => ht₀ (Subtype.ext hz.symm))
+  have htlt : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 (fun hz => ht₁ (Subtype.ext hz))
+  obtain ⟨h₀,h₁,hsign'⟩ := signed_short_chord_endpoints hQ hshort htrap hx hAx hs
+    (hsubset ha) (hsubset hb) t htpos htlt ht.1 ht.2
   exact hsign'.imp (fun h => ⟨h₀,h⟩) (fun h => ⟨h₁,h⟩)
+
+theorem signed_hull_generator {Q G : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+    {o : ℙ ℂ E} {ρ : ℝ} (hρ : 4*ρ < Real.pi/2)
+    (htrap : ∀ p ∈ Q, fsDist o p ≤ ρ) (hG : G ⊆ Q)
+    {x : UnitLift E} (hx : ray x ∈ Q) {A : E} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
+    (hs : Supports Q (x : E) A) {sgn : ℝ}
+    {y : ℙ ℂ E} (hy : y ∈ HullStageDescent.hull chordInterp G)
+    (hreal : (chartCoordinate (x : E) A y).re = 0)
+    (hsign : 0 < sgn*(chartCoordinate (x : E) A y).im) :
+    ∃ z ∈ G, (chartCoordinate (x : E) A z).re = 0 ∧
+      0 < sgn*(chartCoordinate (x : E) A z).im := by
+  exact signed_hull_generator_of_short_ball hQ (by linarith [Real.pi_pos]) htrap hG
+    hx hAx hs hy hreal hsign
 
 #print axioms signed_hull_generator
 
@@ -706,4 +735,28 @@ theorem imaginary_axis_terminal (F : OrthonormalBasis (Fin 3) ℂ E)
 #print axioms terminal_signed_descent_not_in_hull
 #print axioms imaginary_axis_terminal
 
+/-- Positive-chart signed support descent on the full centered radius
+range in the curvature companion. -/
+theorem centered_signed_support_descent {Q : Set (ℙ ℂ E)} (hQ : ShortConvex Q)
+    {x : UnitLift E} (hx : ray x ∈ Q) {ρ : ℝ} (hρ : ρ < Real.pi/4)
+    (htrap : ∀ p ∈ Q, fsDist (ray x) p ≤ ρ)
+    {A : E} (hAx : ⟪A,(x : E)⟫_ℂ = 0)
+    (hs : ∀ p ∈ Q, (chartCoordinate (x : E) A p).re ≤ 0) (sgn : ℝ) :
+    (∀ a ∈ Q, ∀ b ∈ Q, ∀ t : Set.Icc (0 : ℝ) 1, 0 < (t : ℝ) → (t : ℝ) < 1 →
+      (chartCoordinate (x : E) A (chordInterp a b t)).re = 0 →
+      0 < sgn*(chartCoordinate (x : E) A (chordInterp a b t)).im →
+      (chartCoordinate (x : E) A a).re = 0 ∧ (chartCoordinate (x : E) A b).re = 0 ∧
+      (0 < sgn*(chartCoordinate (x : E) A a).im ∨ 0 < sgn*(chartCoordinate (x : E) A b).im)) ∧
+    ∀ G ⊆ Q, ∀ z ∈ HullStageDescent.hull chordInterp G,
+      (chartCoordinate (x : E) A z).re = 0 → 0 < sgn*(chartCoordinate (x : E) A z).im →
+      ∃ y ∈ G, (chartCoordinate (x : E) A y).re = 0 ∧
+        0 < sgn*(chartCoordinate (x : E) A y).im := by
+  have hshort : 2*ρ < Real.pi / 2 := by linarith
+  have hS := supports_of_chart_nonpos hs
+  exact ⟨fun _ ha _ hb t ht ht' =>
+      signed_short_chord_endpoints hQ hshort htrap hx hAx hS ha hb t ht ht',
+    fun _ hG _ hz => signed_hull_generator_of_short_ball hQ hshort htrap hG hx hAx hS hz⟩
+
 end KKM.FubiniStudy
+
+#print axioms KKM.FubiniStudy.centered_signed_support_descent

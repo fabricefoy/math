@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.NormedSpace.OperatorNorm.NormedSpace
 
 /-! The Koszul formula gives the regularity of the coordinate connection
-from the regularity of the positive metric. -/
+from the regularity of the nondegenerate metric. -/
 
 open Set
 open scoped Topology ContDiff InnerProductSpace
@@ -19,31 +19,38 @@ private noncomputable def metricOperator (m : MetricConnection E) (x : E) : E �
   InnerProductSpace.continuousLinearMapOfBilin (m.g x)
 
 private theorem metricOperator_invertible (g : E →L[ℝ] E →L[ℝ] ℝ)
-    (h : ∀ v ≠ 0, 0 < g v v) :
+    (h : Function.Injective g) :
     (InnerProductSpace.continuousLinearMapOfBilin g).IsInvertible := by
   let L := InnerProductSpace.continuousLinearMapOfBilin g
   have hi : Function.Injective L := by
-    apply (LinearMap.ker_eq_bot.mp ?_ : Function.Injective L.toLinearMap)
-    apply LinearMap.ker_eq_bot'.mpr
-    intro v hv
-    by_contra hne
-    have he : g v v = 0 := by
-      rw [← InnerProductSpace.continuousLinearMapOfBilin_apply]
-      change ⟪L v,v⟫_ℝ = 0
-      rw [show L v = 0 from hv, inner_zero_left]
-    exact (h v hne).ne' he
+    intro u v huv
+    apply h
+    ext w
+    rw [← InnerProductSpace.continuousLinearMapOfBilin_apply,
+      ← InnerProductSpace.continuousLinearMapOfBilin_apply]
+    change ⟪L u,w⟫_ℝ = ⟪L v,w⟫_ℝ
+    rw [huv]
   have hs : Function.Surjective L :=
     LinearMap.surjective_of_injective (show Function.Injective L.toLinearMap from hi)
   exact ⟨ContinuousLinearEquiv.ofBijective L (LinearMap.ker_eq_bot.mpr hi)
     (LinearMap.range_eq_top.mpr hs), rfl⟩
 
-/-- The torsion-free metric connection derived from a positive symmetric
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+private theorem metric_injective_of_positive (g : E →L[ℝ] E →L[ℝ] ℝ)
+    (h : ∀ v ≠ 0, 0 < g v v) : Function.Injective g := by
+  intro u v huv
+  by_contra hne
+  have hd : u - v ≠ 0 := sub_ne_zero.mpr hne
+  have hz : g (u - v) (u - v) = 0 := by simp [map_sub,huv]
+  exact (h _ hd).ne' hz
+
+/-- The torsion-free metric connection derived from a nondegenerate symmetric
 metric in an open coordinate domain. The Koszul formula determines its symbols. -/
-noncomputable def ofPositiveMetric (U : Set E) (hU : IsOpen U)
+noncomputable def ofNondegenerateMetric (U : Set E) (hU : IsOpen U)
     (g : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hd : ∀ x ∈ U, DifferentiableAt ℝ g x)
     (hsym : ∀ x ∈ U, ∀ u v, g x u v = g x v u)
-    (hpos : ∀ x ∈ U, ∀ v ≠ 0, 0 < g x v v) : MetricConnection E := by
+    (hnd : ∀ x ∈ U, Function.Injective (g x)) : MetricConnection E := by
   let dg := fderiv ℝ g
   let K (x : E) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
     (1 / 2 : ℝ) • (dg x + (dg x).flip -
@@ -75,7 +82,7 @@ noncomputable def ofPositiveMetric (U : Set E) (hU : IsOpen U)
     let L := InnerProductSpace.continuousLinearMapOfBilin (g x)
     let d := K x u v
     have hr : L.inverse ((InnerProductSpace.toDual ℝ E).symm d) = Γ x u v := rfl
-    have hp := (metricOperator_invertible (g x) (hpos x hx)).inverse_apply_eq.mp hr
+    have hp := (metricOperator_invertible (g x) (hnd x hx)).inverse_apply_eq.mp hr
     rw [← InnerProductSpace.continuousLinearMapOfBilin_apply]
     change ⟪L (Γ x u v),w⟫_ℝ = d w
     rw [← hp, InnerProductSpace.toDual_symm_apply]
@@ -90,6 +97,15 @@ noncomputable def ofPositiveMetric (U : Set E) (hU : IsOpen U)
     rw [hsym x hx v (Γ x u w), hgΓ x hx, hgΓ x hx, hK, hK,
       hsymD x hx u w v]
     ring
+
+/-- The Levi-Civita connection of a positive metric. -/
+noncomputable def ofPositiveMetric (U : Set E) (hU : IsOpen U)
+    (g : E → E →L[ℝ] E →L[ℝ] ℝ)
+    (hd : ∀ x ∈ U, DifferentiableAt ℝ g x)
+    (hsym : ∀ x ∈ U, ∀ u v, g x u v = g x v u)
+    (hpos : ∀ x ∈ U, ∀ v ≠ 0, 0 < g x v v) : MetricConnection E :=
+  ofNondegenerateMetric U hU g hd hsym
+    (fun x hx => metric_injective_of_positive (g x) (hpos x hx))
 
 private noncomputable def koszulCovector (m : MetricConnection E) (x u v : E) : E →L[ℝ] ℝ :=
   let D := m.dg x
@@ -136,11 +152,11 @@ private theorem koszulCovector_smooth (m : MetricConnection E)
       ContDiffOn ℝ ∞ (fun y => (1 / 2 : ℝ) •
         (m.dg y u v w + m.dg y v u w - m.dg y w u v)) m.domain)
 
-/-- A compatible torsion-free connection for a smooth positive metric
+/-- A compatible torsion-free connection for a smooth nondegenerate metric
 has smooth Christoffel operators throughout its open domain. -/
-theorem christoffel_smooth (m : MetricConnection E)
+theorem christoffel_smooth_of_nondegenerate (m : MetricConnection E)
     (hdom : IsOpen m.domain) (hg : ∀ x ∈ m.domain, ContDiffAt ℝ ∞ m.g x)
-    (hp : ∀ x ∈ m.domain, ∀ v ≠ 0, 0 < m.g x v v) :
+    (hnd : ∀ x ∈ m.domain, Function.Injective (m.g x)) :
     ∀ x ∈ m.domain, ContDiffAt ℝ ∞ m.Γ x := by
   let L := metricOperator m
   have hL (x : E) (hx : x ∈ m.domain) : ContDiffAt ℝ ∞ L x :=
@@ -148,7 +164,7 @@ theorem christoffel_smooth (m : MetricConnection E)
   let raise := (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
   have hformula (x : E) (hx : x ∈ m.domain) (u v : E) :
       (L x).inverse (raise (koszulCovector m x u v)) = m.Γ x u v := by
-    apply (metricOperator_invertible (m.g x) (hp x hx)).inverse_apply_eq.mpr
+    apply (metricOperator_invertible (m.g x) (hnd x hx)).inverse_apply_eq.mpr
     apply ext_inner_right ℝ
     intro w
     change ⟪(InnerProductSpace.toDual ℝ E).symm (koszulCovector m x u v),w⟫_ℝ =
@@ -159,7 +175,7 @@ theorem christoffel_smooth (m : MetricConnection E)
     apply ContDiffOn.congr (f := fun x => (L x).inverse (raise (koszulCovector m x u v)))
     · intro x hx
       have hinv : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (L x) :=
-        (metricOperator_invertible (m.g x) (hp x hx)).contDiffAt_map_inverse
+        (metricOperator_invertible (m.g x) (hnd x hx)).contDiffAt_map_inverse
       exact ((hinv.comp x (hL x hx)).clm_apply
         (raise.contDiff.contDiffAt.comp x ((koszulCovector_smooth m hg u v).contDiffAt (hdom.mem_nhds hx)))).contDiffWithinAt
     · intro x hx
@@ -168,6 +184,15 @@ theorem christoffel_smooth (m : MetricConnection E)
     contDiffOn_clm_apply.mpr fun u => contDiffOn_clm_apply.mpr (hentry u)
   exact fun x hx => hΓ.contDiffAt (hdom.mem_nhds hx)
 
+/-- Smoothness of the Levi-Civita symbols of a positive metric. -/
+theorem christoffel_smooth (m : MetricConnection E)
+    (hdom : IsOpen m.domain) (hg : ∀ x ∈ m.domain, ContDiffAt ℝ ∞ m.g x)
+    (hp : ∀ x ∈ m.domain, ∀ v ≠ 0, 0 < m.g x v v) :
+    ∀ x ∈ m.domain, ContDiffAt ℝ ∞ m.Γ x :=
+  christoffel_smooth_of_nondegenerate m hdom hg
+    (fun x hx => metric_injective_of_positive (m.g x) (hp x hx))
+
 end KKM.GaussLemma.MetricConnection
 
 #print axioms KKM.GaussLemma.MetricConnection.christoffel_smooth
+#print axioms KKM.GaussLemma.MetricConnection.ofNondegenerateMetric

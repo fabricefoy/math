@@ -1,5 +1,5 @@
 name = "kkm"
-defaultTargets = ["OscillatoryHadamardThree", "OscillatoryPaperSharpness", "InterpolationManifoldExactQueries", "InterpolationDiameterSearch", "CartanHadamardGeodesicFlow", "CartanHadamardTrajectory", "CartanHadamardGlobalFlow", "CartanHadamardTimeExtension", "CartanHadamardNormalAtlas", "CartanHadamardSmoothDependence", "CartanHadamardGlobalEstimates", "CartanHadamardBridge", "LorentzianTenEventGenericRank", "LorentzianWarpedRegression", "LorentzianTenEventIntervals", "LorentzianTenEventMetric", "LorentzianElevenEvents", "LorentzianAnchoredSchur", "LorentzianShortInterval", "InterpolationTreeEntropy", "OscillatorySharpStability", "OscillatorySharpDepth", "OscillatoryGlobalFlow", "OscillatoryCurvatureComparison", "OscillatoryAffineSegments", "OscillatoryHadamard", "OscillatoryDepthLowerBound", "OscillatoryChordHeight", "OscillatoryKleinFan", "CoupledQuarticNonclosed", "CoupledQuarticLocalization", "CoupledQuarticSupportDescent", "CoupledQuarticSeparation", "FinslerActionComparison", "FinslerAbsolutelyContinuous", "CoupledQuarticHull", "CoupledQuarticMinimization", "CoupledQuarticMinimizingHull", "CoupledQuarticReflection", "CoupledQuarticConvexity", "CoupledQuarticCurvature", "CoupledQuarticEndpoint", "CoupledQuarticRegularity", "CoupledQuarticSpray", "SprayMidpointSemigroup", "CoupledQuarticDescent", "CoupledQuarticContact", "SprayDouglasReduction", "SprayFlatContactSelection", "SprayFiveArcCompletion", "SprayFiveArcTriangle", "SprayAffineReduction", "SprayProjectiveReparametrization", "SprayProjectiveRigidity", "FinslerEnergyComparison", "FinslerShortMinimization", "FinslerMinimizingRigidity", "SixthHarmonicContact", "SixthHarmonicHull", "QuadraticContactCorrection", "SprayQuadraticLocalization", "SprayQuadraticNonattainment", "SprayZeroJacobiHull", "SprayTwoComponentControl", "SprayTiltedControl", "SpraySupportTreeVariance", "SprayTreeCutoffError", "SpraySplitReplacement", "SprayAuxiliaryIntervals", "SprayScalarComparison", "SprayAuxiliaryOverlap", "SprayContactLoss", "SprayRecipeCovariance", "SprayAngularSeparation", "SprayAngularFanBound", "SprayAngularInterior", "SprayMovingFanWidth", "SprayGainWidth", "SprayEdgePair", "SprayVertexReplay", "SprayIndependentReplay", "SprayAffineRetarget", "SpraySimilarityReplay", "SprayExtremeRotation", "SprayPinnedDonor", "SprayNegativeDonor", "SprayOffCenterDonor", "SprayNearBase", "SpraySmallSeparation", "SprayUpperPair", "SprayIntervalObstruction", "SprayTreeReweighting", "SpraySiblingResponse", "SprayFacingEndpoints", "SprayTreeCubic", "SprayPairSelection", "SprayEdgePrices", "SpraySingletonPrices", "SprayFixedFanDonor", "SprayInteriorReturns", "SprayAnchorSlopeLimit", "SprayRadialGeneratorTest", "SprayRadialResponsePrice", "SpraySecondOrderDetour", "SprayShrinkingAnchors", "SprayVertexOptimization", "SprayInteriorDonorCap", "SprayFiveArcJoins", "SprayMovingPlanes", "SpraySignedPartners", "SprayScaledEndpoints", "SprayJoinExclusions", "SprayFiveArcDescent", "PlanarContactSelection", "QuarticFinslerContactSeparation", "QuarticFinslerFiveArcs", "QuarticFinslerActualThickness", "QuarticFinslerChordEstimates", "QuarticFinslerLocalHull", "QuarticFinslerMinimization", "QuarticFinslerEnergy", "QuarticFinslerChords", "QuarticFinslerTwoStage", "QuarticFinslerThickness", "QuarticFinslerSpray", "QuarticFinslerBox", "ParameterNormalChart", "OscillatoryNormalChart", "OscillatorySplitMinimization", "OscillatoryCollarSplit", "OscillatoryMetric", "InterpolationLocalComparison", "HadamardAtlasComparison", "InterpolationCurvatureDepth", "InterpolationMidpointReplay", "InterpolationPowerStability", "InterpolationSetStability", "InterpolationDepthSharp", "InterpolationShallowHeight", "ClippedChordHeight", "InterpolationEnergyFan", "OscillatoryHullSplit", "FiniteTreeMaximum", "AffineMidpointMaximum", "JacobiChartChange", "HadamardContinuation", "CartanHadamardChartContinuation", "MedianCurvatureCoefficient", "NoConjugatePoints", "InterpolationRauch", "InterpolationDepthOracle", "InterpolationDepthLogFree", "InterpolationRootMovement", "InterpolationFixedDepth", "InterpolationFourthMoment", "InterpolationExactGrouping", "InterpolationTreeRegrouping", "InterpolationDepthRate", "InterpolationDepthCompactness", "InterpolationTriangleComparison", "InterpolationGramPositivity", "InterpolationRadialLimit", "InterpolationDepthInduction", "InterpolationTreeSampling", "InterpolationDepthConstants", "InterpolationTreeDirectional", "InterpolationTreeClipping", "MatrixPowerMeanAlignment", "MatrixPowerMeanDescent", "MatrixPowerMeanLocalChord", "MatrixPowerMeanKlein", "MatrixPowerMeanArea", "MatrixPowerMeanWeights", "MatrixPowerMeanChord", "MatrixPowerMeanLowerGraph", "MatrixPowerMeanCurvature", "MatrixPowerMeanJoin", "MatrixPowerMean2", "EinsteinThreeLightRays", "LorentzianSixPlane", "PseudoRiemannianHullRigidity", "ProjectiveStraightChart", "FlatBundleTrivialization", "ProjectiveTractor", "FlatBundleConnection", "AffineProjectiveRigidity", "AffineCoordinateChange", "AffineCubicHull", "AffineHullTrapping", "AffineSignedJacobi", "AffineMidpointExpansion", "AffineSingularWedge", "RealSpaceFormChart", "RealSpaceFormChords", "RealSpaceFormIsometry", "CubicHullSpaceFormConverse", "CubicHullConjectures", "CubicHullDimensionThree", "SmoothLeviCivita", "MetricAtlasRefinement", "SmoothVariationalFlow", "SmoothExponentialChart", "CoordinateMetricPullback", "MetricOrthonormalFrame", "NormalMetricCoordinates", "CubicHullNormalAtlas", "CubicHullSchur", "CubicHullRigidity", "CubicHullCurvatureOverlap", "CubicHullTheorem", "CubicHullChordExclusion", "CubicHullCentroid", "CubicHullChordAsymptotic", "CubicHullHeightLimit", "CubicHullEdgeBarrier", "SmallComplexModelHulls", "EinsteinConstantGapAmbientHull", "ComplexAffineChordMetric", "LocalRayDistance", "ComplexModelAffineChart", "ComplexModelRayDistance", "LocalRayHullTransfer", "ConstantGapRayHull", "ShortSegmentArclength", "RadialIsometryHullTransfer", "ComplexTangentIdentification", "EinsteinConstantGapIsometry", "RadialLocalIsometry", "RadialJacobiIsometry", "ComplexSpaceFormMetric", "EinsteinConstantGapModel", "EinsteinConstantGap", "ComplexSpaceFormJacobi", "EinsteinRepeatedAmbientHull", "ManifoldLength", "ManifoldLengthExtension", "ManifoldAffineChord", "KKMUniversality", "RelativeCellularCohomology", "BallUniversality", "FoldedAnnulus", "RelativeSingularCohomology", "FoldedAnnulusHopf", "CellularComparison", "FoldedAnnulusChains", "FoldedAnnulusSquare", "FoldedAnnulusNash", "FoldedAnnulusCycleNash", "FullLabelDiskKKM", "FoldedAnnulusSingleUniversal", "FoldedAnnulusNashKKM", "CircleWindingCocycle", "SingularShuffleProduct", "FoldedAnnulusProductChains", "ShuffleWords", "SingularShuffleBoundary", "RelativeShuffleProduct", "FoldedAnnulusFactorDegree", "FoldedAnnulusProductDegree", "FoldedAnnulusFrontierNormalization", "AffineSubdivisionWords", "FoldedAnnulusCollarCochain", "AffineSingularSimplices", "SingularBarycentricSubdivision", "AffineSubdivisionMesh", "SmallSingularChains", "SmallChainRetraction", "FoldedAnnulusSquareCocycle", "FoldedAnnulusProductOrientation", "IsoscelesReflection", "LocalHullAlgebra", "HullSpectralAlgebra", "HullStageDescent", "GibbonsHawkingJet", "GibbonsHawkingCubic", "PositiveTangentCone", "InscribedBallContact", "RegularHullContact", "ShortGeodesicChart", "MetricGeodesicChart", "GaussLemma", "NormalChartLength", "VariationalFlow", "AmbientChartDistance", "CurvedNormalChart", "EndpointJacobi", "CovariantJacobi", "JacobiMidpoint", "ParallelJacobi", "AffineSubchord", "TangentChord", "ShortChordCones", "WeylFlatJoin", "CoordinateCurvature", "WeylJacobiCompression", "CoordinateWeylJoin", "SmallWeylJoin", "CoordinateMetricJet", "GibbonsHawkingMetric", "CoordinateRicci", "GibbonsHawkingRicci", "GibbonsHawkingFamily", "GibbonsHawkingFamilyJet", "GibbonsHawkingFamilySecondJet", "GibbonsHawkingSecondJacobi", "GibbonsHawkingFinitePlane", "HullContactGeometry", "HullInterpolation", "GibbonsHawkingContact", "ShortHullTrapping", "ShortSegmentMinimization", "GibbonsHawkingTrapping", "ShortHullContact", "GibbonsHawkingRegularContact", "ShortHullSlab", "GibbonsHawkingContactNormal", "ShortChordJacobiJet", "GibbonsHawkingChordAlgebra", "GibbonsHawkingChordJets", "ShortRadialTriangle", "GibbonsHawkingNonclosed", "GibbonsHawkingRotatedAlgebra", "GibbonsHawkingRotated", "GibbonsHawkingRankAlgebra", "GibbonsHawkingRank", "ShortChordJacobiSecond", "JacobiSecondPairing", "GibbonsHawkingRankOneAlgebra", "GibbonsHawkingRankOneMetric", "GibbonsHawkingRankOneHull", "GibbonsHawkingOrdinaryHull", "GibbonsHawkingEigenbasisMetric", "ShortGeodesicChange", "GibbonsHawkingEigenbasis", "StationaryFlowContact", "KerrCoordinateExpr", "EuclideanKerrMetric", "EuclideanKerrCurvature", "KerrBranchAlgebra", "KerrRationalCertificate", "KerrCarterFrame", "KerrLocalCurvature", "KerrKahlerDerivative", "KerrChordContraction", "KerrCarterComparison", "KerrParallelChord", "KerrUniformChord", "KerrGenerators", "KerrStationaryBall", "ShortGeodesicCenter", "KerrHull", "FubiniStudySupport", "FubiniStudyChord", "FubiniStudyHopf", "FubiniStudyReflected", "FubiniStudyMirror", "FubiniStudyFiber", "FubiniStudyTrap", "FubiniStudyFace", "FubiniStudyTerminal", "ChenTeoCertificate", "ChenTeoCertificateLink", "ChenTeoHull", "EinsteinJetSurjectivity", "EinsteinJetGeneralDimension", "EinsteinJetDimensionFive", "EinsteinJetGenericity", "EinsteinJetRealization", "EinsteinConstraintSymbol", "EinsteinStationarySecondJet", "EinsteinStationaryIncidence", "EinsteinStationaryTestCharts", "EinsteinStationaryMetricResidual", "EinsteinStationaryFrameTransport", "EinsteinStationaryJetSection", "EinsteinStationaryTransportLifts", "EinsteinSecondProlongation", "EinsteinCubicVariation", "EinsteinFourJetSection", "EinsteinFourJetRank", "EinsteinFourJetIncidence", "EinsteinJacobiMetric", "EinsteinFourJetChord", "EinsteinRankOneDescent", "EinsteinHullInterior", "EinsteinHullNonclosed", "EinsteinFourJetTaylor", "EinsteinFourJetRealization", "EinsteinFourJetCoordinates", "EinsteinFourHullDensity", "ProductHullContact", "EinsteinPolarPlane", "EinsteinPolarRepeated", "EinsteinPolarChord", "MaximizingHullContact", "EinsteinRepeatedJacobi", "EinsteinChordCalibration", "EinsteinKahlerAxis", "EinsteinKahlerCap", "EinsteinRepeatedHull", "EinsteinHarmonicWeylAxis", "EinsteinWeylEigenline", "EinsteinRepeatedMinimizingHull", "EinsteinConformalMetric", "EinsteinWeylFrameDerivative", "EinsteinHodgeFrameTransport", "EinsteinRepeatedKahler", "EinsteinRepeatedWeylHull", "EinsteinQuarticRange", "EinsteinGaussianEquations", "EinsteinGaussianEvolution", "EinsteinConstraintNormalForm", "EinsteinConstraintCauchy", "CauchyKowalevskiMajorant", "CauchyKowalevskiRealization", "CauchyKowalevskiRecurrence", "CauchyKowalevskiMultivariate", "CauchyKowalevskiCoordinateSeries", "AnalyticCauchyUniqueness", "CoordinateBianchi", "EinsteinConstraintPropagation", "AnalyticDirectionalJets", "AnalyticCauchyMatching", "EinsteinGaussianMatching", "EinsteinConstraintMatching", "AnalyticGaussianChart", "AnalyticCurvatureJets", "GaussianMetricPullback", "NonlinearRicciPullback", "EinsteinTrialConstraints", "EinsteinTrialCorrection", "EinsteinTrialEvolution", "EinsteinTrialRealization", "NormalCurvaturePolynomial", "EinsteinPrescribedOneJet", "EinsteinHigherConstraintNormal", "EinsteinHigherConstraintCauchy", "EinsteinHigherTrialMatching", "EinsteinHigherTrialEvolution", "EinsteinFiveDensity", "EinsteinJetIncidence", "EinsteinSixDensity", "EinsteinRadialHull", "EinsteinFiveHull", "EinsteinSixHull", "ComplexHullBoundary", "ComplexHullCharacteristic", "ComplexHyperbolicChord", "ComplexHyperbolicSupport", "ComplexProjectiveCharacteristic", "ComplexHullEdgeSupport", "ComplexHullStages", "ComplexHullModelSupport", "ComplexHullFan", "ComplexHullTransportedPolar", "ComplexHyperbolicAffineChart", "ComplexHyperbolicAffineCalculus", "ComplexHyperbolicAffineConnection", "ComplexHyperbolicAffineMetric", "ComplexHyperbolicHullCone", "ComplexHyperbolicHullMix", "ComplexHyperbolicFanFrontier", "ComplexHyperbolicFanHalfspace", "ComplexHyperbolicChordDescent", "ComplexHyperbolicHullStages", "ComplexHyperbolicDistinctEdges", "ComplexHyperbolicFanBoundary", "FubiniStudyAffineChart", "FubiniStudyBoundaryChord", "FubiniStudyEdgeGeometry", "FubiniStudyFanIncidence", "ThreePointHullDimension", "ComplexLineHull", "ComplexHullClassification", "ComplexHullInterior", "ComplexHullFiniteStages", "ComplexHullStageWitness", "ComplexHullStageCertificate", "ComplexHyperbolicPlaneTransfer", "FubiniStudyPlaneTransfer", "HyperbolicProductOrdinary", "GeometricMeanIsoscelesExample", "EinsteinFourDensityOrdinary"]
+defaultTargets = ["OscillatoryHadamardThree", "OscillatoryPaperSharpness", "InterpolationManifoldExactQueries", "InterpolationDiameterSearch", "CartanHadamardGeodesicFlow", "CartanHadamardTrajectory", "CartanHadamardGlobalFlow", "CartanHadamardTimeExtension", "CartanHadamardNormalAtlas", "CartanHadamardSmoothDependence", "CartanHadamardGlobalEstimates", "SymmetricHadamardHull", "SymmetricHadamardFlat", "SymmetricNegativeTrace", "CartanHadamardBridge", "LorentzianTenEventGenericRank", "LorentzianWarpedRegression", "LorentzianTenEventIntervals", "LorentzianTenEventMetric", "LorentzianElevenEvents", "LorentzianAnchoredSchur", "LorentzianShortInterval", "InterpolationTreeEntropy", "OscillatorySharpStability", "OscillatorySharpDepth", "OscillatoryGlobalFlow", "OscillatoryCurvatureComparison", "OscillatoryAffineSegments", "OscillatoryHadamard", "OscillatoryDepthLowerBound", "OscillatoryChordHeight", "OscillatoryKleinFan", "CoupledQuarticNonclosed", "CoupledQuarticLocalization", "CoupledQuarticSupportDescent", "CoupledQuarticSeparation", "FinslerActionComparison", "FinslerAbsolutelyContinuous", "CoupledQuarticHull", "CoupledQuarticMinimization", "CoupledQuarticMinimizingHull", "CoupledQuarticReflection", "CoupledQuarticConvexity", "CoupledQuarticCurvature", "CoupledQuarticEndpoint", "CoupledQuarticRegularity", "CoupledQuarticSpray", "SprayMidpointSemigroup", "CoupledQuarticDescent", "CoupledQuarticContact", "SprayDouglasReduction", "SprayFlatContactSelection", "SprayFiveArcCompletion", "SprayFiveArcTriangle", "SprayAffineReduction", "SprayProjectiveReparametrization", "SprayProjectiveRigidity", "FinslerEnergyComparison", "FinslerShortMinimization", "FinslerMinimizingRigidity", "SixthHarmonicContact", "SixthHarmonicHull", "QuadraticContactCorrection", "SprayQuadraticLocalization", "SprayQuadraticNonattainment", "SprayZeroJacobiHull", "SprayTwoComponentControl", "SprayTiltedControl", "SpraySupportTreeVariance", "SprayTreeCutoffError", "SpraySplitReplacement", "SprayAuxiliaryIntervals", "SprayScalarComparison", "SprayAuxiliaryOverlap", "SprayContactLoss", "SprayRecipeCovariance", "SprayAngularSeparation", "SprayAngularFanBound", "SprayAngularInterior", "SprayMovingFanWidth", "SprayGainWidth", "SprayEdgePair", "SprayVertexReplay", "SprayIndependentReplay", "SprayAffineRetarget", "SpraySimilarityReplay", "SprayExtremeRotation", "SprayPinnedDonor", "SprayNegativeDonor", "SprayOffCenterDonor", "SprayNearBase", "SpraySmallSeparation", "SprayUpperPair", "SprayIntervalObstruction", "SprayTreeReweighting", "SpraySiblingResponse", "SprayFacingEndpoints", "SprayTreeCubic", "SprayPairSelection", "SprayEdgePrices", "SpraySingletonPrices", "SprayFixedFanDonor", "SprayInteriorReturns", "SprayAnchorSlopeLimit", "SprayRadialGeneratorTest", "SprayRadialResponsePrice", "SpraySecondOrderDetour", "SprayShrinkingAnchors", "SprayVertexOptimization", "SprayInteriorDonorCap", "SprayFiveArcJoins", "SprayMovingPlanes", "SpraySignedPartners", "SprayScaledEndpoints", "SprayJoinExclusions", "SprayFiveArcDescent", "PlanarContactSelection", "QuarticFinslerContactSeparation", "QuarticFinslerFiveArcs", "QuarticFinslerActualThickness", "QuarticFinslerChordEstimates", "QuarticFinslerLocalHull", "QuarticFinslerMinimization", "QuarticFinslerEnergy", "QuarticFinslerChords", "QuarticFinslerTwoStage", "QuarticFinslerThickness", "QuarticFinslerSpray", "QuarticFinslerBox", "ParameterNormalChart", "OscillatoryNormalChart", "OscillatorySplitMinimization", "OscillatoryCollarSplit", "OscillatoryMetric", "InterpolationLocalComparison", "HadamardAtlasComparison", "InterpolationCurvatureDepth", "InterpolationMidpointReplay", "InterpolationPowerStability", "InterpolationSetStability", "InterpolationDepthSharp", "InterpolationShallowHeight", "ClippedChordHeight", "InterpolationEnergyFan", "OscillatoryHullSplit", "FiniteTreeMaximum", "AffineMidpointMaximum", "JacobiChartChange", "HadamardContinuation", "CartanHadamardChartContinuation", "MedianCurvatureCoefficient", "NoConjugatePoints", "InterpolationRauch", "InterpolationDepthOracle", "InterpolationDepthLogFree", "InterpolationRootMovement", "InterpolationFixedDepth", "InterpolationFourthMoment", "InterpolationExactGrouping", "InterpolationTreeRegrouping", "InterpolationDepthRate", "InterpolationDepthCompactness", "InterpolationTriangleComparison", "InterpolationGramPositivity", "InterpolationRadialLimit", "InterpolationDepthInduction", "InterpolationTreeSampling", "InterpolationDepthConstants", "InterpolationTreeDirectional", "InterpolationTreeClipping", "MatrixPowerMeanAlignment", "MatrixPowerMeanDescent", "MatrixPowerMeanLocalChord", "MatrixPowerMeanKlein", "MatrixPowerMeanArea", "MatrixPowerMeanWeights", "MatrixPowerMeanChord", "MatrixPowerMeanLowerGraph", "MatrixPowerMeanCurvature", "MatrixPowerMeanJoin", "MatrixPowerMean2", "EinsteinThreeLightRays", "LorentzianSixPlane", "CubicHullAffinePaper", "PseudoRiemannianHullRigidity", "ProjectiveStraightChart", "FlatBundleTrivialization", "ProjectiveTractor", "FlatBundleConnection", "AffineProjectiveRigidity", "AffineCoordinateChange", "AffineCubicHull", "AffineHullTrapping", "AffineSignedJacobi", "AffineMidpointExpansion", "AffineSingularWedge", "RealSpaceFormChart", "RealSpaceFormChords", "RealSpaceFormIsometry", "CubicHullSpaceFormConverse", "CubicHullLocalTrap", "CubicHullArbitraryPoint", "CubicHullConjectures", "CubicHullDimensionThree", "SmoothLeviCivita", "MetricAtlasRefinement", "SmoothVariationalFlow", "SmoothExponentialChart", "CoordinateMetricPullback", "MetricOrthonormalFrame", "NormalMetricCoordinates", "CubicHullNormalAtlas", "CubicHullSchur", "CubicHullRigidity", "CubicHullCurvatureOverlap", "CubicHullTheorem", "CubicHullChordExclusion", "CubicHullCentroid", "CubicHullChordAsymptotic", "CubicHullHeightLimit", "CubicHullEdgeBarrier", "SmallComplexModelHulls", "EinsteinConstantGapAmbientHull", "ComplexAffineChordMetric", "LocalRayDistance", "ComplexModelAffineChart", "ComplexModelRayDistance", "LocalRayHullTransfer", "ConstantGapRayHull", "ShortSegmentArclength", "RadialIsometryHullTransfer", "ComplexTangentIdentification", "EinsteinConstantGapIsometry", "RadialLocalIsometry", "RadialJacobiIsometry", "ComplexSpaceFormMetric", "EinsteinConstantGapModel", "EinsteinConstantGap", "ComplexSpaceFormJacobi", "EinsteinRepeatedAmbientHull", "ManifoldLength", "ManifoldLengthExtension", "ManifoldAffineChord", "KKMUniversality", "RelativeCellularCohomology", "BallUniversality", "FoldedAnnulus", "RelativeSingularCohomology", "FoldedAnnulusHopf", "CellularComparison", "FoldedAnnulusChains", "FoldedAnnulusSquare", "FoldedAnnulusNash", "FoldedAnnulusCycleNash", "FullLabelDiskKKM", "FoldedAnnulusSingleUniversal", "FoldedAnnulusNashKKM", "CircleWindingCocycle", "SingularShuffleProduct", "FoldedAnnulusProductChains", "ShuffleWords", "SingularShuffleBoundary", "RelativeShuffleProduct", "FoldedAnnulusFactorDegree", "FoldedAnnulusProductDegree", "FoldedAnnulusFrontierNormalization", "AffineSubdivisionWords", "FoldedAnnulusCollarCochain", "AffineSingularSimplices", "SingularBarycentricSubdivision", "AffineSubdivisionMesh", "SmallSingularChains", "SmallChainRetraction", "FoldedAnnulusSquareCocycle", "FoldedAnnulusProductOrientation", "IsoscelesReflection", "LocalHullAlgebra", "HullSpectralAlgebra", "HullStageDescent", "GibbonsHawkingJet", "GibbonsHawkingCubic", "PositiveTangentCone", "InscribedBallContact", "RegularHullContact", "RadialHullContactCriterion", "ShortGeodesicChart", "MetricGeodesicChart", "GaussLemma", "NormalChartLength", "VariationalFlow", "AmbientChartDistance", "CurvedNormalChart", "EndpointJacobi", "CovariantJacobi", "JacobiMidpoint", "ParallelJacobi", "AffineSubchord", "TangentChord", "ShortChordCones", "WeylFlatJoin", "CoordinateCurvature", "WeylJacobiCompression", "CoordinateWeylJoin", "SmallWeylJoin", "CoordinateMetricJet", "GibbonsHawkingMetric", "CoordinateRicci", "GibbonsHawkingRicci", "GibbonsHawkingFamily", "GibbonsHawkingFamilyJet", "GibbonsHawkingFamilySecondJet", "GibbonsHawkingSecondJacobi", "GibbonsHawkingFinitePlane", "HullContactGeometry", "HullInterpolation", "GibbonsHawkingContact", "ShortHullTrapping", "ShortSegmentMinimization", "GibbonsHawkingTrapping", "ShortHullContact", "GibbonsHawkingRegularContact", "ShortHullSlab", "GibbonsHawkingContactNormal", "ShortChordJacobiJet", "GibbonsHawkingChordAlgebra", "GibbonsHawkingChordJets", "ShortRadialTriangle", "GibbonsHawkingNonclosed", "GibbonsHawkingRotatedAlgebra", "GibbonsHawkingRotated", "GibbonsHawkingRankAlgebra", "GibbonsHawkingRank", "ShortChordJacobiSecond", "JacobiSecondPairing", "GibbonsHawkingRankOneAlgebra", "GibbonsHawkingRankOneMetric", "GibbonsHawkingRankOneHull", "GibbonsHawkingOrdinaryHull", "GibbonsHawkingEigenbasisMetric", "ShortGeodesicChange", "GibbonsHawkingEigenbasis", "StationaryFlowContact", "KerrCoordinateExpr", "EuclideanKerrMetric", "EuclideanKerrCurvature", "KerrBranchAlgebra", "KerrRationalCertificate", "KerrCarterFrame", "KerrLocalCurvature", "KerrKahlerDerivative", "KerrChordContraction", "KerrCarterComparison", "KerrParallelChord", "KerrUniformChord", "KerrGenerators", "KerrStationaryBall", "ShortGeodesicCenter", "KerrHull", "KerrOrdinaryHull", "FubiniStudySupport", "FubiniStudyChord", "FubiniStudyHopf", "FubiniStudyReflected", "FubiniStudyMirror", "FubiniStudyFiber", "FubiniStudyTrap", "FubiniStudyFace", "FubiniStudyTerminal", "ChenTeoCertificate", "ChenTeoCertificateLink", "ChenTeoHull", "ShortChordOrdinaryTransfer", "ChenTeoOrdinaryHull", "EinsteinJetSurjectivity", "EinsteinJetGeneralDimension", "EinsteinJetDimensionFive", "EinsteinJetGenericity", "EinsteinJetRealization", "EinsteinConstraintSymbol", "EinsteinStationarySecondJet", "EinsteinStationaryIncidence", "EinsteinStationaryTestCharts", "EinsteinStationaryMetricResidual", "EinsteinStationaryFrameTransport", "EinsteinStationaryJetSection", "EinsteinStationaryTransportLifts", "EinsteinSecondProlongation", "EinsteinCubicVariation", "EinsteinFourJetSection", "EinsteinFourJetRank", "EinsteinFourJetIncidence", "EinsteinJacobiMetric", "EinsteinFourJetChord", "EinsteinRankOneDescent", "EinsteinHullInterior", "EinsteinHullNonclosed", "EinsteinFourJetTaylor", "EinsteinFourJetRealization", "EinsteinFourJetCoordinates", "EinsteinFourHullDensity", "ProductHullContact", "EinsteinPolarPlane", "EinsteinPolarRepeated", "EinsteinPolarChord", "MaximizingHullContact", "EinsteinRepeatedJacobi", "EinsteinChordCalibration", "EinsteinKahlerAxis", "EinsteinKahlerCap", "EinsteinRepeatedHull", "EinsteinHarmonicWeylAxis", "EinsteinWeylEigenline", "EinsteinRepeatedMinimizingHull", "EinsteinConformalMetric", "EinsteinWeylFrameDerivative", "EinsteinHodgeFrameTransport", "EinsteinRepeatedKahler", "EinsteinRepeatedWeylHull", "EinsteinQuarticRange", "EinsteinGaussianEquations", "EinsteinGaussianEvolution", "EinsteinConstraintNormalForm", "EinsteinConstraintCauchy", "CauchyKowalevskiMajorant", "CauchyKowalevskiRealization", "CauchyKowalevskiRecurrence", "CauchyKowalevskiMultivariate", "CauchyKowalevskiCoordinateSeries", "AnalyticCauchyUniqueness", "CoordinateBianchi", "EinsteinConstraintPropagation", "AnalyticDirectionalJets", "AnalyticCauchyMatching", "EinsteinGaussianMatching", "EinsteinConstraintMatching", "AnalyticGaussianChart", "AnalyticCurvatureJets", "GaussianMetricPullback", "NonlinearRicciPullback", "HarmonicRicci", "InverseNeighborhood", "MinimizingStageTransfer", "PeriodicInverse", "PeriodicLift", "PeriodicDecay", "PeriodicWeighted", "RealVariableFourier", "FourierReconstruction", "FourierHarmonicEquation", "FourierWiener", "FourierPeriodicSmall", "NormalizedMetricHarmonicCoordinates", "EinsteinSmoothPaper", "OriginalImageChart", "RadialContainment", "EinsteinTrialConstraints", "EinsteinTrialCorrection", "EinsteinTrialEvolution", "EinsteinTrialRealization", "NormalCurvaturePolynomial", "EinsteinPrescribedOneJet", "EinsteinHigherConstraintNormal", "EinsteinHigherConstraintCauchy", "EinsteinHigherTrialMatching", "EinsteinHigherTrialEvolution", "EinsteinFiveDensity", "EinsteinJetIncidence", "EinsteinSixDensity", "EinsteinRadialHull", "EinsteinFiveHull", "EinsteinSixHull", "ComplexHullBoundary", "ComplexHullCharacteristic", "ComplexHyperbolicChord", "ComplexHyperbolicSupport", "ComplexProjectiveCharacteristic", "ComplexHullEdgeSupport", "ComplexHullStages", "ComplexHullModelSupport", "ComplexHullFan", "ComplexHullTransportedPolar", "ComplexHyperbolicAffineChart", "ComplexHyperbolicAffineCalculus", "ComplexHyperbolicAffineConnection", "ComplexHyperbolicAffineMetric", "ComplexHyperbolicHullCone", "ComplexHyperbolicHullMix", "ComplexHyperbolicFanFrontier", "ComplexHyperbolicFanHalfspace", "ComplexHyperbolicChordDescent", "ComplexHyperbolicHullStages", "ComplexHyperbolicDistinctEdges", "ComplexHyperbolicFanBoundary", "FubiniStudyAffineChart", "FubiniStudyBoundaryChord", "FubiniStudyEdgeGeometry", "FubiniStudyFanIncidence", "ThreePointHullDimension", "ComplexLineHull", "ComplexHyperbolicReflectedPaper", "ComplexHullPaperClassification", "ComplexHullClassification", "ComplexHullInterior", "ComplexHullFiniteStages", "ComplexHullStageWitness", "ComplexHullStageCertificate", "ComplexHyperbolicPlaneTransfer", "FubiniStudyPlaneTransfer", "HyperbolicProductOrdinary", "GeometricMeanIsoscelesExample", "EinsteinFourDensityOrdinary", "SmoothEinsteinAssembly", "EinsteinAnalyticBranch", "EinsteinScalarComposition", "EinsteinImageFamily", "GlobalChartOrdinaryHull", "EinsteinManifoldChart", "SmoothMetricConvergence", "EinsteinIntrinsicPaper", "RadialOriginalTransport", "EinsteinCurvatureJetTransport", "EinsteinImageJet", "CubicHullCurvatureReadout", "EinsteinStationaryFourJetRealization", "EinsteinStationaryFourJetConvergence", "StationaryJoint", "EinsteinStationaryApproximation", "AnalyticNullSet", "CubicHullTypicalFrames", "StationaryRadialHull", "StationaryJacobiRead", "StationaryRadialAssembly", "EinsteinStationaryOrdinaryApproximation", "EinsteinRankOneOrdinary", "TrappedLength", "EinsteinStationaryIntrinsic", "EinsteinStationaryAdaptedFrame", "EinsteinStationaryChartComposition", "EinsteinStationaryReference", "EinsteinStationaryRelabel", "StationaryDerivativeBasis", "StationaryNormalizationSymbol", "StationaryPullbackCancellation", "EinsteinStationarySmoothApproximation", "MovingBallContainment", "AmbientTrapped", "RadialEquality", "AffineRadialTransport", "FrameRefinement", "ComplexHyperbolicSignedContact", "ComplexDistinctEdgeInterior", "ComplexFanChordContainment", "SelectedNormalHull", "RiemannianContactCone", "EinsteinPolarObstruction", "EinsteinPolarCyclic", "EinsteinPolarMixed", "EinsteinPolarClassification", "EinsteinPolarMetric", "ComplexInwardProjectionAlgebra", "ComplexHyperbolicInwardProjection", "AmbientOrdinaryTransfer", "KerrAmbient", "KerrStageTransfer", "KerrFull", "KerrRadials", "EinsteinPolarDecomposition", "LocalKerr", "LocalKerrEndpoint", "LocalKerrFull", "ProductCoordinateCurvature", "EinsteinPolarFrameChange", "EinsteinPolarAxes", "EinsteinPolarLiftBridge", "EinsteinPolarSpin", "AmbientChartTransfer", "ChenTeoNamedAmbient", "EinsteinPolarPaper", "EinsteinPolarRotation", "EinsteinPolarPointwise", "AtlasHausdorffDimension", "EinsteinFourIntrinsicDimension", "CubicHullFrameVolume", "CubicHullFrameVolumeAveraging", "CubicHullFrameVolumeMatrix", "NormalAtlasIsometry", "SymmetricNormalReflection", "SymmetricNormalCurvature", "ParallelCurvatureDerivation", "SymmetricNormalParallel", "SymmetricFlatNormal", "InnamiBiLipschitz", "InnamiContractedPatch", "InnamiCoordinateTheorem", "InnamiDimensionTransport", "InnamiEndpoint", "InnamiInterpolation", "InnamiInverseSeed", "InnamiLocalPatch", "InnamiNormalModel", "InnamiPatchAssembly", "InnamiPatchGeometry", "InnamiPatchPropagation", "InnamiPositiveDisk", "InnamiSeed", "InnamiSpan", "InnamiSpanBasis", "SymmetricProductEigenspace", "SymmetricProductCurvatureAlgebra", "SymmetricProductSelection", "SymmetricProductTangent", "SymmetricProductSelected", "SymmetricProductRadial", "SymmetricProductRealization", "SymmetricProductVariation", "SymmetricProductConnection", "SymmetricProductAtPoint", "SymmetricProductNegative", "SymmetricProductNormalChart", "SymmetricExtremalFlat", "ImmersedAffineChords", "ImmersedMetricConnection", "ImmersedNormalDistance", "InnamiAtlasConvex", "InnamiAtlasDimension", "InnamiChartTransport", "InnamiCommonNormal", "InnamiLocalChord", "InnamiLocalInputs", "InnamiLocalNormalInverse", "InnamiManifold", "InnamiPairLog", "KleinAffineChords", "KleinPolarMetric", "KleinProductGeodesic", "KleinProductModel", "KleinProductSlice", "NormalAtlasAffineMinimizing", "SymmetricProductCross", "SymmetricProductEmbedding", "SymmetricProductEndpoint", "SymmetricProductFlow", "SymmetricProductFlowDerivative", "SymmetricProductGram", "SymmetricProductMetricDerivative", "SymmetricProductNormalDerivative", "SymmetricProductPaper", "SymmetricProductTotallyGeodesic", "InnamiDiagonal", "InnamiFinal", "InnamiGeodesics", "InnamiJoint", "InnamiRebase", "InnamiRegular", "InnamiRest", "InnamiEmbeddedPatch", "SmoothMetricFrames", "SmoothRepeatedWeylFrame", "InnamiPatchSmooth", "InnamiSmooth", "InnamiSmoothChart", "InnamiTangentPatch", "InnamiSmoothPatch", "InnamiOriginalAtlas", "RepeatedWeylCoordinate", "EqualProductMarked", "EqualProductSplit", "EqualProductHullBridge", "EqualProductAssembly", "GibbonsHawkingGenericJet", "GibbonsHawkingFrameJet", "GibbonsHawkingFrameCompatibility", "RegularMetricCompletion", "MovingVariation", "MovingVariationAt", "ChenTeoRegularCoordinates", "ChenTeoRodChart", "ChenTeoRegularOrbit", "RegularMetricHullCompletion", "ChenTeoOrbitTransition", "ChenTeoRegularAtlas", "KerrQuotientChart", "KerrQuotientAtlas", "KerrQuotientFlows", "KerrQuotientBolt", "KerrQuotientTopology", "KerrQuotientLineElement", "KerrQuotientSmooth", "KerrQuotientHandoff", "GibbonsHawkingLinearJet", "ManifoldPathMetric", "ManifoldPathMetricTopology", "KerrGlobalOrbitTransition", "KerrGlobalRegularAtlas", "KerrLengthCompletion", "ChenTeoLengthCompletion", "AtlasMetricHullCompletion", "ChenTeoHullConfinement", "MovingPairEnergy", "MovingUniformVariation", "MovingRadialVelocity", "MovingVelocityVariation", "MetricBetweenness", "LocalAtlasBetweenness", "LocalHullCompletion", "ChenTeoCompletedHull", "KerrCompletedHull", "MovingSelector", "MovingConstructedContact", "MovingAmbientPaths", "MovingCommonTrap", "MovingBallPaths", "MovingCompactContact", "MovingFrameDerivatives", "MovingActualFrameContact", "MovingReverseSegment", "MovingAffineNormal", "MovingAffineArcs", "MovingGeodesicArcs", "MovingContactConstruction", "MovingFrameVariation", "MovingNormalizedContact", "MovingGatedFrame", "MovingLogDerivative", "MovingRestDerivative", "MovingBallKillingAssembly", "MovingBallAssembly", "MovingContactVariation", "MovingKillingVariation", "KerrCompletionStationary", "PairwiseNormal", "PairwiseContact", "PairwiseSelector", "PairwiseMovingBall", "RadialKillingPairing", "PairwiseAtlasTrace", "MovingBallAtlas", "MovingBallTime", "KerrBoltCoefficients", "KerrBoltCartesian", "KerrBoltAnalytic", "KerrBoltPolar", "KerrBoltMetric", "KerrBoltOverlap", "KerrCorner", "KerrCornerMetric", "KerrCornerConnection", "KerrBoltQuotient", "KerrBoltIsometry", "KerrCornerOverlap", "KerrCornerIsometry", "KerrBoltFinal", "KerrPolarBlowdown", "KerrThermalTopology", "KerrThermalFibers", "KerrDoubleBlowdown", "KerrBoltStationaryHandoff", "KerrBoltPatch", "KerrBoltCharts", "KerrAngularGluing", "KerrAngularMetricGluing", "ChenTeoPolarExtension", "KerrAngularQuotient", "KerrCollapsedExterior", "ChenTeoFirstRodQuotient", "RegularSegmentDetour", "RegularChartBound", "RegularCompletionExtension", "MetricSpeedBound", "CompletionPathComparison", "SmoothCompletionComparison", "PathScalarSpeed", "ChenTeoEndBound", "ChenTeoEndEscape", "ChenTeoLastRodCoefficients", "KerrEndBound", "ChenTeoRodOneCoefficients", "ChenTeoCornerRadial", "ChenTeoCornerAngular", "ChenTeoCornerQuotients", "ChenTeoCornerValues", "KerrRegularInclusion", "ChenTeoLastRodMetric", "ChenTeoCornerLowerCoefficients", "ChenTeoCornerUpperCoefficients", "KerrSphereAtlas", "KerrSphereMiddle", "KerrAngularAtlas", "KerrProductAtlas", "KerrMetricAtlas", "KerrMetricOverlap", "KerrOverlapReverse", "KerrMiddleOverlap", "KerrGlobalMetric", "KerrMetricEuclidean", "ChenTeoRodOneTensor", "ChenTeoFirstRodMetric", "ChenTeoRodOneRegularization", "ChenTeoLastCornerMetric", "ChenTeoJunction", "ChenTeoCornerCartesian", "ChenTeoCornerMetric", "ChenTeoFivePair", "AtlasMetricCurveSpeed", "AtlasMetricPullbackDistance", "AtlasOpenMetricEmbedding", "CompletionCompactExhaustion", "KerrGlobalPathMetric", "KerrAtlasStrata", "KerrSmoothCompletion", "KerrRegularChartCompatibility", "KerrJointRegular", "ChenTeoDiskTransitions", "ChenTeoCollapsedOrbit", "ChenTeoPolarCells", "ChenTeoCellTensor", "ChenTeoDiskTensorPositivity", "ChenTeoCellPositivity", "ChenTeoCellConnection", "ChenTeoDiskCharts", "ChenTeoEuclideanCharts", "ChenTeoDiskFibers", "ChenTeoFiberCompatibility", "ChenTeoChartDescent", "MetricChartDenseOverlap", "ChenTeoEuclideanStrata", "ChenTeoCompletionAssembly", "ChenTeoModelTopology", "ChenTeoDiskGluing", "ChenTeoDiskAnalytic", "ChenTeoDiskPolar", "ChenTeoDiskCoordinates", "ChenTeoDiskDomains", "ChenTeoDiskAtlas", "ChenTeoDiskTransitionsActual", "ChenTeoDiskRegularImage", "ChenTeoRegularDiskPullback", "ChenTeoRegularMetricCompatibility", "ChenTeoSmoothCompletion", "SmoothProductAtlas", "EqualProductFromFactors", "RepeatedWeylLocalOrientation", "NormalOrbitLength", "MovingBallIntrinsicSelection", "RadialChartGauss", "KillingChartTransport", "NormalOrbitCoordinates", "AtlasKillingField", "MovingBallChartField", "NormalDomainRadialContinuity", "NormalDomainData", "StrongNormalDomain", "CurvatureFourCorollary"]
 
 [[require]]
 name = "mathlib"
@@ -128,6 +128,9 @@ name = "InscribedBallContact"
 
 [[lean_lib]]
 name = "RegularHullContact"
+
+[[lean_lib]]
+name = "RadialHullContactCriterion"
 
 [[lean_lib]]
 name = "ShortGeodesicChart"
@@ -349,6 +352,9 @@ name = "ShortGeodesicCenter"
 name = "KerrHull"
 
 [[lean_lib]]
+name = "KerrOrdinaryHull"
+
+[[lean_lib]]
 name = "FubiniStudySupport"
 
 [[lean_lib]]
@@ -410,6 +416,12 @@ name = "ChenTeoGenerators"
 
 [[lean_lib]]
 name = "ChenTeoContact"
+
+[[lean_lib]]
+name = "ShortChordOrdinaryTransfer"
+
+[[lean_lib]]
+name = "ChenTeoOrdinaryHull"
 
 [[lean_lib]]
 name = "ChenTeoHull"
@@ -524,6 +536,9 @@ name = "GaussianMetricPullback"
 
 [[lean_lib]]
 name = "NonlinearRicciPullback"
+
+[[lean_lib]]
+name = "HarmonicRicci"
 
 [[lean_lib]]
 name = "EinsteinTrialConstraints"
@@ -644,6 +659,12 @@ name = "ThreePointHullDimension"
 
 [[lean_lib]]
 name = "ComplexLineHull"
+
+[[lean_lib]]
+name = "ComplexHyperbolicReflectedPaper"
+
+[[lean_lib]]
+name = "ComplexHullPaperClassification"
 
 [[lean_lib]]
 name = "ComplexHullClassification"
@@ -917,6 +938,12 @@ name = "RealSpaceFormIsometry"
 name = "CubicHullSpaceFormConverse"
 
 [[lean_lib]]
+name = "CubicHullLocalTrap"
+
+[[lean_lib]]
+name = "CubicHullArbitraryPoint"
+
+[[lean_lib]]
 name = "CubicHullConjectures"
 
 [[lean_lib]]
@@ -954,6 +981,9 @@ name = "FlatBundleTrivialization"
 
 [[lean_lib]]
 name = "ProjectiveStraightChart"
+
+[[lean_lib]]
+name = "CubicHullAffinePaper"
 
 [[lean_lib]]
 name = "PseudoRiemannianHullRigidity"
@@ -1496,6 +1526,15 @@ name = "CartanHadamardSmoothDependence"
 name = "CartanHadamardGlobalEstimates"
 
 [[lean_lib]]
+name = "SymmetricHadamardHull"
+
+[[lean_lib]]
+name = "SymmetricHadamardFlat"
+
+[[lean_lib]]
+name = "SymmetricNegativeTrace"
+
+[[lean_lib]]
 name = "InterpolationDiameterSearch"
 
 [[lean_lib]]
@@ -1566,3 +1605,1251 @@ name = "EinsteinFourOrdinaryHull"
 
 [[lean_lib]]
 name = "EinsteinFourDensityOrdinary"
+
+[[lean_lib]]
+name = "PeriodicInverse"
+
+[[lean_lib]]
+name = "PeriodicLift"
+
+[[lean_lib]]
+name = "SmoothEinsteinAssembly"
+
+[[lean_lib]]
+name = "PeriodicDecay"
+
+[[lean_lib]]
+name = "PeriodicWeighted"
+
+[[lean_lib]]
+name = "EinsteinAnalyticBranch"
+
+[[lean_lib]]
+name = "RealFourier"
+
+[[lean_lib]]
+name = "FourierMultipliers"
+
+[[lean_lib]]
+name = "FourierFlatInverse"
+
+[[lean_lib]]
+name = "FourierDerivatives"
+
+[[lean_lib]]
+name = "FourierSynthesis"
+
+[[lean_lib]]
+name = "FourierPerturbation"
+
+[[lean_lib]]
+name = "FourierDifferentiation"
+
+[[lean_lib]]
+name = "VariableFourier"
+
+[[lean_lib]]
+name = "RealVariableFourier"
+
+[[lean_lib]]
+name = "HarmonicCoordinateChart"
+
+[[lean_lib]]
+name = "ChartRegularity"
+
+[[lean_lib]]
+name = "EinsteinRawJet"
+
+[[lean_lib]]
+name = "FourierBounds"
+
+[[lean_lib]]
+name = "FourierReconstruction"
+
+[[lean_lib]]
+name = "EinsteinScalarComposition"
+
+[[lean_lib]]
+name = "GenericConnectionTransport"
+
+[[lean_lib]]
+name = "GaugeBridge"
+
+[[lean_lib]]
+name = "InverseNeighborhood"
+
+[[lean_lib]]
+name = "MinimizingStageTransfer"
+
+[[lean_lib]]
+name = "HarmonicCoordinateFourier"
+
+[[lean_lib]]
+name = "FourierHarmonicCoordinates"
+
+[[lean_lib]]
+name = "FourierHarmonicEquation"
+
+[[lean_lib]]
+name = "FourierWiener"
+
+[[lean_lib]]
+name = "FourierRescale"
+
+[[lean_lib]]
+name = "FourierPeriodicSmall"
+
+[[lean_lib]]
+name = "PeriodicRealCoordinates"
+
+[[lean_lib]]
+name = "PeriodicTorusCoordinates"
+
+[[lean_lib]]
+name = "FourierWienerAlgebra"
+
+[[lean_lib]]
+name = "WienerRawPolynomial"
+
+[[lean_lib]]
+name = "RadialContainment"
+
+[[lean_lib]]
+name = "PeriodicHarmonicAnchor"
+
+[[lean_lib]]
+name = "PeriodicHarmonicData"
+
+[[lean_lib]]
+name = "SmoothOperatorHarmonicCoordinates"
+
+[[lean_lib]]
+name = "NormalizedMetricHarmonicCoordinates"
+
+[[lean_lib]]
+name = "WienerFlatLinearization"
+
+[[lean_lib]]
+name = "FourierCoefficientContinuity"
+
+[[lean_lib]]
+name = "FourierWeightedForcing"
+
+[[lean_lib]]
+name = "WienerInverseThreshold"
+
+[[lean_lib]]
+name = "WienerMetricRecovery"
+
+[[lean_lib]]
+name = "WienerResidualEvaluation"
+
+[[lean_lib]]
+name = "WienerTranslationJets"
+
+[[lean_lib]]
+name = "WienerTranslationResidual"
+
+[[lean_lib]]
+name = "PeriodicCutoffFourier"
+
+[[lean_lib]]
+name = "PeriodicDisplacementJacobian"
+
+[[lean_lib]]
+name = "WienerOriginDerivative"
+
+[[lean_lib]]
+name = "LocalizedEinsteinRegularity"
+
+[[lean_lib]]
+name = "AffineMetricReduction"
+
+[[lean_lib]]
+name = "AffineScalarRescaling"
+
+[[lean_lib]]
+name = "NestedCutoff"
+
+[[lean_lib]]
+name = "HarmonicEinsteinCutoffApplication"
+
+[[lean_lib]]
+name = "FourierMoment"
+
+[[lean_lib]]
+name = "MomentRegularity"
+
+[[lean_lib]]
+name = "MomentSynthesis"
+
+[[lean_lib]]
+name = "WeightedAnchor"
+
+[[lean_lib]]
+name = "WeightedConvolution"
+
+[[lean_lib]]
+name = "WeightedHarmonicAnchor"
+
+[[lean_lib]]
+name = "WeightedHarmonicCoordinates"
+
+[[lean_lib]]
+name = "WeightedInverse"
+
+[[lean_lib]]
+name = "WeightedNorm"
+
+[[lean_lib]]
+name = "WeightedNormalizedMetric"
+
+[[lean_lib]]
+name = "WeightedPeriodicSmall"
+
+[[lean_lib]]
+name = "WeightedPerturbation"
+
+[[lean_lib]]
+name = "WeightedRealCoefficients"
+
+[[lean_lib]]
+name = "WeightedSmoothOperator"
+
+[[lean_lib]]
+name = "EinsteinGermHomeomorph"
+
+[[lean_lib]]
+name = "HarmonicFinalRegularity"
+
+[[lean_lib]]
+name = "AnalyticInverseChart"
+
+[[lean_lib]]
+name = "HarmonicPullbackEquations"
+
+[[lean_lib]]
+name = "HarmonicEinsteinCoordinates"
+
+[[lean_lib]]
+name = "EinsteinSmoothPaper"
+
+[[lean_lib]]
+name = "OriginalImageChart"
+
+[[lean_lib]]
+name = "EinsteinImageFamily"
+
+[[lean_lib]]
+name = "GlobalChartOrdinaryHull"
+
+[[lean_lib]]
+name = "EinsteinManifoldChart"
+
+[[lean_lib]]
+name = "SmoothMetricConvergence"
+
+[[lean_lib]]
+name = "EinsteinIntrinsicPaper"
+
+[[lean_lib]]
+name = "RadialOriginalTransport"
+
+[[lean_lib]]
+name = "EinsteinCurvatureJetTransport"
+
+[[lean_lib]]
+name = "EinsteinImageJet"
+
+[[lean_lib]]
+name = "CubicHullCurvatureReadout"
+
+[[lean_lib]]
+name = "EinsteinStationaryFourJetRealization"
+
+[[lean_lib]]
+name = "EinsteinStationaryFourJetConvergence"
+
+[[lean_lib]]
+name = "StationaryJoint"
+
+[[lean_lib]]
+name = "EinsteinStationaryApproximation"
+
+[[lean_lib]]
+name = "AnalyticNullSet"
+
+[[lean_lib]]
+name = "CubicHullTypicalFrames"
+
+[[lean_lib]]
+name = "StationaryRadialHull"
+
+[[lean_lib]]
+name = "StationaryJacobiRead"
+
+[[lean_lib]]
+name = "StationaryRadialAssembly"
+
+[[lean_lib]]
+name = "EinsteinStationaryOrdinaryApproximation"
+
+[[lean_lib]]
+name = "EinsteinRankOneOrdinary"
+
+[[lean_lib]]
+name = "TrappedLength"
+
+[[lean_lib]]
+name = "EinsteinStationaryIntrinsic"
+
+[[lean_lib]]
+name = "EinsteinStationaryAdaptedFrame"
+
+[[lean_lib]]
+name = "EinsteinStationaryChartComposition"
+
+[[lean_lib]]
+name = "EinsteinStationaryReference"
+
+[[lean_lib]]
+name = "EinsteinStationaryRelabel"
+
+[[lean_lib]]
+name = "StationaryDerivativeBasis"
+
+[[lean_lib]]
+name = "StationaryNormalizationSymbol"
+
+[[lean_lib]]
+name = "StationaryPullbackCancellation"
+
+[[lean_lib]]
+name = "EinsteinStationarySmoothApproximation"
+
+[[lean_lib]]
+name = "MovingBallContainment"
+
+[[lean_lib]]
+name = "AmbientTrapped"
+
+[[lean_lib]]
+name = "RadialEquality"
+
+[[lean_lib]]
+name = "AffineRadialTransport"
+
+[[lean_lib]]
+name = "FrameRefinement"
+
+[[lean_lib]]
+name = "ComplexHyperbolicSignedContact"
+
+[[lean_lib]]
+name = "ComplexDistinctEdgeInterior"
+
+[[lean_lib]]
+name = "ComplexFanChordContainment"
+
+[[lean_lib]]
+name = "SelectedNormalHull"
+
+[[lean_lib]]
+name = "RiemannianContactCone"
+
+[[lean_lib]]
+name = "EinsteinPolarObstruction"
+
+[[lean_lib]]
+name = "EinsteinPolarCyclic"
+
+[[lean_lib]]
+name = "EinsteinPolarMixed"
+
+[[lean_lib]]
+name = "EinsteinPolarClassification"
+
+[[lean_lib]]
+name = "EinsteinPolarMetric"
+
+[[lean_lib]]
+name = "ComplexInwardProjectionAlgebra"
+
+[[lean_lib]]
+name = "ComplexHyperbolicInwardProjection"
+
+[[lean_lib]]
+name = "AmbientOrdinaryTransfer"
+
+[[lean_lib]]
+name = "KerrAmbient"
+
+[[lean_lib]]
+name = "KerrStageTransfer"
+
+[[lean_lib]]
+name = "KerrFull"
+
+[[lean_lib]]
+name = "KerrRadials"
+
+[[lean_lib]]
+name = "EinsteinPolarDecomposition"
+
+[[lean_lib]]
+name = "LocalKerr"
+
+[[lean_lib]]
+name = "LocalKerrEndpoint"
+
+[[lean_lib]]
+name = "LocalKerrFull"
+
+[[lean_lib]]
+name = "ProductCoordinateCurvature"
+
+[[lean_lib]]
+name = "EinsteinPolarFrameChange"
+
+[[lean_lib]]
+name = "EinsteinPolarAxes"
+
+[[lean_lib]]
+name = "EinsteinPolarLiftBridge"
+
+[[lean_lib]]
+name = "EinsteinPolarSpin"
+
+[[lean_lib]]
+name = "AmbientChartTransfer"
+
+[[lean_lib]]
+name = "ChenTeoNamedAmbient"
+
+[[lean_lib]]
+name = "EinsteinPolarPaper"
+
+[[lean_lib]]
+name = "EinsteinPolarRotation"
+
+[[lean_lib]]
+name = "EinsteinPolarPointwise"
+
+[[lean_lib]]
+name = "AtlasHausdorffDimension"
+
+[[lean_lib]]
+name = "EinsteinFourIntrinsicDimension"
+
+[[lean_lib]]
+name = "CubicHullFrameVolume"
+
+[[lean_lib]]
+name = "CubicHullFrameVolumeAveraging"
+
+[[lean_lib]]
+name = "CubicHullFrameVolumeMatrix"
+
+[[lean_lib]]
+name = "NormalAtlasIsometry"
+
+[[lean_lib]]
+name = "SymmetricNormalReflection"
+
+[[lean_lib]]
+name = "SymmetricNormalCurvature"
+
+[[lean_lib]]
+name = "ParallelCurvatureDerivation"
+
+[[lean_lib]]
+name = "SymmetricNormalParallel"
+
+[[lean_lib]]
+name = "SymmetricFlatNormal"
+
+[[lean_lib]]
+name = "InnamiBiLipschitz"
+
+[[lean_lib]]
+name = "InnamiContractedPatch"
+
+[[lean_lib]]
+name = "InnamiCoordinateTheorem"
+
+[[lean_lib]]
+name = "InnamiDimensionTransport"
+
+[[lean_lib]]
+name = "InnamiEndpoint"
+
+[[lean_lib]]
+name = "InnamiInterpolation"
+
+[[lean_lib]]
+name = "InnamiInverseSeed"
+
+[[lean_lib]]
+name = "InnamiLocalPatch"
+
+[[lean_lib]]
+name = "InnamiNormalModel"
+
+[[lean_lib]]
+name = "InnamiPatchAssembly"
+
+[[lean_lib]]
+name = "InnamiPatchGeometry"
+
+[[lean_lib]]
+name = "InnamiPatchPropagation"
+
+[[lean_lib]]
+name = "InnamiPositiveDisk"
+
+[[lean_lib]]
+name = "InnamiSeed"
+
+[[lean_lib]]
+name = "InnamiSpan"
+
+[[lean_lib]]
+name = "InnamiSpanBasis"
+
+[[lean_lib]]
+name = "SymmetricProductEigenspace"
+
+[[lean_lib]]
+name = "SymmetricProductCurvatureAlgebra"
+
+[[lean_lib]]
+name = "SymmetricProductSelection"
+
+[[lean_lib]]
+name = "SymmetricProductTangent"
+
+[[lean_lib]]
+name = "SymmetricProductSelected"
+
+[[lean_lib]]
+name = "SymmetricProductRadial"
+
+[[lean_lib]]
+name = "SymmetricProductRealization"
+
+[[lean_lib]]
+name = "SymmetricProductVariation"
+
+[[lean_lib]]
+name = "SymmetricProductConnection"
+
+[[lean_lib]]
+name = "SymmetricProductAtPoint"
+
+[[lean_lib]]
+name = "SymmetricProductNegative"
+
+[[lean_lib]]
+name = "SymmetricProductNormalChart"
+
+[[lean_lib]]
+name = "SymmetricExtremalFlat"
+
+[[lean_lib]]
+name = "ImmersedAffineChords"
+
+[[lean_lib]]
+name = "ImmersedMetricConnection"
+
+[[lean_lib]]
+name = "ImmersedNormalDistance"
+
+[[lean_lib]]
+name = "InnamiAtlasConvex"
+
+[[lean_lib]]
+name = "InnamiAtlasDimension"
+
+[[lean_lib]]
+name = "InnamiChartTransport"
+
+[[lean_lib]]
+name = "InnamiCommonNormal"
+
+[[lean_lib]]
+name = "InnamiLocalChord"
+
+[[lean_lib]]
+name = "InnamiLocalInputs"
+
+[[lean_lib]]
+name = "InnamiLocalNormalInverse"
+
+[[lean_lib]]
+name = "InnamiManifold"
+
+[[lean_lib]]
+name = "InnamiPairLog"
+
+[[lean_lib]]
+name = "KleinAffineChords"
+
+[[lean_lib]]
+name = "KleinPolarMetric"
+
+[[lean_lib]]
+name = "KleinProductGeodesic"
+
+[[lean_lib]]
+name = "KleinProductModel"
+
+[[lean_lib]]
+name = "KleinProductSlice"
+
+[[lean_lib]]
+name = "NormalAtlasAffineMinimizing"
+
+[[lean_lib]]
+name = "SymmetricProductCross"
+
+[[lean_lib]]
+name = "SymmetricProductEmbedding"
+
+[[lean_lib]]
+name = "SymmetricProductEndpoint"
+
+[[lean_lib]]
+name = "SymmetricProductFlow"
+
+[[lean_lib]]
+name = "SymmetricProductFlowDerivative"
+
+[[lean_lib]]
+name = "SymmetricProductGram"
+
+[[lean_lib]]
+name = "SymmetricProductMetricDerivative"
+
+[[lean_lib]]
+name = "SymmetricProductNormalDerivative"
+
+[[lean_lib]]
+name = "SymmetricProductPaper"
+
+[[lean_lib]]
+name = "SymmetricProductTotallyGeodesic"
+
+[[lean_lib]]
+name = "InnamiDiagonal"
+
+[[lean_lib]]
+name = "InnamiFinal"
+
+[[lean_lib]]
+name = "InnamiGeodesics"
+
+[[lean_lib]]
+name = "InnamiJoint"
+
+[[lean_lib]]
+name = "InnamiRebase"
+
+[[lean_lib]]
+name = "InnamiRegular"
+
+[[lean_lib]]
+name = "InnamiRest"
+
+[[lean_lib]]
+name = "InnamiEmbeddedPatch"
+
+[[lean_lib]]
+name = "SmoothMetricFrames"
+
+[[lean_lib]]
+name = "SmoothRepeatedWeylFrame"
+
+[[lean_lib]]
+name = "InnamiPatchSmooth"
+
+[[lean_lib]]
+name = "InnamiSmooth"
+
+[[lean_lib]]
+name = "InnamiSmoothChart"
+
+[[lean_lib]]
+name = "InnamiTangentPatch"
+
+[[lean_lib]]
+name = "InnamiSmoothPatch"
+
+[[lean_lib]]
+name = "InnamiOriginalAtlas"
+
+[[lean_lib]]
+name = "RepeatedWeylCoordinate"
+
+[[lean_lib]]
+name = "EqualProductMarked"
+
+[[lean_lib]]
+name = "EqualProductSplit"
+
+[[lean_lib]]
+name = "EqualProductHullBridge"
+
+[[lean_lib]]
+name = "EqualProductAssembly"
+
+[[lean_lib]]
+name = "GibbonsHawkingGenericJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingFrameJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingFrameCompatibility"
+
+[[lean_lib]]
+name = "RegularMetricCompletion"
+
+[[lean_lib]]
+name = "MovingVariation"
+
+[[lean_lib]]
+name = "MovingVariationAt"
+
+[[lean_lib]]
+name = "ChenTeoRegularCoordinates"
+
+[[lean_lib]]
+name = "ChenTeoRodChart"
+
+[[lean_lib]]
+name = "ChenTeoRegularOrbit"
+
+[[lean_lib]]
+name = "RegularMetricHullCompletion"
+
+[[lean_lib]]
+name = "ChenTeoOrbitTransition"
+
+[[lean_lib]]
+name = "ChenTeoRegularAtlas"
+
+[[lean_lib]]
+name = "KerrQuotientChart"
+
+[[lean_lib]]
+name = "KerrQuotientAtlas"
+
+[[lean_lib]]
+name = "KerrQuotientFlows"
+
+[[lean_lib]]
+name = "KerrQuotientBolt"
+
+[[lean_lib]]
+name = "KerrQuotientTopology"
+
+[[lean_lib]]
+name = "KerrQuotientLineElement"
+
+[[lean_lib]]
+name = "KerrQuotientSmooth"
+
+[[lean_lib]]
+name = "KerrQuotientHandoff"
+
+[[lean_lib]]
+name = "GibbonsHawkingLinearJet"
+
+[[lean_lib]]
+name = "ManifoldPathMetric"
+
+[[lean_lib]]
+name = "ManifoldPathMetricTopology"
+
+[[lean_lib]]
+name = "KerrGlobalOrbitTransition"
+
+[[lean_lib]]
+name = "KerrGlobalRegularAtlas"
+
+[[lean_lib]]
+name = "KerrLengthCompletion"
+
+[[lean_lib]]
+name = "ChenTeoLengthCompletion"
+
+[[lean_lib]]
+name = "AtlasMetricHullCompletion"
+
+[[lean_lib]]
+name = "ChenTeoHullConfinement"
+
+[[lean_lib]]
+name = "MovingPairEnergy"
+
+[[lean_lib]]
+name = "MovingUniformVariation"
+
+[[lean_lib]]
+name = "MovingRadialVelocity"
+
+[[lean_lib]]
+name = "MovingVelocityVariation"
+
+[[lean_lib]]
+name = "MetricBetweenness"
+
+[[lean_lib]]
+name = "LocalAtlasBetweenness"
+
+[[lean_lib]]
+name = "LocalHullCompletion"
+
+[[lean_lib]]
+name = "ChenTeoCompletedHull"
+
+[[lean_lib]]
+name = "KerrCompletedHull"
+
+[[lean_lib]]
+name = "MovingSelector"
+
+[[lean_lib]]
+name = "MovingConstructedContact"
+
+[[lean_lib]]
+name = "MovingAmbientPaths"
+
+[[lean_lib]]
+name = "MovingCommonTrap"
+
+[[lean_lib]]
+name = "MovingBallPaths"
+
+[[lean_lib]]
+name = "MovingCompactContact"
+
+[[lean_lib]]
+name = "MovingFrameDerivatives"
+
+[[lean_lib]]
+name = "MovingActualFrameContact"
+
+[[lean_lib]]
+name = "MovingReverseSegment"
+
+[[lean_lib]]
+name = "MovingAffineNormal"
+
+[[lean_lib]]
+name = "MovingAffineArcs"
+
+[[lean_lib]]
+name = "MovingGeodesicArcs"
+
+[[lean_lib]]
+name = "MovingContactConstruction"
+
+[[lean_lib]]
+name = "MovingFrameVariation"
+
+[[lean_lib]]
+name = "MovingNormalizedContact"
+
+[[lean_lib]]
+name = "MovingGatedFrame"
+
+[[lean_lib]]
+name = "MovingLogDerivative"
+
+[[lean_lib]]
+name = "MovingRestDerivative"
+
+[[lean_lib]]
+name = "MovingBallKillingAssembly"
+
+[[lean_lib]]
+name = "MovingBallAssembly"
+
+[[lean_lib]]
+name = "MovingContactVariation"
+
+[[lean_lib]]
+name = "MovingKillingVariation"
+
+[[lean_lib]]
+name = "KerrCompletionStationary"
+
+[[lean_lib]]
+name = "PairwiseNormal"
+
+[[lean_lib]]
+name = "PairwiseContact"
+
+[[lean_lib]]
+name = "PairwiseSelector"
+
+[[lean_lib]]
+name = "PairwiseMovingBall"
+
+[[lean_lib]]
+name = "RadialKillingPairing"
+
+[[lean_lib]]
+name = "PairwiseAtlasTrace"
+
+[[lean_lib]]
+name = "MovingBallAtlas"
+
+[[lean_lib]]
+name = "MovingBallTime"
+
+[[lean_lib]]
+name = "KerrBoltCoefficients"
+
+[[lean_lib]]
+name = "KerrBoltCartesian"
+
+[[lean_lib]]
+name = "KerrBoltAnalytic"
+
+[[lean_lib]]
+name = "KerrBoltPolar"
+
+[[lean_lib]]
+name = "KerrBoltMetric"
+
+[[lean_lib]]
+name = "KerrBoltOverlap"
+
+[[lean_lib]]
+name = "KerrCorner"
+
+[[lean_lib]]
+name = "KerrCornerMetric"
+
+[[lean_lib]]
+name = "KerrCornerConnection"
+
+[[lean_lib]]
+name = "KerrBoltQuotient"
+
+[[lean_lib]]
+name = "KerrBoltIsometry"
+
+[[lean_lib]]
+name = "KerrCornerOverlap"
+
+[[lean_lib]]
+name = "KerrCornerIsometry"
+
+[[lean_lib]]
+name = "KerrBoltFinal"
+
+[[lean_lib]]
+name = "KerrPolarBlowdown"
+
+[[lean_lib]]
+name = "KerrThermalTopology"
+
+[[lean_lib]]
+name = "KerrThermalFibers"
+
+[[lean_lib]]
+name = "KerrDoubleBlowdown"
+
+[[lean_lib]]
+name = "KerrBoltStationaryHandoff"
+
+[[lean_lib]]
+name = "KerrBoltPatch"
+
+[[lean_lib]]
+name = "KerrBoltCharts"
+
+[[lean_lib]]
+name = "KerrAngularGluing"
+
+[[lean_lib]]
+name = "KerrAngularMetricGluing"
+
+[[lean_lib]]
+name = "ChenTeoPolarExtension"
+
+[[lean_lib]]
+name = "KerrAngularQuotient"
+
+[[lean_lib]]
+name = "KerrCollapsedExterior"
+
+[[lean_lib]]
+name = "ChenTeoFirstRodQuotient"
+
+[[lean_lib]]
+name = "RegularSegmentDetour"
+
+[[lean_lib]]
+name = "RegularChartBound"
+
+[[lean_lib]]
+name = "RegularCompletionExtension"
+
+[[lean_lib]]
+name = "MetricSpeedBound"
+
+[[lean_lib]]
+name = "CompletionPathComparison"
+
+[[lean_lib]]
+name = "SmoothCompletionComparison"
+
+[[lean_lib]]
+name = "PathScalarSpeed"
+
+[[lean_lib]]
+name = "ChenTeoEndBound"
+
+[[lean_lib]]
+name = "ChenTeoEndEscape"
+
+[[lean_lib]]
+name = "ChenTeoLastRodCoefficients"
+
+[[lean_lib]]
+name = "KerrEndBound"
+
+[[lean_lib]]
+name = "ChenTeoRodOneCoefficients"
+
+[[lean_lib]]
+name = "ChenTeoCornerRadial"
+
+[[lean_lib]]
+name = "ChenTeoCornerAngular"
+
+[[lean_lib]]
+name = "ChenTeoCornerQuotients"
+
+[[lean_lib]]
+name = "ChenTeoCornerValues"
+
+[[lean_lib]]
+name = "KerrRegularInclusion"
+
+[[lean_lib]]
+name = "ChenTeoLastRodMetric"
+
+[[lean_lib]]
+name = "ChenTeoCornerLowerCoefficients"
+
+[[lean_lib]]
+name = "ChenTeoCornerUpperCoefficients"
+
+[[lean_lib]]
+name = "KerrSphereAtlas"
+
+[[lean_lib]]
+name = "KerrSphereMiddle"
+
+[[lean_lib]]
+name = "KerrAngularAtlas"
+
+[[lean_lib]]
+name = "KerrProductAtlas"
+
+[[lean_lib]]
+name = "KerrMetricAtlas"
+
+[[lean_lib]]
+name = "KerrMetricOverlap"
+
+[[lean_lib]]
+name = "KerrOverlapReverse"
+
+[[lean_lib]]
+name = "KerrMiddleOverlap"
+
+[[lean_lib]]
+name = "KerrGlobalMetric"
+
+[[lean_lib]]
+name = "KerrMetricEuclidean"
+
+[[lean_lib]]
+name = "ChenTeoRodOneTensor"
+
+[[lean_lib]]
+name = "ChenTeoFirstRodMetric"
+
+[[lean_lib]]
+name = "ChenTeoRodOneRegularization"
+
+[[lean_lib]]
+name = "ChenTeoLastCornerMetric"
+
+[[lean_lib]]
+name = "ChenTeoJunction"
+
+[[lean_lib]]
+name = "ChenTeoCornerCartesian"
+
+[[lean_lib]]
+name = "ChenTeoCornerMetric"
+
+[[lean_lib]]
+name = "ChenTeoFivePair"
+
+[[lean_lib]]
+name = "AtlasMetricCurveSpeed"
+
+[[lean_lib]]
+name = "AtlasMetricPullbackDistance"
+
+[[lean_lib]]
+name = "AtlasOpenMetricEmbedding"
+
+[[lean_lib]]
+name = "CompletionCompactExhaustion"
+
+[[lean_lib]]
+name = "KerrGlobalPathMetric"
+
+[[lean_lib]]
+name = "KerrAtlasStrata"
+
+[[lean_lib]]
+name = "KerrSmoothCompletion"
+
+[[lean_lib]]
+name = "KerrRegularChartCompatibility"
+
+[[lean_lib]]
+name = "KerrJointRegular"
+
+[[lean_lib]]
+name = "ChenTeoDiskTransitions"
+
+[[lean_lib]]
+name = "ChenTeoCollapsedOrbit"
+
+[[lean_lib]]
+name = "ChenTeoPolarCells"
+
+[[lean_lib]]
+name = "ChenTeoCellTensor"
+
+[[lean_lib]]
+name = "ChenTeoDiskTensorPositivity"
+
+[[lean_lib]]
+name = "ChenTeoCellPositivity"
+
+[[lean_lib]]
+name = "ChenTeoCellConnection"
+
+[[lean_lib]]
+name = "ChenTeoDiskCharts"
+
+[[lean_lib]]
+name = "ChenTeoEuclideanCharts"
+
+[[lean_lib]]
+name = "ChenTeoDiskFibers"
+
+[[lean_lib]]
+name = "ChenTeoFiberCompatibility"
+
+[[lean_lib]]
+name = "ChenTeoChartDescent"
+
+[[lean_lib]]
+name = "MetricChartDenseOverlap"
+
+[[lean_lib]]
+name = "ChenTeoEuclideanStrata"
+
+[[lean_lib]]
+name = "ChenTeoCompletionAssembly"
+
+[[lean_lib]]
+name = "ChenTeoModelTopology"
+
+[[lean_lib]]
+name = "ChenTeoDiskGluing"
+
+[[lean_lib]]
+name = "ChenTeoDiskAnalytic"
+
+[[lean_lib]]
+name = "ChenTeoDiskPolar"
+
+[[lean_lib]]
+name = "ChenTeoDiskCoordinates"
+
+[[lean_lib]]
+name = "ChenTeoDiskDomains"
+
+[[lean_lib]]
+name = "ChenTeoDiskAtlas"
+
+[[lean_lib]]
+name = "ChenTeoDiskTransitionsActual"
+
+[[lean_lib]]
+name = "ChenTeoDiskRegularImage"
+
+[[lean_lib]]
+name = "ChenTeoRegularDiskPullback"
+
+[[lean_lib]]
+name = "ChenTeoRegularMetricCompatibility"
+
+[[lean_lib]]
+name = "ChenTeoSmoothCompletion"
+
+[[lean_lib]]
+name = "SmoothProductAtlas"
+
+[[lean_lib]]
+name = "EqualProductFromFactors"
+
+[[lean_lib]]
+name = "RepeatedWeylLocalOrientation"
+
+[[lean_lib]]
+name = "NormalOrbitLength"
+
+[[lean_lib]]
+name = "MovingBallIntrinsicSelection"
+
+[[lean_lib]]
+name = "RadialChartGauss"
+
+[[lean_lib]]
+name = "KillingChartTransport"
+
+[[lean_lib]]
+name = "NormalOrbitCoordinates"
+
+[[lean_lib]]
+name = "AtlasKillingField"
+
+[[lean_lib]]
+name = "MovingBallChartField"
+
+[[lean_lib]]
+name = "NormalDomainRadialContinuity"
+
+[[lean_lib]]
+name = "NormalDomainData"
+
+[[lean_lib]]
+name = "StrongNormalDomain"
+
+[[lean_lib]]
+name = "CurvatureFourCorollary"

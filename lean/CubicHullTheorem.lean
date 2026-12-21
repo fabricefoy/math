@@ -153,9 +153,8 @@ section Ambient
 variable {M ι : Type*} [TopologicalSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [ProperSpace E] in
-/-- A short chart agreeing with all ambient minimizing chords on a compact
-trapped hull transfers every interpolation stage and its closure. -/
-private theorem ambient_transfer (A : MetricAtlas ι E M) (i : ι)
+/-- Transport the specified omitted extreme point to the ambient minimizing hull. -/
+theorem ambient_hull_transfer_point (A : MetricAtlas ι E M) (i : ι)
     (g : ShortExponential (christoffelAcceleration (A.metric i).Γ) (0 : E))
     (G : Set E) (hcompact : IsCompact (closure (shortHull g G)))
     (hdom : closure (shortHull g G) ⊆ (A.chart i).target)
@@ -171,9 +170,11 @@ private theorem ambient_transfer (A : MetricAtlas ι E M) (i : ι)
       ab.1 ≠ ab.2 → ∀ t ∈ Ioo (0 : ℝ) 1, g.segment ab t ≠ p) :
     let H := EinsteinRepeatedAmbientHull.hull A ((A.chart i).symm '' G)
     IsCompact (closure H) ∧ ¬ IsClosed H ∧
-      ∃ q ∈ closure H, q ∉ H ∧
-        ∀ x ∈ closure H, ∀ y ∈ closure H, x ≠ y →
-          ∀ D : AffineChord A x y, D.Minimizing → ∀ t ∈ Ioo (0 : ℝ) 1, D.pos t ≠ q := by
+    (A.chart i).symm p ∈ closure H ∧ (A.chart i).symm p ∉ H ∧
+    (∀ x ∈ closure H, ∀ y ∈ closure H, x ≠ y →
+      ∀ D : AffineChord A x y, D.Minimizing → ∀ t ∈ Ioo (0 : ℝ) 1,
+        D.pos t ≠ (A.chart i).symm p) ∧
+    closure H = (A.chart i).symm '' closure (shortHull g G) := by
   classical
   let F := (A.chart i).symm
   let Q := closure (shortHull g G)
@@ -226,9 +227,9 @@ private theorem ambient_transfer (A : MetricAtlas ι E M) (i : ι)
     rintro ⟨x,hx,hEq⟩
     have hx' := (A.chart i).symm.injOn (hdom (subset_closure hx)) (hdom hp) hEq
     exact homit (hx' ▸ hx)
-  change IsCompact (closure (EinsteinRepeatedAmbientHull.hull A (F '' G))) ∧ _
+  dsimp only
   rw [hHull,hClosure]
-  refine ⟨hC,?_,F p,mem_image_of_mem F hp,hmiss,?_⟩
+  refine ⟨hC,?_,mem_image_of_mem F hp,hmiss,?_,rfl⟩
   · intro hclosed
     exact hmiss (hclosed.closure_eq ▸ (hClosure.symm ▸ mem_image_of_mem F hp))
   · rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ hne D hD t ht hEq
@@ -237,6 +238,32 @@ private theorem ambient_transfer (A : MetricAtlas ι E M) (i : ι)
     have he := ((huniq D hD hti).trans (hCpos hti)).symm.trans hEq
     exact hno (x,y) hx hy (fun h => hne (congrArg F h)) t ht
       ((A.chart i).symm.injOn (hdom ((hseg (x,y) hx hy).2 t hti)) (hdom hp) he)
+
+omit [FiniteDimensional ℝ E] [ProperSpace E] in
+/-- Transport the short hull and an omitted extreme point to the ambient minimizing hull. -/
+theorem ambient_hull_transfer (A : MetricAtlas ι E M) (i : ι)
+    (g : ShortExponential (christoffelAcceleration (A.metric i).Γ) (0 : E))
+    (G : Set E) (hcompact : IsCompact (closure (shortHull g G)))
+    (hdom : closure (shortHull g G) ⊆ (A.chart i).target)
+    (hseg : ∀ ab : E × E, ab.1 ∈ closure (shortHull g G) → ab.2 ∈ closure (shortHull g G) →
+      ab ∈ g.segmentDomain ∧ ∀ t ∈ Icc 0 1, g.segment ab t ∈ closure (shortHull g G))
+    (hagree : ∀ ab : E × E, ab.1 ∈ closure (shortHull g G) → ab.2 ∈ closure (shortHull g G) →
+      let F := (A.chart i).symm
+      ∃ C : AffineChord A (F ab.1) (F ab.2), C.Minimizing ∧
+        EqOn C.pos (F ∘ g.segment ab) times ∧
+        ∀ D : AffineChord A (F ab.1) (F ab.2), D.Minimizing → EqOn D.pos C.pos times)
+    {p : E} (hp : p ∈ closure (shortHull g G)) (homit : p ∉ shortHull g G)
+    (hno : ∀ ab : E × E, ab.1 ∈ closure (shortHull g G) → ab.2 ∈ closure (shortHull g G) →
+      ab.1 ≠ ab.2 → ∀ t ∈ Ioo (0 : ℝ) 1, g.segment ab t ≠ p) :
+    let H := EinsteinRepeatedAmbientHull.hull A ((A.chart i).symm '' G)
+    (IsCompact (closure H) ∧ ¬ IsClosed H ∧
+      ∃ q ∈ closure H, q ∉ H ∧
+        ∀ x ∈ closure H, ∀ y ∈ closure H, x ≠ y →
+          ∀ D : AffineChord A x y, D.Minimizing → ∀ t ∈ Ioo (0 : ℝ) 1, D.pos t ≠ q) ∧
+    closure H = (A.chart i).symm '' closure (shortHull g G) := by
+  obtain ⟨hc,hnc,hq,ho,he,hcl⟩ :=
+    ambient_hull_transfer_point A i g G hcompact hdom hseg hagree hp homit hno
+  exact ⟨⟨hc,hnc,(A.chart i).symm p,hq,ho,he⟩,hcl⟩
 
 /-- The cubic three-point test for ambient minimizing segments.
 The atlas chart is centered and normal, with regularity and normalization
@@ -289,8 +316,8 @@ theorem eventually_ambientHull_nonclosed (A : MetricAtlas ι E M) (i : ι)
   have hab (ab : E × E) (h₀ : ab.1 ∈ Q) (h₁ : ab.2 ∈ Q) : ab ∈ ball (0,0) ρ := by
     change max (dist ab.1 0) (dist ab.2 0) < ρ
     exact max_lt_iff.mpr ⟨hn _ h₀,hn _ h₁⟩
-  refine ambient_transfer A i g G hcompact (fun x hx => (hball (hab (x,x) hx hx)).1)
-    ht.2 ?_ hp homit hno
+  refine (ambient_hull_transfer A i g G hcompact (fun x hx => (hball (hab (x,x) hx hx)).1)
+    ht.2 ?_ hp homit hno).1
   intro ab h₀ h₁
   obtain ⟨_,_,C,hC,hpos,_,_,huniq⟩ := hball (hab ab h₀ h₁)
   exact ⟨C,hC,hpos,huniq⟩

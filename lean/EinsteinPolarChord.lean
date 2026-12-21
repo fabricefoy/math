@@ -320,6 +320,90 @@ theorem short_chord_polar_projections
   obtain ⟨hw, hunit, hJ⟩ := hform t ht
   exact spectral_projections_of_signed hclosed hcv h0 hs (J t) (hsymJ t ht) hSgn S hS hw hunit hJ
 
+/-- The signed Jacobi inequality at an open-chord point in any linear
+frame. The scalar can normalize the chord velocity before taking limits. -/
+theorem short_chord_signed_polar_cone
+    {Γ : Symbols E} {p : E} (g : ShortExponential (christoffelAcceleration Γ) p)
+    (hΓ : ContDiffAt ℝ 2 Γ p) (hsym : ∀ᶠ x in 𝓝 p, ∀ u v, Γ x u v = Γ x v u) :
+    ∀ᶠ z in 𝓝 (p, (0 : E)), ∀ Q : Set E,
+      (∀ ab ∈ g.segmentDomain, ab.1 ∈ Q → ab.2 ∈ Q →
+        ∀ t ∈ Icc 0 (1 : ℝ), g.segment ab t ∈ Q) →
+      (∀ t ∈ Icc 0 (1 : ℝ), (g.path z t).1 ∈ Q) →
+      ∀ a ∈ Ioo 0 (1 : ℝ), ∀ (T : E ≃L[ℝ] E) (s : ℝ), 0 ≤ s →
+        let K := T ⁻¹' tangentCone Q (g.path z a).1
+        let J := s • T.symm.toContinuousLinearMap.comp
+          ((curvatureOperator Γ (g.path z a).1 (g.path z a).2).comp T.toContinuousLinearMap)
+        IsClosed K ∧ Convex ℝ K ∧ 0 ∈ K ∧
+        (∀ v ∈ K, ∀ t : ℝ, 0 ≤ t → t • v ∈ K) ∧
+        ∀ n ∈ outward K, ∀ v ∈ K, ⟪n,v⟫_ℝ = 0 → ⟪n,J v⟫_ℝ ≤ 0 := by
+  filter_upwards [KKM.ShortChordCones.short_chord_convex_cone_geometry g hΓ hsym] with z hz
+  intro Q hQ hpath a ha T s hs
+  obtain ⟨P,_,_,_,hsign,_,hconv⟩ := hz.2 Q hQ hpath
+  let C := tangentCone Q (g.path z a).1
+  let K := T ⁻¹' C
+  have ht := Ioo_subset_Icc_self ha
+  have hpre : K = ((P.Q a).comp T.toContinuousLinearMap) ⁻¹' ((P.P a) ⁻¹' C) := by
+    ext v
+    simp only [K,mem_preimage,ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,P.PQ a ht]
+  refine ⟨(tangentCone_closed _ _).preimage T.continuous, ?_, ?_, ?_, ?_⟩
+  · change Convex ℝ K
+    rw [hpre]
+    exact (hconv a ha).linear_preimage (((P.Q a).comp T.toContinuousLinearMap).toLinearMap)
+  · change T 0 ∈ C
+    rw [map_zero]
+    exact zero_mem_tangentCone (hpath a ht)
+  · intro v hv t ht'
+    change T (t • v) ∈ C
+    rw [map_smul]
+    exact smul_mem_tangentCone (hpath a ht) ht' hv
+  · intro n hn v hv hnv
+    let L := -(innerSL ℝ n).comp T.symm.toContinuousLinearMap
+    have hL (y : E) : L y = -⟪n,T.symm y⟫_ℝ := rfl
+    have hnonneg (y : E) (hy : y ∈ C) : 0 ≤ L y := by
+      rw [hL, neg_nonneg]
+      apply hn
+      change T (T.symm y) ∈ C
+      rwa [T.apply_symm_apply]
+    have hzero : L (T v) = 0 := by rw [hL,T.symm_apply_apply,hnv,neg_zero]
+    have hh := hsign a ha L hnonneg (T v) hv hzero
+    rw [hL, neg_nonneg] at hh
+    simpa only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe, real_inner_smul_right] using
+      mul_nonpos_of_nonneg_of_nonpos hs hh
+
+/-- The limiting Jacobi operator preserves the selected normal through its
+first two powers when the actual short-chord polars become confined. -/
+theorem short_chord_polar_powers_limit {ι : Type*} {l : Filter ι} [l.NeBot]
+    {Γ : Symbols E} {p : E} (g : ShortExponential (christoffelAcceleration Γ) p)
+    (hΓ : ContDiffAt ℝ 2 Γ p) (hsym : ∀ᶠ x in 𝓝 p, ∀ u v, Γ x u v = Γ x v u)
+    {z : ι → E × E} (hz : Tendsto z l (𝓝 (p,(0 : E))))
+    (Q : ι → Set E) (a : ι → ℝ) (T : ι → E ≃L[ℝ] E) (s : ι → ℝ)
+    (hQ : ∀ᶠ i in l,
+      (∀ ab ∈ g.segmentDomain, ab.1 ∈ Q i → ab.2 ∈ Q i →
+        ∀ t ∈ Icc 0 (1 : ℝ), g.segment ab t ∈ Q i) ∧
+      (∀ t ∈ Icc 0 (1 : ℝ), (g.path (z i) t).1 ∈ Q i) ∧ a i ∈ Ioo 0 1 ∧ 0 ≤ s i)
+    (P : E →L[ℝ] E) {n : ι → E} {ν : E} {δ : ι → ℝ} {J : E →L[ℝ] E}
+    (hn : Tendsto n l (𝓝 ν)) (hδ : Tendsto δ l (𝓝 0))
+    (hsupport : ∀ᶠ i in l,
+      let K := T i ⁻¹' tangentCone (Q i) (g.path (z i) (a i)).1
+      n i ∈ outward K ∧ ∀ m ∈ outward K, ‖P m‖ ≤ δ i * ‖m‖) :
+    let A := fun i => s i • (T i).symm.toContinuousLinearMap.comp
+      ((curvatureOperator Γ (g.path (z i) (a i)).1 (g.path (z i) (a i)).2).comp
+        (T i).toContinuousLinearMap)
+    (∀ᶠ i in l, ∀ x y, ⟪x,A i y⟫_ℝ = ⟪A i x,y⟫_ℝ) →
+      Tendsto A l (𝓝 J) → P (J ν) = 0 ∧ P (J (J ν)) = 0 := by
+  dsimp only
+  intro hSelf hA
+  apply two_powers_of_small_inverse_steps P J ν
+  intro ε hε hsmall w hw
+  apply inverse_step_limit_mem P (fun i => T i ⁻¹' tangentCone (Q i) (g.path (z i) (a i)).1)
+    hA hn hδ ?_ hε.le hsmall hw
+  filter_upwards [hz.eventually (short_chord_signed_polar_cone g hΓ hsym),hQ,hsupport,hSelf]
+    with i hi hQi hsi hSelfi
+  obtain ⟨hclosed,hconv,hzero,hscale,hsign⟩ := hi (Q i) hQi.1 hQi.2.1
+    (a i) hQi.2.2.1 (T i) (s i) hQi.2.2.2
+  exact ⟨hclosed,hconv,hzero,hscale,hsi.1,hSelfi,hsign,hsi.2⟩
+
 end ActualChord
 
 section ContactLimit

@@ -296,6 +296,178 @@ theorem innami_two_stage [PreconnectedSpace M]
   innami_two_stage_of_metricAtlas G.toMetricAtlas hdim G.g_smooth
     (fun i j x hx hy => (G.transition i j x hx hy).of_le (WithTop.coe_le_coe.mpr le_top)) hstage
 
+/-! Componentwise forms of the local rigidity statements. -/
+
+/-- Local closedness of anchored triples gives one curvature value on each
+connected component, without requiring the manifold to be connected. -/
+theorem componentwise_curvature_of_local_distinct_closed_triples
+    (hdim : 2 < Module.finrank ℝ E)
+    (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ ∞ (A.metric i).g x)
+    (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
+      ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
+    (hclosed : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U,
+      b ≠ p → c ≠ p → c ≠ b → IsClosed (hull A ({p,b,c} : Set M))) :
+    ∀ p : M, ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target →
+      (A.chart i).symm x ∈ connectedComponent p → ∀ a b c : E,
+      riemann (A.metric i).Γ x a b c =
+        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
+  classical
+  letI : ProperSpace E := FiniteDimensional.proper ℝ E
+  obtain ⟨B,R,hnormal,hΓ,hgB,htransB⟩ := exists_normal_atlas_of_smooth_metric A hg htrans
+  have hclosedB (p : M) : ∃ U ∈ 𝓝 p, ∀ b ∈ U, ∀ c ∈ U,
+      b ≠ p → c ≠ p → c ≠ b → IsClosed (hull B ({p,b,c} : Set M)) := by
+    obtain ⟨U,hU,h⟩ := hclosed p
+    refine ⟨U,hU,fun b hb c hc hbp hcp hcb => ?_⟩
+    rw [← R.hull_eq]
+    exact h b hb c hc hbp hcp hcb
+  obtain ⟨κ,hκ,hmodel⟩ := locally_constant_curvature_of_local_distinct_closed_triples
+    B hdim hΓ hgB htransB hnormal hclosedB
+  intro p
+  refine ⟨κ p, fun i x hx hxp a b c => ?_⟩
+  have he : κ ((A.chart i).symm x) = κ p :=
+    hκ.apply_eq_of_isPreconnected isPreconnected_connectedComponent hxp mem_connectedComponent
+  have h := hmodel (R.oldIndex i) x ((R.chart_eq i).symm ▸ hx) a b c
+  rw [R.chart_eq i, R.metric_eq i, he] at h
+  exact h
+
+/-- Theorem 2 in compactness-only form. The Hausdorff dimension bound in the
+statement is unnecessary: compactness already implies closedness. -/
+theorem innami_dimension_componentwise_of_metricAtlas
+    (hdim : 2 < Module.finrank ℝ E)
+    (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ ∞ (A.metric i).g x)
+    (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
+      ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
+    (hcompact : ∀ p : M, ∃ U ∈ 𝓝 p, ∀ S : Set M, S ⊆ U → S.ncard = 3 →
+      IsCompact (hull A S)) :
+    ∀ p : M, ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target →
+      (A.chart i).symm x ∈ connectedComponent p → ∀ a b c : E,
+      riemann (A.metric i).Γ x a b c =
+        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
+  apply componentwise_curvature_of_local_distinct_closed_triples A hdim hg htrans
+  intro p
+  obtain ⟨U,hU,hC⟩ := hcompact p
+  refine ⟨U,hU,fun b hb c hc hbp hcp hcb => (hC {p,b,c} ?_ ?_).isClosed⟩
+  · exact insert_subset (mem_of_mem_nhds hU) (insert_subset hb (singleton_subset_iff.mpr hc))
+  · have h : p ∉ ({b,c} : Set M) := by simp [hbp.symm,hcp.symm]
+    rw [Set.ncard_insert_of_not_mem h (by simp), Set.ncard_pair hcb.symm]
+
+/-- Interpolation restricted to minimizing chords contained in the neighborhood.
+Stage zero is the generating set. -/
+def stageWithin (U S : Set M) : ℕ → Set M
+  | 0 => S
+  | n+1 => stageWithin U S n ∪ {x | ∃ a ∈ stageWithin U S n, ∃ b ∈ stageWithin U S n,
+      ∃ D : AffineChord A a b, D.Minimizing ∧ MapsTo D.pos times U ∧
+        ∃ t ∈ times, D.pos t = x}
+
+/-- The ordinary hull formed inside the neighborhood. -/
+def hullWithin (U S : Set M) : Set M := ⋃ n, stageWithin A U S n
+
+/-- The confinement property of a strongly convex normal neighborhood.
+Only this part of strong convexity is needed to compare the stages. -/
+def MinimizersStayIn (U : Set M) : Prop :=
+  ∀ a ∈ U, ∀ b ∈ U, ∀ D : AffineChord A a b, D.Minimizing → MapsTo D.pos times U
+
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [T2Space M] in
+theorem stageWithin_eq_stage {U S : Set M} (hU : MinimizersStayIn A U)
+    (hS : S ⊆ U) (n : ℕ) : stageWithin A U S n = stage A S n := by
+  have hsub (k : ℕ) : stage A S k ⊆ U := by
+    induction k with
+    | zero => exact hS
+    | succ k ih =>
+      rintro x (hx | ⟨a,ha,b,hb,D,hD,t,ht,rfl⟩)
+      · exact ih hx
+      · exact hU a (ih ha) b (ih hb) D hD ht
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    ext x
+    simp only [stageWithin, stage, ih, mem_union, mem_setOf_eq]
+    constructor
+    · rintro (hx | ⟨a,ha,b,hb,D,hD,_,t,ht,he⟩)
+      · exact Or.inl hx
+      · exact Or.inr ⟨a,ha,b,hb,D,hD,t,ht,he⟩
+    · rintro (hx | ⟨a,ha,b,hb,D,hD,t,ht,he⟩)
+      · exact Or.inl hx
+      · exact Or.inr ⟨a,ha,b,hb,D,hD,hU a (hsub n ha) b (hsub n hb) D hD,t,ht,he⟩
+
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [T2Space M] in
+theorem hullWithin_eq_hull {U S : Set M} (hU : MinimizersStayIn A U)
+    (hS : S ⊆ U) : hullWithin A U S = hull A S := by
+  unfold hullWithin hull
+  exact iUnion_congr fun n => stageWithin_eq_stage A hU hS n
+
+/-- Innami's two-stage hypothesis on neighborhoods, componentwise. -/
+theorem innami_two_stage_componentwise_of_metricAtlas
+    (hdim : 2 < Module.finrank ℝ E)
+    (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ ∞ (A.metric i).g x)
+    (htrans : ∀ i j x, x ∈ (A.chart i).target → (A.chart i).symm x ∈ (A.chart j).source →
+      ContDiffAt ℝ 3 (A.chart j ∘ (A.chart i).symm) x)
+    (hstage : ∀ p : M, ∃ U ∈ 𝓝 p, MinimizersStayIn A U ∧
+      ∀ S : Set M, S ⊆ U → S.ncard = 3 → hullWithin A U S = stageWithin A U S 2) :
+    ∀ p : M, ∃ k : ℝ, ∀ i x, x ∈ (A.chart i).target →
+      (A.chart i).symm x ∈ connectedComponent p → ∀ a b c : E,
+      riemann (A.metric i).Γ x a b c =
+        k • ((A.metric i).g x b c • a - (A.metric i).g x a c • b) := by
+  classical
+  letI : ProperSpace E := FiniteDimensional.proper ℝ E
+  obtain ⟨B,R,hnormal,hΓ,_,_⟩ := exists_normal_atlas_of_smooth_metric A hg htrans
+  apply componentwise_curvature_of_local_distinct_closed_triples A hdim hg htrans
+  intro p
+  obtain ⟨i,hi⟩ := hnormal p
+  have h0 : (0 : E) ∈ (B.chart i).target := hi.center ▸ (B.chart i).map_source hi.source
+  obtain ⟨V,hV,hcompact⟩ := exists_nhds_compact_ambient_stages_of_normal B hi (hΓ i 0 h0)
+  obtain ⟨U,hU,hsafe,he⟩ := hstage p
+  refine ⟨U ∩ V,inter_mem hU hV,fun b hb c hc hbp hcp hcb => ?_⟩
+  have hsub (W : Set M) (hp : p ∈ W) (hb : b ∈ W) (hc : c ∈ W) :
+      ({p,b,c} : Set M) ⊆ W :=
+    insert_subset_iff.mpr ⟨hp,insert_subset_iff.mpr ⟨hb,singleton_subset_iff.mpr hc⟩⟩
+  have hcard : ({p,b,c} : Set M).ncard = 3 := by
+    have h : p ∉ ({b,c} : Set M) := by simp [hbp.symm,hcp.symm]
+    rw [Set.ncard_insert_of_not_mem h (by simp), Set.ncard_pair hcb.symm]
+  have hsubU := hsub U (mem_of_mem_nhds hU) hb.1 hc.1
+  have he' : hull A ({p,b,c} : Set M) = stage A {p,b,c} 2 := by
+    rw [← hullWithin_eq_hull A hsafe hsubU, he _ hsubU hcard,
+      stageWithin_eq_stage A hsafe hsubU]
+  rw [he', R.stage_eq]
+  exact (hcompact _ (hsub V (mem_of_mem_nhds hV) hb.2 hc.2)
+    ((isCompact_singleton.insert b).insert p) 2).isClosed
+
+/-- The local compact-hull theorem, with one curvature value per connected
+component. Compactness suffices; the paper's Hausdorff dimension bound is
+therefore not needed. -/
+theorem innami_dimension_componentwise
+    (G : SmoothRiemannianAtlas ι E M) (hdim : 2 < Module.finrank ℝ E)
+    (hcompact : ∀ p : M, ∃ U ∈ 𝓝 p, MinimizersStayIn G.toMetricAtlas U ∧
+      ∀ S : Set M, S ⊆ U → S.ncard = 3 → IsCompact (hullWithin G.toMetricAtlas U S)) :
+    ∀ p : M, ∃ k : ℝ, ∀ i x, x ∈ (G.chart i).target →
+      (G.chart i).symm x ∈ connectedComponent p → ∀ a b c : E,
+      riemann (G.toMetricAtlas.metric i).Γ x a b c =
+        k • ((G.g i x b c) • a - (G.g i x a c) • b) := by
+  apply innami_dimension_componentwise_of_metricAtlas G.toMetricAtlas hdim G.g_smooth
+    (fun i j x hx hy => (G.transition i j x hx hy).of_le (WithTop.coe_le_coe.mpr le_top))
+  intro p
+  obtain ⟨U,hU,hsafe,hC⟩ := hcompact p
+  refine ⟨U,hU,fun S hS hcard => ?_⟩
+  rw [← hullWithin_eq_hull G.toMetricAtlas hsafe hS]
+  exact hC S hS hcard
+
+/-- Innami's two-stage corollary on strongly convex neighborhoods, without a
+connectedness assumption. -/
+theorem innami_two_stage_componentwise
+    (G : SmoothRiemannianAtlas ι E M) (hdim : 2 < Module.finrank ℝ E)
+    (hstage : ∀ p : M, ∃ U ∈ 𝓝 p, MinimizersStayIn G.toMetricAtlas U ∧
+      ∀ S : Set M, S ⊆ U → S.ncard = 3 →
+        hullWithin G.toMetricAtlas U S = stageWithin G.toMetricAtlas U S 2) :
+    ∀ p : M, ∃ k : ℝ, ∀ i x, x ∈ (G.chart i).target →
+      (G.chart i).symm x ∈ connectedComponent p → ∀ a b c : E,
+      riemann (G.toMetricAtlas.metric i).Γ x a b c =
+        k • ((G.g i x b c) • a - (G.g i x a c) • b) :=
+  innami_two_stage_componentwise_of_metricAtlas G.toMetricAtlas hdim G.g_smooth
+    (fun i j x hx hy => (G.transition i j x hx hy).of_le (WithTop.coe_le_coe.mpr le_top)) hstage
+
+#print axioms KKM.CubicHullSchur.innami_dimension_componentwise
+#print axioms KKM.CubicHullSchur.innami_two_stage_componentwise
+
 end KKM.CubicHullSchur
 
 #print axioms KKM.CubicHullSchur.lytchakPetrunin_conjecture

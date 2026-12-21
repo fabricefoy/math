@@ -283,11 +283,11 @@ set_option maxSynthPendingDepth 18 in
 set_option synthInstance.maxSize 512 in
 /-- Second-order chord height with the actual endpoint heights, including
 when the endpoints themselves come from earlier interpolation stages. -/
-theorem eventually_cubic_height_error {Γ : E → E →L[ℝ] E →L[ℝ] E}
+theorem eventually_cubic_height_error_uniform {Γ : E → E →L[ℝ] E →L[ℝ] E}
     (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
     (hΓ : ContDiffAt ℝ 2 Γ 0) (hzero : Γ 0 = 0)
-    (hRad : ∀ Y, fderiv ℝ Γ 0 Y Y Y = 0) (l : E →L[ℝ] ℝ) {R : ℝ} (hR : 0 ≤ R) :
-    ∃ C ≥ (0 : ℝ), ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ ab : E × E,
+    (hRad : ∀ Y, fderiv ℝ Γ 0 Y Y Y = 0) {R : ℝ} (hR : 0 ≤ R) :
+    ∃ C ≥ (0 : ℝ), ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ (l : E →L[ℝ] ℝ) (ab : E × E),
       ‖r⁻¹ • ab.1‖ ≤ R → ‖r⁻¹ • ab.2‖ ≤ R →
       ∀ t ∈ Icc (0 : ℝ) 1,
         let Y₀ := r⁻¹ • ab.1
@@ -295,14 +295,14 @@ theorem eventually_cubic_height_error {Γ : E → E →L[ℝ] E →L[ℝ] E}
         let Δ := Y₁ - Y₀
         let κ := l (fderiv ℝ Γ 0 Y₀ Δ Δ)
         |cubicHeight l r (r⁻¹ • g.segment ab t) -
-          ((1 - t) * cubicHeight l r Y₀ + t * cubicHeight l r Y₁ + t * (1 - t) * κ / 2)| ≤ C * r := by
+          ((1 - t) * cubicHeight l r Y₀ + t * cubicHeight l r Y₁ + t * (1 - t) * κ / 2)| ≤ ‖l‖ * C * r := by
   obtain ⟨C,hC,B,hB,hb⟩ := eventually_affine_chord_error g hΓ hzero hR
   obtain ⟨A₀,hA₀,ha⟩ := scaled_acceleration_taylor hΓ hzero hR
   let J := fderiv ℝ Γ (0 : E)
   let M := A₀ * B ^ 2 + ‖J‖ * C * (B ^ 2 + 3 * R * B + 6 * R ^ 2)
   have hM : 0 ≤ M := by dsimp only [M]; positivity
-  refine ⟨2 * (‖l‖ * M),by positivity,?_⟩
-  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num),hb,ha] with r hr hb ha ab h₀ h₁ t ht
+  refine ⟨2 * M,by positivity,?_⟩
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num),hb,ha] with r hr hb ha l ab h₀ h₁ t ht
   obtain ⟨hab,hb⟩ := hb ab h₀ h₁
   let phase := g.path (g.endpointChart.symm ab)
   let X := fun t => r⁻¹ • (phase t).1
@@ -352,7 +352,23 @@ theorem eventually_cubic_height_error {Γ : E → E →L[ℝ] E →L[ℝ] E}
   have hX₁ : X 1 = Y₁ := congrArg (fun x : E => r⁻¹ • x) (g.segment_one hab)
   dsimp only [f] at hq
   rw [hX₀,hX₁] at hq
-  simpa only [mul_assoc] using hq
+  simpa only [mul_assoc,mul_left_comm,mul_comm] using hq
+
+theorem eventually_cubic_height_error {Γ : E → E →L[ℝ] E →L[ℝ] E}
+    (g : ShortExponential (christoffelAcceleration Γ) (0 : E))
+    (hΓ : ContDiffAt ℝ 2 Γ 0) (hzero : Γ 0 = 0)
+    (hRad : ∀ Y, fderiv ℝ Γ 0 Y Y Y = 0) (l : E →L[ℝ] ℝ) {R : ℝ} (hR : 0 ≤ R) :
+    ∃ C ≥ (0 : ℝ), ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ ab : E × E,
+      ‖r⁻¹ • ab.1‖ ≤ R → ‖r⁻¹ • ab.2‖ ≤ R →
+      ∀ t ∈ Icc (0 : ℝ) 1,
+        let Y₀ := r⁻¹ • ab.1
+        let Y₁ := r⁻¹ • ab.2
+        let Δ := Y₁ - Y₀
+        let κ := l (fderiv ℝ Γ 0 Y₀ Δ Δ)
+        |cubicHeight l r (r⁻¹ • g.segment ab t) -
+          ((1 - t) * cubicHeight l r Y₀ + t * cubicHeight l r Y₁ + t * (1 - t) * κ / 2)| ≤ C * r := by
+  obtain ⟨C,hC,h⟩ := eventually_cubic_height_error_uniform g hΓ hzero hRad hR
+  exact ⟨‖l‖ * C, mul_nonneg (norm_nonneg l) hC, h.mono (fun _ hr => hr l)⟩
 
 private theorem tendsto_of_norm_difference {ι F : Type*} {φ : Filter ι}
     [NormedAddCommGroup F] {f g : ι → F} {e : ι → ℝ} {y : F}

@@ -708,6 +708,216 @@ theorem exists_trap_boundary_eq_generator_segments
     hcompact (fun a ha b hb => (loc a ha b hb).1) hrad (fun a ha b hb => (hseg (a,b) ha hb).2)
       hC' (fun a ha b hb => (loc a ha b hb).2.2.1)
 
+
+section GeneralDescent
+
+open Module
+
+omit [CompleteSpace E] in
+/-- Inclusion of transported tangent cones cannot increase lineality dimension. -/
+theorem chordLineality_finrank_le_of_cone_map [FiniteDimensional ℝ E]
+    {Q : Set E} {x y : E} (T : E →L[ℝ] E) (hT : Function.Injective T)
+    (h : ∀ v ∈ tangentCone Q x, T v ∈ tangentCone Q y) :
+    finrank ℝ (chordLineality Q x) ≤ finrank ℝ (chordLineality Q y) := by
+  have hm : ∀ v ∈ chordLineality Q x, T v ∈ chordLineality Q y := by
+    intro v hv
+    have hs : chordLineality Q x ≤ (chordLineality Q y).comap T.toLinearMap := by
+      apply Submodule.span_le.mpr
+      intro u hu
+      exact Submodule.subset_span ⟨h u hu.1, by simpa only [map_neg] using h (-u) hu.2⟩
+    exact hs hv
+  let f := T.toLinearMap.restrict hm
+  have hf : Function.Injective f := by
+    intro u v huv
+    apply Subtype.ext
+    exact hT (congrArg Subtype.val huv)
+  exact f.finrank_le_finrank_of_injective hf
+
+omit [CompleteSpace E] in
+private theorem endpoint_rank_le [FiniteDimensional ℝ E]
+    {Γ : Symbols E} {p : E} (g : ShortExponential (christoffelAcceleration Γ) p)
+    {Q : Set E} {z : E × E} (hc : EndpointCones g Q z)
+    {t : ℝ} (ht : t ∈ Ioo 0 1) :
+    finrank ℝ (chordLineality Q (g.path z 1).1) ≤
+      finrank ℝ (chordLineality Q (g.path z t).1) := by
+  obtain ⟨P, htr, hend⟩ := hc
+  let T := (P.P t).comp (P.Q 1)
+  have hT : Function.Injective T := by
+    intro u v he
+    have hh := congrArg (fun y => P.P 1 (P.Q t y)) he
+    simpa only [T, ContinuousLinearMap.comp_apply, P.QP t (Ioo_subset_Icc_self ht),
+      P.PQ 1 one_time] using hh
+  apply chordLineality_finrank_le_of_cone_map T hT
+  intro v hv
+  have hh : P.Q 1 v ∈ (P.P 1) ⁻¹' tangentCone Q (g.path z 1).1 := by
+    change P.P 1 (P.Q 1 v) ∈ tangentCone Q (g.path z 1).1
+    rwa [P.PQ 1 one_time]
+  have h' := hend t ht hh
+  exact h'
+
+private theorem attained_bracket [FiniteDimensional ℝ E]
+    {Γ : Symbols E} {p : E} (g : ShortExponential (christoffelAcceleration Γ) p)
+    {S : Set E}
+    (hAff : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S), PairAffine g a b)
+    {x : E} (hx : x ∈ shortHull g S) (hxS : x ∉ S) :
+    ∃ a ∈ shortHull g S, ∃ b ∈ shortHull g S, a ≠ b ∧ a ≠ x ∧ Brackets g a b x := by
+  have hsub : shortHull g S ⊆ closure (shortHull g S) := subset_closure
+  obtain ⟨n,hn⟩ := mem_iUnion.mp (show x ∈ hull (shortInterp g) S from hx)
+  induction n with
+  | zero => exact (hxS hn).elim
+  | succ n ih =>
+    by_cases hprev : x ∈ stage (shortInterp g) S n
+    · exact ih hprev
+    obtain ⟨a,ha,b,hb,hab,hax,_,hbr⟩ := new_stage_bracket g hsub hAff hn hprev
+    exact ⟨a,mem_iUnion.mpr ⟨n,ha⟩,b,mem_iUnion.mpr ⟨n,hb⟩,hab,hax,hbr⟩
+
+/-- An attained point of lineality rank one is already on a generator chord.
+The induction uses its first finite stage, not mere membership in the closure. -/
+private theorem attained_rank_one [FiniteDimensional ℝ E]
+    {Γ : Symbols E} {p : E} (g : ShortExponential (christoffelAcceleration Γ) p)
+    {S : Set E}
+    (hAff : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S), PairAffine g a b)
+    (hQ : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S),
+      ∀ t ∈ Icc 0 (1 : ℝ), g.segment (a,b) t ∈ closure (shortHull g S))
+    (hC : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S),
+      EndpointCones g (closure (shortHull g S)) (g.endpointChart.symm (a,b)))
+    {x : E} (hx : x ∈ shortHull g S)
+    (hr : finrank ℝ (chordLineality (closure (shortHull g S)) x) = 1) :
+    x ∈ generatorSegments g S := by
+  have hsub : shortHull g S ⊆ closure (shortHull g S) := subset_closure
+  by_cases hgen : x ∈ S
+  · have hxx := (hAff x (hsub (subset_shortHull g S hgen)) x
+        (hsub (subset_shortHull g S hgen))).1
+    exact ⟨x,hgen,x,hgen,0,zero_time,g.segment_zero hxx⟩
+  obtain ⟨a,ha,b,hb,hab,hax,hbr⟩ := attained_bracket g hAff hx hgen
+  obtain ⟨u,hu,v,hv,t,ht,he⟩ := generator_bracket g hsub hAff hQ hC hgen ha hb hax hr hbr
+  exact ⟨u,hu,v,hv,t,Ioo_subset_Icc_self ht,he⟩
+
+
+
+private theorem attained_frontier_rank_bounds [FiniteDimensional ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃L[ℝ] F) {Γ : Symbols E} {p : E}
+    (g : ShortExponential (christoffelAcceleration Γ) p) {S : Set E}
+    (hcompact : IsCompact (closure (shortHull g S)))
+    (hAff : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S), PairAffine g a b)
+    (hrad : RadialData g (closure (shortHull g S)))
+    (hseg : ∀ a ∈ closure (shortHull g S), ∀ b ∈ closure (shortHull g S),
+      ∀ t ∈ Icc 0 (1 : ℝ), g.segment (a,b) t ∈ closure (shortHull g S))
+    {x : E} (hx : x ∈ shortHull g S) (hf : x ∈ frontier (closure (shortHull g S)))
+    (hxS : x ∉ S) :
+    0 < finrank ℝ (chordLineality (closure (shortHull g S)) x) ∧
+      finrank ℝ (chordLineality (closure (shortHull g S)) x) < finrank ℝ E := by
+  let Q := closure (shortHull g S)
+  have hsub : shortHull g S ⊆ Q := subset_closure
+  obtain ⟨a,ha,b,hb,hab,_,t,ht,he⟩ := attained_bracket g hAff hx hxS
+  let z := g.endpointChart.symm (a,b)
+  have hz := hAff a (hsub ha) b (hsub hb)
+  have hv : (g.path z t).2 ≠ 0 := nonzero_velocity g hz.2.1 (by
+    change g.segment (a,b) 0 ≠ g.segment (a,b) 1
+    rwa [g.segment_zero hz.1,g.segment_one hz.1]) (Ioo_subset_Icc_self ht)
+  have hzQ : ∀ s ∈ Icc 0 (1 : ℝ), (g.path z s).1 ∈ Q := hseg a (hsub ha) b (hsub hb)
+  have hvL : (g.path z t).2 ∈ chordLineality Q x := by
+    apply Submodule.subset_span
+    have hl := interior_velocity_lineality g hz.2.1.1 hzQ ht
+    change (g.path z t).2 ∈ lineality (tangentCone Q (g.segment (a,b) t)) at hl
+    rwa [he] at hl
+  constructor
+  · letI : Nontrivial (chordLineality Q x) :=
+      ⟨⟨⟨_,hvL⟩,0,fun hh => hv (congrArg Subtype.val hh)⟩⟩
+    exact Module.finrank_pos
+  · exact Submodule.finrank_lt (frontier_lineality_ne_top e g hcompact hrad hseg hf)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 2200000 in
+/-- A single closed trapping ball works for every generator set. Both endpoint
+lineality ranks are bounded by the rank at any interior chord time. Every
+attained rank-one point lies on a generator chord. -/
+theorem exists_small_trap_endpoint_ranks_and_descent
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (e : E ≃L[ℝ] F)
+    {Γ : Symbols E} {p : E}
+    (g : ShortExponential (christoffelAcceleration Γ) p)
+    (hΓ : ContDiffAt ℝ 2 Γ p)
+    (hsym : ∀ᶠ x in 𝓝 p, ∀ u v, Γ x u v = Γ x v u) :
+    ∃ R > (0 : ℝ), ∀ r ≤ R, ∀ S ⊆ coordinateBall e p r,
+      let H := shortHull g S
+      let Q := closure H
+      IsCompact Q ∧ Q ⊆ coordinateBall e p r ∧
+      (∀ a ∈ Q, ∀ b ∈ Q, ∀ t ∈ Ioo (0 : ℝ) 1,
+        finrank ℝ (chordLineality Q a) ≤ finrank ℝ (chordLineality Q (g.segment (a,b) t)) ∧
+        finrank ℝ (chordLineality Q b) ≤ finrank ℝ (chordLineality Q (g.segment (a,b) t))) ∧
+      (∀ x ∈ H, x ∈ frontier Q → x ∉ S →
+        0 < finrank ℝ (chordLineality Q x) ∧ finrank ℝ (chordLineality Q x) < finrank ℝ E) ∧
+      (∀ x ∈ H, finrank ℝ (chordLineality Q x) = 1 → x ∈ generatorSegments g S) ∧
+      (∀ a ∈ Q, ∀ b ∈ Q, (a,b) ∈ g.segmentDomain ∧
+        ∀ t ∈ Icc (0 : ℝ) 1, g.segment (a,b) t ∈ Q) := by
+  have hphase (P : E × E → Prop) (hP : ∀ᶠ z in 𝓝 (p,(0 : E)), P z) :
+      ∀ᶠ ab in 𝓝 (p,p), P (g.endpointChart.symm ab) := by
+    have he : g.endpointChart.symm (p,p) = (p,0) := by
+      have h := g.endpointChart.left_inv g.endpointChart_rest_mem
+      rwa [g.endpointChart_apply,g.endpoint_at_rest] at h
+    have h := (g.endpointChart.continuousOn_symm _ g.endpointChart_base_mem).continuousAt
+      (g.endpointChart.open_target.mem_nhds g.endpointChart_base_mem)
+    exact h.tendsto.eventually (he.symm ▸ hP)
+  have hCone := hphase _ (short_chord_cone_geometry g hΓ hsym)
+  have hquad (x v : E) (k : ℝ) :
+      christoffelAcceleration Γ (x,k • v) = k ^ 2 • christoffelAcceleration Γ (x,v) := by
+    simp [christoffelAcceleration,map_smul,smul_smul,← smul_neg,pow_two]
+  obtain ⟨U,hU,hU0,hdiag,hpair⟩ := exists_contact_neighborhood g (christoffel_spray_contDiffAt hΓ) hquad
+  have hNear : ∀ᶠ ab : E × E in 𝓝 (p,p), ab.1 ∈ U ∧ ab.2 ∈ U := by
+    have hN : ∀ᶠ x : E in 𝓝 p, x ∈ U := hU.mem_nhds hU0
+    exact (continuous_fst.continuousAt (x := (p,p))).eventually hN |>.and
+      ((continuous_snd.continuousAt (x := (p,p))).eventually hN)
+  obtain ⟨δ,hδ,hloc⟩ := pairs_near_of_coordinateBall e
+    ((eventually_pair_affine g hΓ).and (hNear.and hCone))
+  obtain ⟨ρ,hρ,htrap⟩ := exists_coordinateBalls_trapping e g hΓ.continuousAt
+  refine ⟨min δ ρ,lt_min hδ hρ,?_⟩
+  intro r hr S hS
+  obtain ⟨hbound,hcompact,hseg⟩ := compact_closed_shortHull e g hS
+    (htrap r (hr.trans (min_le_right _ _)))
+  let Q := closure (shortHull g S)
+  have hsmall : Q ⊆ coordinateBall e p δ :=
+    fun q hq => (hbound hq).trans (hr.trans (min_le_left _ _))
+  have loc (a : E) (ha : a ∈ Q) (b : E) (hb : b ∈ Q) :=
+    hloc a (hsmall ha) b (hsmall hb)
+  have hAff (a : E) (ha : a ∈ Q) (b : E) (hb : b ∈ Q) : PairAffine g a b :=
+    ⟨(loc a ha b hb).1.1, (loc a ha b hb).1.2⟩
+  have hC (a : E) (ha : a ∈ Q) (b : E) (hb : b ∈ Q) :
+      EndpointCones g Q (g.endpointChart.symm (a,b)) := by
+    obtain ⟨P,htr,_,hend,_,_⟩ := (loc a ha b hb).2.2.2 Q
+      (fun ab _ h₁ h₂ => (hseg ab h₁ h₂).2) (hseg (a,b) ha hb).2
+    exact ⟨P,htr,hend⟩
+  have hrad : RadialData g Q := by
+    refine ⟨fun a ha => hdiag a (loc a ha a ha).2.1.1,?_⟩
+    intro a ha b hb
+    obtain ⟨hd,hh⟩ := hpair a (loc a ha b hb).2.1.1 b (loc a ha b hb).2.1.2
+    exact ⟨hd,fun t ht => (hh t ht).2⟩
+  refine ⟨hcompact,hbound,?_,?_,?_,
+    fun a ha b hb => hseg (a,b) ha hb⟩
+  · intro a ha b hb t ht
+    have hlast := endpoint_rank_le g (hC a ha b hb) ht
+    change finrank ℝ (chordLineality Q (g.segment (a,b) 1)) ≤ _ at hlast
+    rw [g.segment_one (hAff a ha b hb).1] at hlast
+    have ht' : 1-t ∈ Ioo (0 : ℝ) 1 := ⟨by linarith [ht.2],by linarith [ht.1]⟩
+    have hfirst := endpoint_rank_le g (hC b hb a ha) ht'
+    have hmid : (g.path (g.endpointChart.symm (b,a)) (1-t)).1 = g.segment (a,b) t := by
+      have h := congrArg Prod.fst (affine_reverse g (hAff a ha b hb) (Ioo_subset_Icc_self ht'))
+      have he : (1 : ℝ) + (0-1)*(1-t) = t := by ring
+      simpa only [ShortExponential.segment,affinePhase,he] using h
+    change finrank ℝ (chordLineality Q (g.segment (b,a) 1)) ≤ _ at hfirst
+    rw [g.segment_one (hAff b hb a ha).1,hmid] at hfirst
+    exact ⟨hfirst,hlast⟩
+  · intro x hx hf hxS
+    exact attained_frontier_rank_bounds e g hcompact hAff hrad
+      (fun a ha b hb => (hseg (a,b) ha hb).2) hx hf hxS
+  · intro x hx hr
+    exact attained_rank_one g hAff (fun a ha b hb => (hseg (a,b) ha hb).2) hC hx hr
+
+end GeneralDescent
+
 end KKM.EinsteinRankOneDescent
 
 #print axioms KKM.EinsteinRankOneDescent.exists_trap_boundary_eq_generator_segments
+#print axioms KKM.EinsteinRankOneDescent.chordLineality_finrank_le_of_cone_map
+#print axioms KKM.EinsteinRankOneDescent.exists_small_trap_endpoint_ranks_and_descent

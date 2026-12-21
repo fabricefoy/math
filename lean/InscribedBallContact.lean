@@ -122,6 +122,42 @@ theorem positiveLogCone_eq_halfspace {log : E → E} {Q : Set E} (L : E →L[ℝ
   simpa only [smul_add, smul_smul, hcoeff, show (2 : ℝ) * (1 / 2) = 1 by norm_num,
     one_smul, add_sub_cancel] using hsum
 
+/-- A tangent inscribed ball puts the inward closed half-space in the
+positive logarithm cone. The squared-distance derivative is taken in the
+given chart and need only be nonzero. -/
+theorem inscribedBall_halfspace {M : Type*} [PseudoMetricSpace M]
+    {chart : E → M} {center : M} {r : ℝ} {exp log : E → E} {Q : Set E}
+    (hexp0 : exp 0 = 0) (hlog0 : log 0 = 0)
+    (hexp : HasFDerivAt exp (ContinuousLinearMap.id ℝ E) 0)
+    (hlog : HasFDerivAt log (ContinuousLinearMap.id ℝ E) 0)
+    (hradial : ∀ q ∈ Q, ∀ s : ℝ, 0 ≤ s → s ≤ 1 → exp (s • log q) ∈ Q)
+    (htangent : dist (chart 0) center = r)
+    {L : E →L[ℝ] ℝ} (hderiv : HasFDerivAt (fun x => dist (chart x) center ^ 2) L 0)
+    (hL : L ≠ 0)
+    (hinside : ∀ᶠ x in 𝓝 0, chart x ∈ Metric.ball center r → x ∈ Q) :
+    {v | L v ≤ 0} ⊆ positiveLogCone log Q := by
+  have hinward : ∃ w, L w < 0 := by
+    by_contra! h
+    apply hL
+    ext v
+    have hn := h (-v)
+    rw [map_neg] at hn
+    have hv := h v
+    change L v = 0
+    linarith
+  apply halfspace_subset_positiveLogCone hexp0 hlog0 hexp hlog hradial
+    (f := fun x => dist (chart x) center ^ 2 - r ^ 2)
+  · simp [htangent]
+  · exact hderiv.sub_const (r ^ 2)
+  · exact hinward
+  · filter_upwards [hinside] with x hx hf
+    apply hx
+    change dist (chart x) center < r
+    have hr : 0 ≤ r := htangent ▸ dist_nonneg
+    by_contra! hge
+    have := pow_le_pow_left₀ hr hge 2
+    linarith
+
 /-- In a chart of a metric space, an open ball inside Q and tangent at the
 chart origin forces equality with the inward half-space when the positive
 cone is convex and proper. The derivative of squared distance is an input. -/
@@ -138,19 +174,12 @@ theorem inscribedBall_contact {M : Type*} [PseudoMetricSpace M]
     (hconv : Convex ℝ (positiveLogCone log Q))
     (hproper : positiveLogCone log Q ≠ univ) :
     positiveLogCone log Q = {v | L v ≤ 0} := by
-  apply positiveLogCone_eq_halfspace L _ hconv hproper
-  apply halfspace_subset_positiveLogCone hexp0 hlog0 hexp hlog hradial
-    (f := fun x => dist (chart x) center ^ 2 - r ^ 2)
-  · simp [htangent]
-  · exact hderiv.sub_const (r ^ 2)
-  · exact hinward
-  · filter_upwards [hinside] with x hx hf
-    apply hx
-    change dist (chart x) center < r
-    have hr : 0 ≤ r := htangent ▸ dist_nonneg
-    by_contra! hge
-    have := pow_le_pow_left₀ hr hge 2
-    linarith
+  have hL : L ≠ 0 := by
+    rintro rfl
+    simp at hinward
+  exact positiveLogCone_eq_halfspace L
+    (inscribedBall_halfspace hexp0 hlog0 hexp hlog hradial htangent hderiv hL hinside)
+    hconv hproper
 
 section Euclidean
 

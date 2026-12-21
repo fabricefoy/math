@@ -3,6 +3,7 @@ import KerrStationaryBall
 import KerrParallelChord
 import CurvedNormalChart
 import GibbonsHawkingNonclosed
+import ShortChordOrdinaryTransfer
 
 /-! The geometric Jacobi criterion in any finite-dimensional coordinate metric. -/
 
@@ -372,8 +373,8 @@ theorem eventually_minimizing
 
 /-- Nonclosed ordinary local hulls, with the ambient minimizing-segment
 comparison in the stated metric domain. -/
-def HasNonclosedRadialHulls (G : X → Mat ι) (v w : X) : Prop :=
-  ∃ (O : Set X) (hO : IsOpen O) (_ : (0 : X) ∈ O)
+def HasNonclosedRadialHullsIn (G : X → Mat ι) (O : Set X) (v w : X) : Prop :=
+  ∃ (hO : IsOpen O) (_ : (0 : X) ∈ O)
     (hpos : ∀ x ∈ O, (G x).PosDef)
     (hreg : ∀ x ∈ O, ∀ i j, DifferentiableAt ℝ (fun y => G y i j) x)
     (g : ShortExponential (christoffelAcceleration (metricChristoffel G)) 0),
@@ -384,6 +385,46 @@ def HasNonclosedRadialHulls (G : X → Mat ι) (v w : X) : Prop :=
       (∀ a ∈ Q, ∀ b ∈ Q, AmbientMinimizer hO hpos hreg g a b) ∧
       ∃ q ∈ Q \ H, ∀ a ∈ Q, ∀ b ∈ Q, a ≠ b →
         ∀ t ∈ Ioo (0 : ℝ) 1, g.segment (a,b) t ≠ q
+
+/-- Local radial examples with an open length-comparison domain. -/
+def HasNonclosedRadialHulls (G : X → Mat ι) (v w : X) : Prop :=
+  ∃ O, HasNonclosedRadialHullsIn G O v w
+
+theorem nonclosed_radial_hulls_of_point_tests_in
+    {v w : X} (hww : w ⬝ᵥ w = 1) (hvw : v ⬝ᵥ w = 0)
+    (z : X) (L : X →L[ℝ] ℝ) (hv : L v = 0) (hw : L w = 0) (hz : 0 < L z)
+    (G : X → Mat ι) {O : Set X} (hO : IsOpen O) (h₀ : (0 : X) ∈ O)
+    (hpos : ∀ x ∈ O, (G x).PosDef)
+    (hreg : ∀ x ∈ O, ∀ i j, DifferentiableAt ℝ (fun y => G y i j) x)
+    (hG : ∀ i j, ContDiffAt ℝ 3 (fun x => G x i j) 0)
+    (hI : G 0 = 1)
+    (hSpan : ∀ S : Submodule ℝ X, v ∈ S → w ∈ S →
+      MapsTo (curvatureOperator (metricChristoffel G) 0 v) S S → S = ⊤)
+    (hPoint : ∀ n u : Euclidean, ‖n‖ = 1 → ‖u‖ = 1 →
+      let N := ec.symm n
+      let U := ec.symm u
+      N ⬝ᵥ v = 0 → N ⬝ᵥ w = 0 → N ⬝ᵥ U = 0 →
+      (∀ y, N ⬝ᵥ y = 0 →
+        N ⬝ᵥ curvature (metricChristoffel G) 0 U y = 0 ∧
+        N ⬝ᵥ jacobiDerivative (metricChristoffel G) 0 U y = 0) → False) :
+    HasNonclosedRadialHullsIn G O v w := by
+  have hΓ := metricChristoffel_contDiffAt_succ (n := 2) (hpos 0 h₀) (fun i j => by simpa using hG i j)
+  let m := coordinateMetricConnection G O hO hpos hreg
+  have hsym : ∀ᶠ x in 𝓝 (0 : X), ∀ a b, metricChristoffel G x a b = metricChristoffel G x b a :=
+    (show ∀ᶠ x in 𝓝 (0 : X), x ∈ O from hO.mem_nhds h₀).mono fun x hx =>
+      m.torsion_free x hx
+  obtain ⟨g⟩ := exists_christoffel_shortExponential (hΓ.of_le (by norm_num))
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (eventually_minimizing G hO h₀ hpos hreg hG hI g)
+  obtain ⟨K,_,hTrap⟩ := exists_radialTriangle_slab ec (0 : X →L[ℝ] ℝ) g hΓ v w (by simp) (by simp)
+  refine ⟨hO,h₀,hpos,hreg,g,?_⟩
+  filter_upwards [eventually_radial_hull_of_jacobi_tests hww hvw z L hv hw hz g hΓ hsym hSpan hPoint,
+    hTrap,eventually_small hδ K] with r hHull hTrap hr
+  refine ⟨hHull.1,hHull.2.1,hHull.2.2.1,?_,hHull.2.2.2⟩
+  intro a ha b hb
+  refine hball (a := (a,b)) ?_
+  rw [mem_ball,Prod.dist_eq,max_lt_iff]
+  exact ⟨by simpa only [dist_zero_right] using (hTrap.2.2 a ha).1.trans_lt hr,
+    by simpa only [dist_zero_right] using (hTrap.2.2 b hb).1.trans_lt hr⟩
 
 theorem nonclosed_radial_hulls_of_point_tests
     {v w : X} (hww : w ⬝ᵥ w = 1) (hvw : v ⬝ᵥ w = 0)
@@ -402,24 +443,8 @@ theorem nonclosed_radial_hulls_of_point_tests
       (∀ y, N ⬝ᵥ y = 0 →
         N ⬝ᵥ curvature (metricChristoffel G) 0 U y = 0 ∧
         N ⬝ᵥ jacobiDerivative (metricChristoffel G) 0 U y = 0) → False) :
-    HasNonclosedRadialHulls G v w := by
-  have hΓ := metricChristoffel_contDiffAt_succ (n := 2) (hpos 0 h₀) (fun i j => by simpa using hG i j)
-  let m := coordinateMetricConnection G O hO hpos hreg
-  have hsym : ∀ᶠ x in 𝓝 (0 : X), ∀ a b, metricChristoffel G x a b = metricChristoffel G x b a :=
-    (show ∀ᶠ x in 𝓝 (0 : X), x ∈ O from hO.mem_nhds h₀).mono fun x hx =>
-      m.torsion_free x hx
-  obtain ⟨g⟩ := exists_christoffel_shortExponential (hΓ.of_le (by norm_num))
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (eventually_minimizing G hO h₀ hpos hreg hG hI g)
-  obtain ⟨K,_,hTrap⟩ := exists_radialTriangle_slab ec (0 : X →L[ℝ] ℝ) g hΓ v w (by simp) (by simp)
-  refine ⟨O,hO,h₀,hpos,hreg,g,?_⟩
-  filter_upwards [eventually_radial_hull_of_jacobi_tests hww hvw z L hv hw hz g hΓ hsym hSpan hPoint,
-    hTrap,eventually_small hδ K] with r hHull hTrap hr
-  refine ⟨hHull.1,hHull.2.1,hHull.2.2.1,?_,hHull.2.2.2⟩
-  intro a ha b hb
-  refine hball (a := (a,b)) ?_
-  rw [mem_ball,Prod.dist_eq,max_lt_iff]
-  exact ⟨by simpa only [dist_zero_right] using (hTrap.2.2 a ha).1.trans_lt hr,
-    by simpa only [dist_zero_right] using (hTrap.2.2 b hb).1.trans_lt hr⟩
+    HasNonclosedRadialHulls G v w :=
+  ⟨O,nonclosed_radial_hulls_of_point_tests_in hww hvw z L hv hw hz G hO h₀ hpos hreg hG hI hSpan hPoint⟩
 
 open EinsteinFiveDensity (raw reindex)
 open EinsteinPrescribedOneJet (curvatureOneJetOn)
@@ -507,4 +532,96 @@ theorem component_diff (G : X → Mat ι)
 
 #print axioms nonclosed_radial_hulls_of_point_tests
 
+open EinsteinRepeatedMinimizingHull ShortChordOrdinaryTransfer
+
+/-- A radial ordinary hull in a positive coordinate metric, with the
+full minimizing-stage comparison. -/
+def HasOrdinaryNonclosedRadialHullsIn (G : X → Mat ι) (O : Set X) (v w : X) : Prop :=
+    ∃ (hO : IsOpen O) (_ : (0 : X) ∈ O)
+      (hpos : ∀ x ∈ O, (G x).PosDef)
+      (hreg : ∀ x ∈ O, ∀ i j, DifferentiableAt ℝ (fun y => G y i j) x)
+      (g : ShortExponential (christoffelAcceleration (metricChristoffel G)) 0),
+      ∀ᶠ r in 𝓝[>] (0 : ℝ),
+        let m := euclideanCoordinateConnectionIn G O hO hpos hreg ec.symm
+        let S := radialTriangle g r v w
+        let H := minimizingHull m (ec '' S)
+        (∀ n, stage m (ec '' S) n = ec '' HullStageDescent.stage (shortInterp g) S n) ∧
+        IsCompact (closure H) ∧ (interior (closure H)).Nonempty ∧ ¬ IsClosed H ∧
+        ∃ q ∈ closure H \ H, ∀ a ∈ closure H, ∀ b ∈ closure H, a ≠ b →
+          ∀ C : ChartCurve m.domain a b, Minimizing m C → ∀ t ∈ Ioo (0 : ℝ) 1, C.pos t ≠ q
+
+/-- Ordinary radial examples with an open length-comparison domain. -/
+def HasOrdinaryNonclosedRadialHulls (G : X → Mat ι) (v w : X) : Prop :=
+  ∃ O, HasOrdinaryNonclosedRadialHullsIn G O v w
+
+/-- The selected radial hull equals the actual minimizing hull at every
+stage in the full domain used for length comparison. -/
+theorem ordinary_of_nonclosed_radial_hulls_in {G : X → Mat ι} {O : Set X} {v w : X}
+    (h : HasNonclosedRadialHullsIn G O v w) :
+    HasOrdinaryNonclosedRadialHullsIn G O v w := by
+  obtain ⟨hO,h0,hpos,hreg,g,hh⟩ := h
+  refine ⟨hO,h0,hpos,hreg,g,?_⟩
+  filter_upwards [hh] with r hr
+  dsimp only at hr ⊢
+  let m := euclideanCoordinateConnectionIn G O hO hpos hreg ec.symm
+  let S := radialTriangle g r v w
+  let Q := closure (shortHull g S)
+  obtain ⟨hn,hQ,hI,hmin,z,hz,hno⟩ := hr
+  have hagree (a : X) (ha : a ∈ Q) (b : X) (hb : b ∈ Q) :
+      (a,b) ∈ g.segmentDomain ∧
+      (∃ C : ChartCurve m.domain (ec a) (ec b),
+        Minimizing m C ∧ EqOn (fun t => ec.symm (C.pos t)) (g.segment (a,b)) (Icc 0 1)) ∧
+      ∀ C : ChartCurve m.domain (ec a) (ec b), Minimizing m C →
+        EqOn (fun t => ec.symm (C.pos t)) (g.segment (a,b)) (Icc 0 1) := by
+    obtain ⟨γ,hab,hposγ,hlen,huniq⟩ := hmin a ha b hb
+    change ChartCurve m.domain (ec a) (ec b) at γ
+    obtain ⟨P,hP⟩ := PiecewiseCurve.exists_one_piece γ m.g
+    have hbdd : BddBelow {l : ℝ | ∃ P : PiecewiseCurve m.domain (ec a) (ec b), P.length m.g = l} := by
+      refine ⟨0,?_⟩
+      rintro _ ⟨P,rfl⟩
+      exact Finset.sum_nonneg fun _ _ => intervalIntegral.integral_nonneg zero_le_one
+        (fun _ _ => Real.sqrt_nonneg _)
+    have hd : γ.length m.g = piecewiseLengthDistance m.g m.domain (ec a) (ec b) := by
+      apply le_antisymm
+      · apply le_csInf (show ({l : ℝ | ∃ P : PiecewiseCurve m.domain (ec a) (ec b),
+            P.length m.g = l} : Set ℝ).Nonempty from ⟨_,P,hP⟩)
+        rintro _ ⟨P,rfl⟩
+        exact hlen P
+      · exact csInf_le hbdd ⟨P,hP⟩
+    exact ⟨hab,minimizing_short_curve G hO hpos hreg ec.symm g (a,b) hab γ hposγ hd,
+      fun C hC => huniq C hC.2 (hC.1.trans hd.symm)⟩
+  have hStage (n : ℕ) : stage m (ec '' S) n = ec '' HullStageDescent.stage (shortInterp g) S n :=
+    minimizing_stages_eq_short_stages m ec.symm.toHomeomorph g S hagree n
+  have hHull : minimizingHull m (ec '' S) = ec '' shortHull g S := by
+    change (⋃ n, stage m (ec '' S) n) = ec '' ⋃ n, HullStageDescent.stage (shortInterp g) S n
+    simp only [hStage,image_iUnion]
+  change (∀ n, stage m (ec '' S) n = ec '' HullStageDescent.stage (shortInterp g) S n) ∧
+    IsCompact (closure (minimizingHull m (ec '' S))) ∧ _
+  refine ⟨hStage,?_⟩
+  have hcl : closure (ec '' shortHull g S) = ec '' Q := (ec.toHomeomorph.image_closure _).symm
+  rw [hHull,hcl]
+  have hInside : (interior (ec '' Q)).Nonempty := by
+    have he : ec '' interior Q = interior (ec '' Q) := ec.toHomeomorph.image_interior Q
+    rw [← he]
+    exact hI.image _
+  have hOmit : ec z ∉ ec '' shortHull g S := by
+    rintro ⟨x,hx,he⟩
+    exact hz.2 (ec.injective he ▸ hx)
+  refine ⟨hQ.image ec.continuous,hInside,?_,ec z,⟨mem_image_of_mem _ hz.1,hOmit⟩,?_⟩
+  · intro hclosed
+    exact hn (ec.toHomeomorph.isClosed_image.mp hclosed)
+  · rintro _ ⟨a,ha,rfl⟩ _ ⟨b,hb,rfl⟩ hne C hC t ht hit
+    have ha' : a ≠ b := fun he => hne (congrArg ec he)
+    have he := (hagree a ha b hb).2.2 C hC (Ioo_subset_Icc_self ht)
+    apply hno a ha b hb ha' t ht
+    exact he.symm.trans ((congrArg ec.symm hit).trans (ec.symm_apply_apply z))
+
+theorem ordinary_of_nonclosed_radial_hulls {G : X → Mat ι} {v w : X}
+    (h : HasNonclosedRadialHulls G v w) :
+    HasOrdinaryNonclosedRadialHulls G v w := by
+  obtain ⟨O,hO⟩ := h
+  exact ⟨O,ordinary_of_nonclosed_radial_hulls_in hO⟩
+
 end KKM.EinsteinRadialHull
+
+#print axioms KKM.EinsteinRadialHull.ordinary_of_nonclosed_radial_hulls

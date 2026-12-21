@@ -457,11 +457,30 @@ theorem hasOrdinaryNonclosedFiniteHulls_of_hasNonclosedFiniteHulls
         b (closedBall_subset_closedBall ((hr.trans hRδ)) (hQB hb))
     exact conclusion_of_short ho hp hd g S hQO hQc hQi hEq hmiss hm
 
+/-- One trapping radius works for the ordinary minimizing hull of every
+finite noncollinear generator set at a good normalized four-jet. -/
+theorem hasOrdinaryNonclosedFiniteHulls_of_good
+    (κ : ℝ) (j : EinsteinFourJetSection.Parameters)
+    (hGood : EinsteinFourJetIncidence.Good (EinsteinFourJetSection.parametrization κ j))
+    (G : X → Mat J) {O : Set X} (ho : IsOpen O) (h0 : (0 : X) ∈ O)
+    (hp : ∀ x ∈ O, (G x).PosDef)
+    (hg : ∀ x ∈ O, ∀ i k, ContDiffAt ℝ 4 (fun y => G y i k) x)
+    (hI : G 0 = 1) (hD : ∀ i k l, D i (fun y => G y k l) 0 = 0)
+    (hA : (EinsteinFourJetSection.parametrization κ j).1 = metricSecondPart G 0)
+    (hC : (EinsteinFourJetSection.parametrization κ j).2.1 =
+      EinsteinCubicVariation.metricThirdPart G)
+    (hB : (EinsteinFourJetSection.parametrization κ j).2.2.val = metricFourthPart G 0) :
+    HasOrdinaryNonclosedFiniteHulls G O :=
+  hasOrdinaryNonclosedFiniteHulls_of_hasNonclosedFiniteHulls
+    (hasNonclosedFiniteHulls_of_good κ j hGood G ho h0 hp hg hI hD hA hC hB)
+    (fun i k => (hg 0 h0 i k).of_le (by decide)) hI
+
 end KKM.EinsteinFourOrdinaryHull
 
 #print axioms KKM.EinsteinFourOrdinaryHull.ambient_agreement
 #print axioms KKM.EinsteinFourOrdinaryHull.ordinaryNoncollinear_iff
 #print axioms KKM.EinsteinFourOrdinaryHull.shortStage_one
 #print axioms KKM.EinsteinFourOrdinaryHull.stage_eq
+#print axioms KKM.EinsteinFourOrdinaryHull.hasOrdinaryNonclosedFiniteHulls_of_good
 #print axioms KKM.EinsteinFourOrdinaryHull.hull_eq
 #print axioms KKM.EinsteinFourOrdinaryHull.hasOrdinaryNonclosedFiniteHulls_of_hasNonclosedFiniteHulls

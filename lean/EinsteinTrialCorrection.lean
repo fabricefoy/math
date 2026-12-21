@@ -213,12 +213,12 @@ set_option maxHeartbeats 1500000 in
 the trial constraints vanish to order (m) at the marked point of a
 slice, the correction preserves the metric through order (m+2) and
 the second form through order (m+1). -/
-theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (lam : ℝ)
+theorem correct_trial_constraints_with_recovery {p : ℕ} (recover : Prop) (h k : Domain p → Coefficients) (lam : ℝ)
     (hI : h 0 = 1) (hp : ∀ᶠ y in 𝓝 (0 : Domain p), (h y).PosDef)
     (ha : ∀ i j, AnalyticAt ℝ (fun y => h y i j) 0)
     (ka : ∀ i j, AnalyticAt ℝ (fun y => k y i j) 0)
     (ks : ∀ y, (k y).IsHermitian)
-    (hcentral : ∀ᶠ z in 𝓝 (0 : Coords Spatial),
+    (hcentral : recover → ∀ᶠ z in 𝓝 (0 : Coords Spatial),
       spatialConstraints (h ∘ atParameter 0) (k ∘ atParameter 0) z lam = 0) :
     ∃ r > 0, ∃ (H K : Domain p → Coefficients),
       H 0 = 1 ∧
@@ -227,7 +227,7 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
       (∀ x ∈ window 0 r,
         spatialConstraints (H ∘ atParameter (fun i => x.2 (Sum.inr i)))
           (K ∘ atParameter (fun i => x.2 (Sum.inr i))) (spatialCoordinates x) lam = 0) ∧
-      (∀ z : Coords Spatial, atParameter (p := p) 0 z ∈ window 0 r →
+      (recover → ∀ z : Coords Spatial, atParameter (p := p) 0 z ∈ window 0 r →
         H (atParameter 0 z) = h (atParameter 0 z) ∧ K (atParameter 0 z) = k (atParameter 0 z)) ∧
       ∀ (θ : Coords (Fin p)), atParameter θ 0 ∈ window 0 r → ∀ m : ℕ,
         (∀ w : List Spatial, w.length ≤ m → jet axis w
@@ -238,6 +238,7 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
         (∀ w : List (Option (Fin 2)), w.length ≤ m+1 → ∀ i j,
           jet (directions p) w (fun y => K y i j) (atParameter θ 0) =
           jet (directions p) w (fun y => k y i j) (atParameter θ 0)) := by
+  classical
   let V := trialState h k
   let u (y : Tangent p) := h (0,y) 1 1
   let v (y : Tangent p) := Ds (fun w => h w 1 1) (0,y)
@@ -271,20 +272,23 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
   have hd : ∀ᶠ x in 𝓝 (0 : Domain p), (normalMatrix (h x)⁻¹).det ≠ 0 :=
     normal_det_nonzero_near (analytic_inverse_entry ha (by simp [hI])) (by simp [hI])
   have hcentral' : ∀ᶠ y in 𝓝 (0 : Domain p),
-      spatialConstraints (h ∘ atParameter 0) (k ∘ atParameter 0) (spatialCoordinates y) lam = 0 := by
-    have hc : spatialCoordinates (p := p) = fun y : Domain p =>
-        Fin.cons y.1 (fun i : Fin 2 => y.2 (Sum.inl i)) := rfl
-    have ht : Tendsto (spatialCoordinates (p := p)) (𝓝 0) (𝓝 0) := by
-      have hct : Continuous (spatialCoordinates (p := p)) := by
-        rw [hc]
-        exact continuous_pi fun i => Fin.cases continuous_fst
-          (fun j => (continuous_apply (Sum.inl j : Fin 2 ⊕ Fin p)).comp continuous_snd) i
-      have h0c : spatialCoordinates (0 : Domain p) = 0 := by
-        funext i
-        refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-      rw [← h0c]
-      exact hct.continuousAt.tendsto
-    exact ht.eventually hcentral
+      recover → spatialConstraints (h ∘ atParameter 0) (k ∘ atParameter 0) (spatialCoordinates y) lam = 0 := by
+    by_cases hRec : recover
+    ·
+      have hc : spatialCoordinates (p := p) = fun y : Domain p =>
+          Fin.cons y.1 (fun i : Fin 2 => y.2 (Sum.inl i)) := rfl
+      have ht : Tendsto (spatialCoordinates (p := p)) (𝓝 0) (𝓝 0) := by
+        have hct : Continuous (spatialCoordinates (p := p)) := by
+          rw [hc]
+          exact continuous_pi fun i => Fin.cases continuous_fst
+            (fun j => (continuous_apply (Sum.inl j : Fin 2 ⊕ Fin p)).comp continuous_snd) i
+        have h0c : spatialCoordinates (0 : Domain p) = 0 := by
+          funext i
+          refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+        rw [← h0c]
+        exact hct.continuousAt.tendsto
+      exact (ht.eventually (hcentral hRec)).mono fun _ hz _ => hz
+    · exact .of_forall fun _ h => (hRec h).elim
   obtain ⟨d,hd₀,hdB⟩ := Metric.eventually_nhds_iff_ball.mp
     (hp.and ((analytic_entries_near ha).and ((analytic_entries_near ka).and (hd.and hcentral'))))
   let r := min s d
@@ -306,7 +310,7 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
   refine ⟨r,hr,H,K,h0,fun x hx => ?_,fun x hx => ?_,?_,?_⟩
   · exact ⟨(hsol x (hwinS hx)).1,(hsol x (hwinS hx)).2.1,(hsol x (hwinS hx)).2.2.1⟩
   · exact (hsol x (hwinS hx)).2.2.2.1
-  · intro z hz
+  · intro hRec z hz
     let x := atParameter (0 : Coords (Fin p)) z
     have hc : centerSlice p x = x := by
       rw [centerSlice_parameter, (spatial_coordinates_parameter 0 z).1]
@@ -338,7 +342,7 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
           exact he.symm
         rw [reconstructed_residual_on_slice lam ((show ∀ᶠ v in 𝓝 y, v ∈ Metric.ball 0 d from Metric.isOpen_ball.mem_nhds (hwinD hy)).mono
           fun _ hb => (hdB _ hb).1) hdat.2.1 hdat.2.2.1 ks, hyc]
-        exact hdat.2.2.2.2
+        exact hdat.2.2.2.2 hRec
   intro θ hx m hres
   let x := atParameter θ (0 : Coords Spatial)
   have hxS := hwinS hx
@@ -383,5 +387,35 @@ theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (l
       change jet (directions p) w (stateU ∘ U) x = jet (directions p) w (stateU ∘ V) x
       rw [jet_clm _ _ stateU (hU x hxS), jet_clm _ _ stateU hVa, ht₁ w hw]) hState
   simpa only [H, K, V, fill_trialMetric, fill_trialForm h k (ks _)] using hmatch
+
+/-- The trial correction preserves an exact central solution. -/
+theorem correct_trial_constraints {p : ℕ} (h k : Domain p → Coefficients) (lam : ℝ)
+    (hI : h 0 = 1) (hp : ∀ᶠ y in 𝓝 (0 : Domain p), (h y).PosDef)
+    (ha : ∀ i j, AnalyticAt ℝ (fun y => h y i j) 0)
+    (ka : ∀ i j, AnalyticAt ℝ (fun y => k y i j) 0)
+    (ks : ∀ y, (k y).IsHermitian)
+    (hcentral : ∀ᶠ z in 𝓝 (0 : Coords Spatial),
+      spatialConstraints (h ∘ atParameter 0) (k ∘ atParameter 0) z lam = 0) :
+    ∃ r > 0, ∃ (H K : Domain p → Coefficients),
+      H 0 = 1 ∧
+      (∀ x ∈ window 0 r, (H x).PosDef ∧ (K x).IsHermitian ∧
+        ∀ i j, AnalyticAt ℝ (fun y => H y i j) x ∧ AnalyticAt ℝ (fun y => K y i j) x) ∧
+      (∀ x ∈ window 0 r,
+        spatialConstraints (H ∘ atParameter (fun i => x.2 (Sum.inr i)))
+          (K ∘ atParameter (fun i => x.2 (Sum.inr i))) (spatialCoordinates x) lam = 0) ∧
+      (∀ z : Coords Spatial, atParameter (p := p) 0 z ∈ window 0 r →
+        H (atParameter 0 z) = h (atParameter 0 z) ∧ K (atParameter 0 z) = k (atParameter 0 z)) ∧
+      ∀ (θ : Coords (Fin p)), atParameter θ 0 ∈ window 0 r → ∀ m : ℕ,
+        (∀ w : List Spatial, w.length ≤ m → jet axis w
+          (fun z => spatialConstraints (h ∘ atParameter θ) (k ∘ atParameter θ) z lam) 0 = 0) →
+        (∀ w : List (Option (Fin 2)), w.length ≤ m+2 → ∀ i j,
+          jet (directions p) w (fun y => H y i j) (atParameter θ 0) =
+          jet (directions p) w (fun y => h y i j) (atParameter θ 0)) ∧
+        (∀ w : List (Option (Fin 2)), w.length ≤ m+1 → ∀ i j,
+          jet (directions p) w (fun y => K y i j) (atParameter θ 0) =
+          jet (directions p) w (fun y => k y i j) (atParameter θ 0)) := by
+  obtain ⟨r,hr,H,K,h0,hreg,hsol,hrec,hmatch⟩ :=
+    correct_trial_constraints_with_recovery True h k lam hI hp ha ka ks (fun _ => hcentral)
+  exact ⟨r,hr,H,K,h0,hreg,hsol,hrec trivial,hmatch⟩
 
 end KKM.EinsteinTrialCorrection
