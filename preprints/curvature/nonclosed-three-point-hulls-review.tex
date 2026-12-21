@@ -402,7 +402,7 @@ and descent give the proof above. In the smooth Riemannian atlas model,
 \nolinkurl{CubicHullDimensionThree.lean} gives end-to-end proofs in Lean~4.19.0
 of the dimension-three claims in Theorem~\ref{thm:dimension-three}.
 It proves nonclosedness and compact closure for both the intrinsic and
-ambient hulls, and the constant-curvature equivalence in the connected case. The theorem-to-Lean index at \href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature}{\nolinkurl{github.com/fabricefoy/math}} links the dimension-three result and the checks for the complex-space-form models.
+ambient hulls, and the constant-curvature equivalence in the connected case. The theorem-to-Lean index at \href{https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature}{\nolinkurl{github.com/fabricefoy/math}} links the dimension-three result and the checks for the complex-space-form models.
 
 \section{The dimension bound and Innami's question}
 
@@ -523,7 +523,7 @@ has a hull with nonempty ambient interior.
 \texttt{HullStageDescent.lean} checks equality of the stages under a
 segment-preserving embedding, transfer of compactness of the ordinary
 hull, and the implication \(H_3=H_2\Rightarrow\hull S=H_2\).
-The dimension-bound proof uses classical arguments for the totally geodesic patch construction, the identification of minimizing segments, and the curvature implication. In the smooth Riemannian atlas model, \href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/lean/CubicHullConjectures.lean#L291}{\texttt{CubicHullConjectures}} gives a separate end-to-end Lean proof of Innami's two-stage corollary for connected manifolds.
+The dimension-bound proof uses classical arguments for the totally geodesic patch construction, the identification of minimizing segments, and the curvature implication. In the smooth Riemannian atlas model, \href{https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L291}{\texttt{CubicHullConjectures}} gives a separate end-to-end Lean proof of Innami's two-stage corollary for connected manifolds.
 
 \section{Transfer to higher rank}
 
@@ -2216,6 +2216,11 @@ imaginary-pairing hypotheses above in a short-convex closed ball of radius
 \(r\) with \(2r<\pi/2\). The formal corollary for \(r<\pi/8\)
 supplies convexity from the checked small-ball result.
 
+\section*{Formal verification}
+The results listed in the accompanying \href{https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md}{theorem-to-Lean index} have been verified end to end in Lean~4.19.0. The index identifies the Lean declaration for each listed statement.
+
+This version is archived at \href{https://doi.org/10.5281/zenodo.25507429}{\nolinkurl{10.5281/zenodo.25507429}}.
+
 \clearpage
 \section*{Disclosure on AI Use}
 An OpenAI model helped develop the disk-contraction argument for Innami’s corollary. Models from OpenAI, Google, and Anthropic assisted with the endpoint and fan arguments in the complex-space classification, Lean formalization, and editing. I take responsibility for the paper.
@@ -2276,7 +2281,7 @@ J. Geom. \textbf{110} (2019), article 32.
 \href{https://doi.org/10.1007/s00022-019-0486-y}{doi:10.1007/s00022-019-0486-y}.
 
 \bibitem{FoyCubic}
-F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25452564}{doi:10.5281/zenodo.25452564}.
+F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25507680}{doi:10.5281/zenodo.25507680}.
 
 \bibitem{Innami}
 N.~Innami,

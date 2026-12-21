@@ -69,7 +69,7 @@ interior to no nontrivial geodesic chord of the closure.
 The explicit pair in Proposition~\ref{prop:rank-one} proves
 Theorem~\ref{thm:example}. Lean~4.19.0 verifies the explicit example end
 to end. The declaration in \nolinkurl{GibbonsHawkingOrdinaryHull.lean} at
-\href{https://github.com/fabricefoy/math/blob/3f85c9f91d1da38f72d78ca1c4bd2a75d26ebe24/lean/GibbonsHawkingOrdinaryHull.lean#L250}{\nolinkurl{github.com/fabricefoy/math}} proves equality at each finite stage between the ordinary hull
+\href{https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/GibbonsHawkingOrdinaryHull.lean#L250}{\nolinkurl{github.com/fabricefoy/math}} proves equality at each finite stage between the ordinary hull
 formed by length-minimizing chords in the positive-potential
 domain and the hull formed by short chart segments. It includes
 the smooth Ricci-flat metric, the orthonormal pair, and all the
@@ -3734,6 +3734,11 @@ each model. These results combine in
 nonclosed three-point minimizing hull with compact closure from the
 constant nonzero repeated-Weyl gap in a center-normalized metric chart.
 
+\section*{Formal verification}
+The results listed in the accompanying \href{https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md}{theorem-to-Lean index} have been verified end to end in Lean~4.19.0. The index identifies the Lean declaration for each listed statement.
+
+This version is archived at \href{https://doi.org/10.5281/zenodo.25507719}{\nolinkurl{10.5281/zenodo.25507719}}.
+
 \section*{Disclosure on AI Use}
 An OpenAI model helped explore the signed Jacobi comparison and symbolic tests for the harmonic-cubic family. Models from OpenAI, Google, and Anthropic assisted with curvature sign checks, repairs to the endpoint-cone and Einstein rigidity arguments, Lean formalization, and editing. I take responsibility for the paper.
 
@@ -3802,6 +3807,6 @@ Geometry}, vol.~II, Wiley, 1969, Ch.~IX, \S7.
 \bibitem{ComplexHullCompanion}
 F.~A.~Foy,
 \emph{Three-point geodesic hulls and constant sectional curvature},
-Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25452635}{DOI}.
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25507429}{DOI}.
 \end{thebibliography}
 \end{document}
