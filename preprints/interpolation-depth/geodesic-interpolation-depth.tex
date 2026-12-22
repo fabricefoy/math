@@ -123,7 +123,7 @@ Consider a tree in $\overline B(p,\delta)$ with root $q$. Write
  \mu=\E\ell(z),\qquad V=\E d(p,z)^2,\qquad s=d(p,q),
  \qquad a=K\delta^2/3,\qquad C=5K/3.
 \]
-For every $b$ with $d(p,b)=\delta$ and $u=\ell(b)/\delta$, we claim
+For $\delta>0$ and every $b$ with $d(p,b)=\delta$, put $u=\ell(b)/\delta$. We claim
 \[
                   |\ip{u}{\mu-\ell(q)}|\le (C\delta/2)V.       \tag{3}
 \]
@@ -408,7 +408,7 @@ Lean obtains smooth dependence on initial velocity by composing short chart flow
 Lean uses metric completeness to continue geodesics through each finite time. The Jacobi lower estimate gives local inverses for the exponential map and bounds the speed of lifted paths. Continuation of these lifts makes the exponential a covering, and simple connectedness gives a global smooth inverse. The declaration \texttt{constructedExponentialChart} supplies the resulting chart. Adding these charts preserves distance and transports the sectional bounds.
 
 \section{The split for the lower-bound construction}
-We use the oscillatory metric in~\cite[Section~3]{almostconvex} to build a tree whose root lies above its terminal leaves. The estimate is uniform as the oscillation length decreases. Section~16 replaces the terminal leaves by points in the second interpolation stage of a fixed three-point set.
+We use an oscillatory metric to build a tree whose root lies above its terminal leaves. The estimate is uniform as the oscillation length decreases. Section~16 replaces the terminal leaves by points in the second interpolation stage of a fixed three-point set.
 
 Write $(u,h)=(x,y,h)$, with $y>0$, and put $o=(0,1)$. Fix a smooth cutoff $\chi(u)$ equal to one on $|u-o|\le1/4$ and zero on $|u-o|\ge1/2$. Set
 \begin{equation*}
@@ -462,7 +462,7 @@ The three terms other than $-DA[u',u']$ are bounded in absolute value by $Ca\del
 
 Begin at $(o,b(o))$ and stop a branch when it reaches $h\le0$. The height deficit starts at zero and decreases by at least $d=a\lambda^2\delta^3/4$ per split. A node still at $h>0$ has $h\le b(u)$, so $|u-o|<R$ and $H>-b_0 a\delta R^2$. Hence every branch stops by depth $1+\lceil4b_0 R^2/(\lambda^2\delta^2)\rceil$. The last step moves the base by at most $C\lambda\delta\le R$ after reducing $\lambda$. Moreover $|h'|\le Ca\delta(b_0R+\delta)\le Ca\delta R$. Integrating from its positive-height parent bounds the stopped height below by $-Ca\delta^2R$.
 
-Lean checks the metric and its curvature bounds in \texttt{OscillatoryMetric.lean} and the affine split and height drop in \texttt{OscillatoryCollarSplit.lean}. In \texttt{OscillatoryNormalChart.lean}, the coordinates $q=p+\delta z$ give a smooth family across $\delta=0$, with the oscillatory phases treated as independent parameters. Compactness gives a common normal-chart radius in $z$. The radial Gauss comparison bounds lengths inside the chart, and an exit-length bound handles competitors that leave it. Equality of endpoint data in the chart gives uniqueness among affine chords. Lean thus checks the ambient length equality and the midpoint on the full interval $[-\lambda\delta,\lambda\delta]$, with $\lambda$ chosen uniformly.
+Lean checks the metric and its curvature bounds in \texttt{OscillatoryMetric.lean} and the affine split and height drop in \texttt{OscillatoryCollarSplit.lean}. In \texttt{OscillatoryNormalChart.lean}, the coordinates $q=p+\delta z$ give a smooth family across $\delta=0$, with the oscillatory phases treated as independent parameters. Compactness gives a common normal-chart radius in $z$. The radial Gauss comparison bounds lengths inside the chart, and an exit-length bound handles competitors that leave it. Equality of endpoint data in the chart gives uniqueness among affine chords of the same minimizing length. Lean thus checks the ambient length equality and the midpoint on the full interval $[-\lambda\delta,\lambda\delta]$, with $\lambda$ chosen uniformly.
 
 \section{The two-stage replacement}
 A stopped leaf of the tree in Section~15 lies within $O(a\delta^2R)$ of the zero-height plane. We now approximate its zero-height projection by a point obtained in two interpolation stages from the same three generators. The estimate uses the energy of a lifted base geodesic.
@@ -490,10 +490,10 @@ For each stopped leaf $p=(u,h)$, the vertical segment to $\widehat u$ has length
  z\in H_{N+2}(S),\qquad d(P,z)\le (V_0+3D_0/2)a\delta^2R\,.
 \end{equation*}
 
-Lean checks the energy inequality and finite-tree replay in \texttt{InterpolationEnergyFan.lean}. In \texttt{OscillatoryKleinFan.lean}, it constructs the Klein triangle and the zero-height lifts in the oscillatory metric. For $0<R\le1/1000$, it obtains the leaf bound $670a\delta^2R$ from one triple, using the ambient path-length identification and CAT(0) interpolation comparisons.
+Lean checks the energy inequality and finite-tree replay in \texttt{InterpolationEnergyFan.lean}. In \texttt{OscillatoryKleinFan.lean}, it constructs the Klein triangle and the zero-height lifts in the oscillatory metric. For $0<R\le1/1000$, it obtains the leaf bound $670a\delta^2R$ from one triple for stopped leaves with $|u-o|\le2R$ and $-110a\delta^2R\le h\le0$. These bounds come from the split in \texttt{OscillatoryCollarSplit.lean}. The replacement uses the ambient path-length identification and CAT(0) interpolation comparisons.
 
 \section{A height bound at every depth}
-For the three generators of Section~16, the height of any point of $H_m(S)$ is at most $Ca\delta^2R\sqrt m$. The estimate applies to every tree of depth at most $m$. We derive the chord height equation used in~\cite[Section~5]{almostconvex} and bound the weighted sum of squared chord lengths.
+For the three generators of Section~16, the height of any point of $H_m(S)$ is at most $Ca\delta^2R\sqrt m$. The estimate applies to every tree of depth at most $m$. We derive the chord height equation and bound the weighted sum of squared chord lengths.
 
 Take a closed metric ball $U$ about $(o,0)$ of radius $D_1R$ containing $S$, where $D_1$ is a numerical constant. The metric balls are convex. By the comparison with the hyperbolic metric in Section~15, $U$ lies in the region where $\chi=1$ for small $R$. Decrease $R_0$ so that $2D_1R\le1$ and $ya\delta\le1$ on $U$. Put $f=(h/y)_+$ and parametrize a chord in $U$ with constant speed $\ell$ on $[0,1]$. Along it write $F=h/y$, $\omega=A(u')$, $Q=\omega/y$, and $k=h'+\omega$. Then $k=py^2$ for the constant momentum $p$, and
 \begin{equation*}
@@ -519,7 +519,7 @@ Let $L_f$ be the affine interpolant of $f(0)$ and $f(1)$. If $F(t)>L_f(t)$, choo
  F(t)-L_f(t)\le 2M\frac{(t-l)(r-t)}{r-l}+\frac M2(t-l)(r-t)
               \le \frac52 M t(1-t)\,.
 \end{equation*}
-For the last inequality use $t-l\le t$ and $r-t\le1-t$, and that $uv/(u+v)$ is nondecreasing in each positive argument. At points with $F(t)\le L_f(t)$, the clipped height already lies below $L_f(t)$. We conclude for every chord in $U$ that
+For the last inequality, use $t-l\le t$, $r-t\le1-t$, and the fact that $uv/(u+v)$ is nondecreasing in each positive argument. At points with $F(t)\le L_f(t)$, the clipped height already lies below $L_f(t)$. We conclude for every chord in $U$ that
 \begin{equation*}\tag{11}\label{eq:shallow-chord-defect}
  f([x,y]_t)\le(1-t)f(x)+tf(y)+\frac{15}{4}a\delta^2t(1-t)d(x,y)\,.
 \end{equation*}
@@ -602,7 +602,7 @@ Some point $z$ of the ordinary hull of $\mathcal A$ satisfies
 The same lower bound holds for the Hausdorff distance from $\mathcal A$ to its closed convex hull.
 \end{proposition}
 
-Use the oscillatory metric and generators of Sections~15 and~16, with $a>0$ fixed. In the coordinates $q=(u,h)$, put $q_0=(o,0)$ and $V(q)=|q-q_0|^2$. Choose a numerical $M$ so that the coordinate ball $U=\{V\le(MR)^2\}$ contains the generators and $P=(o,b(o))$. For small $R$, it lies in a fixed convex metric ball in the cutoff plateau. On that metric ball the Christoffel symbols are bounded and the metric is uniformly equivalent to the coordinate norm. Along a constant-speed chord of speed $\ell$, the coordinate acceleration satisfies $|q''|\le C_1|q'|^2$. Shrink the fixed ball so that $2C_1|q-q_0|\le1$. Then
+Use the oscillatory metric and generators of Sections~15 and~16, with $a>0$ fixed. In the coordinates $q=(u,h)$, put $q_0=(o,0)$ and $V(q)=|q-q_0|^2$. Choose a numerical $M$ so that the coordinate ball $U=\{V\le(MR)^2\}$ contains the generators and $P=(o,b(o))$. For small $R$, it lies in a fixed convex metric ball about $q_0$ contained in the interior of the cutoff plateau. Choose this ball with diameter at most one and decrease $R_0$ so that $ya\delta\le1$ throughout it, using $\delta\le R$. All chords with endpoints in $U$ stay in this ball, so the proof of~\eqref{eq:shallow-chord-defect} applies to them. On that metric ball the Christoffel symbols are bounded and the metric is uniformly equivalent to the coordinate norm. Along a constant-speed chord of speed $\ell$, the coordinate acceleration satisfies $|q''|\le C_1|q'|^2$. Shrink the fixed ball so that $2C_1|q-q_0|\le1$. Then
 \begin{equation*}
  V''=2|q'|^2+2\langle q-q_0,q''\rangle\ge |q'|^2\ge2c_0\ell^2
 \end{equation*}
@@ -657,7 +657,7 @@ Use the cutoff plateau and chord coordinates of Section~17, with $\ell=d(x,y)$ a
 \end{equation*}
 Coordinate speeds are bounded by $C\ell$ and coordinate accelerations by $C\ell^2$ by the metric bounds and the geodesic equation on the fixed patch. The coefficients of $A$ have size $O(a\delta^2)$ and their first derivatives have size $O(a\delta)$. Differentiating $A(u')$ gives $|\omega'|\le Ca\delta\ell^2$. Also $|QY|\le Ca\delta^2\ell^2$. Since the coefficient of $F$ is nonnegative, $F''\ge-Ca\delta\ell^2$ where $F>0$.
 
-The positive-part comparison in Section~17, with the derivative term set to zero, bounds the excess of $f=F_+$ by $Ca\delta\ell^2t(1-t)$. For the penalized height $G$ of Section~19, the convex penalty preserves this bound. Its uniform bound from that section is $Ca\delta^3$. Hence the exact vertical correction gives
+The positive-part comparison in Section~17, with the derivative term set to zero, bounds the excess of $f=F_+$ by $Ca\delta\ell^2t(1-t)$. For the penalized height $G$ of Section~19, the convex penalty preserves this bound. Section~19 also gives the uniform bound $Ca\delta^3$ on this excess. For $x,y\in\mathcal A$, the endpoint interpolant of~$G$ is at most~$T$, so both bounds apply to $(G([x,y]_t)-T)_+$. The vertical correction gives
 \begin{equation*}
  \dist([x,y]_t,\mathcal A)\le Ca\min(\delta^3,\delta\ell^2)
  \le Ca\delta^{3-q}\ell^q\,.
@@ -670,7 +670,7 @@ As in Section~19, set $s=\sqrt{2/K}$ and $R=\rho D/s$. Take $r=(\varepsilon/(KD^
 \end{equation*}
 with one choice of constants for $0\le q\le2$. The physical gap has size at least $cs a\delta R^2=c' K^{1-\alpha}D^2\varepsilon^\alpha$. At $q=0,1,2$ the exponents are $1/3,1/2,1$, respectively. The corresponding scales are $K^{2/3}D^2\varepsilon^{1/3}$, $K^{1/2}D^2\varepsilon^{1/2}$, and $D^2\varepsilon$.
 
-\textbf{Upper estimate.} We give the midpoint replay argument of~\cite[Section~2]{almostconvex}. Fix a point of $H_m(\mathcal A)$ with $m\ge1$ and choose a tree of depth at most $m$ for it. At each split, write $[x,y]_t$ as the midpoint of $x$ and $[x,y]_{2t}$ for $t\le1/2$, or of $[x,y]_{2t-1}$ and $y$ for $t>1/2$. In each split, truncate the parameter recursion after $n$ midpoint steps by returning the left child subtree in place of the remaining interpolant. The terminal replacement therefore uses a subtree with leaves in $\mathcal A$. Each midpoint toward the root halves the remaining mass and the propagated error. Thus the expected number of midpoint steps per split is at most two, and the error per split is at most $D/2^n$. Convexity of paired distances gives an error at the root of at most $mD/2^n$. The finite midpoint trees have expected depth $W\le2m$, uniformly in $n$.
+\textbf{Upper estimate.} We replay the interpolation tree using midpoints. Fix a point of $H_m(\mathcal A)$ with $m\ge1$ and choose a tree of depth at most $m$ for it. At each split, write $[x,y]_t$ as the midpoint of $x$ and $[x,y]_{2t}$ for $t\le1/2$, or of $[x,y]_{2t-1}$ and $y$ for $t>1/2$. In each split, truncate the parameter recursion after $n$ midpoint steps by returning the left child subtree in place of the remaining interpolant. The terminal replacement therefore uses a subtree with leaves in $\mathcal A$. Each midpoint toward the root halves the remaining mass and the propagated error. Thus the expected number of midpoint steps per split is at most two, and the error per split is at most $D/2^n$. Convexity of paired distances gives an error at the root of at most $mD/2^n$. The finite midpoint trees have expected depth $W\le2m$, uniformly in $n$.
 
 Replay the midpoint tree from its leaves. At each internal node $i$, replace the midpoint of its two replayed children by a nearest point of the compact set $\mathcal A$. Let $e_i$ be the distance of this move, $\ell_i$ the distance between the children, and $\mu_i$ the node mass. Put $E=\sum_i\mu_i e_i$ and $W=\sum_i\mu_i$. Convexity of paired distances bounds the error at the root by $E$. For a fixed $o\in\mathcal A$, the replayed points and their midpoints are within $D$ of $o$. A move of length $e_i$ changes squared distance to $o$ by at most $2De_i$. The squared-distance comparison and cancellation of internal contributions give
 \begin{equation*}
@@ -692,24 +692,23 @@ Lean verifies both bounds on the supremum in Proposition~\ref{prop:stability-pow
 The numbered results listed in the accompanying \href{https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth}{theorem-to-Lean index} have been verified end to end in Lean~4.19.0. The index identifies the Lean declaration for each statement. Lean verifies the packing bound in normal coordinates. Section~12 also gives a Bishop--Gromov proof.
 
 \section*{Disclosure on AI Use}
-OpenAI models assisted with proof review and Lean formalization, including the interpolation-depth bounds and the sharpness examples. AI tools also assisted with manuscript editing. I take responsibility for the paper.
+An exploratory ChatGPT Pro (OpenAI) note, \emph{How close is an almost convex set to its hull?} (12 December 2026), informed the oscillatory metric, the chord-height calculation, and the midpoint replay argument. OpenAI models assisted with proof review and Lean formalization, including the interpolation-depth bounds and the sharpness examples. AI tools also assisted with manuscript editing. I take responsibility for the paper.
 
 \clearpage
 \begin{thebibliography}{9}
-\bibitem{alexander} S. Alexander, V. Kapovitch and A. Petrunin, \href{https://anton-petrunin.github.io/book/arXiv.pdf}{\emph{Alexandrov geometry: foundations}}, Chapters 8--9, especially lower triangle comparison and first variation in CAT spaces.
+\raggedright
+\bibitem{alexander} S. Alexander, V. Kapovitch, and A. Petrunin, \emph{Alexandrov geometry: foundations}, Graduate Studies in Mathematics, vol.~236, American Mathematical Society, Providence, RI, 2024. \href{https://doi.org/10.1090/gsm/236}{doi:10.1090/gsm/236}.
 
-\bibitem{goodwin} A. Goodwin, \emph{A finite set with noncompact closed convex hull in a Hadamard space}, \href{https://arxiv.org/abs/2609.06455}{arXiv:2609.06455}.
+\bibitem{dyer} R. Dyer, G. Vegter, and M. Wintraecken, \emph{Riemannian simplices and triangulations}, Geom. Dedicata \textbf{179} (2015), 91--138. \href{https://doi.org/10.1007/s10711-015-0069-5}{doi:10.1007/s10711-015-0069-5}.
 
-\bibitem{lytchak} A. Lytchak, \emph{Non-compact convex hulls in CAT(0) spaces revisited}, \href{https://arxiv.org/abs/2609.12189}{arXiv:2609.12189}.
+\bibitem{goodwin} A. Goodwin, \emph{A finite set with noncompact closed convex hull in a Hadamard space}, preprint, 2026, \href{https://arxiv.org/abs/2609.06455v2}{arXiv:2609.06455v2}. \href{https://doi.org/10.48550/arXiv.2609.06455}{doi:10.48550/arXiv.2609.06455}.
 
-\bibitem{petrunin} A. Petrunin, \href{https://mathoverflow.net/questions/6627/convex-hull-in-cat0}{\emph{Convex hull in CAT(0)}}, MathOverflow, 23 November 2009, question 6627.
+\bibitem{kuperberg} G. Kuperberg, \href{https://mathoverflow.net/a/7974}{Answer to \emph{Convex hull in CAT(0)}}, MathOverflow, answer 7974, 6 December 2009.
 
-\bibitem{dyer} R. Dyer, G. Vegter and M. Wintraecken, \href{https://doi.org/10.1007/s10711-015-0069-5}{\emph{Riemannian simplices and triangulations}}, Geom. Dedicata \textbf{179} (2015), 91--138, Lemma~8.
+\bibitem{lytchak} A. Lytchak, \emph{Non-compact convex hulls in CAT(0) spaces revisited}, preprint, 2026, \href{https://arxiv.org/abs/2609.12189}{arXiv:2609.12189}. \href{https://doi.org/10.48550/arXiv.2609.12189}{doi:10.48550/arXiv.2609.12189}.
 
-\bibitem{morgan} J. Morgan and G. Tian, \href{https://www.claymath.org/wp-content/uploads/2022/03/Ricci-pdf.pdf\#page=62}{\emph{Ricci Flow and the Poincaré Conjecture}}, Clay Mathematics Monographs 3 (2007), Theorem~1.34.
+\bibitem{morgan} J. Morgan and G. Tian, \href{https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/}{\emph{Ricci flow and the Poincaré conjecture}}, Clay Mathematics Monographs, vol.~3, American Mathematical Society, Providence, RI, and Clay Mathematics Institute, Cambridge, MA, 2007.
 
-\bibitem{almostconvex} \emph{How close is an almost convex set to its hull?}, unsigned, unpublished research note, 12 December 2026, 6 pp.
-
-\bibitem{kuperberg} G. Kuperberg, \href{https://mathoverflow.net/questions/6627/convex-hull-in-cat0/7974\#7974}{Answer to \emph{Convex hull in CAT(0)}}, MathOverflow, 6 December 2009.
+\bibitem{petrunin} A. Petrunin, \href{https://mathoverflow.net/q/6627}{\emph{Convex hull in CAT(0)}}, MathOverflow, question 6627, 23 November 2009.
 \end{thebibliography}
 \end{document}
