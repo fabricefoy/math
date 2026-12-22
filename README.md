@@ -1,28 +1,36 @@
 # Geodesic hulls, curvature, and KKM theory
 
-Research preprints and Lean 4 formalizations by [Fabrice A. Foy](https://github.com/fabricefoy).
+Research preprints and Lean 4 formalizations on geodesic convexity, curvature, and the approximation of convex hulls.
 
-The geometry papers ask what the geodesics between three points can tell us about the curvature of a space. Joining pairs of points repeatedly can produce a hull that omits points of its closure. The papers use this phenomenon to characterize constant sectional curvature and to construct examples in Ricci-flat metrics. Other work in the [paper catalogue](CONTENTS.md) covers geodesic approximation, curvature reconstruction from proper times, and KKM principles for products, subhulls, and Nash equilibria.
+## Released papers
 
-## Three-point hulls
+| Paper | Main result | Files | Version DOI | Pinned Lean index |
+| --- | --- | --- | --- | --- |
+| A cubic test for nonclosed three-point hulls | A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls. | [PDF](preprints/cubic/three-point-hull-cubic-proof.pdf) · [TeX](preprints/cubic/three-point-hull-cubic-proof.tex) | [10.5281/zenodo.25507680](https://doi.org/10.5281/zenodo.25507680) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity) |
+| Three-point geodesic hulls and constant sectional curvature | Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane. | [PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf) · [TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex) | [10.5281/zenodo.25507429](https://doi.org/10.5281/zenodo.25507429) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature) |
+| Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds | Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics. | [PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf) · [TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex) | [10.5281/zenodo.25507719](https://doi.org/10.5281/zenodo.25507719) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md) |
+| Approximating closed convex hulls by finite geodesic interpolation | Gives Hausdorff error $O(D/\sqrt{m+1})$ at depth $m$ for generator diameter $D$ under a lower curvature bound, with dimension-independent constants and matching examples in dimension three. | [PDF](preprints/interpolation-depth/geodesic-interpolation-depth.pdf) · [TeX](preprints/interpolation-depth/geodesic-interpolation-depth.tex) | [10.5281/zenodo.25544295](https://doi.org/10.5281/zenodo.25544295) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth) |
+| Three-dimensional Finsler hulls and reversible sprays | Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls. | [PDF](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf) · [TeX](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex) | [10.5281/zenodo.25544335](https://doi.org/10.5281/zenodo.25544335) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls) |
 
-1. **A cubic test for nonclosed three-point hulls.** A transverse curvature condition gives arbitrarily small triples with nonclosed hulls. The resulting rigidity theorem proves Lytchak and Petrunin's conjecture on compact three-point hulls and answers Innami's 1983 question about stabilization after two interpolation stages. ([PDF](preprints/cubic/three-point-hull-cubic-proof.pdf), [TeX](preprints/cubic/three-point-hull-cubic-proof.tex))
-2. **Three-point geodesic hulls and constant sectional curvature.** The paper gives a separate proof of the three-dimensional rigidity theorem. It also classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane. ([PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf), [TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex))
-3. **Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds.** Explicit Gibbons–Hawking, Euclidean Kerr, and Chen–Teo examples show that Ricci-flat metrics can have triples whose ordinary hulls are nonclosed with compact closure. The paper also proves a local approximation theorem at fixed Einstein constant in dimension four. ([PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf), [TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex))
+The [paper catalogue](CONTENTS.md) also covers curvature reconstruction from proper times and KKM principles for products, subhulls, and Nash equilibria. The [first-batch version manifest](preprints/VERSION-MANIFEST.md) lists the r9 release files and the Chen–Teo certificate.
 
-The [first-batch manifest](preprints/VERSION-MANIFEST.md) identifies the exact paper versions and explains how to reproduce the Chen–Teo certificate.
+## Build the Lean formalizations
 
-## Lean formalizations
+[![Lean CI on main](https://github.com/fabricefoy/math/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/fabricefoy/math/actions/workflows/lean.yml?query=branch%3Amain)
 
-Use the [theorem-to-Lean index](THEOREM-LEAN-INDEX.md) to find the declaration for a particular result and see the hypotheses and conclusions it covers. To build the shared project, install the pinned Lean 4.19.0 toolchain and run:
+Install [Lean via elan](https://lean-lang.org/install/). From the repository root, run:
 
 ```sh
 cd lean
 lake build
 ```
 
-See the [build instructions](lean/BUILD.md) for the macOS linker settings.
+The project pins Lean 4.19.0. See the [build instructions](lean/BUILD.md) for macOS linker settings. The [theorem-to-Lean index](THEOREM-LEAN-INDEX.md) maps paper results to checked declarations and describes their scope.
+
+## Author
+
+[Fabrice A. Foy](https://orcid.org/0000-0002-2694-9877) works on metric geometry, geodesic convexity, and formalization in Lean.
 
 ## Licenses
 
-The Lean code is licensed under [Apache 2.0](LICENSE-APACHE.txt). The three papers, including their TeX sources, are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The bundled Chen–Teo Python scripts retain their original licensing status. Third-party dependencies retain their own licenses.
+The Lean code is licensed under [Apache 2.0](LICENSE-APACHE.txt). The released PDFs and the first-batch TeX sources are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The bundled Chen–Teo Python scripts and third-party dependencies retain their own licenses.
