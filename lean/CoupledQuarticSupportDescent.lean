@@ -187,11 +187,11 @@ theorem support_test_lower_bound {b d η E : ℝ} (hη : 0 < η)
       rw [mul_comm]
       exact h.trans (mul_le_mul_of_nonpos_right hb hd.le))
 
-private theorem initial_velocity_mem_tangentCone
+private theorem initial_velocity_mem_arcVelocities
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Set E} {X : ℝ → E} {v : E}
     (hD : HasDerivWithinAt X v interval 0) (hX : ∀ t ∈ interval, X t ∈ Q) :
-    v ∈ tangentCone Q (X 0) := by
+    v ∈ arcVelocities Q (X 0) := by
   let f := fun s : ℝ => if s ≤ 0 then X 0+s • v else X s
   have hf0 : f 0 = X 0 := by simp [f]
   have hfL : HasDerivWithinAt f v (Iic 0) 0 := by
@@ -212,25 +212,32 @@ private theorem initial_velocity_mem_tangentCone
     by_cases h : s ≤ 0
     · exact Or.inl h
     · exact Or.inr ⟨(lt_of_not_ge h).le,hs.le⟩
-  refine subset_closure ⟨f,hf0,hfull,?_⟩
+  refine ⟨f,hf0,hfull,?_⟩
   filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds
     (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))] with s hs hs₁
   have hs' : 0 < s := hs
   simpa [f,not_le.mpr hs'] using hX s ⟨hs'.le,hs₁.le⟩
 
 /-- The actual generator logarithm is an allowed tangent direction. -/
-theorem short_log_mem_tangentCone {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem short_log_mem_arcVelocities {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {F : E × E → E} {p₀ : E} (g : ShortExponential F p₀)
     {Q : Set E} {p q : E} (hab : (p,q) ∈ g.segmentDomain)
     (hQ : ∀ t ∈ interval, g.segment (p,q) t ∈ Q) :
-    pairLog g p q ∈ tangentCone Q p := by
+    pairLog g p q ∈ arcVelocities Q p := by
   let z := g.endpointChart.symm (p,q)
   let X := fun t => (g.path z t).1
   have H := (g.follows z hab.1.2 0 zero_interval).fst
   rw [g.initial _ hab.1.2] at H
-  have hv := initial_velocity_mem_tangentCone (X := X) H hQ
-  change pairLog g p q ∈ tangentCone Q (g.segment (p,q) 0) at hv
+  have hv := initial_velocity_mem_arcVelocities (X := X) H hQ
+  change pairLog g p q ∈ arcVelocities Q (g.segment (p,q) 0) at hv
   rwa [g.segment_zero hab] at hv
+
+theorem short_log_mem_tangentCone {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {F : E × E → E} {p₀ : E} (g : ShortExponential F p₀)
+    {Q : Set E} {p q : E} (hab : (p,q) ∈ g.segmentDomain)
+    (hQ : ∀ t ∈ interval, g.segment (p,q) t ∈ Q) :
+    pairLog g p q ∈ tangentCone Q p :=
+  subset_closure (short_log_mem_arcVelocities g hab hQ)
 
 theorem quartic_log_mem_tangentCone {a : ℝ} (g : ShortExponential (acceleration a) 0)
     {Q : Set Point} {p q : Point} (hab : (p,q) ∈ g.segmentDomain)

@@ -230,6 +230,151 @@ private theorem support_under_affine_map (p : Coord3) (F : Coord3 ≃L[ℝ] Coor
   obtain ⟨v,hv,rfl⟩ := hw
   simpa [μ] using hS v hv
 
+private theorem support_under_affine_map_iff (p : Coord3) (F : Coord3 ≃L[ℝ] Coord3)
+    (Q : Set Coord3) (z : Coord3) :
+    HasSupport (positionMap p F '' Q) (positionMap p F z) ↔ HasSupport Q z := by
+  refine ⟨fun h => ?_,support_under_affine_map p F Q z⟩
+  have hinv (x : Coord3) : positionMap (-F.symm p) F.symm (positionMap p F x) = x := by
+    simp [positionMap]
+  have hh := support_under_affine_map (-F.symm p) F.symm _ _ h
+  rw [hinv,image_image] at hh
+  simpa only [hinv,image_id'] using hh
+
+/-- An affine change of coordinates transports all five arcs, with the
+same two base parameters, using chord agreement only on the closure. -/
+private theorem physicalFiveArcs_map {A B : Coord3 × Coord3 → Coord3} {p : Coord3}
+    (g₀ : ShortExponential B 0) (g : ShortExponential A p) (T : Coord3 → Coord3)
+    {Q : Set Coord3} (hQ : ChordClosed g₀ Q)
+    (hseg : ∀ x ∈ Q, ∀ y ∈ Q, ∀ u ∈ Time, T (g₀.segment (x,y) u) = g.segment (T x,T y) u)
+    {a b c : Coord3} (ha : a ∈ Q) (hb : b ∈ Q) (hc : c ∈ Q)
+    {s t : ℝ} (hs : s ∈ Ioo 0 1) (ht : t ∈ Ioo 0 1) :
+    physicalFiveArcs g₀ a b c s t ⊆ Q ∧
+      T '' physicalFiveArcs g₀ a b c s t = physicalFiveArcs g (T a) (T b) (T c) s t := by
+  have hsub {x y : Coord3} (hx : x ∈ Q) (hy : y ∈ Q) :
+      g₀.segment (x,y) '' Time ⊆ Q :=
+    image_subset_iff.mpr fun _ hu => (hQ (x,y) hx hy).2 _ hu
+  have hm {x y : Coord3} (hx : x ∈ Q) (hy : y ∈ Q) :
+      T '' (g₀.segment (x,y) '' Time) = g.segment (T x,T y) '' Time :=
+    (image_image T (g₀.segment (x,y)) Time).trans (image_congr (fun _ hu => hseg x hx y hy _ hu))
+  have hs' : s ∈ Time := Ioo_subset_Icc_self hs
+  have ht' : t ∈ Time := Ioo_subset_Icc_self ht
+  have h₁ := (hQ (a,b) ha hb).2 s hs'
+  have h₂ := (hQ (a,b) ha hb).2 t ht'
+  constructor
+  · exact union_subset (union_subset (union_subset (union_subset (hsub ha hb)
+      (hsub ha hc)) (hsub hb hc)) (hsub h₁ hc)) (hsub h₂ hc)
+  · unfold physicalFiveArcs
+    rw [image_union,image_union,image_union,image_union,hm ha hb,hm ha hc,hm hb hc,
+      hm h₁ hc,hm h₂ hc,hseg a ha b hb s hs',hseg a ha b hb t ht']
+
+private theorem map_supported_hull {A B : Coord3 × Coord3 → Coord3} {p : Coord3}
+    {g₀ : ShortExponential B 0} (g : ShortExponential A p) (T : Coord3 ≃ₜ Coord3)
+    {H K : Set Coord3} (h : SupportedFiveArcHull g₀ H K) (hK : K ⊆ closure H)
+    (hs : ∀ z, HasSupport (T '' closure H) (T z) ↔ HasSupport (closure H) z)
+    (hseg : ∀ x ∈ closure H, ∀ y ∈ closure H, (T x,T y) ∈ g.segmentDomain ∧
+      ∀ u ∈ Time, T (g₀.segment (x,y) u) = g.segment (T x,T y) u) :
+    SupportedFiveArcHull g (T '' H) (T '' K) := by
+  constructor
+  · rw [← T.image_closure]
+    exact h.compact.image T.continuous
+  · rw [← T.image_closure]
+    rintro ⟨_,_⟩ ⟨x,hx,rfl⟩ ⟨y,hy,rfl⟩
+    refine ⟨(hseg x hx y hy).1, fun t ht => ?_⟩
+    exact ⟨_, (h.chordClosed (x,y) hx hy).2 t ht, (hseg x hx y hy).2 t ht⟩
+  · exact fun hc => h.nonclosed (T.isClosed_image.mp hc)
+  · rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ t ht hS
+    have he := (hseg x (hK hx) y (hK hy)).2 t (Ioo_subset_Icc_self ht)
+    rw [← T.image_closure, ← he] at hS
+    exact ⟨_, h.join x hx y hy t ht ((hs _).mp hS), he⟩
+  · rintro _ ⟨⟨x,hx,rfl⟩,hS⟩
+    change HasSupport (closure (T '' H)) (T x) at hS
+    rw [← T.image_closure] at hS
+    exact mem_image_of_mem T (h.supported ⟨hx,(hs x).mp hS⟩)
+  · obtain ⟨z,hz,hS,hzK,hzH⟩ := h.omitted
+    rw [← T.image_closure]
+    exact ⟨T z,mem_image_of_mem T hz,(hs z).mpr hS,
+      fun ⟨w,hw,he⟩ => hzK (T.injective he ▸ hw),
+      fun ⟨w,hw,he⟩ => hzH (T.injective he ▸ hw)⟩
+
+/-- A nonquadratic profile in any transverse plane gives a five-arc bound for the
+ordinary short-segment hull for the selected chart at the marked point. -/
+theorem supported_five_arc_hull_in_transverse_plane {A : Coord3 × Coord3 → Coord3} {p : Coord3}
+    (g : ShortExponential A p) (hh : EvenHomogeneous A)
+    (hs : ∀ᶠ x in 𝓝 p, SmoothOver A x)
+    (ν : Coord3 →ₗ[ℝ] ℝ) (hν : ν ≠ 0) (h : ¬ QuadraticOnPlane A p ν) :
+    ∃ b c : Coord3, ν b = 0 ∧ ν c = 0 ∧
+      b ≠ 0 ∧ (∀ k : ℝ, c ≠ k • b) ∧
+      ∃ s t : ℝ, s ∈ Ioo 0 1 ∧ t ∈ Ioo 0 1 ∧ s ≠ t ∧
+      ∃ f₁ f₂ : ℝ → ℝ, Tendsto f₁ (𝓝[>] 0) (𝓝 s) ∧ Tendsto f₂ (𝓝[>] 0) (𝓝 t) ∧
+      ∀ᶠ r in 𝓝[>] (0 : ℝ),
+        f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 ∧ f₁ r ≠ f₂ r ∧
+        SupportedFiveArcHull g (shortHull g ({p,p+r • b,p+r • c} : Set Coord3))
+          (physicalFiveArcs g p (p+r • b) (p+r • c) (f₁ r) (f₂ r)) := by
+  obtain ⟨F,hF⟩ := exists_transverse_frame ν hν
+  let B := pullback A p F
+  have hBh := pullback_hom hh p F
+  have hBs := pullback_smooth hs F
+  have hn : ¬ ∃ a b c : ℝ, ∀ w : ℝ × ℝ,
+      horizontalSprayProfile B w = a*w.1^2+b*w.1*w.2+c*w.2^2 := by
+    rintro ⟨a,b,c,H⟩
+    exact h (horizontal_quadratic_of_test F hF H)
+  obtain ⟨b,c,hb,hc,hd,s,t,hs₀,ht₀,hst,g₀,f₁,f₂,hf₁,hf₂,r₀,hr₀,hullProof⟩ :=
+    nonquadratic_profile_supported_five_arc_hull hBh hBs hn
+  obtain ⟨R,hR,hBg⟩ := hBs
+  have hC : ∀ v ≠ 0, ContDiffAt ℝ 2 B (0,v) :=
+    fun v hv => (hBg 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
+  have hA := eventually_affine_segments p F g₀ g hh hs.self_of_nhds
+  obtain ⟨N₁,hN₁,N₂,hN₂,hN⟩ := mem_nhds_prod_iff.mp hA
+  obtain ⟨ρ,hρ,hρN⟩ := Metric.mem_nhds_iff.mp (inter_mem hN₁ hN₂)
+  obtain ⟨hsmall,hTrap⟩ := actual_triangle_traps g₀ hBh hC 0 b c
+  let T := F.toHomeomorph.trans (Homeomorph.addLeft p)
+  have hTf (w : Coord3) : T w = positionMap p F w := rfl
+  have hb₀ : F b ≠ 0 := by
+    intro he
+    have hbe := F.injective (he.trans (map_zero F).symm)
+    exact hd (by simp [hbe,minor])
+  have hind (k : ℝ) : F c ≠ k • F b := by
+    intro he
+    have hce := F.injective (he.trans (map_smul F k b).symm)
+    apply hd
+    rw [hce]
+    simp only [minor, Pi.smul_apply, smul_eq_mul]
+    ring
+  refine ⟨F b,F c,by rw [hF,hb],by rw [hF,hc],hb₀,hind,s,t,hs₀,ht₀,hst,
+    f₁,f₂,hf₁,hf₂,?_⟩
+  have hrI : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioo (0 : ℝ) r₀ :=
+    mem_nhdsGT_iff_exists_Ioo_subset.mpr ⟨r₀,hr₀,Subset.rfl⟩
+  filter_upwards [hrI,hsmall ρ hρ,hTrap,eventually_physicalFiveArcs g₀ 0 b c f₁ f₂]
+    with r hr hball htrap hphysical
+  let G := fiveVertices 0 b c r
+  let H := hull (interpolation g₀) G
+  have he : H = shortHull g₀ G := hull_eq_shortHull_of_closed g₀ G htrap.2.1
+  have hseg (x : Coord3) (hx : x ∈ closure H) (y : Coord3) (hy : y ∈ closure H) :=
+    hN (show (x,y) ∈ N₁ ×ˢ N₂ from ⟨(hρN (hball hx)).1,(hρN (hball hy)).2⟩)
+  have hm : T '' H = shortHull g (T '' G) := by
+    rw [he]
+    apply shortHull_image_of_segment_map T g₀ g G
+    intro x hx y hy
+    rw [← he] at hx hy
+    have hT := hseg x (subset_closure hx) y (subset_closure hy)
+    exact ⟨hT.1,hT.2.1,fun t ht => (hT.2.2 ht).symm⟩
+  have hG : T '' G = ({p,p+r • F b,p+r • F c} : Set Coord3) := by
+    simp only [G,fiveVertices,image_insert_eq,image_singleton,hTf,positionMap,map_smul,smul_zero,map_zero,add_zero]
+  rw [hG] at hm
+  obtain ⟨hi,hj,hij,hH⟩ := hullProof r hr
+  rw [hphysical] at hH
+  obtain ⟨hsub,hmap⟩ := physicalFiveArcs_map g₀ g T (Q := closure H) htrap.2.1
+    (fun x hx y hy u hu => (hseg x hx y hy).2.2 hu)
+    (a := r • (0 : Coord3)) (b := r • b) (c := r • c)
+    (htrap.2.2 (by simp [fiveVertices])) (htrap.2.2 (by simp [fiveVertices]))
+    (htrap.2.2 (by simp [fiveVertices])) hi hj
+  have htrans := map_supported_hull g T hH hsub (support_under_affine_map_iff p F (closure H))
+    (fun x hx y hy => ⟨(hseg x hx y hy).2.1,fun u hu => (hseg x hx y hy).2.2 hu⟩)
+  refine ⟨hi,hj,hij,?_⟩
+  rw [← hm]
+  rw [hmap] at htrans
+  simpa only [hTf,positionMap,smul_zero,map_smul,map_zero,add_zero] using htrans
+
 /-- A nonquadratic profile in any transverse plane produces a nonclosed
 ordinary short-segment hull for the selected chart at the marked point. -/
 theorem nonclosed_hull_in_transverse_plane {A : Coord3 × Coord3 → Coord3} {p : Coord3}
@@ -240,52 +385,13 @@ theorem nonclosed_hull_in_transverse_plane {A : Coord3 × Coord3 → Coord3} {p 
       ∀ᶠ r in 𝓝[>] (0 : ℝ),
         let H := shortHull g ({p,p+r • b,p+r • c} : Set Coord3)
         IsCompact (closure H) ∧ ¬ IsClosed H ∧ ∃ z ∈ closure H, HasSupport (closure H) z ∧ z ∉ H := by
-  obtain ⟨F,hF⟩ := exists_transverse_frame ν hν
-  let B := pullback A p F
-  have hBh := pullback_hom hh p F
-  have hBs := pullback_smooth hs F
-  have hn : ¬ ∃ a b c : ℝ, ∀ w : ℝ × ℝ,
-      horizontalSprayProfile B w = a*w.1^2+b*w.1*w.2+c*w.2^2 := by
-    rintro ⟨a,b,c,H⟩
-    exact h (horizontal_quadratic_of_test F hF H)
-  obtain ⟨b,c,hb,hc,_,g₀,f₁,f₂,r₀,hr₀,hullProof⟩ :=
-    nonquadratic_profile_five_arc_hull hBh hBs hn
-  obtain ⟨R,hR,hBg⟩ := hBs
-  have hC : ∀ v ≠ 0, ContDiffAt ℝ 2 B (0,v) :=
-    fun v hv => (hBg 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
-  have hA := eventually_affine_segments p F g₀ g hh hs.self_of_nhds
-  obtain ⟨N₁,hN₁,N₂,hN₂,hN⟩ := mem_nhds_prod_iff.mp hA
-  obtain ⟨ρ,hρ,hρN⟩ := Metric.mem_nhds_iff.mp (inter_mem hN₁ hN₂)
-  obtain ⟨hsmall,hTrap⟩ := actual_triangle_traps g₀ hBh hC 0 b c
-  let T := F.toHomeomorph.trans (Homeomorph.addLeft p)
-  have hTf (w : Coord3) : T w = positionMap p F w := rfl
-  refine ⟨F b,F c,by rw [hF,hb],by rw [hF,hc],?_⟩
-  have hrI : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioo (0 : ℝ) r₀ :=
-    mem_nhdsGT_iff_exists_Ioo_subset.mpr ⟨r₀,hr₀,Subset.rfl⟩
-  filter_upwards [hrI,hsmall ρ hρ,hTrap] with r hr hball htrap
-  let G := fiveVertices 0 b c r
-  let H := hull (interpolation g₀) G
-  have he : H = shortHull g₀ G := hull_eq_shortHull_of_closed g₀ G htrap.2.1
-  have hm : T '' H = shortHull g (T '' G) := by
-    rw [he]
-    apply shortHull_image_of_segment_map T g₀ g G
-    intro x hx y hy
-    have hx' := (hρN (hball (subset_closure (he ▸ hx)))).1
-    have hy' := (hρN (hball (subset_closure (he ▸ hy)))).2
-    have hT := hN (show (x,y) ∈ N₁ ×ˢ N₂ from ⟨hx',hy'⟩)
-    exact ⟨hT.1,hT.2.1,fun t ht => (hT.2.2 ht).symm⟩
-  have hG : T '' G = ({p,p+r • F b,p+r • F c} : Set Coord3) := by
-    simp only [G,fiveVertices,image_insert_eq,image_singleton,hTf,positionMap,map_smul,smul_zero,map_zero,add_zero]
-  rw [hG] at hm
-  obtain ⟨hK,hclosed,z,hz,hzS,_,hz'⟩ := hullProof r hr
-  rw [← hm]
-  dsimp only
-  rw [← T.image_closure]
-  refine ⟨hK.image T.continuous,fun hC => hclosed (T.isClosed_image.mp hC),
-    T z,mem_image_of_mem T hz,support_under_affine_map p F (closure H) z hzS,?_⟩
-  rintro ⟨w,hw,heq⟩
-  exact hz' ((T.injective heq) ▸ hw)
-
+  obtain ⟨b,c,hb,hc,_,_,_,_,_,_,_,_,_,_,_,hullProof⟩ :=
+    supported_five_arc_hull_in_transverse_plane g hh hs ν hν h
+  refine ⟨b,c,hb,hc,?_⟩
+  filter_upwards [hullProof] with r hr
+  have hH := hr.2.2.2
+  obtain ⟨z,hz,hS,_,hn⟩ := hH.omitted
+  exact ⟨hH.compact,hH.nonclosed,z,hz,hS,hn⟩
 
 /-- Local compactness of all anchored ordinary short-segment hulls forces
 the transverse profile in every kernel to be quadratic. -/
@@ -551,6 +657,7 @@ theorem smooth_affine_representative_of_compact_hulls
 
 end SmoothSymbols
 
+#print axioms supported_five_arc_hull_in_transverse_plane
 #print axioms nonclosed_hull_in_transverse_plane
 #print axioms smooth_affine_representative
 #print axioms smooth_affine_representative_of_compact_hulls

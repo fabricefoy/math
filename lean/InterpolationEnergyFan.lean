@@ -15,23 +15,20 @@ open HullStageDescent
 noncomputable section
 
 /-- Cauchy–Schwarz on an interval, including the interval of length zero. -/
-theorem integral_speed_sq_le {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
-    (hf : ContinuousOn f (Icc a b)) :
+theorem integral_speed_sq_le_of_intervalIntegrable {f : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b) (hf : IntervalIntegrable f volume a b)
+    (hsq : IntervalIntegrable (fun s => f s^2) volume a b) :
     (∫ s in a..b, f s)^2 ≤ (b-a) * ∫ s in a..b, f s^2 := by
   rcases hab.eq_or_lt with rfl | hab
   · simp
   let L := b-a
   let A := ∫ s in a..b, f s
-  have hf' : IntervalIntegrable f volume a b :=
-    ContinuousOn.intervalIntegrable (by simpa only [uIcc_of_le hab.le] using hf)
-  have hsq : IntervalIntegrable (fun s => f s^2) volume a b :=
-    ContinuousOn.intervalIntegrable (by simpa only [uIcc_of_le hab.le] using hf.pow 2)
   have he : (∫ s in a..b, (L*f s-A)^2) =
       L^2 * (∫ s in a..b, f s^2) - 2*L*A*A + A^2*L := by
     simp_rw [show ∀ s, (L*f s-A)^2 = (L^2*f s^2-2*L*A*f s)+A^2 from
       fun _ => by ring]
-    rw [intervalIntegral.integral_add ((hsq.const_mul _).sub (hf'.const_mul _))
-      intervalIntegrable_const, intervalIntegral.integral_sub (hsq.const_mul _) (hf'.const_mul _)]
+    rw [intervalIntegral.integral_add ((hsq.const_mul _).sub (hf.const_mul _))
+      intervalIntegrable_const, intervalIntegral.integral_sub (hsq.const_mul _) (hf.const_mul _)]
     simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const, smul_eq_mul,
       mul_comm (b-a)]
     rfl
@@ -42,12 +39,19 @@ theorem integral_speed_sq_le {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
   change L*A^2 ≤ L * (L * _)
   linarith only [hn]
 
+theorem integral_speed_sq_le {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ContinuousOn f (Icc a b)) :
+    (∫ s in a..b, f s)^2 ≤ (b-a) * ∫ s in a..b, f s^2 :=
+  integral_speed_sq_le_of_intervalIntegrable hab
+    (hf.intervalIntegrable_of_Icc hab) ((hf.pow 2).intervalIntegrable_of_Icc hab)
+
 variable {X : Type*} [MetricSpace X] {g : Interpolation X}
 
-/-- A path whose distances to the endpoints are bounded by its prefix and
-suffix lengths stays close to the corresponding constant-speed chord. -/
-theorem chord_energy_excess (hcat : CatZeroVertexComparison g)
-    {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
+/-- Prefix and suffix integrals of a square-integrable speed bound
+control the distance to the corresponding fraction of the chord. -/
+theorem chord_energy_excess_of_intervalIntegrable (hcat : CatZeroVertexComparison g)
+    {f : ℝ → ℝ} (hf : IntervalIntegrable f volume 0 1)
+    (hsq : IntervalIntegrable (fun s => f s^2) volume 0 1)
     {x y z : X} (t : I)
     (hx : dist z x ≤ intervalIntegral f 0 t.val volume)
     (hy : dist z y ≤ intervalIntegral f t.val 1 volume) :
@@ -56,13 +60,18 @@ theorem chord_energy_excess (hcat : CatZeroVertexComparison g)
   let u : ℝ := t
   have hu : 0 ≤ u := t.prop.1
   have hu' : u ≤ 1 := t.prop.2
-  have hleft : ContinuousOn f (Icc 0 u) := hf.mono (Icc_subset_Icc_right hu')
-  have hright : ContinuousOn f (Icc u 1) := hf.mono (Icc_subset_Icc_left hu)
-  have hxs := (pow_le_pow_left₀ dist_nonneg hx 2).trans (integral_speed_sq_le hu hleft)
-  have hys := (pow_le_pow_left₀ dist_nonneg hy 2).trans (integral_speed_sq_le hu' hright)
+  have hleft : uIcc 0 u ⊆ uIcc (0 : ℝ) 1 := by
+    rw [uIcc_of_le hu, uIcc_of_le zero_le_one]
+    exact Icc_subset_Icc_right hu'
+  have hright : uIcc u 1 ⊆ uIcc (0 : ℝ) 1 := by
+    rw [uIcc_of_le hu', uIcc_of_le zero_le_one]
+    exact Icc_subset_Icc_left hu
+  have hxs := (pow_le_pow_left₀ dist_nonneg hx 2).trans
+    (integral_speed_sq_le_of_intervalIntegrable hu (hf.mono_set hleft) (hsq.mono_set hleft))
+  have hys := (pow_le_pow_left₀ dist_nonneg hy 2).trans
+    (integral_speed_sq_le_of_intervalIntegrable hu' (hf.mono_set hright) (hsq.mono_set hright))
   have hsplit : (intervalIntegral (fun s => f s^2) 0 u volume) + (intervalIntegral (fun s => f s^2) u 1 volume) = intervalIntegral (fun s => f s^2) 0 1 volume :=
-    intervalIntegral.integral_add_adjacent_intervals
-      ((hleft.pow 2).intervalIntegrable_of_Icc hu) ((hright.pow 2).intervalIntegrable_of_Icc hu')
+    intervalIntegral.integral_add_adjacent_intervals (hsq.mono_set hleft) (hsq.mono_set hright)
   have h1 := mul_le_mul_of_nonneg_left hxs (sub_nonneg.mpr hu')
   have h2 := mul_le_mul_of_nonneg_left hys hu
   have hc := hcat z x y t
@@ -72,6 +81,17 @@ theorem chord_energy_excess (hcat : CatZeroVertexComparison g)
   change _ ≤ (1-u)*dist z x^2+u*dist z y^2-(1-u)*u*dist x y^2 at hc
   rw [← hsplit]
   linarith only [h1,h2,hc]
+
+theorem chord_energy_excess (hcat : CatZeroVertexComparison g)
+    {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
+    {x y z : X} (t : I)
+    (hx : dist z x ≤ intervalIntegral f 0 t.val volume)
+    (hy : dist z y ≤ intervalIntegral f t.val 1 volume) :
+    dist z (g.interp x y t)^2 ≤
+      (t : ℝ)*(1-(t : ℝ))*((intervalIntegral (fun s => f s^2) 0 1 volume)-dist x y^2) :=
+  chord_energy_excess_of_intervalIntegrable hcat
+    (hf.intervalIntegrable_of_Icc zero_le_one) ((hf.pow 2).intervalIntegrable_of_Icc zero_le_one)
+    t hx hy
 
 section RiemannianPiece
 
@@ -379,3 +399,5 @@ theorem oscillatory_stopped_tree_root {B : Type*} [MetricSpace B]
 end
 
 end KKM.InterpolationTreeClipping
+
+#print axioms KKM.InterpolationTreeClipping.chord_energy_excess_of_intervalIntegrable

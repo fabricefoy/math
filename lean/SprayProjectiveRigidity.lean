@@ -107,6 +107,8 @@ structure StraightPathChart {A : V × V → V} {p : V} (g : ShortExponential A p
   center_zero : chart p = 0
   smooth_chart : ContDiffAt ℝ ∞ chart p
   smooth_inverse : ContDiffAt ℝ ∞ chart.symm 0
+  smooth_chart_nhds : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ chart x
+  smooth_inverse_nhds : ∀ᶠ y in 𝓝 (0 : T), ContDiffAt ℝ ∞ chart.symm y
   segment_images : ∀ᶠ ab in 𝓝 (p,p), ab ∈ g.segmentDomain ∧
     (∀ t ∈ Time, g.segment ab t ∈ chart.source) ∧
     (fun t => chart (g.segment ab t)) '' Time = segment ℝ (chart ab.1) (chart ab.2)
@@ -152,15 +154,19 @@ theorem exists_straightPathChart_of_compact_hulls
     ((R.smooth_symbols p hp).of_le (show (1 : WithTop ℕ∞) ≤ ∞ by simp))
   obtain ⟨gE,hE⟩ := affine_transport gA
   obtain ⟨q,hqP,hq0,hSmooth,hInv,hLines⟩ :=
-    exists_straight_chart_of_weyl_zero gE hW hpW hd hΓ hSym hWeyl
+    exists_smooth_straight_chart_of_weyl_zero gE hW hpW hd hΓ hSym hWeyl
   let Q := e.toHomeomorph.toPartialHomeomorph.trans q
   have hQ (y : V) : Q y = q (e y) := rfl
   have hQi (y : T) : Q.symm y = e.symm (q.symm y) := rfl
   have hQS (y : V) : y ∈ Q.source ↔ e y ∈ q.source := by
     simp [Q,PartialHomeomorph.trans_source]
-  refine ⟨⟨Q,(hQS p).mpr hqP,hq0,?_,?_,?_⟩⟩
-  · exact hSmooth.comp p e.contDiff.contDiffAt
-  · exact e.symm.contDiff.contDiffAt.comp 0 hInv
+  refine ⟨⟨Q,(hQS p).mpr hqP,hq0,?_,?_,?_,?_,?_⟩⟩
+  · exact hSmooth.self_of_nhds.comp p e.contDiff.contDiffAt
+  · exact e.symm.contDiff.contDiffAt.comp 0 hInv.self_of_nhds
+  · filter_upwards [e.continuous.continuousAt.tendsto.eventually hSmooth] with x hx
+    exact hx.comp x e.contDiff.contDiffAt
+  · filter_upwards [hInv] with y hy
+    exact e.symm.contDiff.contDiffAt.comp y hy
   have hImg := representative_eventually_segment_image_eq hU R hp g gA
   have hP : Tendsto (e.prod e) (𝓝 (p,p)) (𝓝 (e p,e p)) :=
     (e.prod e).continuous.continuousAt.tendsto

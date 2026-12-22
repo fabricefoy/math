@@ -38,7 +38,7 @@ private theorem blockMean_split {E : Type*} [AddCommMonoid E] [Module ℝ E]
     ring
   rw [hs]
 
-private theorem balancedBlock_average (f : X → ℝ) (L : ℕ) (a : Block X (2^L)) :
+theorem balancedBlock_average (f : X → ℝ) (L : ℕ) (a : Block X (2^L)) :
     (balancedBlock L a).average f = blockMean f a := by
   induction L with
   | zero => simp [balancedBlock,blockMean,average,Fin.sum_univ_one]
@@ -73,7 +73,7 @@ private theorem balancedBlock_stage [MetricSpace X] (g : Interpolation X) {S : S
   | succ L ih => exact Or.inr ⟨_,ih _ (fun i => ha _),_,ih _ (fun i => ha _),half,rfl⟩
 
 /-- Substitute trees for the labels of a tree of blocks. -/
-private def expand {A : Type*} (P : Tree A) (F : A → Tree X) : Tree X :=
+def expand {A : Type*} (P : Tree A) (F : A → Tree X) : Tree X :=
   match P with
   | .leaf a => F a
   | .join t l r => .join t (expand l F) (expand r F)
@@ -182,14 +182,17 @@ theorem mean_log_norm_le {g : Interpolation X} {K R : ℝ}
 /-- Under explicit radius and block-size bounds, preserve the law exactly
 while putting each new leaf in stage m+L and within δ/2 of the new root.
 The expanded outer tree has the same root and the original leaf law. -/
-theorem fixed_depth_regrouping {g : Interpolation X} {K R δ : ℝ}
+theorem fixed_depth_regrouping_blocks {g : Interpolation X} {K R δ : ℝ}
     (hc : SquareComparison g K) (hs : EndpointSpeed g) (hK : 0 ≤ K)
     (hR : 0 ≤ R) (hδ : 0 < δ)
     (T : Tree X) (S : Set X) (m L : ℕ)
     (hT : T.LeavesIn (closedBall (T.value g) R ∩ stage g.interp S m))
     (hsize : 2*R/Real.sqrt ((2^L:ℕ):ℝ)+Real.sqrt K*R^2 ≤ δ/8)
     (hcurv : (5*K/6)*R^4 ≤ δ^2/64) :
-    ∃ U V : Tree X,
+    ∃ P : Tree (Block T.LeafIndex (2^L)),
+      let F := fun a : Block T.LeafIndex (2^L) => balancedBlock L (T.leafLabel ∘ a)
+      let U := expand P (fun a => .leaf ((F a).value g))
+      let V := expand P F
       U.LeavesIn (stage g.interp S (m+L) ∩ closedBall (U.value g) (δ/2)) ∧
       dist (U.value g) (T.value g) ≤ δ/4 ∧
       U.value g = V.value g ∧ SameLeafLaw T V := by
@@ -273,7 +276,7 @@ theorem fixed_depth_regrouping {g : Interpolation X} {K R δ : ℝ}
     expand_leaves hP (fun a ha => hblock a (hPos a ha))
   have hroot : dist (U.value g) q ≤ δ/4 :=
     value_mem_of_nodesIn (nodes_of_leaves_ball g hUB)
-  refine ⟨U,V,?_,hroot,expand_roots_value g P F,?_⟩
+  refine ⟨P,?_,hroot,expand_roots_value g P F,?_⟩
   · apply expand_leaves hP
     intro a ha
     refine ⟨hFS a,?_⟩
@@ -288,16 +291,34 @@ theorem fixed_depth_regrouping {g : Interpolation X} {K R δ : ℝ}
     simp only [id_eq,F,balancedBlock_average]
     exact (hsum _).trans (hlaw f)
 
+/-- Forget the balanced blocks and keep the two regrouped trees. -/
+theorem fixed_depth_regrouping {g : Interpolation X} {K R δ : ℝ}
+    (hc : SquareComparison g K) (hs : EndpointSpeed g) (hK : 0 ≤ K)
+    (hR : 0 ≤ R) (hδ : 0 < δ)
+    (T : Tree X) (S : Set X) (m L : ℕ)
+    (hT : T.LeavesIn (closedBall (T.value g) R ∩ stage g.interp S m))
+    (hsize : 2*R/Real.sqrt ((2^L:ℕ):ℝ)+Real.sqrt K*R^2 ≤ δ/8)
+    (hcurv : (5*K/6)*R^4 ≤ δ^2/64) :
+    ∃ U V : Tree X,
+      U.LeavesIn (stage g.interp S (m+L) ∩ closedBall (U.value g) (δ/2)) ∧
+      dist (U.value g) (T.value g) ≤ δ/4 ∧
+      U.value g = V.value g ∧ SameLeafLaw T V := by
+  obtain ⟨P, hP⟩ := fixed_depth_regrouping_blocks hc hs hK hR hδ T S m L hT hsize hcurv
+  exact ⟨_, _, hP⟩
+
 /-- With radii proportional to k⁻¹ᐟ², one block depth works for every
 sufficiently large k and every input tree. -/
-theorem fixed_depth_regrouping_uniform {K B : ℝ}
+theorem fixed_depth_regrouping_uniform_blocks {K B : ℝ}
     (hK : 0 ≤ K) (hB : 0 ≤ B) :
     ∃ (L : ℕ) (k₀ : ℝ), 1 ≤ k₀ ∧
       ∀ {Y : Type*} [MetricSpace Y] {g : Interpolation Y},
         SquareComparison g K → EndpointSpeed g →
       ∀ k ≥ k₀, ∀ (T : Tree Y) (S : Set Y) (m : ℕ),
         T.LeavesIn (closedBall (T.value g) ((4+2*B)/Real.sqrt k) ∩ stage g.interp S m) →
-        ∃ U V : Tree Y,
+        ∃ P : Tree (Block T.LeafIndex (2^L)),
+          let F := fun a : Block T.LeafIndex (2^L) => balancedBlock L (T.leafLabel ∘ a)
+          let U := expand P (fun a => .leaf ((F a).value g))
+          let V := expand P F
           U.LeavesIn (stage g.interp S (m+L) ∩ closedBall (U.value g) (2/Real.sqrt k)) ∧
           dist (U.value g) (T.value g) ≤ 1/Real.sqrt k ∧
           U.value g = V.value g ∧ SameLeafLaw T V := by
@@ -335,13 +356,27 @@ theorem fixed_depth_regrouping_uniform {K B : ℝ}
     nlinarith only [hsquared, sq_nonneg δ]
   have hsize : 2*R/Real.sqrt ((2^L:ℕ):ℝ)+Real.sqrt K*R^2 ≤ δ/8 := by
     linarith only [hsample,hcurvature]
-  obtain ⟨U,V,hU,hroot,hvalue,hlaw⟩ :=
-    fixed_depth_regrouping hc hs hK hR hδ T S m L hT hsize hcurv
+  obtain ⟨P, hP⟩ := fixed_depth_regrouping_blocks hc hs hK hR hδ T S m L hT hsize hcurv
   have hhalf : δ/2 = 2/Real.sqrt k := by dsimp [δ]; ring
   have hquarter : δ/4 = 1/Real.sqrt k := by dsimp [δ]; ring
-  rw [hhalf] at hU
-  rw [hquarter] at hroot
-  exact ⟨U,V,hU,hroot,hvalue,hlaw⟩
+  exact ⟨P, by simpa only [hhalf, hquarter] using hP⟩
+
+/-- The uniform regrouping estimate with the block data forgotten. -/
+theorem fixed_depth_regrouping_uniform {K B : ℝ}
+    (hK : 0 ≤ K) (hB : 0 ≤ B) :
+    ∃ (L : ℕ) (k₀ : ℝ), 1 ≤ k₀ ∧
+      ∀ {Y : Type*} [MetricSpace Y] {g : Interpolation Y},
+        SquareComparison g K → EndpointSpeed g →
+      ∀ k ≥ k₀, ∀ (T : Tree Y) (S : Set Y) (m : ℕ),
+        T.LeavesIn (closedBall (T.value g) ((4+2*B)/Real.sqrt k) ∩ stage g.interp S m) →
+        ∃ U V : Tree Y,
+          U.LeavesIn (stage g.interp S (m+L) ∩ closedBall (U.value g) (2/Real.sqrt k)) ∧
+          dist (U.value g) (T.value g) ≤ 1/Real.sqrt k ∧
+          U.value g = V.value g ∧ SameLeafLaw T V := by
+  obtain ⟨L, k₀, hk₀, h⟩ := fixed_depth_regrouping_uniform_blocks hK hB
+  refine ⟨L, k₀, hk₀, fun hc hs k hk T S m hT => ?_⟩
+  obtain ⟨P, hP⟩ := h hc hs k hk T S m hT
+  exact ⟨_, _, hP⟩
 
 /-- Specialise the uniform choice of block depth and starting index to one space. -/
 theorem fixed_depth_regrouping_at_scale {g : Interpolation X} {K B : ℝ}
@@ -363,3 +398,4 @@ end KKM.InterpolationTreeClipping
 #print axioms KKM.InterpolationTreeClipping.fixed_depth_regrouping
 
 #print axioms KKM.InterpolationTreeClipping.fixed_depth_regrouping_at_scale
+#print axioms KKM.InterpolationTreeClipping.fixed_depth_regrouping_uniform_blocks

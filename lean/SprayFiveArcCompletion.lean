@@ -446,6 +446,209 @@ theorem eventually_missing_supported_point (g : ShortExponential A 0)
   linarith only [hle,hrGap q hK,(abs_lt.mp (absZ q hqQ)).2,(abs_lt.mp (absZ (U r) hu)).1,he,hε]
 
 
+/-- Descent for all supported joins and all supported finite-stage points,
+with an omitted supported point of the same compact closure. -/
+structure SupportedFiveArcHull {p : Coord3} (g : ShortExponential A p)
+    (H K : Set Coord3) : Prop where
+  compact : IsCompact (closure H)
+  chordClosed : ∀ xy : Coord3 × Coord3, xy.1 ∈ closure H → xy.2 ∈ closure H →
+    xy ∈ g.segmentDomain ∧ ∀ t ∈ J, g.segment xy t ∈ closure H
+  nonclosed : ¬ IsClosed H
+  join : ∀ x ∈ K, ∀ y ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1, HasSupport (closure H) (g.segment (x,y) t) →
+    g.segment (x,y) t ∈ K
+  supported : H ∩ {x | HasSupport (closure H) x} ⊆ K
+  omitted : ∃ q ∈ closure H, HasSupport (closure H) q ∧ q ∉ K ∧ q ∉ H
+
+/-- The three edges and the chords from two actual base points to the apex. -/
+def physicalFiveArcs {p : Coord3} (g : ShortExponential A p)
+    (a b c : Coord3) (s t : ℝ) : Set Coord3 :=
+  g.segment (a,b) '' J ∪ g.segment (a,c) '' J ∪ g.segment (b,c) '' J ∪
+    g.segment (g.segment (a,b) s,c) '' J ∪ g.segment (g.segment (a,b) t,c) '' J
+
+theorem eventually_physicalFiveArcs (g : ShortExponential A 0) (a b c : Coord3)
+    (f₁ f₂ : ℝ → ℝ) :
+    ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r) =
+        physicalFiveArcs g (r • a) (r • b) (r • c) (f₁ r) (f₂ r) := by
+  filter_upwards [scaledBase_actual g a b, self_mem_nhdsWithin (s := Ioi (0 : ℝ))]
+    with r hr hpos
+  have hbase (t : ℝ) : r • (scaledBase g a b (r,t)).1 = g.segment (r • a,r • b) t := by
+    rw [hr.2 t]
+    exact smul_inv_smul₀ (ne_of_gt hpos) _
+  rw [physicalFiveArcs, ← hbase (f₁ r), ← hbase (f₂ r)]
+  ext x
+  simp only [arcUnion, mem_iUnion, mem_union]
+  constructor
+  · rintro ⟨i,hi⟩
+    fin_cases i
+    · exact .inl (.inl (.inl (.inl hi)))
+    · exact .inl (.inl (.inl (.inr hi)))
+    · exact .inl (.inl (.inr hi))
+    · exact .inl (.inr hi)
+    · exact .inr hi
+  · rintro ((((h|h)|h)|h)|h)
+    · exact ⟨0,h⟩
+    · exact ⟨1,h⟩
+    · exact ⟨2,h⟩
+    · exact ⟨3,h⟩
+    · exact ⟨4,h⟩
+
+/-- The actual hull retains both moving feet and both supported descent statements. -/
+theorem selected_flat_contacts_give_supported_hulls_with_roots
+    (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
+    (hsmooth : SmoothOffRest A)
+    (a b c : Coord3) (ha : a 2 = 0) (hb : b 2 = 0) (hc : c 2 = 0)
+    (hdet : minor (b-a) (c-a) ≠ 0)
+    {f₁₀ f₂₀ : ℝ} (h₁ : f₁₀ ∈ Ioo 0 1) (h₂ : f₂₀ ∈ Ioo 0 1) (hne : f₁₀ ≠ f₂₀)
+    (hc₁ : c ≠ a+f₁₀ • (b-a)) (hc₂ : c ≠ a+f₂₀ • (b-a))
+    (hs₁ : SimpleFlatFoot (flatProfile A a b c 1) (c-(a+f₁₀ • (b-a))) (b-a))
+    (hs₂ : SimpleFlatFoot (flatProfile A a b c (-1)) (c-(a+f₂₀ • (b-a))) (b-a))
+    (hp₁ : ∀ t ∈ J, TouchingPair (flatProfile A a b c 1) (c-(a+t • (b-a))) (b-a) → t = f₁₀)
+    (hp₂ : ∀ t ∈ J, TouchingPair (flatProfile A a b c (-1)) (c-(a+t • (b-a))) (b-a) → t = f₂₀)
+    (hInd : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      minor ((flat i).2-(flat i).1) ((flat j).2-(flat j).1) ≠ 0)
+    (hGap : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      DiagonalGap A (k • vertical) ((flat i).2-(flat i).1) ((flat j).2-(flat j).1))
+    (hInteriorFlat : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      let v := (flat i).2-(flat i).1
+      let w := (flat j).2-(flat j).1
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      ∀ U : Coord3, U ≠ 0 → U 2 = 0 →
+      (∀ q : ℝ, U ≠ q • v) → (∀ q : ℝ, U ≠ q • w) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) v U →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) w U → False)
+    (hVertexDet : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      minor (e.2-e.1) ((![a,b] : Fin 2 → Coord3) d-e.1) ≠ 0)
+    (hSimple : ∀ d : Fin 2, ∀ i : Fin 5, i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      SimpleFlatFoot (flatProfile A e.1 e.2 v 1) (v-e.1) (e.2-e.1))
+    (hVertexFlat : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      ∀ s ∈ J, ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) (e.2-e.1) (v-(e.1+s • (e.2-e.1))) →
+      if i = 3 ∨ i = 4 then s = 0 else False) :
+    ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ),
+      Tendsto f₁ (𝓝[>] 0) (𝓝 f₁₀) ∧ Tendsto f₂ (𝓝[>] 0) (𝓝 f₂₀) ∧
+      (∀ᶠ r in 𝓝[>] (0 : ℝ), apexFootEquation g a b c 1 (r,f₁ r) = 0 ∧
+        apexFootEquation g a b c (-1) (r,f₂ r) = 0) ∧
+      ∃ r₀ > 0, ∀ r ∈ Ioo (0 : ℝ) r₀,
+        f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 ∧ f₁ r ≠ f₂ r ∧
+        SupportedFiveArcHull g (hull (interpolation g) (fiveVertices a b c r))
+          (arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)) := by
+  obtain ⟨g,f₁,f₂,hf₁,hf₂,hroots,hthreshold⟩ := selected_five_arcs_uniform_descent_with_roots hhom hsmooth
+    a b c ha hb hc hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂ hInd hGap hInteriorFlat
+    hVertexDet hSimple hVertexFlat
+  have hC (v : Coord3) (hv : v ≠ 0) : ContDiffAt ℝ 2 A (0,v) := by
+    obtain ⟨R,hR,h⟩ := hsmooth
+    exact (h 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
+  let Q := fun r => closure (hull (interpolation g) (fiveVertices a b c r))
+  obtain ⟨hsmall,htrap⟩ := actual_triangle_traps g hhom hC a b c
+  have hQ : ∀ᶠ r in 𝓝[>] 0, ChordClosed g (Q r) ∧ fiveVertices a b c r ⊆ Q r :=
+    htrap.mono fun _ hi => hi.2
+  obtain ⟨R,hR,hdescent⟩ := hthreshold Q hsmall hQ
+  have hab : b-a ≠ 0 := fun h => hdet (by rw [h]; simp [minor])
+  have hfI : ∀ᶠ r in 𝓝[>] 0, f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 := by
+    filter_upwards [hf₁.eventually (isOpen_Ioo.mem_nhds h₁),hf₂.eventually (isOpen_Ioo.mem_nhds h₂)]
+      with r h₁ h₂
+    exact ⟨h₁,h₂⟩
+  obtain ⟨hE,_⟩ := five_arc_flat_data g hhom hC a b c hf₁ hf₂ hfI hQ hab
+    (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
+  have hn (i : Fin 5) :
+      ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-(fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 0 ≠ 0 ∨
+      ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-(fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 1 ≠ 0 := by
+    obtain ⟨j,hj⟩ : ∃ j : Fin 5, i ≠ j := by
+      by_cases h : i = 0
+      · exact ⟨1,by rw [h]; decide⟩
+      · exact ⟨0,h⟩
+    by_contra H
+    push_neg at H
+    exact hInd i j hj (by simp only [minor,H.1,H.2,zero_mul,sub_self])
+  have hmissing := eventually_missing_supported_point g hhom hC hdet hE hn
+  have hne' : ∀ᶠ r in 𝓝[>] (0 : ℝ), f₁ r ≠ f₂ r :=
+    ((hf₁.sub hf₂).eventually_ne (sub_ne_zero.mpr hne)).mono
+      fun _ h => sub_ne_zero.mp h
+  have h : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+        f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 ∧ f₁ r ≠ f₂ r ∧
+        SupportedFiveArcHull g (hull (interpolation g) (fiveVertices a b c r))
+          (arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)) := by
+    filter_upwards [hmissing,htrap,hfI,hne',(mem_nhdsGT_iff_exists_Ioo_subset.mpr
+      ⟨R,hR,Subset.rfl⟩ : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioo 0 R)] with r hm ht hi hneR hr
+    obtain ⟨q,hq,hS,hK⟩ := hm
+    obtain ⟨hjoin,hsub⟩ := hdescent r hr
+    have hn : q ∉ hull (interpolation g) (fiveVertices a b c r) :=
+      fun hH => hK (hsub ⟨hH,hS⟩)
+    refine ⟨hi.1,hi.2,hneR,ht.1,ht.2.1,fun hClosed => hn ?_,hjoin,hsub,q,hq,hS,hK,hn⟩
+    rwa [← hClosed.closure_eq]
+  obtain ⟨r₀,hr₀,h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp h
+  exact ⟨g,f₁,f₂,hf₁,hf₂,hroots,r₀,hr₀,h⟩
+
+/-- The supported hull theorem without the auxiliary foot equations. -/
+theorem selected_flat_contacts_give_supported_hulls
+    (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
+    (hsmooth : SmoothOffRest A)
+    (a b c : Coord3) (ha : a 2 = 0) (hb : b 2 = 0) (hc : c 2 = 0)
+    (hdet : minor (b-a) (c-a) ≠ 0)
+    {f₁₀ f₂₀ : ℝ} (h₁ : f₁₀ ∈ Ioo 0 1) (h₂ : f₂₀ ∈ Ioo 0 1) (hne : f₁₀ ≠ f₂₀)
+    (hc₁ : c ≠ a+f₁₀ • (b-a)) (hc₂ : c ≠ a+f₂₀ • (b-a))
+    (hs₁ : SimpleFlatFoot (flatProfile A a b c 1) (c-(a+f₁₀ • (b-a))) (b-a))
+    (hs₂ : SimpleFlatFoot (flatProfile A a b c (-1)) (c-(a+f₂₀ • (b-a))) (b-a))
+    (hp₁ : ∀ t ∈ J, TouchingPair (flatProfile A a b c 1) (c-(a+t • (b-a))) (b-a) → t = f₁₀)
+    (hp₂ : ∀ t ∈ J, TouchingPair (flatProfile A a b c (-1)) (c-(a+t • (b-a))) (b-a) → t = f₂₀)
+    (hInd : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      minor ((flat i).2-(flat i).1) ((flat j).2-(flat j).1) ≠ 0)
+    (hGap : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      DiagonalGap A (k • vertical) ((flat i).2-(flat i).1) ((flat j).2-(flat j).1))
+    (hInteriorFlat : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      let v := (flat i).2-(flat i).1
+      let w := (flat j).2-(flat j).1
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      ∀ U : Coord3, U ≠ 0 → U 2 = 0 →
+      (∀ q : ℝ, U ≠ q • v) → (∀ q : ℝ, U ≠ q • w) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) v U →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) w U → False)
+    (hVertexDet : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      minor (e.2-e.1) ((![a,b] : Fin 2 → Coord3) d-e.1) ≠ 0)
+    (hSimple : ∀ d : Fin 2, ∀ i : Fin 5, i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      SimpleFlatFoot (flatProfile A e.1 e.2 v 1) (v-e.1) (e.2-e.1))
+    (hVertexFlat : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      ∀ s ∈ J, ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) (e.2-e.1) (v-(e.1+s • (e.2-e.1))) →
+      if i = 3 ∨ i = 4 then s = 0 else False) :
+    ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ),
+      Tendsto f₁ (𝓝[>] 0) (𝓝 f₁₀) ∧ Tendsto f₂ (𝓝[>] 0) (𝓝 f₂₀) ∧
+      ∃ r₀ > 0, ∀ r ∈ Ioo (0 : ℝ) r₀,
+        f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 ∧ f₁ r ≠ f₂ r ∧
+        SupportedFiveArcHull g (hull (interpolation g) (fiveVertices a b c r))
+          (arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)) := by
+  obtain ⟨g,f₁,f₂,hf₁,hf₂,_,r₀,hr₀,h⟩ := selected_flat_contacts_give_supported_hulls_with_roots
+    hhom hsmooth a b c ha hb hc hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂ hInd hGap
+    hInteriorFlat hVertexDet hSimple hVertexFlat
+  exact ⟨g,f₁,f₂,hf₁,hf₂,r₀,hr₀,h⟩
+
 /-- The checked flat tests imply compact closure and an actual missing point. -/
 theorem selected_flat_contacts_give_nonclosed_hulls
     (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
@@ -491,55 +694,17 @@ theorem selected_flat_contacts_give_nonclosed_hulls
       ∀ s ∈ J, ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
       TouchingPair (signedProfile A 0 (k • vertical) 1) (e.2-e.1) (v-(e.1+s • (e.2-e.1))) →
       if i = 3 ∨ i = 4 then s = 0 else False) :
-
-
     ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ), ∃ r₀ > 0,
       ∀ r ∈ Ioo (0 : ℝ) r₀,
         let H := hull (interpolation g) (fiveVertices a b c r)
         let K := arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)
         IsCompact (closure H) ∧ ¬ IsClosed H ∧ ∃ q ∈ closure H, HasSupport (closure H) q ∧ q ∉ K ∧ q ∉ H := by
-  obtain ⟨g,f₁,f₂,hf₁,hf₂,hthreshold⟩ := selected_five_arcs_uniform_descent hhom hsmooth
+  obtain ⟨g,f₁,f₂,_,_,r₀,hr₀,h⟩ := selected_flat_contacts_give_supported_hulls hhom hsmooth
     a b c ha hb hc hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂ hInd hGap hInteriorFlat
     hVertexDet hSimple hVertexFlat
-  have hC (v : Coord3) (hv : v ≠ 0) : ContDiffAt ℝ 2 A (0,v) := by
-    obtain ⟨R,hR,h⟩ := hsmooth
-    exact (h 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
-  let Q := fun r => closure (hull (interpolation g) (fiveVertices a b c r))
-  obtain ⟨hsmall,htrap⟩ := actual_triangle_traps g hhom hC a b c
-  have hQ : ∀ᶠ r in 𝓝[>] 0, ChordClosed g (Q r) ∧ fiveVertices a b c r ⊆ Q r :=
-    htrap.mono fun _ hi => hi.2
-  obtain ⟨R,hR,hdescent⟩ := hthreshold Q hsmall hQ
-  have hab : b-a ≠ 0 := fun h => hdet (by rw [h]; simp [minor])
-  have hfI : ∀ᶠ r in 𝓝[>] 0, f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 := by
-    filter_upwards [hf₁.eventually (isOpen_Ioo.mem_nhds h₁),hf₂.eventually (isOpen_Ioo.mem_nhds h₂)]
-      with r h₁ h₂
-    exact ⟨h₁,h₂⟩
-  obtain ⟨hE,_⟩ := five_arc_flat_data g hhom hC a b c hf₁ hf₂ hfI hQ hab
-    (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
-  have hn (i : Fin 5) :
-      ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-(fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 0 ≠ 0 ∨
-      ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-(fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 1 ≠ 0 := by
-    obtain ⟨j,hj⟩ : ∃ j : Fin 5, i ≠ j := by
-      by_cases h : i = 0
-      · exact ⟨1,by rw [h]; decide⟩
-      · exact ⟨0,h⟩
-    by_contra H
-    push_neg at H
-    exact hInd i j hj (by simp only [minor,H.1,H.2,zero_mul,sub_self])
-  have hmissing := eventually_missing_supported_point g hhom hC hdet hE hn
-  have h : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-      let H := hull (interpolation g) (fiveVertices a b c r)
-      let K := arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)
-      IsCompact (closure H) ∧ ¬ IsClosed H ∧ ∃ q ∈ closure H, HasSupport (closure H) q ∧ q ∉ K ∧ q ∉ H := by
-    filter_upwards [hmissing,htrap,(mem_nhdsGT_iff_exists_Ioo_subset.mpr
-      ⟨R,hR,Subset.rfl⟩ : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioo 0 R)] with r hm ht hr
-    obtain ⟨q,hq,hS,hK⟩ := hm
-    have hn : q ∉ hull (interpolation g) (fiveVertices a b c r) :=
-      fun hH => hK ((hdescent r hr).2 ⟨hH,hS⟩)
-    refine ⟨ht.1,fun hClosed => hn ?_,q,hq,hS,hK,hn⟩
-    rwa [← hClosed.closure_eq]
-  obtain ⟨r₀,hr₀,h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp h
-  exact ⟨g,f₁,f₂,r₀,hr₀,h⟩
+  refine ⟨g,f₁,f₂,r₀,hr₀,fun r hr => ?_⟩
+  have hH := (h r hr).2.2.2
+  exact ⟨hH.compact,hH.nonclosed,hH.omitted⟩
 
 end
 end KKM.SprayFiveArcCompletion
@@ -548,4 +713,6 @@ end KKM.SprayFiveArcCompletion
 
 #print axioms KKM.SprayFiveArcCompletion.eventually_missing_supported_point
 
+#print axioms KKM.SprayFiveArcCompletion.eventually_physicalFiveArcs
+#print axioms KKM.SprayFiveArcCompletion.selected_flat_contacts_give_supported_hulls
 #print axioms KKM.SprayFiveArcCompletion.selected_flat_contacts_give_nonclosed_hulls

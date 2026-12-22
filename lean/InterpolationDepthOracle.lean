@@ -35,6 +35,21 @@ private theorem prune_keeps (near : X → X → Bool) (xs kept : List X)
     · exact ih _ hv
     · exact ih _ (List.mem_cons_of_mem _ hv)
 
+omit [MetricSpace X] in
+private theorem mem_of_mem_prune (near : X → X → Bool) (xs kept : List X)
+    {v : X} (hv : v ∈ (prune near kept xs).1) : v ∈ kept ++ xs := by
+  induction xs generalizing kept with
+  | nil => simpa [prune] using hv
+  | cons x xs ih =>
+    by_cases hx : kept.any (near x) = true
+    · have h := ih kept (by simpa [prune, hx] using hv)
+      exact (List.mem_append.1 h).elim
+        (fun hmem => List.mem_append_left _ hmem)
+        (fun hmem => List.mem_append_right _ (List.mem_cons_of_mem _ hmem))
+    · have h := ih (x :: kept) (by simpa [prune, hx] using hv)
+      simp only [List.mem_append, List.mem_cons] at h ⊢
+      tauto
+
 private theorem prune_spec {near : X → X → Bool} {η : ℝ} {Q : Set X} {P : ℕ}
     (hη : 0 ≤ η) (hnear : ∀ x y, near x y = true ↔ dist x y ≤ η)
     (hpack : PackingBound Q η P) (xs kept : List X)
@@ -135,6 +150,18 @@ noncomputable def approximate (g : Interpolation X) (near : X → X → Bool)
     let C := candidates g hJ A.1
     let R := prune near [] C
     (R.1, A.2.1 + C.length, A.2.2 + R.2)
+
+/-- A retained point at a successor level has two parents from the
+previous retained list and the grid index of its generating query. -/
+theorem retained_point_has_parents {g : Interpolation X} {J : ℕ} {hJ : 0 < J}
+    {near : X → X → Bool} {S : List X} {m : ℕ} {z : X}
+    (hz : z ∈ (approximate g near hJ S (m+1)).1) :
+    ∃ x ∈ (approximate g near hJ S m).1, ∃ y ∈ (approximate g near hJ S m).1,
+      ∃ i, g.interp x y (gridPoint hJ i) = z := by
+  apply mem_candidates.mp
+  have h := mem_of_mem_prune near (candidates g hJ (approximate g near hJ S m).1) []
+    (by simpa only [approximate] using hz)
+  simpa only [List.nil_append] using h
 
 private theorem subsegment_distance (g : Interpolation X) (hs : EndpointSpeed g)
     (x y : X) (s t : I) (hst : s ≤ t) :

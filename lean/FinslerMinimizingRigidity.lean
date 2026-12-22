@@ -185,7 +185,8 @@ private abbrev I := Icc (0 : ℝ) 1
 private abbrev V := Coord3
 private abbrev e := euclideanCoordinates
 
-private theorem eventual_quadratic_bound {A : V × V → V} {p : V}
+private theorem eventual_quadratic_bound {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [ProperSpace V] {A : V × V → V} {p : V}
     (hA : ∀ x v (s : ℝ), A (x,s • v) = s^2 • A (x,v))
     (hS : ∀ v ≠ 0, ContDiffAt ℝ ∞ A (p,v)) :
     ∃ C ≥ (1 : ℝ), ∀ᶠ z in 𝓝 (p,(0 : V)), ‖A z‖ ≤ C*‖z.2‖^2 := by
@@ -204,13 +205,15 @@ private theorem eventual_quadratic_bound {A : V × V → V} {p : V}
   filter_upwards [ht.eventually hN] with z hz
   simpa [T,T',Function.comp_def,Prod.eta] using (hB (T' z) hz).1
 
-private theorem coordinate_trap {A : V × V → V} {p : V} (g : ShortExponential A p)
+private theorem coordinate_trap_of_equiv {V E : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] [ProperSpace V]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (e : V ≃L[ℝ] E)
+    {A : V × V → V} {p : V} (g : ShortExponential A p)
     (hA : ∀ x v (s : ℝ), A (x,s • v) = s^2 • A (x,v))
     (hS : ∀ v ≠ 0, ContDiffAt ℝ ∞ A (p,v)) :
     ∃ R > (0 : ℝ), ∀ r ≤ R, ∀ x ∈ coordinateBall e p r, ∀ y ∈ coordinateBall e p r,
       (x,y) ∈ g.segmentDomain ∧ ∀ t ∈ I, g.segment (x,y) t ∈ coordinateBall e p r := by
   obtain ⟨C,hC,hB⟩ := eventual_quadratic_bound hA hS
-  let E := EuclideanThree
   let K := ‖(e : V →L[ℝ] E)‖*C*‖(e.symm : E →L[ℝ] V)‖^2
   have hcut : ∀ᶠ z : V × V in 𝓝 (p,(0 : V)), ‖e (z.1-p)‖*K < 1 := by
     have h : Continuous (fun z : V × V => ‖e (z.1-p)‖*K) :=
@@ -275,17 +278,27 @@ private theorem coordinate_trap {A : V × V → V} {p : V} (g : ShortExponential
   rw [dist_eq_norm,← map_sub]
   exact (sq_le_sq₀ (norm_nonneg _) hr₀).mp hle
 
+private theorem coordinate_trap {A : V × V → V} {p : V} (g : ShortExponential A p)
+    (hA : ∀ x v (s : ℝ), A (x,s • v) = s^2 • A (x,v))
+    (hS : ∀ v ≠ 0, ContDiffAt ℝ ∞ A (p,v)) :
+    ∃ R > (0 : ℝ), ∀ r ≤ R, ∀ x ∈ coordinateBall e p r, ∀ y ∈ coordinateBall e p r,
+      (x,y) ∈ g.segmentDomain ∧ ∀ t ∈ I, g.segment (x,y) t ∈ coordinateBall e p r :=
+  coordinate_trap_of_equiv e g hA hS
+
 /-- One interpolation step uses all absolutely continuous minimizing images in
 the coordinate domain. -/
-def minimizingStage (L : Energy V) (U G : Set V) : ℕ → Set V
+def minimizingStage {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (L : Energy V) (U G : Set V) : ℕ → Set V
   | 0 => G
   | n+1 =>
     let H := minimizingStage L U G n
     H ∪ {w | ∃ x ∈ H, ∃ y ∈ H, ∃ c : ACCurve x y, MinimizingIn L U c ∧ w ∈ range c.position}
 
-def minimizingHull (L : Energy V) (U G : Set V) : Set V := ⋃ n, minimizingStage L U G n
+def minimizingHull {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (L : Energy V) (U G : Set V) : Set V := ⋃ n, minimizingStage L U G n
 
-private theorem stage_eq_on_trap {A : V × V → V} {p : V} (g : ShortExponential A p)
+private theorem stage_eq_on_trap {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] {A : V × V → V} {p : V} (g : ShortExponential A p)
     {L : Energy V} {U G N : Set V} (hG : G ⊆ N)
     (h : ∀ x ∈ N, ∀ y ∈ N,
       (x,y) ∈ g.segmentDomain ∧ MapsTo (g.segment (x,y)) I N ∧
@@ -318,18 +331,36 @@ private theorem stage_eq_on_trap {A : V × V → V} {p : V} (g : ShortExponentia
         have he' : g.segment (x,y) t = w := by simpa only [hab,if_pos] using hw
         exact he' ▸ hm t.property
 
+/-- A common coordinate trap identifies all finite stages with those obtained
+using every absolutely continuous minimizer in the open comparison domain. -/
+theorem all_minimizing_stages_eq_in_neighborhood {V E : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] [ProperSpace V]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (e : V ≃L[ℝ] E)
+    {L : Energy V} {U : Set V} {A : V × V → V}
+    (F : FinslerEnergy L U) (S : EnergySpray L U A) (hU : IsOpen U) {p : V} (hp : p ∈ U)
+    (g : ShortExponential A p) :
+    ∃ N ∈ 𝓝 p, ∀ G ⊆ N, ∀ n,
+      minimizingStage L U G n = shortStage g G n ∧ shortStage g G n ⊆ N := by
+  obtain ⟨R,hR,htrap⟩ := coordinate_trap_of_equiv e g S.homogeneous (S.smooth p hp)
+  obtain ⟨δ,hδ,hmin⟩ := pairs_near_of_coordinateBall e (eventually_unique_minimizing hU F S hp g)
+  let r := min R δ
+  have hr : 0 < r := lt_min hR hδ
+  let N := coordinateBall e p r
+  have hN : N ∈ 𝓝 p := e.continuous.continuousAt.tendsto (closedBall_mem_nhds _ hr)
+  refine ⟨N,hN, fun G hG => stage_eq_on_trap g hG ?_⟩
+  intro x hx y hy
+  have ht := htrap r (min_le_left _ _) x hx y hy
+  exact ⟨ht.1, fun t ht' => ht.2 t ht', (hmin x (show dist (e x) (e p) ≤ δ from
+    le_trans hx (min_le_right _ _)) y (show dist (e y) (e p) ≤ δ from
+    le_trans hy (min_le_right _ _))).2⟩
+
 theorem eventually_minimizing_stage_eq {L : Energy V} {U : Set V} {A : V × V → V}
     (F : FinslerEnergy L U) (S : EnergySpray L U A) (hU : IsOpen U) {p : V} (hp : p ∈ U)
     (g : ShortExponential A p) :
     ∀ᶠ ab in 𝓝 (p,p),
       (∀ n, minimizingStage L U ({p,ab.1,ab.2} : Set V) n = shortStage g {p,ab.1,ab.2} n) ∧
       minimizingHull L U ({p,ab.1,ab.2} : Set V) = shortHull g {p,ab.1,ab.2} := by
-  obtain ⟨R,hR,htrap⟩ := coordinate_trap g S.homogeneous (S.smooth p hp)
-  obtain ⟨δ,hδ,hmin⟩ := pairs_near_of_coordinateBall e (eventually_unique_minimizing hU F S hp g)
-  let r := min R δ
-  have hr : 0 < r := lt_min hR hδ
-  let N := coordinateBall e p r
-  have hN : N ∈ 𝓝 p := e.continuous.continuousAt.tendsto (closedBall_mem_nhds _ hr)
+  obtain ⟨N,hN,hstages⟩ := all_minimizing_stages_eq_in_neighborhood e F S hU hp g
   have hpN := mem_of_mem_nhds hN
   filter_upwards [prod_mem_nhds hN hN] with ab hab
   have hG : ({p,ab.1,ab.2} : Set V) ⊆ N := by
@@ -339,10 +370,7 @@ theorem eventually_minimizing_stage_eq {L : Energy V} {U : Set V} {A : V × V �
     · exact hpN
     · exact hab.1
     · exact hab.2
-  have he := stage_eq_on_trap g hG (fun x hx y hy => by
-    have ht := htrap r (min_le_left _ _) x hx y hy
-    exact ⟨ht.1,fun _ ht' => ht.2 _ ht', (hmin x (show dist (e x) (e p) ≤ δ from le_trans hx (min_le_right _ _))
-      y (show dist (e y) (e p) ≤ δ from le_trans hy (min_le_right _ _))).2⟩)
+  have he := hstages _ hG
   exact ⟨fun n => (he n).1,iUnion_congr fun n => (he n).1⟩
 
 /-- Local compactness of ordinary minimizing hulls of anchored triples in
@@ -366,14 +394,16 @@ theorem compact_minimizing_hulls_iff_straightPathCharts {L : Energy V} {U : Set 
     filter_upwards [hc,eventually_minimizing_stage_eq F S hU hp g] with ab hc he
     rwa [he.2]
 
-private theorem length_eq_on_domain {L K : Energy V} {U : Set V} {x y : V}
+private theorem length_eq_on_domain {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] {L K : Energy V} {U : Set V} {x y : V}
     (h : ∀ v ∈ U, ∀ w, L v w = K v w) (c : ACCurve x y)
     (hc : range c.position ⊆ U) : c.length L = c.length K := by
   apply intervalIntegral.integral_congr
   intro t _
   simp only [h _ (hc (mem_range_self (time t))) (c.velocity t)]
 
-private theorem minimizingIn_congr {L K : Energy V} {U : Set V}
+private theorem minimizingIn_congr {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] {L K : Energy V} {U : Set V}
     (h : ∀ v ∈ U, ∀ w, L v w = K v w) {x y : V} (c : ACCurve x y) :
     MinimizingIn L U c ↔ MinimizingIn K U c := by
   unfold MinimizingIn
@@ -386,15 +416,22 @@ private theorem minimizingIn_congr {L K : Energy V} {U : Set V}
   · rw [length_eq_on_domain h d hd]
     exact hm d hd
 
-private theorem minimizingHull_congr {L K : Energy V} {U G : Set V}
+/-- Equal energies throughout the comparison domain have the same ordinary
+minimizing stages there. -/
+theorem minimizingStage_congr {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] {L K : Energy V} {U G : Set V}
     (h : ∀ v ∈ U, ∀ w, L v w = K v w) :
-    minimizingHull L U G = minimizingHull K U G := by
-  apply iUnion_congr
+    ∀ n, minimizingStage L U G n = minimizingStage K U G n := by
   intro n
   induction n with
   | zero => rfl
   | succ n ih =>
     simp only [minimizingStage,ih,minimizingIn_congr h]
+
+private theorem minimizingHull_congr {L K : Energy V} {U G : Set V}
+    (h : ∀ v ∈ U, ∀ w, L v w = K v w) :
+    minimizingHull L U G = minimizingHull K U G :=
+  iUnion_congr (minimizingStage_congr h)
 
 /-- The local characterization for an energy given only on the coordinate
 domain. The continuous extension used for the action argument agrees
@@ -422,6 +459,7 @@ end Hull
 
 #print axioms canonical_energySpray
 #print axioms eventually_minimizing_stage_eq
+#print axioms all_minimizing_stages_eq_in_neighborhood
 #print axioms compact_minimizing_hulls_iff_straightPathCharts
 #print axioms exists_local_minimizing_rigidity
 

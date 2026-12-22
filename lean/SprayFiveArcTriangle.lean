@@ -788,18 +788,19 @@ private theorem old_slope_mem {S : Set ℝ} (t b : ℝ) (hb : 0 < b)
 /-- A nonquadratic transverse profile gives one anchored triangle shape
 whose actual ordinary short-spray hull is nonclosed at every sufficiently
 small positive scale. -/
-theorem nonquadratic_profile_five_arc_hull {A : Coord3 × Coord3 → Coord3}
+theorem nonquadratic_profile_supported_five_arc_hull {A : Coord3 × Coord3 → Coord3}
     (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
     (hsm : SmoothOffRest A)
     (hnq : ¬ ∃ a b c : ℝ, ∀ w : ℝ × ℝ,
       horizontalSprayProfile A w = a*w.1^2+b*w.1*w.2+c*w.2^2) :
     ∃ b c : Coord3, b 2 = 0 ∧ c 2 = 0 ∧ minor b c ≠ 0 ∧
-      ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ), ∃ r₀ > 0,
-        ∀ r ∈ Ioo (0 : ℝ) r₀,
-          let H := hull (interpolation g) (fiveVertices 0 b c r)
-          let K := arcUnion g r (fiveArcEndpoints g 0 b c f₁ f₂ r)
-          IsCompact (closure H) ∧ ¬ IsClosed H ∧
-            ∃ q ∈ closure H, HasSupport (closure H) q ∧ q ∉ K ∧ q ∉ H := by
+      ∃ s t : ℝ, s ∈ Ioo 0 1 ∧ t ∈ Ioo 0 1 ∧ s ≠ t ∧
+      ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ),
+        Tendsto f₁ (𝓝[>] 0) (𝓝 s) ∧ Tendsto f₂ (𝓝[>] 0) (𝓝 t) ∧
+        ∃ r₀ > 0, ∀ r ∈ Ioo (0 : ℝ) r₀,
+          f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 ∧ f₁ r ≠ f₂ r ∧
+          SupportedFiveArcHull g (hull (interpolation g) (fiveVertices 0 b c r))
+            (arcUnion g r (fiveArcEndpoints g 0 b c f₁ f₂ r)) := by
   obtain ⟨m,S,lo,hi,hSo,⟨t,ht⟩,hlo,hhi,hloC,hhiC,hbranches⟩ :=
     arbitrary_spray_has_strict_flat_contacts hhom hsm hnq
   let F : ℝ × ℝ → ℝ := fun w => horizontalSprayProfile A (w.1,w.2+m*w.1)
@@ -1207,9 +1208,9 @@ theorem nonquadratic_profile_five_arc_hull {A : Coord3 × Coord3 → Coord3}
       rw [hm,he,neg_mul,neg_eq_zero,mul_eq_zero] at huni
       exact huni.resolve_right hb.ne'
   have hArea₀ : minor (B-a) (c-a) ≠ 0 := by rw [hArea]; exact hb.ne'
-  refine ⟨B,c,hB,hc,?_,?_⟩
+  refine ⟨B,c,hB,hc,?_,f₁,f₂,hf₁',hf₂',hfne,?_⟩
   · simpa [a,thinA] using hArea₀
-  · exact selected_flat_contacts_give_nonclosed_hulls hhom hsm a B c ha hB hc
+  · exact selected_flat_contacts_give_supported_hulls hhom hsm a B c ha hB hc
       hArea₀ hf₁' hf₂' hfne hc₁ hc₂
       (hSimpleForward 1 u₁ one_ne_zero branch₁)
       (hSimpleForward (-1) u₂ (by norm_num) branch₂)
@@ -1217,6 +1218,28 @@ theorem nonquadratic_profile_five_arc_hull {A : Coord3 × Coord3 → Coord3}
       (fun s _ H => by simpa only [branch₂] using hForwardTest (-1) (by norm_num) H)
       hInd hGap hInt hVertexDet hVertexSimple hVertexFlat
 
+/-- A nonquadratic transverse profile gives one anchored triangle shape
+whose actual ordinary short-spray hull is nonclosed at every sufficiently
+small positive scale. -/
+theorem nonquadratic_profile_five_arc_hull {A : Coord3 × Coord3 → Coord3}
+    (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
+    (hsm : SmoothOffRest A)
+    (hnq : ¬ ∃ a b c : ℝ, ∀ w : ℝ × ℝ,
+      horizontalSprayProfile A w = a*w.1^2+b*w.1*w.2+c*w.2^2) :
+    ∃ b c : Coord3, b 2 = 0 ∧ c 2 = 0 ∧ minor b c ≠ 0 ∧
+      ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ), ∃ r₀ > 0,
+        ∀ r ∈ Ioo (0 : ℝ) r₀,
+          let H := hull (interpolation g) (fiveVertices 0 b c r)
+          let K := arcUnion g r (fiveArcEndpoints g 0 b c f₁ f₂ r)
+          IsCompact (closure H) ∧ ¬ IsClosed H ∧
+            ∃ q ∈ closure H, HasSupport (closure H) q ∧ q ∉ K ∧ q ∉ H := by
+  obtain ⟨b,c,hb,hc,hd,_,_,_,_,_,g,f₁,f₂,_,_,r₀,hr₀,h⟩ :=
+    nonquadratic_profile_supported_five_arc_hull hhom hsm hnq
+  refine ⟨b,c,hb,hc,hd,g,f₁,f₂,r₀,hr₀,fun r hr => ?_⟩
+  have hH := (h r hr).2.2.2
+  exact ⟨hH.compact,hH.nonclosed,hH.omitted⟩
+
+#print axioms nonquadratic_profile_supported_five_arc_hull
 #print axioms nonquadratic_profile_five_arc_hull
 
 end

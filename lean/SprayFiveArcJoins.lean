@@ -1366,6 +1366,92 @@ theorem eventually_five_arc_nonincident_vertices
 /-- Starting from selected flat contact data, solve for both actual feet
 and obtain one scale threshold for every supported join of the five actual
 arcs and for descent of every supported point in the finite-stage hull. -/
+theorem selected_five_arcs_uniform_descent_with_roots
+    (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
+    (hsmooth : SmoothOffRest A)
+    (a b c : Coord3) (ha : a 2 = 0) (hb : b 2 = 0) (hc : c 2 = 0)
+    (hdet : minor (b-a) (c-a) ≠ 0)
+    {f₁₀ f₂₀ : ℝ} (h₁ : f₁₀ ∈ Ioo 0 1) (h₂ : f₂₀ ∈ Ioo 0 1) (hne : f₁₀ ≠ f₂₀)
+    (hc₁ : c ≠ a+f₁₀ • (b-a)) (hc₂ : c ≠ a+f₂₀ • (b-a))
+    (hs₁ : SimpleFlatFoot (flatProfile A a b c 1) (c-(a+f₁₀ • (b-a))) (b-a))
+    (hs₂ : SimpleFlatFoot (flatProfile A a b c (-1)) (c-(a+f₂₀ • (b-a))) (b-a))
+    (hp₁ : ∀ t ∈ I, TouchingPair (flatProfile A a b c 1) (c-(a+t • (b-a))) (b-a) → t = f₁₀)
+    (hp₂ : ∀ t ∈ I, TouchingPair (flatProfile A a b c (-1)) (c-(a+t • (b-a))) (b-a) → t = f₂₀)
+    (hInd : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      minor ((flat i).2-(flat i).1) ((flat j).2-(flat j).1) ≠ 0)
+    (hGap : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      DiagonalGap A (k • vertical) ((flat i).2-(flat i).1) ((flat j).2-(flat j).1))
+    (hInteriorFlat : ∀ i j : Fin 5, i ≠ j →
+      let flat := fiveFlatEndpoints a b c f₁₀ f₂₀
+      let v := (flat i).2-(flat i).1
+      let w := (flat j).2-(flat j).1
+      ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      fiveLimitTest A a b c f₁₀ f₂₀ j (k • vertical) →
+      ∀ U : Coord3, U ≠ 0 → U 2 = 0 →
+      (∀ q : ℝ, U ≠ q • v) → (∀ q : ℝ, U ≠ q • w) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) v U →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) w U → False)
+    (hVertexDet : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      minor (e.2-e.1) ((![a,b] : Fin 2 → Coord3) d-e.1) ≠ 0)
+    (hSimple : ∀ d : Fin 2, ∀ i : Fin 5, i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      SimpleFlatFoot (flatProfile A e.1 e.2 v 1) (v-e.1) (e.2-e.1))
+    (hVertexFlat : ∀ d : Fin 2, ∀ i : Fin 5,
+      i = (if d = 0 then 2 else 1) ∨ i = 3 ∨ i = 4 →
+      let e := fiveFlatEndpoints a b c f₁₀ f₂₀ i
+      let v := (![a,b] : Fin 2 → Coord3) d
+      ∀ s ∈ I, ∀ k ≠ (0 : ℝ), fiveLimitTest A a b c f₁₀ f₂₀ i (k • vertical) →
+      TouchingPair (signedProfile A 0 (k • vertical) 1) (e.2-e.1) (v-(e.1+s • (e.2-e.1))) →
+      if i = 3 ∨ i = 4 then s = 0 else False) :
+
+    ∃ (g : ShortExponential A 0) (f₁ f₂ : ℝ → ℝ),
+      Tendsto f₁ (𝓝[>] 0) (𝓝 f₁₀) ∧ Tendsto f₂ (𝓝[>] 0) (𝓝 f₂₀) ∧
+      (∀ᶠ r in 𝓝[>] (0 : ℝ), apexFootEquation g a b c 1 (r,f₁ r) = 0 ∧
+        apexFootEquation g a b c (-1) (r,f₂ r) = 0) ∧
+      ∀ Q : ℝ → Set Coord3,
+        (∀ R > (0 : ℝ), ∀ᶠ r in 𝓝[>] 0, Q r ⊆ ball 0 R) →
+        (∀ᶠ r in 𝓝[>] 0, ChordClosed g (Q r) ∧ fiveVertices a b c r ⊆ Q r) →
+        ∃ r₀ > 0, ∀ r ∈ Ioo (0 : ℝ) r₀,
+          let K := arcUnion g r (fiveArcEndpoints g a b c f₁ f₂ r)
+          (∀ x ∈ K, ∀ y ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1, HasSupport (Q r) (g.segment (x,y) t) →
+            g.segment (x,y) t ∈ K) ∧
+          (hull (interpolation g) (fiveVertices a b c r) ∩ {x | HasSupport (Q r) x} ⊆ K) := by
+  obtain ⟨g,f₁,f₂,hf₁,hf₂,hroot,hap⟩ := supported_apex_feet_eq_selected hhom hsmooth
+    hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂
+  have hC (v : Coord3) (hv : v ≠ 0) : ContDiffAt ℝ 2 A (0,v) := by
+    obtain ⟨R,hR,h⟩ := hsmooth
+    exact (h 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
+  have hab : b-a ≠ 0 := fun h => hdet (by rw [h]; simp [minor])
+  have hf : ∀ᶠ r in 𝓝[>] 0, f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 :=
+    hroot.mono fun _ h => ⟨h.1,h.2.1⟩
+  have hroot' : ∀ᶠ r in 𝓝[>] 0,
+      (f₁ r ∈ Ioo 0 1 ∧ apexFootEquation g a b c 1 (r,f₁ r) = 0) ∧
+      (f₂ r ∈ Ioo 0 1 ∧ apexFootEquation g a b c 1 (r,f₂ r) = 0) :=
+    hroot.mono fun r h => ⟨⟨h.1,h.2.2.2.1⟩,⟨h.2.1,
+      apexFootEquation_zero_change_sign g a b c (by norm_num) 1 (r,f₂ r) h.2.2.2.2⟩⟩
+  refine ⟨g,f₁,f₂,hf₁,hf₂,hroot.mono (fun _ h => h.2.2.2),fun Q hsmall hq => ?_⟩
+  have Hq : ∀ᶠ r in 𝓝[>] 0, ChordClosed g (Q r) ∧ r • a ∈ Q r ∧ r • b ∈ Q r ∧ r • c ∈ Q r :=
+    hq.mono fun _ h => ⟨h.1,h.2 (by simp [fiveVertices]),h.2 (by simp [fiveVertices]),
+      h.2 (by simp [fiveVertices])⟩
+  obtain ⟨hE,hP⟩ := five_arc_flat_data g hhom hC a b c hf₁ hf₂ hf hq hab
+    (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
+  have hExtra := eventually_five_arc_nonincident_vertices g hhom hsmooth a b c ha hb hc
+    hf₁ hf₂ hroot' hsmall hq hab (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
+    hVertexDet hSimple hVertexFlat
+  have hH (i : Fin 5) : ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-
+      (fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 2 = 0 := by
+    fin_cases i <;> simp [fiveFlatEndpoints,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,ha,hb,hc]
+  exact five_arc_uniform_threshold g hhom hC a b c f₁ f₂ Q (fiveFlatEndpoints a b c f₁₀ f₂₀)
+    hE hsmall hq hf (hap Q Hq) hH hInd (fiveLimitTest A a b c f₁₀ f₂₀) hP hGap hInteriorFlat hExtra
+
+/-- The supported descent theorem without the auxiliary foot equations. -/
 theorem selected_five_arcs_uniform_descent
     (hhom : ∀ (x v : Coord3) (r : ℝ), A (x,r • v) = r^2 • A (x,v))
     (hsmooth : SmoothOffRest A)
@@ -1421,33 +1507,10 @@ theorem selected_five_arcs_uniform_descent
           (∀ x ∈ K, ∀ y ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1, HasSupport (Q r) (g.segment (x,y) t) →
             g.segment (x,y) t ∈ K) ∧
           (hull (interpolation g) (fiveVertices a b c r) ∩ {x | HasSupport (Q r) x} ⊆ K) := by
-  obtain ⟨g,f₁,f₂,hf₁,hf₂,hroot,hap⟩ := supported_apex_feet_eq_selected hhom hsmooth
-    hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂
-  have hC (v : Coord3) (hv : v ≠ 0) : ContDiffAt ℝ 2 A (0,v) := by
-    obtain ⟨R,hR,h⟩ := hsmooth
-    exact (h 0 v (by simpa using hR) hv).of_le (WithTop.coe_le_coe.mpr le_top)
-  have hab : b-a ≠ 0 := fun h => hdet (by rw [h]; simp [minor])
-  have hf : ∀ᶠ r in 𝓝[>] 0, f₁ r ∈ Ioo 0 1 ∧ f₂ r ∈ Ioo 0 1 :=
-    hroot.mono fun _ h => ⟨h.1,h.2.1⟩
-  have hroot' : ∀ᶠ r in 𝓝[>] 0,
-      (f₁ r ∈ Ioo 0 1 ∧ apexFootEquation g a b c 1 (r,f₁ r) = 0) ∧
-      (f₂ r ∈ Ioo 0 1 ∧ apexFootEquation g a b c 1 (r,f₂ r) = 0) :=
-    hroot.mono fun r h => ⟨⟨h.1,h.2.2.2.1⟩,⟨h.2.1,
-      apexFootEquation_zero_change_sign g a b c (by norm_num) 1 (r,f₂ r) h.2.2.2.2⟩⟩
-  refine ⟨g,f₁,f₂,hf₁,hf₂,fun Q hsmall hq => ?_⟩
-  have Hq : ∀ᶠ r in 𝓝[>] 0, ChordClosed g (Q r) ∧ r • a ∈ Q r ∧ r • b ∈ Q r ∧ r • c ∈ Q r :=
-    hq.mono fun _ h => ⟨h.1,h.2 (by simp [fiveVertices]),h.2 (by simp [fiveVertices]),
-      h.2 (by simp [fiveVertices])⟩
-  obtain ⟨hE,hP⟩ := five_arc_flat_data g hhom hC a b c hf₁ hf₂ hf hq hab
-    (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
-  have hExtra := eventually_five_arc_nonincident_vertices g hhom hsmooth a b c ha hb hc
-    hf₁ hf₂ hroot' hsmall hq hab (sub_ne_zero.mpr hc₁) (sub_ne_zero.mpr hc₂)
+  obtain ⟨g,f₁,f₂,hf₁,hf₂,_,hdesc⟩ := selected_five_arcs_uniform_descent_with_roots hhom hsmooth
+    a b c ha hb hc hdet h₁ h₂ hne hc₁ hc₂ hs₁ hs₂ hp₁ hp₂ hInd hGap hInteriorFlat
     hVertexDet hSimple hVertexFlat
-  have hH (i : Fin 5) : ((fiveFlatEndpoints a b c f₁₀ f₂₀ i).2-
-      (fiveFlatEndpoints a b c f₁₀ f₂₀ i).1) 2 = 0 := by
-    fin_cases i <;> simp [fiveFlatEndpoints,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,ha,hb,hc]
-  exact five_arc_uniform_threshold g hhom hC a b c f₁ f₂ Q (fiveFlatEndpoints a b c f₁₀ f₂₀)
-    hE hsmall hq hf (hap Q Hq) hH hInd (fiveLimitTest A a b c f₁₀ f₂₀) hP hGap hInteriorFlat hExtra
+  exact ⟨g,f₁,f₂,hf₁,hf₂,hdesc⟩
 
 end
 end KKM.SprayFiveArcJoins
