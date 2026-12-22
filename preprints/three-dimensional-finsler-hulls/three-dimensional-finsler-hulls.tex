@@ -1,0 +1,879 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{conv}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Three-dimensional Finsler hulls and reversible sprays}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Three-dimensional Finsler hulls and reversible sprays},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In dimension three, compactness of every sufficiently small anchored
+three-point hull characterizes local projective flatness of a smooth
+reversible spray, and of a strongly convex reversible Finsler metric
+when hulls use minimizing segments. A nonquadratic transverse profile
+gives a nonclosed hull with compact closure and confines its attained
+boundary to at most five arcs. The quartic metric provides an explicit example.
+Separately, in every dimension at least three, vanishing
+three-dimensional content at the second stage characterizes local
+projective flatness.
+\end{abstract}
+\section{Introduction}
+
+The ordinary hull of a triple is the union of all finite stages of joining pairs of points by short segments. In a straight-path chart the ordinary hull is the coordinate image of an ordinary Euclidean triangle. Our main result, Corollary~\ref{cor:finsler-rigidity}, recovers such charts in dimension three from compactness of ordinary hulls. An anchored triple contains the point at which the local test is made. In a chart centered there its other two vertices can vary in a sufficiently small neighborhood. All local hulls below use the common short-segment trap.
+
+Innami used finite-stage and dimension conditions on local Riemannian hulls to detect constant curvature~\cite{innami}. Lytchak and Petrunin proved that ordinary hulls can be nonclosed in generic Riemannian metrics~\cite{lyp}. Bessenyei and Kertész~\cite[Theorem~1, pp.~4--6]{bk} prove that a locally drop complete reversible spray is isotropic in dimension at least three. Local drop completeness requires the hull of a point together with a convex set to equal the union of the segments from the point to that set. Taking the convex set to be the edge opposite a chosen vertex gives the single fan description for a triple~\cite[Lemma~1, p.~7]{bk}. The fan is a continuous image of the compact edge times the segment parameter interval, so local drop completeness gives compact hulls for all sufficiently small anchored triples. In dimension three, Corollary~\ref{cor:finsler-rigidity} characterizes local projective flatness by compactness of the ordinary hull of every sufficiently small anchored triple at each point. The conclusion gives local coordinates in which the unparametrized geodesics are straight. The classical Douglas and projective curvature criterion instead tests local projective flatness using spray tensors~\cite{bacso}.
+
+The \hyperref[sec:ai-use]{AI use disclosure} describes the role of the exploratory draft in developing the quartic example, the thin triangle and the proof strategy.
+
+A reversible spray here is a smooth second-order equation $x''=-2G(x,x')$ off the zero section, with $G(x,tv)=t^2G(x,v)$ for real $t$ and $G(x,0)=0$. A short segment is selected by the local endpoint inverse near rest. The ordinary hull starts with the generators and iteratively adjoins all points of the selected segments between pairs in the preceding stage; it is the union of these stages. For a Finsler metric, minimizing segments are compared with absolutely continuous paths in the coordinate domain. All assertions are local, on a common sufficiently small trap.
+
+The proof starts with the quartic model, where the admitted boundary arcs can be read from quadratic supports of a planar velocity profile. For a general profile, a divided difference selects two stable contact pairs. The support equation survives short chords whose directions approach one another. Theorem~\ref{thm:general-five} uses these facts to find an unattained boundary point for every sufficiently small scale. In the remaining case the profiles are quadratic and Theorem~\ref{thm:douglas} constructs a smooth affine representative. Section~\ref{sec:second-stage-thickness} treats the second-stage content criterion, which holds in every dimension at least three.
+
+\section{The model}\label{sec:model}
+
+Set $F(x,0)=0$. The normal component of the spray of the quartic metric
+\begin{equation*}
+ F^2(x,v)=|v|^2-4a x_3
+ \frac{v_1^4-6v_1^2v_2^2+v_2^4}{|v|^2}
+\end{equation*}
+at the origin is~$a|v|^2\cos(4\theta)$ for horizontal~$v$, where~$\theta$ is the direction in the original axes. Rotate the horizontal axes through~$\pi/8$ and divide the model height by~$a>0$. The resulting profile is
+\begin{equation*}
+ P(x,y)=\frac{-4xy(x^2-y^2)}{x^2+y^2},\qquad P(0,0)=0\,.
+\end{equation*}
+In~$\R^2\times\R$ write~$X=(u,z)$ and~$Y=(v,w)$. For~$0\le t\le1$ set
+\begin{equation}\label{eq:join}
+ [X,Y]_t=\bigl((1-t)u+tv,\ (1-t)z+tw+t(1-t)P(v-u)\bigr)\,.
+\end{equation}
+For fixed $a$, the energy $F^2/2$ has velocity Hessian $I$ at
+$x=0$. Its Hessian is positive on a sufficiently small ball, uniformly
+on the velocity unit sphere by continuity and homogeneity; the same
+holds for $F^2$ itself. The spray formula
+$G^i=\frac14 g^{ij}(\partial_{x^k}\partial_{v^j}F^2 v^k-
+\partial_{x^j}F^2)$, with $g_{ij}=\frac12\partial_{v^i}\partial_{v^j}F^2$,
+gives the asserted normal component at the origin.
+The profile is even and homogeneous of degree two. Its derivative off the origin is homogeneous of degree one and bounded on the unit circle. Since~$P(v)=O(|v|^2)$, it follows that~$P$ is~$C^1$ at the origin with derivative zero. Formula~\eqref{eq:join} therefore defines a~$C^1$ join, including when its projected endpoints coincide. The join between two points on a chord is its affine reparametrized subarc. Indeed the horizontal traces agree and the second derivative of the height is~$-2P$ of the horizontal velocity for both parametrizations.
+
+Use the generators~$A=(-1,0,0)$, $B=(1,0,0)$, and~$C=(0,b,0)$, with~$b=1/4$. Let~$E=[A,B]$, and let~$F_+=(-b,0,0)$ and~$F_-=(b,0,0)$ be points of~$E$. Write~$D_\pm=[C,F_\pm]$. Starting with~$H_0=\{A,B,C\}$, obtain~$H_{j+1}$ by joining every pair of points in~$H_j$. Denote their union by~$H$ and its closure by~$Q$.
+
+\begin{theorem}\label{thm:five}
+The set~$Q$ is compact, and
+\begin{equation*}
+ H\cap\partial Q=E\cup[A,C]\cup[B,C]\cup D_+\cup D_-\,.
+\end{equation*}
+In particular~$H$ is not closed.
+\end{theorem}
+
+The exact model supplies the contact directions used in the finite-scale proof of Theorem~\ref{thm:actual}.
+
+\section{Supports at chord joins}\label{sec:supports}
+
+Let~$\pi(u,z)=u$. The projection of~$Q$ is the closed generator triangle. Containment follows by taking affine combinations of projections, and the apex-to-base fan in~$H_2$ fills the triangle in projection. Since~$|P(d)|\le |d|^2$, each of the functions~$(u,z)\mapsto |u|^2\pm z$ is convex along the joins. For example, the difference from the interpolated endpoint values is~$t(1-t)(\pm P(v-u)-|v-u|^2)$. These functions are bounded above by their respective maxima on the generators throughout~$H$ and hence throughout~$Q$. This bounds the height and proves compactness. Continuity of the join and monotonicity of the stages show that~$Q$ contains the chord between any two of its points.
+
+For~$X=(u,z)$ and~$Y=(v,w)$ define
+\begin{equation*}
+ L_X(Y)=\left.\frac{d}{dt}\right|_{t=0}[X,Y]_t=(v-u,w-z+P(v-u))\,.
+\end{equation*}
+A support at~$X\in Q$ is a nonzero covector~$n=(\ell,c)$ with~$n L_X(Y)\le0$ for all~$Y\in Q$. Every boundary point~$X$ has a support. Take outside points tending to~$X$ and choose Euclidean nearest points of~$Q$. The unit covectors pointing towards the outside points are supports at the nearest points by first variation along the chords. A convergent subsequence gives a support at~$X$. At an interior point, testing~$Y=X+\varepsilon d$ for small positive~$\varepsilon$ yields~$nd\le0$ for every~$d$, so no nonzero support exists. At an interior point of any chord in~$Q$, a support annihilates the chord tangent because the chord extends on both sides.
+
+Suppose~$Z=[W,Y]_t$ has a support and~$0<t<1$. Vary~$Y$ toward any point of~$Q$ along a chord and hold~$W$ fixed. The resulting path through~$Z$ stays in~$Q$, and its initial velocity pairs nonpositively with the support. To see this for any differentiable path~$Z(h)$ in~$Q$, divide~$nL_Z(Z(h))\le0$ by~$h>0$ and use the quadratic bound for~$P$. Thus precomposition by the endpoint derivative gives a support at~$Y$. After division by~$t$, the formula for the pulled-back covector is
+\begin{equation}\label{eq:pullback}
+ (\ell,c)\longmapsto
+ \bigl(\ell+c(1-t)DP(\pi Y-\pi W),c\bigr)\,.
+\end{equation}
+The derivative is invertible, and the vertical component~$c$ is unchanged. Reversing the chord gives the support at the other endpoint. The same argument on subarcs propagates supports to any point of a supported chord, including either endpoint. Here and below a chord is supported if one of its interior points has a support.
+
+\begin{lemma}\label{lem:join}
+Suppose a supported chord leaves~$Y$ in a direction with horizontal component~$U$ and an older chord in~$Q$ continues through~$Y$ with horizontal tangent~$V$. If~$U,V$ are independent, the support at~$Y$ pulled back from the outgoing chord has~$c\ne0$. With~$s=\operatorname{sign}(c)$, there is a quadratic majorant of~$sP$ touching both~$U$ and~$V$.
+\end{lemma}
+\begin{proof}
+Translate~$Y$ to the origin and parametrize the two curves near~$Y$ by
+\begin{equation*}
+ Y_h=(hU,h\alpha-h^2P(U)),\qquad Z_j=(jV,j\beta-j^2P(V))\,.
+\end{equation*}
+Here~$Y_h$ is in the outgoing chord for small~$h\ge0$, and~$Z_j$ is in the older chord for both signs of~$j$. Pull the same support at an interior~$Y_d$ back to~$Y_h$ using a fixed~$Y_e$ with~$0<d<e$. In~\eqref{eq:pullback}, the moving endpoint is~$Y_h$ and~$1-t=(d-h)/(e-h)$. Homogeneity of~$DP$ gives the pulled-back covector at~$Y_h$ in the form~$(\ell_0+c hDP(U),c)$. It follows from support at~$Y_0$ that~$\ell_0 U+c\alpha=\ell_0 V+c\beta=0$. For the first equality, using~$DP(U)U=2P(U)$, the pulled-back covector at~$Y_0$ annihilates~$(U,\alpha)$ because the original one annihilates~$(U,\alpha-2dP(U))$. Independence forces~$c\ne0$.
+
+For each fixed real~$\lambda$, test the support at~$Y_h$ on~$L_{Y_h}(Z_{\lambda h})$ with~$h>0$ small enough that the test point lies on the old chord. The terms of degree one vanish. After dividing by~$h^2|c|$ and using~$DP(U)U=2P(U)$, the exact inequality is
+\begin{equation}\label{eq:test}
+ sP(U-\lambda V)
+ \le s\bigl(P(U)-\lambda DP(U)V+\lambda^2P(V)\bigr)\,.
+\end{equation}
+Homogeneity extends the inequality to all vectors~$aU+bV$, with equality at~$U$ and~$V$. The right side extends to the quadratic form~$s(a^2 P(U)+ab DP(U)V+b^2 P(V))$.
+\end{proof}
+
+\section{The contact directions}
+
+For~$s\in\{1,-1\}$ and~$v=(x,y)$ put~$S(v)=x^2+y^2$, $M_s(v)=x^2-y^2+2sxy$, and~$T_s(v)=(x+sy,sx-y)$. Then for every~$w\ne0$,
+\begin{equation}\label{eq:gap}
+ sP(w)=S(w)-\frac{M_s(w)^2}{S(w)},\qquad
+ (1+k^2)S(w)-2kM_s(w)-sP(w)
+ =\frac{(M_s(w)-kS(w))^2}{S(w)}\,.
+\end{equation}
+For~$k=M_s(v)/S(v)$ the quadratic in~\eqref{eq:gap} is a majorant touching~$v$. We use the identity
+\begin{equation}\label{eq:factor}
+ M_s(w)S(v)-M_s(v)S(w)
+ =-2\det(v,w)\det(T_sv,w)\,.
+\end{equation}
+It follows that the canonical majorant touches the two lines~$\R v$ and~$\R T_s v$.
+
+Suppose these lines differ and another majorant of~$sP$ touches~$v$. Its difference from the canonical majorant is a quadratic vanishing at~$v$ with derivative zero there, because both touching quadratics have the derivative of the smooth function~$sP$ at~$v$. In dimension two the difference is a multiple of~$\det(v,\cdot)^2$. Evaluating at~$T_s v$ gives a nonnegative multiple. Thus any second contact direction must be the line of~$T_s v$. Since~$T_s^2=2I$, the partner rule is reciprocal. In the directions used below the two contact lines differ. For directions with~$|y|\le |x|/4$ and~$x\ne0$, one has~$|x^2-y^2|>2|xy|$, so~$\det(v,T_sv)\ne0$. For the diagonal direction~$T_s(1,0)$, its partner is horizontal.
+
+\section{The five arcs}
+
+The edges are supported by the affine side inequalities on the projected triangle. Both additional arcs also have supports. Fix~$s=\pm1$, set~$k=1$, and write~$q_s=(1+k^2)S-2kM_s$. Choose the affine function~$f_s$ on the base plane interpolating the values of~$q_s$ at the three projected generators. The function
+\begin{equation*}
+ (u,z)\longmapsto sz+q_s(u)-f_s(u)
+\end{equation*}
+is zero at the generators and convex along all joins because~$q_s\ge sP$. Consequently it is nonpositive throughout~$Q$. It vanishes on~$E$ and~$D_s$, since their horizontal directions are the lines of~$(1,0)$ and~$T_s(1,0)$ and equality holds in the chord inequality along both. Its differential at those points gives a support with vertical component~$s$.
+
+In fact every support at an interior point of~$D_s$ has vertical sign~$s$. Pull it back to the foot and apply Lemma~\ref{lem:join} there, using the two-sided base edge. The vertical component is nonzero and its sign must match the diagonal direction of~$D_s$. The two partners of the horizontal line are the two different diagonals.
+
+It remains to classify joins whose two endpoints are on the listed arcs. Treat feet as points of~$E$ and assign the generators their own cases. Two endpoints on the same arc give a subarc. Distinct projected arcs in the list meet only at their shared generators or at a base foot, and their lifted arcs meet there as well. When two endpoints are on distinct projected lines, tangency to one line is possible only if the other endpoint is their common point. In that event both endpoints are on one lifted arc. For all remaining joins involving a point in an older arc interior the two projected directions at that point are independent, so Lemma~\ref{lem:join} applies.
+
+\begin{itemize}
+\item On two different edge interiors the partner lines for the same sign are distinct, since the edge directions are distinct and~$T_s$ is invertible. The endpoint signs of a supported join agree by~\eqref{eq:pullback}.
+\item From a vertex to an opposite edge, the directions from~$A$ or~$B$ have slope of magnitude at most~$b$. Every edge direction has this same slope bound, and its partners have slope of magnitude at least~$(1-b)/(1+b)=3/5$. From~$C$ to~$E$, each of the two required diagonal lines meets the base at precisely its listed foot. A join between vertices is itself an edge.
+\item Between an edge interior and an extra arc interior, the edge requires a partner line of slope magnitude at least~$3/5$. The extra arc requires the horizontal direction by reciprocity for its vertical sign. Between interiors of the two extra arcs the signs are opposite, which~\eqref{eq:pullback} excludes.
+\item From a vertex to an extra arc interior the join with~$C$ is a subarc. For~$A$ or~$B$ the required horizontal direction is impossible, because the point on the extra arc has positive projected height~$y$ and both base vertices have~$y=0$.
+\end{itemize}
+
+The cases show that a supported join between points of the five arcs stays in the five arcs. Induct on~$j$. A support at a point first represented as an interior join in~$H_{j+1}$ gives supports at its parents in~$H_j$. They are in the five-arc union by induction, so the join stays there. The generators start the induction and all five arcs belong to~$H_2$. This proves the equality in Theorem~\ref{thm:five}.
+
+Finally take the compact fiber over~$(0,b/3)$. It is nonempty because the apex-to-base fan projects onto the triangle. Its top point lies on~$\partial Q$. At height~$y=b/3$ the two sides have base coordinates~$x=\pm2/3$, the diagonals have~$x=\pm2b/3$, and the base is at~$y=0$. Hence the top point is outside all five arcs. Since it belongs to~$Q$ and is unattained by~$H$, this proves nonclosedness.
+
+\section{Nonclosedness for the Finsler metric}
+
+Let~$\Omega$ be a sufficiently small coordinate ball about the origin on which the quartic metric in Section~\ref{sec:model} is strongly convex. Identify the rotated horizontal plane with~$\mathbb R^2$ as in the model. Write~$A,B,C$ for the same three vectors in these rotated coordinates, so~$C=(0,1/4,0)$.
+
+\begin{theorem}\label{thm:actual}
+Fix~$a>0$. For every sufficiently small~$r>0$, the ordinary minimizing-segment hull in~$\Omega$ of~$rA,rB,rC$ is not closed. Its closure is compact in~$\Omega$. The boundary points it attains lie on the three generator edges and the two candidate chords from~$rC$ to the base points~$rF_+$ and~$rF_-$.
+\end{theorem}
+
+The proof uses the two contact directions of the model. A separate estimate is required when the joining chord becomes almost tangent to an older arc. In that case the plane of the two directions must be controlled before taking a limit of the signed profile.
+
+\subsection{Short minimizing chords and support transport}\label{sec:quartic-short-chords}
+
+Write~$x=rX$ and choose the affine chord parameter~$0\le t\le1$. In the scaled coordinates the equation is~$X''=-2\mathcal G_r(X,X')$, with
+\begin{equation*}
+ \mathcal G_r(X,V)=rG(rX,V)\,.
+\end{equation*}
+Here~$G$ is the spray of the original metric, written in the rotated coordinates. It is smooth for nonzero velocities and even and homogeneous of degree two. The bounds~$|G(x,v)|+|D_xG(x,v)|\le C_0|v|^2$ and~$|D_vG(x,v)|\le C_0|v|$ hold uniformly on a smaller coordinate ball by homogeneity and smoothness on the unit sphere. Thus~$G$ extends as a~$C^1$ function through zero velocity with both first derivatives zero there.
+
+We construct the short chords for all endpoint pairs in the scaled closed ball~$\overline B_2$, including coincident pairs. For an initial point~$w$ in~$B_3$, let~$X_r(t;w,v)$ be the solution with initial velocity~$v$. On~$0\le t\le1$ and~$|v|\le7$, the phase stays in a common bounded set for small~$|r|$. Indeed before first exit from~$|X'|\le8$ the acceleration is uniformly~$O(|r|)$, and the position is bounded by~$3+8$. Local existence and continuation then give the full interval. The endpoint map~$v\mapsto X_r(1;w,v)$ differs from~$w+v$ by~$O(|r|)$ in value. For its velocity derivative put~$J(t)=D_vX_r(t;w,v)$, so~$J(0)=0$ and~$J'(0)=I$. The variational equation is
+\begin{equation*}
+ J''=-2r^2D_xG(rX,X')J-2rD_vG(rX,X')J'\,.
+\end{equation*}
+The bounds on the coefficients and the integral equation give~$\sup_t(\|J(t)\|+\|J'(t)\|)\le C$ by Grönwall. Integrating again gives~$J'(t)=I+O(|r|)$ and~$J(t)=t(I+O(|r|))$. These estimates also hold at zero initial velocity. In scaled
+coordinates $|X''|\le Cr|X'|^2$ on the trap. Along a nonconstant
+chord the derivative of $X'/|X'|$ has norm at most $Cr|X'|$;
+the bounded speeds thus give $O(r)$ variation even as the
+endpoints coalesce.
+
+For endpoints~$w,z$ in a fixed open neighborhood of~$\overline B_2$, solve~$X_r(1;w,v)=z$ for~$v$ near~$z-w$. The equation is~$v=z-w-(X_r(1;w,v)-w-v)$. The correction has size and Lipschitz constant~$O(|r|)$ on the velocity ball above. It is a contraction on a ball of radius~$C|r|$ about~$z-w$ for a fixed sufficiently large~$C$. Denote the resulting velocity by~$\log_{r,w}z$ and the chord by~$[w,z]_{r,t}$. Inverting~$J(1)$ gives
+\begin{equation}\label{eq:actualEndpoint}
+ D_z\log_{r,w}z=I+O(|r|),\qquad
+ D_z[w,z]_{r,t}=J(t)J(1)^{-1}=t(I+O(|r|))\,.
+\end{equation}
+All constants are uniform on the stated endpoint set. For distinct endpoints the flow stays off zero velocity by ODE uniqueness. Smooth dependence and the inverse function theorem then give smooth chord families, including across~$r=0$ for separated endpoint pairs.
+
+For small positive~$r$, the physical curves~$r[w,z]_{r,t}$ are the unique minimizing chords, up to reparametrization. Here are the needed length and trapping arguments. The energy~$\mathcal E=F^2/2$ has velocity Hessian at least~$I/2$ in a fixed small ball, and its mixed Hessian has norm at most~$C|v|$. Its position Hessian is zero. The spray curves satisfy Euler--Lagrange and conserve energy by degree-two homogeneity. Their lengths are~$O(r)$. An equal or shorter competitor remains in the fixed small ball, since reaching its boundary costs a fixed positive length by uniform equivalence to the Euclidean norm. Parameterize the competitor~$\eta$ and the spray curve~$\gamma$ at constant Finsler speed. Then their Euclidean velocity norms in~$L^2$ are~$O(r)$. With~$\Delta=\eta-\gamma$, the coordinate interpolants~$\gamma+\lambda\Delta$ stay in the ball and~$\|\Delta\|_\infty\le\|\Delta'\|_{L^2}$. The second derivative of the action along these interpolants is bounded below, in integral form, by
+\begin{equation*}
+ \tfrac12\|\Delta'\|_{L^2}^2
+ -2C\|\gamma'+\lambda\Delta'\|_{L^2}\|\Delta\|_\infty\|\Delta'\|_{L^2}
+ \ \ge\ (\tfrac12-O(r))\|\Delta'\|_{L^2}^2\,.
+\end{equation*}
+For each curve time the interpolated velocity is affine in~$\lambda$. If it crosses zero, continuity of the first derivative of the energy and the bounded second derivatives on the two nonzero pieces give the same integrated inequality. If it vanishes identically,~$\Delta'=0$ there. The resulting integrands are dominated by integrable functions of the two squared speeds. The first action derivative vanishes at~$\gamma$ by Euler--Lagrange and integration by parts. Strict inequality for a different constant-speed path contradicts the equal or shorter length, since its action is half its squared length. This argument applies to absolutely continuous competitors. For coincident endpoints the minimizing chord is constant. In particular, reversal and affine reparametrization of subarcs agree with the corresponding short chords.
+
+For endpoints in~$\overline B_2$, the scaled chord stays in~$\overline B_2$: along the constructed chord,
+\begin{equation*}
+ (|X|^2)''=2|X'|^2-4r\langle X,G(rX,X')\rangle\ge(2-O(r))|X'|^2\,.
+\end{equation*}
+Thus every stage of the scaled hull stays in the same compact ball, and its closure~$Q_r$ is closed under the continuous chord operation.
+
+At~$y\in Q_r$ call a nonzero covector~$n$ a support if~$n\log_{r,y}z\le0$ for all~$z\in Q_r$. Such supports exist at boundary points by the Euclidean nearest-point argument of Section~\ref{sec:supports} applied to the actual chords. A support annihilates the tangent to any chord continuing through~$y$ on both sides. Indeed~$\log_{r,y}z=z-y+o(|z-y|)$ as~$z\to y$, since the velocity derivative at the constant geodesic is exactly the identity. This observation also permits testing a support on the initial tangent to any differentiable path in~$Q_r$.
+
+If a chord has a supported interior point, vary one endpoint towards an arbitrary point of~$Q_r$ while holding the other fixed. Apply the support to the derivative of the resulting path in~$Q_r$. It pulls back to a support at the varied endpoint by~$(D_z[w,z]_{r,t})^*$. By~\eqref{eq:actualEndpoint}, after division by~$t$ this pulled-back covector differs from the original one by~$O(r)$ in norm relative to its norm. A subarc with endpoints on opposite sides of the original supported point gives the same estimate at any other point of the chord. In particular, two unit supports obtained from a common interior support differ by~$O(r)$, even for arbitrarily short chords.
+
+\subsection{The signed test under perturbation}\label{sec:quartic-signed}
+
+Suppose a supported chord leaves~$y$ with tangent~$U$, and an older chord continues through~$y$ with tangent~$V$. Assume~$U,V$ are independent. Write their affine paths as~$\gamma_U(h),\gamma_V(j)$ with both parameters zero at~$y$. To obtain differentiable supports~$n_h$ along the outgoing chord near~$h=0$, fix a supported point~$\gamma_U(d)$ and another point~$\gamma_U(e)$ with~$0<d<e$. If necessary, first transport the support to~$\gamma_U(d)$ on a subarc. Pull this fixed support back to~$\gamma_U(h)$ using~$[\gamma_U(e),\gamma_U(h)]_{r,(e-d)/(e-h)}$. The endpoints remain distinct as~$h\to0$, so the pullback is smooth near~$h=0$. Write~$n_h=n+hm+o(h)$. Annihilation of~$\gamma_U'(h)$ for interior~$h$ gives~$nU=0$ and~$mU=2n\mathcal G_r(y,U)$. The older arc gives~$nV=0$.
+
+At each fixed scale the chord equation and degree-two homogeneity give
+\begin{equation*}
+ \log_{r,x}(z)=z-x+\mathcal G_r(x,z-x)+O(|z-x|^3)\,.
+\end{equation*}
+Indeed, a flow with small initial velocity~$v$ has velocity~$v+O(|v|^2)$ and position~$x+tv+O(|v|^2)$. The bounds on the two derivatives of the spray show that its acceleration differs from~$-2\mathcal G_r(x,v)$ by~$O(|v|^3)$. Integrating and inverting the endpoint formula yields the displayed estimate. Expanding the two paths and using it at~$\gamma_U(h)$ gives
+\begin{align*}
+ \log_{r,\gamma_U(h)}\gamma_V(\lambda h)
+ ={}&h(\lambda V-U)\\
+ &+h^2\bigl(\mathcal G_r(y,U)-\lambda^2\mathcal G_r(y,V)
+             +\mathcal G_r(y,\lambda V-U)\bigr)+o(h^2)\,.
+\end{align*}
+Set~$P_{r,y,n}(w)=nG(ry,w)$ on the plane~$\Pi=\operatorname{span}(U,V)$. For each real~$\lambda$, test~$n_h$ against the displayed logarithm and divide by~$rh^2$. Using the relation for~$mU$ yields
+\begin{equation*}
+ P_{r,y,n}(U-\lambda V)
+ \le P_{r,y,n}(U)+\lambda^2P_{r,y,n}(V)-\lambda mV/r\,.
+\end{equation*}
+The profile is even and homogeneous of degree two, so the right side extends to a quadratic majorant on~$\Pi$ agreeing at~$U$ and~$V$. Differentiating at the two nonzero contacts gives the necessary equation
+\begin{equation}\label{eq:actualA}
+ \mathcal A_{r,y,n}(U,V)
+ :=D(P_{r,y,n})_U(V)-D(P_{r,y,n})_V(U)=0\,.
+\end{equation}
+This equation is antisymmetric and scales by the product of the factors used to rescale~$U,V$. It also scales linearly in~$n$.
+
+We give the uniform limit rule used below. Let two old arcs share a point~$o$ and converge in~$C^1$ to two transverse segments in the horizontal plane~$L$. A join goes from~$y$ on the first to~$z(s)$ on the second, where~$z(0)=o$. The vector~$\log_{r,y}o$ is parallel to the first tangent~$V$ by the subarc property. With a signed affine parameter~$s$ on the second arc, \eqref{eq:actualEndpoint} gives
+\begin{equation}\label{eq:actualCrossing}
+ \log_{r,y}z(s)-\log_{r,y}o
+ =s(V_2^0+o(1))\,,
+\end{equation}
+where~$V_2^0$ is its constant limiting velocity. Indeed, integrate~$D_z\log_{r,y}$ along~$z$ and use uniform convergence of~$z'$. For~$s\ne0$ the two directions at~$y$ are independent and their plane tends uniformly to~$L$. This also shows that the lifted arcs have no second crossing. If one parent is a vertex separated from the limiting line of the older arc, the same plane convergence follows directly from transverse limiting directions. At two tested endpoints, supports pulled from one interior covector approach the same one of~$\pm e_3^*$ by~\eqref{eq:actualEndpoint}.
+
+Use horizontal projection to identify these planes with~$L$ and normalize the supports. The signed profiles converge to~$s aP$, $s\in\{1,-1\}$, in~$C^3$ on every compact set of nonzero vectors. The derivatives here are derivatives in velocity. The graph maps for the planes converge linearly to the identity and the spray is smooth away from zero. It remains to rule out coincident limiting contact directions. In the original, unrotated horizontal slope coordinate~$u$, the profile divided by~$a$ and its third derivative are
+\begin{equation}\label{eq:profileThird}
+ p(u)=u^2-7+\frac{8}{1+u^2},\qquad
+ p'''(u)=\frac{192u(1-u^2)}{(1+u^2)^4}\,.
+\end{equation}
+The original edge angles are strictly between~$0$ and~$\pi/4$, since~$\arctan(1/4)<\pi/8$. The extra directions have angles~$-\pi/8$ and~$3\pi/8$. The third derivative is nonzero at all these directions. If two contact directions tended to the same such direction, take their nearby slope values. The profile minus its touching quadratic has two zeros and its derivative vanishes at both. Rolle's theorem gives a third zero of the first derivative, two intervening zeros of the second and one of the third. The quadratic contributes zero to the third derivative, contradicting the uniform~$C^3$ convergence on this slope interval.
+
+When the limiting contact directions are distinct, the touching quadratic has a limit. In the two contact directions its coefficients are fixed by the profile values and by its mixed coefficient from tangency at either contact. The basis stays invertible, so those coefficients converge. Passing to the limit gives a touching quadratic for~$saP$, and~\eqref{eq:factor} gives the partner rule~$T_s$ for the limiting directions. This rule applies to arbitrary sequences of supported joins at scales tending to zero, including joins tending to a crossing.
+
+\subsection{The feet and the finite-stage induction}
+
+Let~$E_r=[A,B]_r$ be the scaled base edge. The first-stage edges converge smoothly to the flat edges as~$r\to0$.
+
+The base and the two candidate diagonals are straight at each sufficiently small scale. At a horizontal position and for horizontal velocity~$v$, the velocity Hessian of the energy is~$I$. In the spray formula the mixed position-velocity term is multiplied by~$v_3$ and vanishes. Thus the spray is~$aP(v)e_3$ in the rotated axes. The profile is zero on the three lines~$y=0$ and~$y=\pm x$, so these straight paths solve the spray equation. By the minimizing-chord construction, the base is~$E_r=E$ and the two chords~$[F_s,C]_r$ are the straight segments~$D_s$.
+
+A supported join from a base vertex to the opposite edge is excluded by the limiting partner rule: the line from~$A$ or~$B$ has slope of magnitude at most~$1/4$ in the rotated axes, while the partner of each edge direction has slope of magnitude at least~$3/5$. A supported join between two different edge interiors is also excluded. After the crossing estimate, the two old directions are distinct and require different partners for the same sign because~$T_s$ is invertible.
+
+For a join from~$C$ to~$E_r$ the limit rule forces its foot to approach one of~$F_s$ according to the sign~$s$. Near that foot, write~$y=y(r,\tau)$ for the point of the base edge, let~$V=y_\tau$, let~$U=\log_{r,y}C$, and choose the smooth unit covector~$n$ normal to the pair with vertical sign~$s$. The endpoints and the directions remain separated here. The left side of~\eqref{eq:actualA} is a smooth scalar function of~$(r,\tau)$ through~$r=0$, since it uses~$G$ itself. At~$F_s$ the two directions, plane and normalized covector are the same as at~$r=0$, and the spray on horizontal vectors gives the same signed profile. Hence~\eqref{eq:actualA} has an exact root at~$F_s$ for every~$r$. The model root is simple. To check this, subtract the touching quadratic from the limiting signed profile. Its first derivative is zero at both directions. The Hessian at~$U$ has radial kernel and is nonzero on the transverse line. This follows from the square in~\eqref{eq:gap} and the simple transverse factor~$\det(T_sV,w)$ at~$w=U$ in~\eqref{eq:factor}, since~$\det(V,U)\ne0$. At~$r=0$, $V$ and~$n$ are constant and~$U'=-V$. The derivative of~\eqref{eq:actualA} is therefore the Hessian of the residual profile at~$U$ evaluated on~$(-V,V)$, which is nonzero. The implicit function theorem gives uniqueness near each root, and the limit rule rules out supported feet elsewhere. Denote the resulting candidate chords by~$D_{r,s}=[F_s,C]_r$.
+
+Every support at an interior point of~$D_{r,s}$ has vertical sign~$s$ for sufficiently small~$r$. Pull it back to the foot, where it annihilates the independent tangents of~$E_r$ and~$D_{r,s}$. The signed limit rule forces sign~$s$ there because the two diagonals are distinct. The original support differs in unit norm by~$O(r)$ from the one at the foot, so its sign agrees. No existence of a support on either candidate chord is needed for this implication.
+
+We now classify supported joins between the five candidate arcs. Use the generator vertices as separate cases and regard each foot as a point of~$E_r$. Two points on one arc give a subarc. Two distinct arcs share the vertex or foot of their limiting segments, and~\eqref{eq:actualCrossing} applies unless the join is already a subarc through the shared point. The edge and vertex cases considered above leave the following possibilities.
+
+\begin{itemize}
+\item Between an edge interior and a candidate interior, the edge requires a limiting partner of slope magnitude at least~$3/5$. The candidate requires its reciprocal partner, the horizontal direction, for the same sign. A join between the interiors of the two different candidates is excluded by their opposite vertical signs.
+\item From~$C$ to a candidate interior the join is a subarc. From~$A$ or~$B$, the reciprocal partner rule requires the direction to tend to the horizontal. This forces the contact point to approach the foot. To exclude an additional root there, parameterize~$D_{r,s}$ from the foot by~$\tau$, use its tangent~$V$, and take~$U$ to be the logarithm to the chosen base vertex. Equation~\eqref{eq:actualA} again has a simple model root because at~$r=0$ the tangent~$V$ is constant, $U'=-V$, and~$U,V$ are transverse. At each positive scale the foot itself is an exact root. The logarithm to the vertex is tangent to~$E_r$, and the tangent to~$D_{r,s}$ there is proportional to the logarithm towards~$C$. Thus the foot equation already proved, antisymmetry and homogeneity give this root. Local uniqueness excludes a nearby interior root. The limit rule excludes all other interior roots for supported joins.
+\end{itemize}
+
+All these exclusions are uniform for small positive~$r$. Each possible sequence of failures at~$r\to0$ has a subsequence with fixed arc types, sign, limit parameters and limiting directions. The preceding arguments exclude its limit or place it in a neighborhood with a unique root.
+
+Induct on the interpolation stage. A supported point represented by an interior join gives supports at both parents. By induction the parents are on the five arcs, and the case analysis places the entire supported join on one of those arcs. This proves the asserted containment of the attained boundary. Finally, the projected fan from~$C$ to~$E_r$ contains the fixed projected centroid~$(0,b/3)$ for all small~$r$. Its two-parameter projection is smooth near the flat parameters~$(1/2,1/3)$ for base and chord time, and has an invertible Jacobian there at~$r=0$. Apply the implicit function theorem at this fixed projected value. Since the five projected arcs converge uniformly to segments avoiding that point, the fiber of~$Q_r$ there has a highest point outside the five arcs. It belongs to the boundary of~$Q_r$ and is unattained at any finite stage. Scaling back proves Theorem~\ref{thm:actual}.
+
+\section{Selecting contacts for a general planar profile}\label{sec:contact-selection}
+
+Let~$P$ be smooth away from zero, even, and homogeneous of degree two on a real plane~$L$, with~$P(0)=0$. A direction means a line through the origin. A quadratic form touches~$P$ at a direction if they agree there and the form is everywhere above or everywhere below~$P$, according to the specified sign. A contact is strict to second order if, in a projective coordinate and on a smooth local choice of nonzero representatives, the signed gap has positive second derivative at its zero.
+
+\begin{lemma}\label{lem:general-selection}
+If~$P$ is nonquadratic, there is an open interval~$I\subset\mathbb P(L)$ of directions with the following properties. For each~$v\in I$, there is a unique quadratic majorant of~$P$ touching both~$v$ and another direction~$F_+(v)$, and a unique quadratic minorant touching both~$v$ and another direction~$F_-(v)$. Each form touches exactly the two stated directions, strictly to second order at both. The maps~$F_\pm$ are smooth with nonzero derivative, and the intervals~$I,F_+(I),F_-(I)$ are pairwise disjoint. The partner rule for the same sign is reciprocal on each image interval.
+
+On a smaller compact interval with nonempty interior, the conclusions persist under sufficiently small~$C^3$ perturbations of the profile on the unit circle within the class of smooth even degree-two profiles. The separation of the contacts and the strict second-order gaps can be chosen uniformly there, also when the contact is based at the partner. In particular no two contact directions of the specified sign can merge at either end of a selected pair under such perturbations.
+\end{lemma}
+
+\begin{proof}
+Choose coordinates on~$L$ and write~$p(t)=P(1,t)$. If~$p'''$ vanished throughout~$\mathbb R$, then~$p$ would be quadratic. Homogeneity and evenness would give the corresponding quadratic form on all nonvertical vectors, and continuity would give it on the vertical line. Choose a bounded open slope interval~$J$ on which~$p'''\ne0$.
+
+For~$t\in J$, a quadratic form tangent at~$(1,t)$ has slope expression~$p(t)+p'(t)(s-t)+c(s-t)^2$. The coefficient~$c$ is constrained by the function~$K$ on~$J\times\mathbb P(L)$ defined away from the diagonal by
+\begin{equation}\label{eq:generalK}
+ K(t,[x:y])=\frac{P(x,y)-p(t)x^2-p'(t)x(y-tx)}{(y-tx)^2}\,.
+\end{equation}
+In the finite slope~$s=y/x$ this is the second divided difference with a repeated node~$t$. The integral formula
+\begin{equation*}
+ K(t,[1:s])=\int_0^1(1-h)p''\bigl(t+h(s-t)\bigr)\,dh
+\end{equation*}
+extends it smoothly across~$s=t$ and gives~$K(t,[1:t])=p''(t)/2$ and~$K_s(t,[1:t])=p'''(t)/6$. In the reciprocal coordinate~$u=x/y$ the formula is
+\begin{equation*}
+ K(t,[u:1])=\frac{P(u,1)-p(t)u^2-p'(t)u(1-tu)}{(1-tu)^2}\,.
+\end{equation*}
+It is smooth near the vertical direction~$u=0$. These charts give a smooth function on the compact projective circle in the second variable.
+
+Let~$M(t)$ and~$m(t)$ be the maximum and minimum of~$K(t,\cdot)$. The diagonal slope derivative is nonzero, so
+\begin{equation}\label{eq:generalDiag}
+ m(t)<p''(t)/2<M(t)\,.
+\end{equation}
+For a majorant one needs~$c\ge M(t)$, and for a minorant~$c\le m(t)$. A second contact is possible only at equality in the relevant bound. It lies at a maximizing or minimizing direction off the diagonal. At the base direction the strict inequalities~\eqref{eq:generalDiag} give a strict second-order contact.
+
+On every compact subinterval of~$J$ a common bound on~$|K_t|$ makes both envelopes Lipschitz. If an envelope is differentiable at~$t$ and a direction is active there, its derivative equals~$K_t$ at that direction. Indeed the difference of the envelope and the fixed active branch has a local extremum of value zero. The derivative formulas away from the diagonal are
+\begin{equation}\label{eq:generalKt}
+ K_t(t,[1:s])=\frac{2K(t,[1:s])-p''(t)}{s-t},\qquad
+ K_t(t,[u:1])=\frac{u(2K(t,[u:1])-p''(t))}{1-tu}\,.
+\end{equation}
+On each active set the numerator~$2K-p''(t)$ is a fixed nonzero number. The finite slopes~$s\ne t$ give distinct nonzero derivatives, and the vertical direction gives zero. Thus differentiability of an envelope implies uniqueness of its active direction. The one-dimensional Rademacher theorem gives uniqueness for both signs at almost every~$t$.
+
+At an off-diagonal critical point of the second variable, the first formula of~\eqref{eq:generalKt} gives~$K_{ts}=-(2K-p'')/(s-t)^2$. The second formula gives~$K_{tu}=2K-p''$ at~$u=0$. At either type of extremizer the mixed derivative is nonzero by~\eqref{eq:generalDiag}. In a projective coordinate~$w$ about such a critical point, the implicit function theorem solves~$K_w(t,w)=0$ locally as~$t=T(w)$. On this graph~$T'=-K_{ww}/K_{tw}$. A degenerate extremizer therefore projects to a critical value of~$T$. Second countability gives a countable collection of these graph neighborhoods covering the extremizers of both signs. Their degenerate parameters form a null set by one-dimensional Sard. In this dimension the null-image fact follows directly on compact subintervals. For any~$\varepsilon>0$, the critical set there lies in the open set~$|T'|<\varepsilon$. On its disjoint interval components within a fixed bounded interval the mean-value estimate bounds the total length of their images by~$\varepsilon$ times the length of that interval. Taking~$\varepsilon\downarrow0$ and exhausting the graph domain gives the claim.
+
+Choose~$t_0\in J$ outside the null sets for both envelope differentiability and these critical values. Both extremizers at~$t_0$ are unique and nondegenerate. The implicit function theorem gives smooth branches of stationary directions with derivatives~$-K_{tw}/K_{ww}\ne0$. Their strict extremum gaps away from small neighborhoods of their optima, on the compact projective circle, ensure that these branches remain the unique global optima for nearby~$t$. The two extremizers are distinct because~$m(t_0)<M(t_0)$, and neither equals the diagonal. Shrinking~$I$ around~$t_0$ gives the three disjoint intervals. At an extremizing direction, the signed difference between the tangent form and~$P$ is the signed difference between~$c$ and~$K$ times the positive factor~$(s-t)^2$ or~$(1-tu)^2$ in the chart there. Nondegeneracy gives a strict second-order contact.
+
+At a partner, the same quadratic form is tangent and already has a second contact at the original direction. In any slope chart based at the partner, a competing tangent form differs by a multiple of the square of the linear form vanishing at the partner. A decrease for a majorant violates the inequality at the original direction. An increase gives a strict gap at every other direction. The inequalities reverse for a minorant. This proves reciprocity and uniqueness at the partners. It also shows directly that, in the partner's divided difference, the other contact is a unique nondegenerate optimum and its value differs strictly from the diagonal value. These two facts follow from the positive second-order gaps at the original and partner directions, respectively.
+
+Finally, convergence of the profiles in~$C^3$ on the unit circle implies uniform convergence of~$K$ on any compact base interval times the projective circle. Use the integral formula near the diagonal and~\eqref{eq:generalK} in the two charts away from it. It also gives uniform convergence of the first and second derivatives used at the off-diagonal optima. After shrinking the base interval, use disjoint fixed neighborhoods of the three directions. In each optimizer neighborhood the objective has a second derivative of fixed strict sign, and the value at the optimizer has a strict margin over values outside this neighborhood. The margins can be chosen uniformly on the compact base interval. For nearby profiles the same strict sign and a positive margin persist, so the unique perturbed optimum is in the interior of the neighborhood and varies smoothly in the base slope. The mixed derivative stays nonzero. Apply the same argument with the two roles exchanged to obtain these conclusions on smaller neighborhoods of the partners.
+
+In particular, near either diagonal the corresponding divided difference stays separated in value from its far active branch. A quantitative form is that a gap of~$3\varepsilon$ between all the near-diagonal values and one far value remains at least~$\varepsilon$ after a uniform perturbation of size at most~$\varepsilon$. Apply the same comparison to~$-K$ for a minimum. Since a second contact is always an active branch, the separation survives even when the slope difference tends to zero.
+\end{proof}
+
+For later use, the contact equation~\eqref{eq:actualA}, with~$P$ in place of the position-dependent profile, has a simple zero in either direction at a selected pair. Subtract the common tangent quadratic, which contributes zero by symmetry of its polarization. The residual has vanishing differential and a nonzero transverse Hessian at both contacts. Its Hessian annihilates the radial direction by homogeneity. When one direction varies transversely, pairing this Hessian with the other direction is nonzero. This supplies the local root test for a transverse pencil of candidate chords. In the quadratic control,~$K$ is constant in the second variable and~\eqref{eq:generalDiag} fails. In the quartic control, the two contacts and their second-order gaps agree with~\eqref{eq:gap} and~\eqref{eq:factor}.
+
+
+\section{Five arcs for a nonquadratic spray profile}\label{sec:general-five}
+
+Let~$G$ be a local spray in dimension three with equation~$x''=-2G(x,x')$, smooth off the zero section, even in velocity and homogeneous of degree two. Its short segments are the small solutions of the two-endpoint equation, with constant segments included. For a smooth strongly convex reversible Finsler metric these segments are its local length minimizers. We use the ordinary hull, the union of all finite stages of joining pairs by these segments.
+
+\begin{theorem}\label{thm:general-five}
+Suppose that at~$p$ a plane~$L$ and a nonzero covector~$\nu$ annihilating~$L$ give a nonquadratic profile~$P=\nu G(p,\cdot)|_L$. There is a fixed triangle shape in~$L$, anchored at~$p$ in local coordinates, such that for every sufficiently small positive scale the ordinary hull of the scaled triangle is nonclosed and has compact closure. Its attained boundary lies on the three generator edges and at most two additional segments from the apex to the base edge.
+\end{theorem}
+
+\begin{proof}
+Choose linear coordinates after centering the chart at~$p$, with~$L$ horizontal and~$\nu$ a unit normal covector. Scaling~$\nu$ by a positive number does not affect the choice of signed partners. Apply Lemma~\ref{lem:general-selection}. Denote the middle direction of a small interval of selected directions by~$\beta$. Choose horizontal axes with~$\beta$ pointing along the first axis. Write
+\begin{equation*}
+ A=(0,0,0),\qquad B=(1,0,0),\qquad C=(1/2,b,0)\,.
+\end{equation*}
+Choose~$b>0$ so small that every direction of slope of magnitude at most~$2b$ belongs to a compact subinterval of~$I$. The three edges have distinct directions in this subinterval. For a nonhorizontal partner direction~$F_\sigma(\beta)$ represented by~$(u_\sigma,v_\sigma)$, the line through~$C$ meets the base at first coordinate~$1/2-bu_\sigma/v_\sigma$. Both such points, denoted~$f_\sigma^0$, lie in the interior of~$[A,B]$ after decreasing~$b$, and they are distinct. The pencil from~$C$ crosses each partner direction transversely, since varying the base point changes the direction by a nonzero transverse vector. For~$s\in[0,1]$ the displacements from~$A$ and~$B$ to their opposite edges are respectively~$(1-s/2,sb)$ and~$(-1+s/2,sb)$ in the horizontal coordinates. Both first coordinates have magnitude at least~$1/2$, so the two pencils have slopes of magnitude at most~$2b$ and their directions lie in~$I$.
+
+\paragraph{Short segments and the signed contact test.}
+Work with~$x=p+rX$. The spray for the scaled equation is~$\mathcal G_r(X,V)=rG(p+rX,V)$. Degree-two homogeneity gives the uniform bounds~$|G|+|D_xG|=O(|V|^2)$ and~$|D_VG|=O(|V|)$ on a fixed position ball. In particular the spray extends as a~$C^1$ vector field through zero velocity. The flow, inverse endpoint construction and variational estimates above use only these bounds. They give short segments for all endpoints in~$\overline B_2$ in the scaled coordinates, with the estimates~\eqref{eq:actualEndpoint}, smooth dependence through~$r=0$ off the diagonal, and~$C^1$ convergence to flat segments for separated endpoint families. For a subarc or the reverse segment the affine velocity stays in the same endpoint-injectivity region, because the original scaled velocity is at most~$4+O(r)$ and a subarc only reduces that bound. Evenness gives the reverse solution. Thus these paths agree with their selected subarcs and reversals. The convexity estimate for~$|X|^2$ above traps all stages in~$\overline B_2$ and continuity traps joins in the closure~$Q_r$.
+
+\paragraph{Minimizing images for a Finsler metric.}
+For the Finsler statements in Corollary~\ref{cor:finsler-rigidity} and Proposition~\ref{prop:general-thickness}, write~$\mathcal E=F^2/2$. On a small fixed coordinate ball, compactness of the unit spheres and velocity homogeneity give a lower bound~$mI$ for~$D^2_{vv}\mathcal E$ and bounds~$C|v|$ and~$C|v|^2$ for~$D^2_{xv}\mathcal E$ and~$D^2_{xx}\mathcal E$, with~$m>0$. For a reference phase~$(x,v)$ and a comparison phase~$(y,w)$, split the Taylor difference into a velocity change at~$y$, a position change at velocity~$v$, and the corresponding change of velocity gradient. With~$j=y-x$ and~$k=w-v$, this gives
+\begin{equation*}
+ \mathcal E(y,w)-\mathcal E(x,v)-D\mathcal E(x,v)[j,k]
+ \ge \frac m2 |k|^2-C|v||j||k|-\frac C2|v|^2|j|^2\,.
+\end{equation*}
+The velocity interpolation can pass through zero once. The first derivative extends continuously there by degree-two homogeneity, so one can integrate the lower Hessian estimate on both sides. When the interpolated velocity is identically zero the velocity difference vanishes.
+
+For a selected short geodesic~$\gamma$ and a competitor~$\eta$ with the same endpoints, put~$j=\eta-\gamma$ and~$k=j'$. The integral of the first variation vanishes by the Euler--Lagrange equation, and~$\gamma$ has constant Finsler speed. The same conclusions hold for the constant chord. Since~$\|j\|_\infty\le\|k\|_{L^2}$, the two negative terms cost at most~$(C\|\gamma'\|_\infty+(C/2)\|\gamma'\|_\infty^2)\|k\|_{L^2}^2$ in the action. Shrink the endpoint neighborhood so that this coefficient is at most~$m/4$. The resulting action gap is at least~$(m/4)\|k\|_{L^2}^2$, uniformly over the competitor velocities.
+
+For an absolutely continuous competitor of length $L$, let
+\[
+ s_\delta(t)=\frac{\int_0^t F(\eta(u),\eta'(u))\,du+\delta t}{L+\delta}
+ \quad(\delta>0).
+\]
+Its inverse is Lipschitz. The reparametrized path has speed at most
+$L+\delta$ almost everywhere and the same image. Applying the action
+gap and letting $\delta\downarrow0$ gives $L\ge L(\gamma)$.
+In the equality case the gap gives convergence of these paths to
+$\gamma$ in the uniform norm, since their derivative differences
+tend to zero in $L^2$. Uniform convergence gives convergence of the images in Hausdorff
+distance. Since all the reparametrized paths have the same image, that
+image equals the image of $\gamma$. A path starting in the inner quarter of the ball and leaving it must first reach the half-radius sphere. The energy lower bound gives a fixed positive length cost up to that first exit, whereas the selected segment length tends to zero. Hence the selected segment is the unique minimizing image for all pairs of endpoints sufficiently near the center of the chart ball.
+
+\paragraph{Boundary supports and the signed limit rule.}
+The boundary supports and their normalized endpoint pullbacks above apply to~$Q_r$. The signed contact test in Section~\ref{sec:quartic-signed} uses only the even spray and the short-segment identities. At a transverse join it gives a quadratic majorant of~$nG(p+ry,\cdot)$ on the plane of the two tangents and the equation~\eqref{eq:actualA}, with~$ry$ replaced by~$p+ry$. For paths converging to transverse flat segments that share an endpoint or a base foot, the subtraction in~\eqref{eq:actualCrossing} is exact in the first tangent direction. The transverse term is the signed displacement times a vector converging uniformly to the second flat tangent. The same subtraction applies if the shared foot lies inside the older base edge, by using the signed parameter on either side of it. Consequently the plane of the join and the older tangent converges to~$L$ even when the joining direction tends to that tangent. A vertex separated from the limiting line of the other arc gives the same plane convergence directly.
+
+For any such sequence of tested joins, pass to a subsequence on which the pulled-back unit normal tends to~$\sigma\nu$, $\sigma\in\{+1,-1\}$. Pullbacks from one interior support have the same limiting sign by~\eqref{eq:actualEndpoint}. Under horizontal projection the corresponding profiles converge in~$C^3$ on the unit circle to~$\sigma P$. The older direction lies, in the limit, either in the selected compact subinterval of~$I$ or at the partner~$F_\sigma(\beta)$ when testing a candidate arc of sign~$\sigma$. The strict gaps of Lemma~\ref{lem:general-selection} exclude merging directions at both ends of a selected pair. They also give convergence of the unique other contact to the signed partner of the limiting older direction. We use this rule for sequences of possible extra joins as~$r\downarrow0$.
+
+\paragraph{Two roots on the moving base.}
+Write~$E_r$ for the selected segment from~$A$ to~$B$ and~$y_r(t)$ for its affine parametrization. For joins from~$C$ to the base, the two flat tangent directions are uniformly transverse for all~$t\in[0,1]$. Indeed, the determinant of~$B-A$ and~$C-A-t(B-A)$ in horizontal coordinates is the constant~$b$. Thus every sequence of supported feet at scales tending to zero has a subsequence with convergent foot parameters and a fixed sign of the pullback. The coefficients of the touching quadratic converge in the two tangent directions, and its inequality passes to the limit for every linear combination. The unique signed flat partner then forces the limiting foot to be~$f_\sigma^0$. Near this flat foot use
+\begin{equation*}
+ V=y_r'(t),\qquad U=\log_{r,y_r(t)} C\,,
+\end{equation*}
+and choose the unit covector normal to the pair with vertical sign~$\sigma$. The chord endpoints and the two tangent directions are separated at the flat foot. Adjoin~$r$ to the initial data with~$r'=0$. Near each nonzero flat velocity, the rescaled phase stays in a compact neighborhood away from zero velocity for the entire unit time interval. Smooth dependence gives the endpoint map through~$r=0$. Its velocity derivative at~$r=0$ is the identity, so a local inverse gives the scaled logarithm. The base position at time~$t$ is the time-one position for initial velocity multiplied by~$t$, and its tangent is the corresponding time-one velocity divided by~$t$. Thus both tangents and the contact equation~\eqref{eq:actualA} depend smoothly on~$(r,t)$ near the flat zero. In the flat plane~$V$ and the chosen normal are constant, and~$\partial_t U=-V$. Subtract the quadratic touching the two limiting directions. The residual has zero differential at both and a nonzero transverse Hessian at~$U$, with radial kernel. Thus the derivative of the contact equation is that Hessian at~$U$ evaluated on~$(-V,V)$, which is nonzero. The implicit function theorem gives one smooth root~$t_\sigma(r)$ in this neighborhood, and the signed limit rule excludes supported feet elsewhere for small~$r$. The roots stay in the open base interval and remain distinct.
+
+Let~$f_\sigma(r)=y_r(t_\sigma(r))$ and~$D_{r,\sigma}=[f_\sigma(r),C]_r$. These two segments lie in the hull and converge smoothly to the flat segments~$[f_\sigma^0,C]$. Any support at an interior point of~$D_{r,\sigma}$ has sign~$\sigma$ for small~$r$. Indeed, pull it back to the foot along this segment. Its sign at the foot is forced by the independent tangents there and the distinct signed partners~$F_\pm(\beta)$. The normalized support at the original point differs from the pullback by~$O(r)$ uniformly, including as that point approaches either endpoint. We only use this implication when a support exists at an interior point of the candidate.
+
+\paragraph{Supported joins between the listed arcs.}
+Put~$K_r=E_r\cup[A,C]_r\cup[B,C]_r\cup D_{r,+}\cup D_{r,-}$. Classify generator vertices separately and assign a base foot to the base edge. When both parents lie on one arc, their join is its subarc. Any two distinct listed arcs have the common point of their limiting segments, with the foot understood at its actual value~$f_\sigma(r)$. The subtraction~\eqref{eq:actualCrossing} rules out any second crossing and applies at each interior parent unless the other parent is the shared point. In that exception the join lies on one of the arcs. We may therefore use the signed limit rule on all the following cases.
+
+\begin{itemize}
+\item At two different generator edge interiors, the common sign would require the same partner for two distinct old directions in~$I$. This is impossible because each~$F_\sigma$ is injective there, after shrinking~$I$. A join from a base vertex to the opposite edge would have limiting direction in~$I$ and would require a partner in~$F_\sigma(I)$, which is disjoint from~$I$. A join from the apex to the base is one of the two candidates, and a join between generator vertices is an edge.
+\item A join from an edge interior to a candidate interior requires a direction in~$F_\sigma(I)$ at the edge and the reciprocal direction~$\beta$ at the candidate, for the same sign~$\sigma$. A join between the interiors of distinct candidates would require opposite signs. Both possibilities are excluded.
+\item The join from~$C$ to a candidate interior stays on that candidate. For a join from a base vertex to the interior of~$D_{r,\sigma}$ the limiting direction must be~$\beta$ by reciprocity. Let~$D$ be the chosen base vertex and~$F=f_\sigma^0$ the flat foot. At parameter~$s$ on~$[F,C]$, the displacement to~$D$ is~$D-F-s(C-F)$. The horizontal determinants are
+\begin{align*}
+\det(C-F,D-F-s(C-F)) &= b(F_1-D_1)\ne0\,,\\
+\det(B-A,D-F-s(C-F)) &= -sb\,.
+\end{align*}
+The first determinant makes the test transverse along the whole pencil. The second forces~$s=0$ when the joining direction is~$\beta$. Thus the candidate contact tends to the foot. Use the candidate's affine parameter~$\tau$ measured from its moving foot, and at the contact let~$V$ be its tangent and~$U$ the logarithm to the chosen base vertex. This defines a smooth contact equation near~$(r,\tau)=(0,0)$, since the candidate has a smooth extension through its foot and the logarithm is separated from zero there. The flat zero is simple by the same Hessian test, with constant~$V$ and~$\partial_\tau U=-V$ in the flat triangle. The zero at~$\tau=0$ persists exactly. At~$f_\sigma(r)$ the base-vertex logarithm is a nonzero multiple of the base tangent, and the candidate tangent is a nonzero multiple of the logarithm towards~$C$. The two spans and normalized normal signs agree. The contact residual changes sign under swapping its two arguments and scales by the product of their scaling factors. Thus the equation at the moving foot is the earlier exact zero. The implicit function theorem excludes any additional root near~$\tau=0$, and the limit rule excludes supported contacts elsewhere.
+\end{itemize}
+
+All exclusions are for sufficiently small positive~$r$, uniformly over the arc parameters. If an exclusion failed at arbitrarily small scales, compactness of the closed affine parameter intervals and finiteness of the arc and sign choices would give a sequence with the corresponding limiting configuration. The joining-plane estimate covers sequences approaching a shared point, and the root arguments cover sequences approaching a foot.
+
+\paragraph{Finite-stage descent and a missing boundary point.}
+Every attained boundary point has a support. More generally, every supported point of every finite stage lies in~$K_r$. This holds at stage zero. For a point first appearing as an interior point of a join, pull the support to both parents. By induction both parents lie in~$K_r$, and the supported-join analysis places the join in~$K_r$. This proves the boundary containment.
+
+Choose an interior point~$z$ of the flat projected triangle outside the five limiting lines. A finite union of lines has empty interior. The flat fan from~$C$ to~$[A,B]$ reaches~$z$ at a pair of interior fractions. At the same fractions the actual fan gives a second-stage point~$x_r$ in the original coordinates, with~$\pi((x_r-p)/r)\to z$, where~$\pi$ is horizontal projection. The five arcs converge uniformly in the scaled coordinates, so their projections have distance at least~$\eta>0$ from~$z$ for small~$r$.
+
+Use the chosen horizontal coordinates centered at~$p$, before rescaling, and maximize
+\begin{equation*}
+ x_3-\bigl|\pi(x/r)-z\bigr|^2
+\end{equation*}
+on the compact closure of the ordinary hull. The height~$x_3$ is~$O(r)$ on the closure. The objective tends to zero at~$x_r$, whereas it is at most~$O(r)-\eta^2$ on the five arcs. A maximizer therefore lies outside those arcs. Its differential is a support covector since the derivative along every one-sided curve in the closure is nonpositive. The vertical component of the differential is~$1$. Finite-stage descent therefore excludes the maximizer from the ordinary hull.
+
+Let~$T$ be the linear isomorphism taking the horizontal plane to the prescribed transverse plane. The original position is~$p+TX$, and the spray in the~$X$-coordinates is~$T^{-1}G(p+TX,TV)$. The coordinate change takes solutions of one endpoint equation to the other with the same affine parameter, since its second derivative vanishes. On a sufficiently small trap the endpoint inverses select these corresponding solutions. The chart homeomorphism therefore sends each finite stage to the corresponding stage, and carries the omitted point and its supporting covector to the original hull closure.
+\end{proof}
+
+In particular, if all sufficiently small ordinary hulls of triples containing~$p$ are closed, then every transverse spray profile at~$p$ is quadratic.
+
+
+\section{From transverse profiles to an affine connection}\label{sec:douglas}
+
+The boundary argument in Theorem~\ref{thm:general-five} uses dimension three. The algebraic consequence of quadratic transverse profiles holds in every dimension~$n\ge3$. We recover the quadratic part of the spray from second derivatives at fixed nonzero velocities, so differentiability at the zero velocity is unnecessary.
+
+\begin{theorem}[Douglas reduction]\label{thm:douglas}
+Let~$G$ be a reversible spray smooth off the zero section in a coordinate neighborhood of dimension~$n\ge3$. Suppose that, at each point and for every covector~$\nu$, the function~$\nu G$ restricts to a quadratic form on every two-plane annihilated by~$\nu$. Then in the chart
+\begin{equation}\label{eq:douglas-decomp}
+ G(x,v)=Q_x(v)+f_x(v)v\,,
+\end{equation}
+where~$Q_x$ is quadratic in~$v$ with smooth coefficients in~$x$, and~$f_x$ is smooth for~$v\ne0$ and homogeneous of degree one. The spray has the same short-segment traces as a smooth torsion-free affine connection. Conversely, a form of~\eqref{eq:douglas-decomp} has quadratic transverse profiles.
+\end{theorem}
+
+\begin{proof}
+Fix the position and write~$G(v)$ for the spray there. For a nonzero velocity~$z$, let~$B_z=\tfrac12 D_v^2G(z)$ be a vector-valued bilinear form. Whenever~$\nu(z)=\nu(v)=0$, the hypothesis gives
+\begin{equation}\label{eq:hessian-restriction}
+ \nu G(v)=\nu B_z(v,v)\,.
+\end{equation}
+Indeed, for nonzero~$\nu$ choose a two-plane in~$\ker\nu$ containing~$z,v$. This is possible even if they are dependent, since~$n\ge3$. On the line~$z+tv$ the second derivative at~$t=0$ of the restricted quadratic equals twice its value at~$v$. The identity is automatic for~$\nu=0$.
+
+Write~$v_i$ for the velocity coordinates and~$\pi_i v=v-v_i e_i$. For each~$i$ fix a coordinate vector~$z_i\ne0$ in the hyperplane~$v_i=0$. Set~$Q^0_i(v)=(B_{z_i}(\pi_i v,\pi_i v))_i$ and~$H=G-Q^0$. By~\eqref{eq:hessian-restriction},~$H_i=0$ on~$v_i=0$. The transverse restrictions of~$H$ are quadratic, since~$Q^0$ is a quadratic map. Thus~\eqref{eq:hessian-restriction} holds for~$H$ using~$C_z=\tfrac12 D^2_vH(z)$.
+
+Fix one reference coordinate~$j$. For each pair~$(i,j)$ choose a nonzero coordinate vector~$z_{ij}$ with both coordinates zero, using a third coordinate when~$i\ne j$. The choice can be fixed throughout the chart. For~$a=i,j$, the scalar bilinear form~$B^a=(C_{z_{ij}})_a$ satisfies~$B^a(w,w)=0$ on~$w_a=0$, by the identity for~$H_a$. Expanding~$v=\pi_a v+v_a e_a$ therefore gives
+\begin{equation*}
+ B^a(v,v)=v_a M_a(v),\qquad
+ M_a(v)=B^a(e_a,v)+B^a(v,e_a)-v_a B^a(e_a,e_a)\,.
+\end{equation*}
+The function~$M_a$ is linear. For~$v_j\ne0$ apply the identity for~$H$ with~$z=z_{ij}$ and~$\nu=e_i^*-(v_i/v_j)e_j^*$. Both velocities are in its kernel. Substituting the factorizations gives
+\begin{equation}\label{eq:douglas-coordinate}
+ H_i(v)-\frac{v_i}{v_j}H_j(v)=v_i\bigl(M_i(v)-M_j(v)\bigr)\,.
+\end{equation}
+For each~$i$ the linear difference uses the fixed Hessian at~$z_{ij}$, independently of~$v_i/v_j$. For~$i=j$ the difference is zero.
+
+Define~$Q_i=Q^0_i+v_i(M_i-M_j)$ with the linear difference selected for that pair. Equation~\eqref{eq:douglas-coordinate} says that~$G-Q$ is radial on~$v_j\ne0$. The identities~$v_k(G-Q)_i=v_i(G-Q)_k$ then hold everywhere by continuity, since this set is dense. For~$v\ne0$ take
+\begin{equation*}
+ f_x(v)=\frac{\langle G(x,v)-Q_x(v),v\rangle}{|v|^2}\,.
+\end{equation*}
+Set~$f_x(0)=0$ to obtain~\eqref{eq:douglas-decomp} at all velocities. The coefficients of~$Q_x$ are fixed linear combinations of the velocity Hessians at~$z_i$ and~$z_{ij}$. These vectors can be chosen once throughout the chart, and each map~$x\mapsto D_v^2G(x,z_i)$ or~$x\mapsto D_v^2G(x,z_{ij})$ is smooth. The quotient gives smoothness away from zero and the homogeneity of~$f_x$. The converse follows by applying~$\nu$ on its kernel.
+
+Polarize~$2Q_x$ to define the symmetric Christoffel symbols. Along a spray segment~$\gamma(t)$ put~$a(t)=\exp(-2\int_0^t f_{\gamma(u)}(\dot\gamma(u))\,du)$ and set
+\begin{equation*}
+ s(t)=\frac{\int_0^t a(u)\,du}{\int_0^1 a(u)\,du}\,.
+\end{equation*}
+Then~$s$ maps~$[0,1]$ increasingly onto~$[0,1]$ and satisfies~$s''/s'=-2f_\gamma(\dot\gamma)$. The velocity~$\dot\gamma/s'$ obeys the affine equation in the new parameter. To compare with the affine flow selected by the endpoint chart, use the original time~$t$. The phase~$(\gamma,\dot\gamma/s')$ and the affine phase composed with~$s$ solve the same affine phase equation multiplied by~$s'(t)$. Uniqueness identifies them for the initial velocity~$\dot\gamma(0)/s'(0)$.
+
+On short segments the degree-one homogeneity and a uniform bound on the unit sphere bound~$f_\gamma(\dot\gamma)$ by a constant times the speed. The positive derivative~$s'$ and its reciprocal are therefore uniformly bounded. Shrinking the endpoint neighborhood keeps the rescaled initial velocities in the affine endpoint chart. The endpoint inverse identifies the affine segment with the prescribed endpoints, and surjectivity of~$s$ gives equality of the two segment images. For identical endpoints both selected segments are constant.
+\end{proof}
+
+The dimension hypothesis is necessary for this transverse test. In dimension two there are no nonzero covectors annihilating the whole plane. For example, the spray profile~$G(x,y)=(0,x^4/(x^2+y^2))$ for nonzero velocity has no decomposition~\eqref{eq:douglas-decomp}. At velocity~$(1,t)$ such a decomposition would make~$1/(1+t^2)=Q_2(1,t)-tQ_1(1,t)$ a polynomial in~$t$.
+
+\begin{corollary}\label{cor:finsler-rigidity}
+A smooth reversible spray in dimension three is locally projectively flat if and only if, at each point~$p$, all sufficiently small ordinary short-segment hulls of triples containing~$p$ are compact. For a smooth strongly convex reversible Finsler metric the same statement holds for ordinary minimizing-segment hulls.
+\end{corollary}
+
+\begin{proof}
+If the anchored hulls are compact, Theorem~\ref{thm:general-five} makes every transverse profile quadratic at every point. Theorem~\ref{thm:douglas} then gives a local torsion-free affine representative. All finite stages agree with the affine stages because the short segments have the same images in a common trap. The cubic obstruction in Appendix~\ref{app:affine} forces
+$R(a,b)b\in\operatorname{span}(a,b)$ for all $a,b$ at every point:
+otherwise a detecting covector gives a nonclosed anchored hull.
+Appendix~\ref{app:weyl} gives projective flatness of the connection
+and hence of the spray. Conversely, a sufficiently small convex neighborhood in straight-path coordinates has ordinary hulls equal to the coordinate images of Euclidean triangles, which are compact. For a Finsler metric, the length comparison in Section~\ref{sec:general-five} identifies the selected spray image with the unique minimizing image on a common trap. Induction over the finite stages and then union identify the minimizing hull with the short-spray hull.
+\end{proof}
+
+\section{Second-stage thickness}\label{sec:second-stage-thickness}
+
+A nonquadratic planar profile also produces thickness in the second stage in any ambient dimension. We measure it in the Euclidean coordinates of a fixed chart. Write~$\mathcal H^3$ and~$\mathcal H^3_\infty$ for three-dimensional Hausdorff measure and content.
+
+\begin{proposition}\label{prop:general-thickness}
+Let~$G$ be a smooth reversible spray in dimension~$n\ge3$, and let~$H_2$ denote the second stage of its local short-segment hull. For triples in a coordinate ball of radius~$r$ about~$p$, one has~$\mathcal H^3(H_2)\le Cr^4$, with~$C$ independent of the triangular shape. If~$\nu G(p,\cdot)|_L$ is nonquadratic for a two-plane~$L$ and a covector~$\nu$ annihilating~$L$, a fixed triangle in~$L$ anchored at~$p$ has
+\begin{equation*}
+ \mathcal H^3_\infty(H_2)\ge cr^4
+\end{equation*}
+at every sufficiently small positive scale~$r$. A common dilation puts the fixed generator shape in the unit ball. For a smooth strongly convex reversible Finsler metric the stages use its minimizing segments.
+\end{proposition}
+
+\begin{proof}
+In scaled coordinates a short segment differs from the straight interpolation by~$O(r)$ in~$C^1$, including the endpoint derivatives on a common bounded ball by~\eqref{eq:actualEndpoint}. The time derivative estimate follows by integrating $|X''|\le Cr|X'|^2$: the bounded scaled speeds give an $O(r)$ variation of $X'/|X'|$ along each nonconstant chord, also when its endpoints coalesce. Parametrize~$H_2$ by joining points on two generator edges, with one parameter on each edge and one interpolation time. There are finitely many edge pairs. For any pair, the map of the unit cube into the scaled chart has uniformly bounded first derivatives, and their components perpendicular to the generator plane are~$O(r)$. Indeed, at~$r=0$ its derivatives lie in the plane and the preceding estimates give~$O(r)$ differences. Use any containing two-plane when the triangle is degenerate. On scaling back, each derivative is~$O(r)$ and its perpendicular component is~$O(r^2)$. The exterior product of three derivatives contains at least one such perpendicular factor. The area formula for the parametrizations gives the upper bound.
+
+For the lower bound write~$P=\nu G(p,\cdot)|_L$. Choose independent~$U,V\in L$ so that
+\begin{equation*}
+ k(\lambda)=\frac{P(U-\lambda V)-P(U)-\lambda^2P(V)}{\lambda}
+\end{equation*}
+is nonconstant on~$\lambda>0$. To see that such a pair exists, begin with any basis. If~$k$ is constant both for~$(U,V)$ and for~$(U,-V)$, the two formulas give quadratic expressions for~$P(U+sV)$ on the two sides of~$s=0$. Their linear coefficients agree by differentiability at~$U$. Homogeneity, evenness and continuity then make~$P$ quadratic on~$L$.
+
+Use generators~$0,U,V$ in the scaled chart. Over the flat projected point~$xU+yV$, join the two edge points with parameters~$s=x/(1-t)$ and~$u=y/t$ at time~$t$. The leading scaled height~$\nu X/r$ is
+\begin{equation}\label{eq:general-height}
+ x(1-x)P(U)+y(1-y)P(V)+xy\,k\left(\frac{y(1-t)}{xt}\right)\,.
+\end{equation}
+Indeed, for separated endpoints~$A,B$ the solution is the affine interpolation plus~$rt(1-t)G(p,B-A)+O(r^2)$ in the scaled chart. Integrating the equation with fixed endpoints gives this correction and its sign. The two edge heights add~$x(1-s)P(U)+y(1-u)P(V)$, while the last join adds~$t(1-t)P(uV-sU)$. Substituting $s=x/(1-t)$, $u=y/t$ and expanding the definition of $k$ gives the displayed expression. Homogeneity gives~\eqref{eq:general-height}.
+
+Choose two distinct positive arguments of~$k$ at which the values differ. Take~$x=y>0$ small so the corresponding two times and all intermediate times have both edge parameters strictly between zero and one. On a small common rectangle about~$(x,y)$, the projected map is~$C^1$ close to the identity, uniformly for the chosen compact interval of times. The horizontal inverse covers a smaller fixed rectangle for every time. All endpoint pairs here stay separated, so the leading heights of the two inverse families converge uniformly to~\eqref{eq:general-height} at the two times. Shrink the rectangle to leave a fixed open interval of height between them. Continuity in time over each fixed projection fills the product of that rectangle and interval. The physical projection onto~$L$ and the one height coordinate thus contains a box with side lengths proportional to~$r,r,r^2$. A Lipschitz coordinate projection and the volume bound for sets of bounded diameter in~$\R^3$ give the asserted content lower bound. The minimizing interpretation follows from the first-exit and action comparison in the proof of Theorem~\ref{thm:general-five}.
+\end{proof}
+
+\begin{proposition}\label{prop:affine-thickness}
+Suppose the local segments come from a smooth torsion-free affine connection up to reparametrization. In centered affine normal coordinates one has~$\mathcal H^3(H_2)\le Cr^5$ uniformly for triples of radius~$r$. If for independent~$a,b$ one of~$R_p(a,b)a,R_p(a,b)b$ is outside~$\operatorname{span}(a,b)$, the triple~$\{0,ra,rb\}$ has~$\mathcal H^3_\infty(H_2)\ge cr^5$ for every sufficiently small positive~$r$.
+\end{proposition}
+
+\begin{proof}
+Affine normal coordinates give~$\Gamma(p)=0$. The scaled chord and its first derivatives now differ from flat interpolation by~$O(r^2)$ because the scaled Christoffel symbols are~$r\Gamma(p+rX)=O(r^2)$ with first derivatives of the same size on bounded sets. The area argument in Proposition~\ref{prop:general-thickness} gives the upper bound with a perpendicular physical derivative of size~$O(r^3)$.
+
+For the lower bound let~$\nu$ annihilate the generator plane and detect one of the specified curvature vectors. In scaled coordinates write~$u=\nu R_p(a,b)a/3$, $v=\nu R_p(a,b)b/3$ and~$\gamma=v-u$. Join each vertex to the midpoint of the opposite edge and evaluate at time~$2/3$. The three projected positions tend to the flat centroid. The three leading normal heights, in units of~$r^3$ in the original coordinates, differ from the common correction~$\gamma/9$ by~$(\gamma,-v,u)/18$, by the centered affine chord calculation in Appendix~\ref{app:centroid-tests}. The entries sum to zero and at least one is nonzero. Choose two medians with different limiting heights.
+
+Use the two generator edges from the third vertex as the endpoint edges. At the flat centroid the chosen medians are the two limiting joins at times~$1/3$ and~$2/3$ between points of these edges. The leading normal height is continuous in the endpoint fractions and time by the affine chord expansion with fixed endpoints. Move both times slightly into~$(1/3,2/3)$ so the height gap persists and all edge parameters are interior. The common horizontal inverse and intermediate value argument of Proposition~\ref{prop:general-thickness} gives a projected box with physical side lengths proportional to~$r,r,r^3$. Its volume gives the content lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:content-rigidity}
+In dimension~$n\ge3$, a smooth reversible spray is locally projectively flat if and only if, at each point, every sufficiently small anchored triple has a second stage of zero three-dimensional Hausdorff content. The same criterion applies to minimizing-segment stages of smooth strongly convex reversible Finsler metrics.
+\end{corollary}
+
+\begin{proof}
+Zero content is invariant under smooth local changes of chart since the maps are bi-Lipschitz on a smaller compact neighborhood. By Proposition~\ref{prop:general-thickness} every transverse profile is quadratic. Apply Theorem~\ref{thm:douglas} and use the affine representative in normal coordinates, which gives the same stage sets. Proposition~\ref{prop:affine-thickness} now forces~$R_p(a,b)b\in\operatorname{span}(a,b)$ for all pairs at each point. The curvature algebra in Appendix~\ref{app:weyl} gives vanishing projective Weyl curvature, and the projective flatness criterion gives local straight-path charts~\cite[Theorem~5.6]{burstall}. In such a chart the second stage lies in the Euclidean generator triangle and has zero three-dimensional content.
+\end{proof}
+
+
+\section*{Formal verification}
+The numbered results listed in the accompanying \href{https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls}{theorem-to-Lean index} have been verified end to end in Lean~4.19.0. The index identifies the Lean declaration for each statement. The Finsler minimizing results use the stated local coordinate domains and compare all absolutely continuous competitors in those domains.\par \medskip{} Lean 4.19.0 verifies the five-arc equality for the quartic interpolation
+model and the touching majorant at a transverse join. For the specified
+rotated triple in the quartic metric, it verifies nonclosedness and
+attained-boundary containment in the five minimizing arcs, using
+absolutely continuous competitors. It verifies the corresponding
+containment for the selected triangles of a general three-dimensional
+spray. In Lemma~\ref{lem:general-selection}, Lean verifies the unique
+signed quadratic contacts, reciprocal partner rules, and uniform
+persistence under $C^3$ perturbations on the unit circle.
+The smooth Douglas reduction and equality of short traces are checked
+in every finite dimension at least three.
+For the compactness equivalences in Corollary~\ref{cor:finsler-rigidity},
+Lean checks smooth straight-path charts and equality of all short-segment
+and minimizing stages for sufficiently small anchored triples in
+three-dimensional coordinate models. The minimizing-stage equality
+uses absolutely continuous competitors in the coordinate domain.
+Lean checks both second-stage bounds in Propositions~\ref{prop:general-thickness}
+and~\ref{prop:affine-thickness}, and the content criterion in
+Corollary~\ref{cor:content-rigidity}. The minimizing results use the same
+local comparison domain throughout. The manifold interpretation uses
+these results in smooth coordinate charts.
+
+\appendix
+\section{The cubic obstruction in an affine trap}\label{app:affine}
+The affine obstruction used in Corollary~\ref{cor:finsler-rigidity} follows the
+cubic contact argument of the companion preprint
+\cite[Proposition~3 and the appendices on signed contacts and traps]{affine}.
+The centered chord calculation in Appendix~\ref{app:centroid-tests}
+also supplies the median heights used in Proposition~\ref{prop:affine-thickness}.
+We use an auxiliary Euclidean inner product to measure coordinate errors.
+
+\begin{proposition}[Cubic obstruction]\label{prop:cubic}
+Let a torsion-free connection have $C^2$ symbols in centered normal
+coordinates on a finite-dimensional vector space $E$. Select short
+segments by the endpoint inverse near $(0,0)$. For independent $a,b$ put
+$L=\operatorname{span}(a,b)$. If either $R_0(a,b)a$ or $R_0(a,b)b$
+has nonzero image in $E/L$, then for every sufficiently small $r>0$
+the local hull of $\{0,ra,rb\}$ has compact closure and a point in its
+closure outside the hull that is interior to no nonconstant selected
+segment with endpoints in that closure. The stages agree for two
+endpoint selections of the same connection on neighborhoods containing
+a common shrinking trap.
+\end{proposition}
+
+The proof confines a corrected height maximum to the interior of the
+limiting triangle. A signed Jacobi inequality then rules out every chord
+through that maximum.
+
+\subsection{Scaling and height}\label{app:expansion}
+Choose an auxiliary Euclidean norm on $E$ and write $E=L\oplus N$
+orthogonally. Choose $D>\max(1,|a|^2,|b|^2)$. In coordinates $X=x a+y b+Z$,
+$Z\in N$, scale the original coordinates by $r$, so that the vertices are
+$0,a,b$. The scaled closed ball $|X|\le\sqrt D$ is a compact trap for
+small $r$: the squared radius estimate in Appendix~\ref{app:traps} applies in
+the unscaled ball. The endpoint inverse and flow at rest bound the
+unscaled speed of its segments by $O(r)$, uniformly on $[0,1]$.
+Write $H_r$ for the increasing union of stages and $Q_r$ for its
+closure in scaled coordinates. It is compact and closed under segments.
+
+For a scaled affine geodesic with $V=X'$ the acceleration is
+\begin{equation}\label{eq:acc}
+ X''=-\tfrac23r^2R_0(X,V)V+O(r^3)|V|^2 .
+\end{equation}
+Indeed, write $A(X;V,W)=D\Gamma_0[X](V,W)$. The radial equation
+$\Gamma(X)(X,X)=0$ gives
+$A(X;V,V)+2A(V;X,V)=0$ by polarization. Since $\Gamma(0)=0$,
+$R_0(X,V)V=A(X;V,V)-A(V;X,V)=\frac32 A(X;V,V)$.
+Taylor expansion of $-r\Gamma(rX)(V,V)$ proves \eqref{eq:acc}
+uniformly in the ball.
+
+Let $\Delta=\operatorname{conv}\{0,a,b\}$. For each unit covector $e$,
+$e(X)+Cr^2|X|^2$ is convex in affine time along these segments for
+a common $C$, by \eqref{eq:acc} and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Its maximum over the stages is bounded
+by the maximum at the vertices. Taking all unit covectors and passing
+to the closure gives
+\begin{equation}\label{eq:near}
+ \operatorname{dist}(X,\Delta)=O(r^2),\quad |Z|=O(r^2),\quad
+ s\ge-C_0r^2\quad(s=x,y,1-x-y)
+\end{equation}
+on $Q_r$. The distance bound follows from the support description of
+the Euclidean $O(r^2)$ neighborhood of $\Delta$.
+
+Choose a unit $\nu\in N$ detecting one of the two transverse curvature
+vectors. Put
+\[
+ u=\tfrac13\langle\nu,R_0(a,b)a\rangle,\quad
+ v=\tfrac13\langle\nu,R_0(a,b)b\rangle,\quad \gamma=v-u .
+\]
+Reverse $\nu$ if necessary to ensure $\gamma uv\ge0$. The pair $(u,v)$ is nonzero.
+Define $z=r^{-2}\langle\nu,Z\rangle$ and $\phi=z-\gamma xy$.
+Write $V=\xi a+\eta b+W$ with $W\in N$. Equations
+\eqref{eq:acc} and \eqref{eq:near} give
+\begin{align}
+ \phi''&=\mathcal P+O(r|V|^2+|W|\,|V|),\label{eq:height}\\
+ \mathcal P&=-2(x\eta-y\xi)(u\xi+v\eta)-2\gamma\xi\eta.\notag
+\end{align}
+In fact the normal component of \eqref{eq:acc}, divided by $r^2$,
+gives the first term of $\mathcal P$. Terms involving $Z,W$ have the indicated
+error. The second term is the mixed derivative of $-\gamma xy$.
+
+\subsection{The boundary and centroid tests}\label{app:centroid-tests}
+For any of the three slacks $s=x,y,1-x-y$, the polynomial $\mathcal P$
+vanishes when $s=s'=0$. For the third slack this uses
+$x+y=1$, $\eta=-\xi$, and $\gamma=v-u$. Consequently, on the bounded
+trap,
+\[
+ |\mathcal P|\le C\bigl(|s||V|^2+|s'|\,|V|\bigr).
+\]
+We claim that if $r_j\downarrow0$, $X_j\in Q_{r_j}$ and $X_j$ tends to
+a point of the relative boundary of $\Delta$, then
+\begin{equation}\label{eq:edge}
+ \phi(X_j)\longrightarrow0.
+\end{equation}
+Fix a slack $s$ zero at that limit. For either sign consider
+\[
+ G=\pm \phi+(\delta+Ks)(|X|^2-D)+M\bigl(s(s-1)+|Z|^2\bigr),
+ \qquad \delta,K,M>0.
+\]
+Its values at the vertices are nonpositive. Along a segment in $Q_r$,
+the product rule, \eqref{eq:acc} and \eqref{eq:height} give, with a
+constant $C$ independent of these three parameters,
+\begin{align*}
+ G''\ \ge{}&
+ [2\delta+2Ks-C|s|-Cr-C(\delta+K+M)r^2]|V|^2\\
+ &+2M((s')^2+|W|^2)-C((1+K)|s'|+|W|)|V|.
+\end{align*}
+Here $s''$ and $Z''$ are $O(r^2)|V|^2$, and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Increase $C$ to work for all slacks.
+Take $K=C+1$ and
+\[
+ M=\frac{C^2((1+K)^2+1)+1}{\delta}.
+\]
+Completing the two squares costs at most $\delta|V|^2/2$.
+By \eqref{eq:near}, $2Ks-C|s|\ge -(2K+C)C_0r^2$.
+For fixed $\delta$, sufficiently small $r$ absorbs the remaining
+terms into $\delta|V|^2/2$. Thus $G''\ge\delta|V|^2$.
+Convexity gives $G\le0$ on each stage and then on $Q_r$. Since
+$s(X_j),Z(X_j)\to0$, both signs give $\limsup |\phi(X_j)|\le\delta D$.
+Letting $\delta\downarrow0$ proves \eqref{eq:edge}.
+
+For fixed $A,B\in\Delta$ write $d=B-A$ and
+$\omega(A,B)=x_Ay_B-y_Ax_B$. If the endpoints of a scaled chord
+$X(t)$ differ by $O(r^2)$ from $A,B$, respectively, then
+$X(t)=(1-t)A+tB+O(r^2)$ in $C^1$: its speed is bounded and
+\eqref{eq:acc} bounds its acceleration, while its endpoint errors
+are $O(r^2)$. The normal component of \eqref{eq:acc} gives
+\[
+ z''=-2\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+Integrating with the actual endpoint heights gives
+\[
+ z(t)=(1-t)z(0)+tz(1)
+       +t(1-t)\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+From each vertex travel to the midpoint of the opposite side and
+take the point at affine time $2/3$ on that chord. These three
+points belong to stage two and tend to $(a+b)/3$. The displayed
+formula gives their limiting $z$ values, in order $0,a,b$,
+\[
+ \frac{\gamma}{6},\quad\frac{v-2u}{18},\quad
+ \frac{2v-u}{18}.
+\]
+The limiting $\phi$ values are therefore $(\gamma,-v,u)/18$. They sum
+to zero and are not all zero. Write $h>0$ for their maximum.
+
+\subsection{A signed Jacobi test}
+Let $q=\sigma(0)$ be interior to a selected nonconstant chord in a
+segment-closed set $Q$. Here the affine time is shifted to put $q$ at
+zero, and $U=\dot\sigma(0)$. Let $K_q$ be the closure of the initial
+velocities of differentiable one-sided arcs in $Q$ starting at $q$.
+It is a closed convex cone: nonnegative multiples come from
+reparametrization, and the midpoint of two such arcs has initial
+velocity half the sum, since $Dm_{(q,q)}(v,w)=(v+w)/2$.
+Write $K_q^\circ$ for the covectors nonpositive on this cone. We claim
+\begin{equation}\label{eq:signed}
+ \lambda\in K_q^\circ,\quad w\in K_q,\quad \lambda(w)=0
+ \quad\Longrightarrow\quad \lambda(R(w,U)U)\le0.
+\end{equation}
+The two-midpoint map
+\[
+ \Phi_\epsilon(z)=m\bigl(\sigma(-\epsilon),
+                  m(\sigma(2\epsilon),z)\bigr)
+\]
+uses the midpoint operation $m(x,y)$. For small $\epsilon>0$ both fixed
+endpoints belong to the chord. The map fixes $q$ and maps nearby points
+of $Q$ into $Q$. Thus its derivative preserves $K_q$.
+
+In a common parallel frame along $\sigma$, the endpoint variation field
+on an interval of signed affine length $\ell$, parametrized by
+$0\le t\le1$, satisfies $Y''=-\ell^2 B(t)Y$, with $Y(0)=0$ and $Y(1)=w$.
+Here $B$ is the transported operator $R(\,\cdot\,,\dot\sigma)\dot\sigma$
+at the relevant time, using the parallel extension of the affine velocity.
+As the intervals shrink,
+$B(t)=B_0+o(1)$ uniformly, with $B_0=R(\,\cdot\,,U)U$ at $q$.
+The Dirichlet inverse of the second derivative is bounded in the
+supremum norm. Its integral equation first gives $Y=tw+O(\ell^2)|w|$,
+then
+\[
+ Y(t)=tw+\frac{\ell^2}{6}(t-t^3)B_0w+o(\ell^2)|w|.
+\]
+The error is in operator norm. At the midpoint the correction is
+$\ell^2 B_0w/16$. Both midpoint factors have $\ell^2=4\epsilon^2$.
+Composing in the same frame gives
+\begin{equation}\label{eq:two}
+ 4D\Phi_\epsilon(q)=I+\epsilon^2 R(\,\cdot\,,U)U+o(\epsilon^2).
+\end{equation}
+The unperturbed intermediate point is $\sigma(\epsilon)$, so the
+frames in the composition are those of the same parallel transport.
+Pair \eqref{eq:two} with $\lambda$ on $w$. Since $D\Phi_\epsilon(q)w\in K_q$
+and $\lambda(w)=0$, division by $\epsilon^2$ proves \eqref{eq:signed}.
+No smoothness of the boundary of $Q$ is required.
+
+\subsection{The maximizing contact}
+Fix $0<\alpha<h/(2D)$ and maximize on $Q_r$
+\[
+ F=\phi+\alpha|X|^2+r^{-2}|Z|^2.
+\]
+Let $q_r$ be a maximizer. The last term is uniformly $O(r^2)$.
+The centroid tests give $\liminf_{r\to0}\max F\ge h$, whereas any
+subsequence tending to the relative boundary has $\limsup F\le\alpha D$
+by \eqref{eq:edge}. Thus every limiting contact is in the relative
+interior of $\Delta$. The vertex values of $F$ are at most $\alpha D$,
+so the vertices cannot be maximizers for small $r$.
+
+Suppose there are $r_j\downarrow0$ with a maximizing contact in the
+interior of a nonconstant segment of $Q_{r_j}$. At that contact normalize
+the segment's coordinate velocity to $|V|=1$, by affine rescaling.
+Along it $F''\le0$, and
+\begin{equation}\label{eq:max}
+ F''=\mathcal P+O(r+|W|)+2\alpha+2r^{-2}|W|^2+O(r^2).
+\end{equation}
+The last error follows from $Z=O(r^2)$ and $Z''=O(r^2)|V|^2$.
+Thus $W=O(r)$, and along a subsequence $V\to U=\xi_0a+\eta_0b$ with
+$|U|=1$. Put $J_r=r^{-2}R^{(r)}(\,\cdot\,,V)V$ at $q_r$, where
+$R^{(r)}$ is the curvature in scaled coordinates. Then
+$J_r\to J_U=R_0(\,\cdot\,,U)U$.
+
+Let $K_r$ be the cone at $q_r$ above. The outward covector
+$\mu_r=r^2dF(q_r)$ tends to $\mu_0=\langle\nu,\,\cdot\,\rangle$ by
+\eqref{eq:near}. Every limit of outward covectors annihilates $L$:
+after passing to $q_r\to q$ in the relative interior of $\Delta$,
+the initial velocities of the segments from $q_r$ to $A=0,a,b$
+belong to $K_r$ and tend to $A-q$. A limiting covector is nonpositive
+on each $A-q$. Their positive barycentric combination is zero, so it
+vanishes on all three vectors, which span $L$.
+
+By \eqref{eq:signed}, $\mu(J_rw)\le0$ for $\mu\in K_r^\circ$ and
+$w\in K_r$ with $\mu(w)=0$. Choose $t>0$ with $t\|J_r\|<1$ uniformly
+for small $r$. We show $(I-tJ_r)^{-1}K_r\subset K_r$. If
+$(I-tJ_r)y\in K_r$, project $y$ orthogonally onto $K_r$ and write
+$y=b_0+z_0$, where $b_0\in K_r$, $z_0\perp b_0$ and
+$\langle z_0,\cdot\rangle\in K_r^\circ$. Then
+\[
+ 0\ge\langle z_0,(I-tJ_r)y\rangle
+   \ge(1-t\|J_r\|)|z_0|^2 .
+\]
+Here the term $-\langle z_0,tJ_rb_0\rangle$ is nonnegative by the
+signed inequality. Thus $z_0=0$ and $y\in K_r$.
+It follows that $\mu_r\circ(I-tJ_r)^{-1}\in K_r^\circ$.
+Its limit $\mu_0\circ(I-tJ_U)^{-1}$ vanishes on $L$, as does $\mu_0$.
+Subtract, divide by $t$ and let $t\downarrow0$ to obtain
+$\mu_0(J_UT)=0$ for every $T\in L$.
+
+For $T$ independent of $U$ in $L$, this last equation is
+\[
+ 0=3\det\nolimits_{(a,b)}(T,U)(u\xi_0+v\eta_0).
+\]
+Consequently $(\xi_0,\eta_0)=\kappa(v,-u)$ for some nonzero
+$\kappa$. The first term of $\mathcal P$ vanishes in the limit,
+and its second tends to $2\kappa^2\gamma uv\ge0$. Equation
+\eqref{eq:max} now gives $\liminf F''\ge2\alpha>0$, a contradiction.
+
+For every sufficiently small $r$, no maximizing contact is interior to
+a nonconstant selected segment in $Q_r$. Every nongenerator of $H_r$
+first occurs on such a segment at a finite stage. Since the vertices
+are not maximizing contacts, a maximizer belongs to $Q_r\setminus H_r$.
+This proves Proposition~\ref{prop:cubic}. The common-trap argument in
+Appendix~\ref{app:traps} gives the asserted agreement of stages and closures.
+
+
+\subsection{Common traps}\label{app:traps}
+In unscaled coordinates with connection $\Gamma$, choose a neighborhood
+of the resting phase $(p,0)$ on which the endpoint inverse and the
+flow on $[0,1]$ exist. Two such inverses agree near rest by uniqueness
+of the flow and the inverse. On a smaller ball,
+\[
+ (|x-p|^2)''=2|x'|^2-2\langle x-p,\Gamma_x(x',x')\rangle
+ \ge |x'|^2 .
+\]
+Every sufficiently small closed ball centered at $p$ therefore traps
+the selected segments. Its compactness and continuity of the join give
+compact closure and closure under joins. For generators in a common
+trap, induction gives equality of the stages for the two selections;
+the unions and their closures agree. For a radial triple at scale $r$
+one may take a ball of radius $Br$ with fixed $B$ larger than the
+generator norms. This also permits shrinking the chart or the ambient
+neighborhood.
+
+\section{Affine chord expansion and projective curvature}\label{app:weyl}
+In normal coordinates $p=0$, put $X=r^{-1}x$. The expansion in
+Appendix~\ref{app:expansion} gives, for bounded endpoints $A,B$,
+\[
+ X(t)=(1-t)A+tB+\frac{r^2}{3}t(1-t)R_0(A,B-A)(B-A)+O(r^3)
+\]
+in $C^1$. This follows by inserting the straight path into the leading
+acceleration, which is constant since $R_0(B-A,B-A)=0$, and solving
+the zero-endpoint second-derivative equation. The same estimate holds
+with first endpoint derivatives on separated families, by smooth
+dependence.
+
+For the pointwise algebra write $\rho(b,c)=\operatorname{tr}[a\mapsto
+R(a,b)c]$ and
+\[
+ P(b,c)=\frac{n\rho(b,c)+\rho(c,b)}{n^2-1},\qquad
+ W(a,b)c=R(a,b)c-P(b,c)a+P(a,c)b+(P(a,b)-P(b,a))c .
+\]
+The trace of the subtracted expression is $\rho(b,c)$; it obeys
+Bianchi and preserves every plane. If $R(a,b)b$ belongs to
+$\operatorname{span}(a,b)$ for all pairs, so does $W(a,b)b$.
+For fixed $b\ne0$ the map $a\mapsto W(a,b)b$ induces a
+line-preserving endomorphism of $E/\mathbb R b$. It is scalar,
+and its trace is zero, so $W(a,b)b\in\mathbb R b$.
+Write $W(a,b)b=k b$. Polarizing $c\mapsto W(a,c)c$ at $b$
+gives $L(c)=W(a,b)c+W(a,c)b$, equal to $kI$ modulo
+$\mathbb R b$ and satisfying $L(b)=2kb$. To see the
+quotient assertion, test the quadratic map on $b+c$ and $b-c$
+for $c$ independent of $b$ and compare coefficients. Thus
+$\operatorname{tr}L=(n+1)k$. Both curvature traces vanish
+(the second by Bianchi), so $k=0$. Polarization and Bianchi
+give $W=0$. The converse plane property is immediate from the
+formula. The projective flatness criterion of Burstall and
+Rawnsley~\cite[Theorem~5.6]{burstall} gives local straight-path
+charts when $W=0$ on a neighborhood. The algebra and the cubic
+obstruction follow the companion preprint~\cite[Propositions~3--4]{affine}.
+
+\clearpage
+\section*{Disclosure on AI Use}\label{sec:ai-use}
+I used ChatGPT Pro (OpenAI) in December 2026 to generate an exploratory draft. The draft proposed the quartic example and the thin triangle, and suggested the approach to contact selection, finite-stage descent, and affine reduction. OpenAI models also assisted with proof review and Lean formalization. AI tools assisted with editing. I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{affine} Fabrice A. Foy, \emph{A cubic test for nonclosed three-point hulls}, companion preprint, Proposition~3 (the affine obstruction) and Proposition~4 (projective flatness).
+\bibitem{burstall} F. Burstall and J. Rawnsley, \emph{Affine connections with $W=0$}, arXiv:math/0702032, Theorem~5.6.
+\bibitem{bacso} S. Bácsó and M. Matsumoto, \emph{On Finsler spaces of Douglas type. II. Projectively flat spaces}, Publ. Math. Debrecen \textbf{53} (1998), 423--438.
+\bibitem{innami} N. Innami, \emph{The axiom of $n$-planes and convexity in Riemannian manifolds}, J. Math. Soc. Japan \textbf{35} (1983), 85--91.
+\bibitem{lyp} A. Lytchak and A. Petrunin, \emph{About every convex set in any generic Riemannian manifold}, J. Reine Angew. Math. \textbf{782} (2022), 235--245.
+\bibitem{bk} M. Bessenyei and D. Cs. Kertész, \emph{Peano property, two dimensional triangles, constant curvature}, J. Math. Anal. Appl. \textbf{526} (2023), 127205. \href{https://doi.org/10.1016/j.jmaa.2023.127205}{doi:10.1016/j.jmaa.2023.127205}.
+\end{thebibliography}
+\end{document}

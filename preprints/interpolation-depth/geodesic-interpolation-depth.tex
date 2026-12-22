@@ -1,0 +1,715 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{conv}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{.46em}
+\setlength{\belowdisplayskip}{.46em}
+\setlength{\abovedisplayshortskip}{.25em}
+\setlength{\belowdisplayshortskip}{.25em}
+
+\title{Approximating closed convex hulls by finite geodesic interpolation}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Approximating closed convex hulls by finite geodesic interpolation},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a complete $\mathrm{CAT}(0)$ space with $\mathrm{CBB}(-K)$, every nonempty compact set has compact closed convex hull. Thus Petrunin's question has an affirmative answer under a global lower curvature bound. At depth $m$, binary geodesic interpolation gives Hausdorff error $O(D/\sqrt{m+1})$ for generator diameter $D$, quantifying Kuperberg's proposal. The constant depends only on a bound for $KD^2$ and is independent of dimension. The proof cuts interpolation trees, samples weighted leaves, and controls root displacement. Matching depth lower bounds and sharp power-defect stability exponents hold in dimension three over the stated parameter ranges, with examples that may vary with the target scale.
+\end{abstract}
+
+\section{Statement and significance}
+Let $X$ be a complete $\mathrm{CAT}(0)$ space also satisfying lower triangle comparison $\mathrm{CBB}(-K)$ for a finite $K\ge0$~\cite[Chapters~8--9]{alexander}. This means that triangles are at least as fat as comparison triangles in the simply connected surface of curvature $-K$. No local compactness, extension of geodesics or finite dimension is assumed.
+
+For a nonempty compact $S\subset X$, set $H_0=S$ and
+\[
+ H_{m+1}=\{[x,y]_t:x,y\in H_m,\ 0\le t\le1\},\qquad
+ Q=\overline{\bigcup_{m\ge0}H_m},
+\]
+where $[x,y]_t$ denotes interpolation a fraction $t$ from $x$ to $y$. The stages are increasing compact sets by continuity. Their union is the ordinary hull and $Q$ is the closed convex hull. Convexity of distance along pairs of geodesics gives $D=\operatorname{diam} Q=\operatorname{diam}S$. We may suppose $D>0$.
+
+\begin{theorem}\label{t}
+Put $B_0=16(1+KD^2)$, $m_1=0$ and $m_{k+1}=m_k+\lceil\log_2(k^2)\rceil$ for $k\ge1$. Then
+\[
+   d_{\rm H}(H_{m_k},Q)\le \min\{D,\, 2B_0D/\sqrt{k}\}.
+\]
+Consequently $Q$ is compact. At every depth $m\ge0$,
+\[
+ d_{\rm H}(H_m,Q)\le
+ \min\!\left\{D,\,32\sqrt{3/\log 2}\,(1+KD^2)D
+                        \sqrt{\frac{\log(m+2)}{m+1}}\right\}.
+\]
+\end{theorem}
+
+Petrunin~\cite{petrunin} asked whether compact sets in complete $\mathrm{CAT}(0)$ spaces have compact closed convex hulls, and suggested failure even under negative Alexandrov curvature pinching. Goodwin and Lytchak~\cite{goodwin,lytchak} give three-point counterexamples in general $\mathrm{CAT}(0)$ spaces. Theorem~\ref{t} proves compactness with the global lower bound $\mathrm{CBB}(-K)$. Theorem~\ref{thm:log-free} removes the logarithm. For finite-dimensional Hadamard manifolds, Section~11 gives an explicit bound with a cubic diameter factor. Proposition~\ref{prop:depth-sharp} gives a matching depth lower bound in dimension three. Proposition~\ref{prop:stability-powers} gives the sharp stability exponent~$1/(3-q)$ for chord defect proportional to the $q$th power of chord length, for~$0\le q\le2$.
+
+\textbf{Main idea.} Kuperberg~\cite{kuperberg} proposed approximating outputs of deep trees by outputs of bounded-depth trees. The Hausdorff bound gives a uniform error for this approximation. We cut a tree near its root and sample its weighted leaves. Lower comparison controls root movement toward the target using a one-sided test segment. A squared-distance potential bounds the error over successive steps.
+
+\textbf{Computational scope.} Depth $m$ permits up to $2^m$ leaves. The theorem gives an existence estimate for representations. Section~12 gives a separate algorithm with bounds on exact queries.
+
+\textbf{Formal verification.} Lean~4.19.0 verifies the manifold depth and three-dimensional midpoint stability upper bounds in the smooth Riemannian metric atlas model. It constructs the global normal charts and derives the ambient minimizing interpolation and $\mathrm{CAT}(0)$ comparison. Lean also checks abstract depth and compactness and verifies the exact-query bounds of Section~12 under global sectional pinching. In \texttt{OscillatoryPaperSharpness.lean}, it constructs the rescaled oscillatory examples as Hadamard three-manifolds and checks the depth, expanded-leaf, and power-defect sharpness results with their ambient minimizing interpolation.
+
+\section{The local cost of a tree}
+For $b,x,y\in X$ and $0\le t\le1$, set $h=t(1-t)d(x,y)^2$. If $d(b,x),d(b,y)\le R$, then
+\[
+ h\ \le\ (1-t)d(b,x)^2+td(b,y)^2-d(b,[x,y]_t)^2
+    \ \le\ (1+KR^2/3)h.                                      \tag{1}
+\]
+The Euclidean squared-distance identity gives the lower estimate by $\mathrm{CAT}(0)$ and gives the upper estimate for $K=0$ by $\mathrm{CBB}(0)$. For $K>0$, scale the model to curvature $-1$, with endpoint radii $a,b$ and side length $L$. If $L>0$, the hyperboloid distance $r(t)$ to the model vertex has
+\[
+ C(t)=\cosh r(t)=
+ \frac{\sinh((1-t)L)\cosh a+\sinh(tL)\cosh b}{\sinh L}.
+\]
+The side length inequalities and the addition formulas give $1\le C(t)\le\cosh(\sqrt K R)$. From $C''=L^2C$, one obtains $(r^2)''/2=q L^2+(1-q)(r')^2$ with $q=r\coth r$. As $1\le q\le1+r^2/3$, subtracting $(1+KR^2/3)L^2t^2$ gives a concave function. The two bounds on $q$ follow by differentiating $r\cosh r-\sinh r$ and $(1+r^2/3)\sinh r-r\cosh r$. When $C$ reaches $1$, apply the argument to $eC$ for $e>1$ with radius bound $\operatorname{arcosh}(e\cosh(\sqrt K R))$, then let $e\downarrow1$. Lower triangle comparison and rescaling now give the upper estimate. The zero-length side has zero defect. Lean checks this derivation in \texttt{InterpolationTriangleComparison.lean}.
+
+For a finite interpolation tree, assign weights $1-t,t$ to the two children at a split. The mass of a node is the product along its path from the root. Write $q$ for the root, $z_i$ for the leaves, $w_i$ for their masses, and
+\[
+ T=\sum_{\rm splits}\text{mass of parent}\cdot t(1-t)d(z_-,z_+)^2 ,
+\]
+where $z_\pm$ are child values. With $\E$ denoting leaf average, summing (1) telescopes to
+\[
+ T\le \E d(b,z)^2-d(b,q)^2\le(1+KR^2/3)T .                  \tag{2}
+\]
+The lower bound holds for all $b$. For the upper bound all leaves must lie in $\overline B(b,R)$, which also contains the intervening segments.
+
+\textbf{Regrouping a weighted leaf law.} Let two trees have the same leaf law $Y$ and roots $q,q'$. Add the weights of all occurrences of each label. Put $r(x)=d(q,x)$, $V=\E r(Y)^2$, $M=\E r(Y)^4$, and $\ell=d(q,b)$. Then
+\[
+ \big|d(b,q')^2-d(q,q')^2-d(b,q)^2\big|
+ \le \frac{4K}{3}\bigl(\ell^2V+2M\bigr).                       \tag{C}
+\]
+At a split write $a=r(x)$, $c=r(y)$, $A=(1-t)a^2+tc^2$ and $R_* = \max(a,c)$. The fourth-power drop is at least $hA+t(1-t)(a^2-c^2)^2\ge hR_*^2/2$, using $d(x,y)\le a+c$ and $A+(a-c)^2\ge R_*^2/2$. By (1), the absolute split defect of $d(b,\cdot)^2-r^2$ is at most $(K/3)(\ell+R_*)^2h$. It is therefore bounded by the drop of $(2K/3)(\ell^2 r^2+2r^4)$. Telescope in both trees and cancel the common leaf averages to obtain (C). For $K=0$, testing at $b=q'$ gives $q=q'$. Lean checks (C), including repeated labels, in \texttt{InterpolationTreeRegrouping.lean}.
+
+\section{A Hilbert representation of finitely many directions}
+Write $x_t=[p,x]_t$ and, for $0<s,t\le1$, put
+\[
+ G_{s,t}(b,x)=\frac{s^2d(p,b)^2+t^2d(p,x)^2-d(b_s,x_t)^2}{2st}.
+\]
+The lower inequality in (1) makes this nonincreasing in each parameter. The triangle inequalities bound its absolute value by $d(p,b)d(p,x)$. For fixed $s$, its right limit $G_s$ as $t\downarrow0$ gives the squared-distance derivative $-2sG_s$. When $b\ne p$, the distance derivative is $-G_s/d(p,b)$.
+
+The triangle inequality $d(b,x_t)\le d(b,b_s)+d(b_s,x_t)$ gives $G_s\le G_1$ on taking distance derivatives, and monotonicity gives $G_s\ge G_1$. When $b=p$ the kernel vanishes. Thus $G_{1,t}\le G_{t,t}\le G_1$, so the diagonal limit is also $G=G_1$. The paired distance inequality gives $d(b_t,x_t)\le t\,d(b,x)$.
+
+For a finite list $x_i$, include $p$ and let $R_0=\max_i d(p,x_i)$. The rescaled squared distances converge to $d(p,x_i)^2+d(p,x_j)^2-2G(x_i,x_j)$.
+
+Take any real coefficients of sum zero, nonzero as a family. Normalize their positive and negative parts to probabilities $P_1,P_2$. Realize each as leaf weights of any binary tree on the scaled points, with costs $T_1,T_2$. By (2) centered at $p$, $T_i\le t^2R_0^2$. Write $E_{ij}$ for the mean squared distance of independent draws from $P_i,P_j$. Applying (2) once to each variable gives
+\[
+ E_{ii}\le 2(1+4Kt^2R_0^2/3)T_i,\qquad E_{12}\ge T_1+T_2.
+\]
+The defect $E_{11}+E_{22}-2E_{12}$ is at most $(16/3)Kt^4R_0^4$. Dividing by $t^2$ proves the limiting squared-distance form is nonpositive on zero-sum coefficients. Append the negative coefficient sum at $p$ to test arbitrary coefficients in the Gram form. Since $G(p,x)=0$, this proves Gram positivity. The matrix square root gives vectors in real $\ell^2$ with Gram entries $G(b,x)$, norms $d(p,x)$, and pairwise distances at most $d(b,x)$.
+
+Lean checks the radial limits and first variation in \texttt{InterpolationRadialLimit.lean}, and the Gram construction and its use in the depth bound in \texttt{InterpolationGramPositivity.lean}.
+
+\textbf{Exact grouping of a finite law.} Let $p$ be a real probability law on finitely many labels $x$, with vectors $v(x)$ of norm at most $R$ and mean $\mu$. For any integer $N\ge1$, there is a mixture of $N$-position equal-weight blocks that preserves the expectation of every function of the labels. Every block with positive mixture weight has vector mean within $2R/\sqrt N$ of $\mu$. Labels may repeat.
+
+The feasible mixtures form a compact subset of the finite simplex. It is nonempty by using constant blocks. Minimize the weighted sum of squared block sums. If two used blocks have sums $A,B$, exchange an atom $x$ of the first with an atom $y$ of the second by moving equal positive mass from the two blocks to the exchanged pair. This preserves the law, so minimality gives
+\[
+   \langle A-B,v(x)-v(y)\rangle\le\|v(x)-v(y)\|^2\le 4R^2 .
+\]
+Sum over the $N^2$ pairs of positions to get $N\|A-B\|^2\le 4R^2N^2$. Each used block mean is therefore within $2R/\sqrt N$ of their common weighted average $\mu$. Lean checks the real-weight proof and its application to weighted leaves in \texttt{InterpolationExactGrouping.lean}.
+
+\section{The directional estimate}
+Consider a tree in $\overline B(p,\delta)$ with root $q$. Write
+\[
+ \mu=\E\ell(z),\qquad V=\E d(p,z)^2,\qquad s=d(p,q),
+ \qquad a=K\delta^2/3,\qquad C=5K/3.
+\]
+For every $b$ with $d(p,b)=\delta$ and $u=\ell(b)/\delta$, we claim
+\[
+                  |\ip{u}{\mu-\ell(q)}|\le (C\delta/2)V.       \tag{3}
+\]
+We prove the unnormalized estimate for every test point $b$ with $d(p,b)\le\delta$. For $x\in\overline B(p,\delta)$, write
+\begin{equation*}
+ d(b,x)^2=d(b,p)^2-2\ip{\ell(b)}{\ell(x)}+d(p,x)^2+e_b(x)\,.
+\end{equation*}
+Then $0\le e_b(x)\le4a d(p,x)^2$. Apply (1) along $[p,x]$ with comparison radius $2\delta$, rearrange, divide by $t$ and let $t\downarrow0$. By the radial limit in Section~3 the right derivative of $d(b,[p,x]_t)^2$ at zero is $-2\ip{\ell(b)}{\ell(x)}$.
+
+By (2), write $V-s^2=T+r_p$ and $\E d(b,z)^2-d(b,q)^2=T+r_b$, with $0\le r_p\le aT$ and $0\le r_b\le4aT$. Subtraction gives
+\begin{equation*}
+ 2\ip{\ell(b)}{\mu-\ell(q)}=r_p-r_b+\E e_b(z)-e_b(q)\,.
+\end{equation*}
+The right side lies between $-4a(T+s^2)$ and $aT+4aV$. Since $T+s^2\le V$, we obtain
+\begin{equation*}
+ \big|\ip{\ell(b)}{\mu-\ell(q)}\big|\le (C\delta^2/2)V\qquad\bigl(d(p,b)\le\delta\bigr)\,.
+\end{equation*}
+For $d(p,b)=\delta>0$, division by $\delta$ gives (3). The unnormalized estimate uses only the segment to the chosen test point, so it also applies to the interior test points in Sections~7 and~8. Lean checks both forms in \texttt{InterpolationTreeDirectional.lean}.
+
+\section{Cutting off a finite representation}
+Take a finite tree on $S$ with root $p$ and clip it at radius $\delta$ about $p$. Stop at a generator or a sphere point. At an interior split, discard a redundant child if the parameter is $0$ or $1$ or if both child values coincide. Otherwise let $[\alpha,\beta]$ be the retained parameter interval of the joining segment inside the closed ball. It contains the old split parameter $t$ strictly between its endpoints. Keep children in the ball and replace each outside child by its side's sphere point. The new fraction $(t-\alpha)/(\beta-\alpha)$ gives exactly the old parent. Recurse at kept children.
+
+The clipped tree still has root $p$. Its leaves belong to the ordinary hull because any new leaf lies between two original finite-stage values. Every leaf outside $S$ is at distance $\delta$. Denoting its leaf distribution by $P$ and the mass of $S$ by $\lambda$, we get
+\[
+ V\ge (1-\lambda)\delta^2,\qquad T\ge V/(1+a).
+\]
+Fix $o\in S$ and define $W(x)=2D^2-d(o,x)^2$, so $D^2\le W\le2D^2$ on $Q$. Using the lower inequality of (2) at $o$ gives
+\[
+              \E_P W(z)\le W(p)-V/(1+a).                       \tag{4}
+\]
+The lower comparison is used near the clipped tree, and the distant test point $o$ enters via the $\mathrm{CAT}(0)$ inequality. Equation (4) holds before compression.
+
+\textbf{Formal verification.} The Lean file \texttt{InterpolationTreeClipping.lean} derives the clipping laws from constant-speed segments and the $\mathrm{CAT}(0)$ squared-distance inequality. It checks root preservation, the sphere and ordinary-hull leaf conditions, and $V\ge(1-\lambda)\delta^2$. When the squared-distance comparison is an equality, subtracting the identities at $p$ and $o$ cancels the split defect at each node. This gives the checked flat identity $\E_P W=W(p)-V$.
+
+\section{Compressing a clipped tree by sampling}
+We prove for all ordinary hull points $p$ that
+\[
+ d(p,H_{m_k})\le b_k W(p), \qquad b_k=\frac{B_0}{D\sqrt k}.      \tag{5}
+\]
+The claim is automatic for $k\le B_0^2$, since distances are at most $D$. In a step from $k$ to $k+1$ with $k+1>B_0^2$, put $\delta=2D/\sqrt{k}$ and $N=2^{\lceil\log_2(k^2)\rceil}$. Then
+\[
+     \delta\le b_{k+1}D^2,\qquad 1+a\le4/3,\qquad C\delta/b_k\le1/4 .
+\]
+If $d(p,H_{m_{k+1}})\le\delta$ we are done. Otherwise clip at $\delta$ as in Section 5.
+
+Draw $N$ independent leaves from $P$. Combine them in a complete binary tree with midpoint splits and depth $\lceil\log_2(k^2)\rceil$. Denote the root by $q_*$ and the sample versions of $\mu,V$ by $\widehat\mu,\widehat V$. Keep generators fixed and replace each other sampled leaf by a stage-$m_k$ point satisfying the inductive error bound. The new root $y$ belongs to $H_{m_{k+1}}$. Convexity of distance bounds $d(y,q_*)$ by the sample average of the leaf errors.
+
+\textbf{Test toward the actual output.} For each sample, $d(p,y)>\delta$. Take $b=[p,y]_{\delta/d(p,y)}$ and $u=\ell(b)/\delta$. The radial distances and angle comparison imply $\ell(y)=d(p,y)u$ and
+\[
+ d(y,q_*)\ge\|\ell(y)-\ell(q_*)\|\ge d(p,y)-\ip{u}{\ell(q_*)}.
+\]
+Use (3) in the direction $u$ on both trees before replacement. This gives the pointwise bound
+\[
+ d(p,y)\le d(y,q_*)+\|\widehat\mu-\mu\|+(C\delta/2)(V+\widehat V).
+\]
+Use one Gram representation for both trees and all output tests across the finite sample space. Write $f$ for the leaf replacement. The independent halves have zero expected cross term after centering, so $\E\|\widehat\mu-\mu\|^2\le V/N$. Since $\E\widehat V=V$ and $\sqrt N\ge k$, the bound becomes
+\[
+ \E d(p,y)\le \E_P d(z,f(z))+C\delta V+\sqrt{V/N}
+            \le \E_P d(z,f(z))+C\delta V+\delta/k .
+\]
+Some outcome has distance at most this expectation. Equations (4), (5) and the zero error on $S$ now give
+\begin{align*}
+ d(p,H_{m_{k+1}})
+ &\le b_k[W(p)-V/(1+a)-\lambda D^2]+C\delta V+\delta/k\\
+ &\le b_k[W(p)-V/2-\lambda D^2+2D^2/(B_0 k)]\\
+ &\le b_k[W(p)-D^2/k]\le b_{k+1}W(p).
+\end{align*}
+Indeed $V/2+\lambda D^2\ge 2D^2/k$ and $1-\sqrt{k/(k+1)}\le1/(2k)$. Lean checks the variance, expectation, and selection of one actual finite-stage output in \texttt{InterpolationTreeSampling.lean} and \texttt{InterpolationDepthInduction.lean}.
+
+By continuity of distance to a stage, (5) extends to $Q$. For any $m\ge0$, take $L=\lceil\log_2((m+2)^2)\rceil$ and $k=\lfloor m/L\rfloor+1$. Each of the $k-1$ increments contributing to $m_k$ is at most $L$, so $m_k\le (k-1)L\le m$. Since $m+1\le kL$ and $L\log 2\le 3\log(m+2)$, the scheduled estimate and stage nesting give the bound at $m$. Lean checks the explicit bound and its big-$O$ form in \texttt{InterpolationDepthRate.lean}.
+
+For $\varepsilon>0$, choose a compact stage with Hausdorff error below $\varepsilon/2$. An $\varepsilon/2$-net of that stage is an $\varepsilon$-net of $Q$. The closed set $Q$ is complete, so total boundedness gives compactness. Lean checks stage compactness, the finite-net argument and diameter preservation in \texttt{InterpolationDepthCompactness.lean}.\hfill$\square$
+
+\section{Fourth moment after grafting}
+Normalize the diameter to one, and write $W(x)=2-d(x,o)^2$. Let the source tree have root $p$ and leaves $z$, with $d(p,o),d(z,o)\le1$ and $d(z,p)\le\delta$. Attach a tree at each leaf label $z$, with root $q_z$, leaves within $\delta$ of $q_z$, and $d(z,q_z)\le bW(z)$. Write $q$ for the grafted root and $Y$ for its leaf law. The squared-distance comparison gives $\E W(z)\le W(p)$, so the paired distance bound gives $d=d(p,q)\le e=bW(p)$. Put $\sigma=e-d$.
+
+Both the original tree and the tree with $q_z$ substituted for $z$ lie in the ball about $p$ of radius $R=\delta+2b$. Use a common finite logarithm representation based at $p$. Set $A_z=\ell_p(z)$, $B_z=\ell_p(q_z)$, $w=\ell_p(q)$ and $Z_z=B_z-A_z-w$. The inequality $|W(z)-W(p)|\le2\delta$ gives $\E\|B_z-A_z\|^2\le e^2+4b^2\delta^2$. The unnormalized directional estimate on both trees gives
+\[
+ \langle w,\E(B_z-A_z)\rangle\ge d^2-\tfrac{5K}{3}R^4 .
+\]
+It follows that $\E\|Z_z\|^2\le2e\sigma+4b^2\delta^2+(10K/3)R^4$. Pointwise $\|Z_z\|\le3e$, so multiplying the second-moment bound by $9e^2$ controls its fourth moment. The squared-distance error at $p$ gives
+$d(q,q_z)^2\le\|w-B_z\|^2+\eta$ with $\eta=(4K/3)R^4$. For each attached leaf $y$, the triangle inequality then gives $d(y,q)^2\le6\delta^2+4\|Z_z\|^2+2\eta$. Squaring and averaging proves
+\[
+ \E d(Y,q)^4\le108\delta^4+864e^3\sigma+
+     432e^2\bigl(4b^2\delta^2+\tfrac{10K}{3}R^4\bigr)+12\eta^2 .
+\]
+
+For $b=B/\sqrt{k}$, $\delta=4/\sqrt{k}$ and $k\ge1$, this gives
+\[
+ \E d(Y,q)^4\le108\delta^4+864e^3\sigma+C(B,K)/k^3.          \tag{F}
+\]
+Writing $L=4+2B$, one may take
+$C(B,K)=1728B^2(64B^2+(10K/3)L^4)+12((4K/3)L^4)^2$.
+The leading constants are absolute. Lean checks the moment bound on the actual grafted tree and the explicit remainder in \texttt{InterpolationFourthMoment.lean}.
+
+
+\section{Fixed-depth regrouping with the same leaf law}
+\begin{lemma}\label{lem:fixed-depth}
+Fix $B,K\ge0$. There are $L\in\mathbb N$ and $k_0\ge1$ such that the following holds for every $k\ge k_0$. Put $\delta=4/\sqrt k$ and $R=(4+2B)/\sqrt k$. Suppose a tree with root $q$ has all its leaves in $H_m$ and within distance $R$ of~$q$. Its weighted leaf law can be written as a mixture of uniform laws on blocks of $2^L$ leaves. Evaluate each block by balanced midpoint interpolation and combine the block roots with the mixture weights in an outer tree with root~$q_*$. The outer leaves belong to $H_{m+L}$ and lie within distance $\delta/2$ of~$q_*$. Moreover, $d(q,q_*)\le\delta/4$, and expanding the blocks recovers the original weighted leaf law exactly.
+\end{lemma}
+
+Use one finite logarithm representation at $q$ for the original tree and all possible balanced blocks of the chosen size. There are only finitely many candidate blocks, allowing repeated leaf occurrences. Write $V=\E d(q,Z)^2$ and $\mu=\E\ell_q(Z)$ for the original leaf law. Let $Z'$ be an independent copy of~$Z$. Applying the lower estimate in (2) with test point $Z'$ and then with test point $q$ gives $2T\le\E d(Z,Z')^2$. The upper estimate in (2) gives $V-T\le KR^4/3$, since $T\le V\le R^2$. The pairwise distance error and the Hilbert variance identity give
+\begin{equation*}
+  2T\le\E d(Z,Z')^2
+  \le 2V-2\norm{\mu}^2+(4K/3)R^4\,.
+\end{equation*}
+Thus $\norm{\mu}\le\sqrt K R^2$.
+
+Apply exact grouping to the finite leaf law and its logarithms. For $N=2^L$, each positive-weight block has logarithm mean $\mu_a$ within $2R/\sqrt N$ of $\mu$. For its balanced midpoint root $x$, let $d=d(x,q)$. The ball about $q$ of radius $R$ contains every node of the block. Applying the directional estimate with test point $x$, then Cauchy--Schwarz, gives
+\begin{equation*}
+  d^2\le d\bigl(2R/\sqrt N+\sqrt K R^2\bigr)+(5K/6)R^4\,.
+\end{equation*}
+Set $A=4+2B$. Choose $L$ with $\sqrt{2^L}\ge8A$ and take $k_0=\max\{1,(4\sqrt K A^2)^2\}$. Then each term in the coefficient of $d$ is at most $\delta/16$, and $(5K/6)R^4\le\delta^2/64$. The resulting quadratic inequality forces $d\le\delta/4$.
+
+Every block root lies in $H_{m+L}$ by the midpoint construction. Convexity of the ball of radius $\delta/4$ about $q$ puts the outer root $q_*$ in that ball, so every block root lies within $\delta/2$ of~$q_*$. Expanding a block leaves its root fixed. For each real-valued test on leaf labels, summing its uniform block averages with the mixture weights gives exactly its original weighted average. This includes repeated labels and arbitrary real interpolation weights.
+
+Lean checks the logarithm-mean bound, the balanced block construction, and the expanded tree identity in \texttt{InterpolationFixedDepth.lean}. The lemma supplies a depth increment independent of $k$.
+
+\section{The change of root under regrouping}
+Let $q,q_*$ be the roots of two trees with the same leaf law, and fix a point~$p$. Write $d=d(p,q)$, $d_*=d(p,q_*)$, $h=d(q,q_*)$, $V=\E d(q,Y)^2$ and $M=\E d(q,Y)^4$ for their common leaf law~$Y$. Write $c=4K/3$. Suppose $0<\delta\le d$, $h\le\delta$, $cV\le1$ and $cd^2\le1$. We claim
+\begin{equation}
+  d_*\le d+5K(\delta^3+M/\delta)\,.\tag{G}
+\end{equation}
+
+Testing (C) at $q_*$ gives $2h^2\le c(h^2V+2M)$, so $h^2\le2cM$. Next take $b=[q,p]_{\delta/d}$. In the finite logarithm representation at $q$, distance contraction and the exact distances on~$[q,p]$ imply $\ell_q(p)=(d/\delta)\ell_q(b)$. The nonnegative squared distance error from Section~4 and (C) at~$b$ give
+\begin{equation*}
+  -2\ip{\ell_q(b)}{\ell_q(q_*)}\le c(\delta^2 V+2M)\,.
+\end{equation*}
+Apply the upper squared distance error at~$p$, with radius~$d$. Since $cd^2\le1$ and $d/\delta\ge1$, this yields
+\begin{align*}
+  d_*^2 &\le d^2+(1+cd^2)h^2+(d/\delta)c(\delta^2 V+2M)\\
+        &\le d^2+(d/\delta)c(\delta^2 V+6M)\,.
+\end{align*}
+The variance inequality $V^2\le M$ implies $2\delta^2 V\le\delta^4+M$. Substitution bounds the final expression by $(d+5K(\delta^3+M/\delta))^2$ and proves~(G).
+
+\textbf{One induction step.} In the normalized grafting setting of Section~7, put $r=1/\sqrt k$, $b_k=Br$, $e=b_k W(p)$ and $\sigma=e-d$. Suppose $\sigma\ge8Br^3$ and $h\le\delta/4=r$. Choose $B\ge\max\{32,34880K\}$ and then take $k$ sufficiently large in terms of $B,K$. Each grafted leaf is within $(8+4B)r$ of $q$ by the triangle inequality and $d\le e\le2Br$. Take $k\ge (4K/3)(8+4B)^2$ to ensure $cV,cd^2\le1$. When $d\ge\delta$, (F) bounds the added term in (G) by
+\begin{equation*}
+  34880K r^3+8640K B^3 r^2\sigma+(5K C(B,K)/4)r^5\,.
+\end{equation*}
+The first term is at most $Br^3$. Take $k\ge34560K B^3$ and $k\ge5K C(B,K)$. The second term is then at most $\sigma/4$ and the third is at most $Br^3$. Their sum is at most $\sigma/2$. When $d<\delta$, the triangle inequality gives $d_*\le5r$ and $d+\sigma/2=(e+d)/2\ge Br/2$. Hence $d_*\le d+\sigma/2$ in both cases. Finally $e-b_{k+1}W(p)\le e/(2k)\le Br^3$, which gives $d_*\le b_{k+1}W(p)$.
+
+The Lean proof in \texttt{InterpolationRootMovement.lean} checks~(G) and both bounds for the grafted tree. Section~10 supplies the slack from clipping and constructs a uniform starting stage.
+
+\section{The bound without a logarithm}
+\begin{theorem}\label{thm:log-free}
+For each $\kappa\ge0$ there is a constant $C_\kappa>0$ depending only on~$\kappa$. Under the hypotheses of Theorem~\ref{t}, if $KD^2\le\kappa$, then for every $m\ge0$
+\begin{equation*}
+  d_{\rm H}(H_m,Q)\le\min\{D,\, C_\kappa D/\sqrt{m+1}\}\,.
+\end{equation*}
+\end{theorem}
+
+If $D=0$, every stage equals~$Q$. Otherwise normalize $D=1$ and use $K=\kappa$ as the upper bound for the normalized curvature parameter in~(1). Use $b_k=B/\sqrt k$, $\delta_k=4/\sqrt k$, and $W(p)=2-d(o,p)^2$ with a fixed generator~$o$. Choose $B=32+34880K$. The induction gives each ordinary hull point $p$ a tree whose root $q$ satisfies $d(p,q)\le b_kW(p)$. Its leaves belong to $H_{M_k}$ and lie within $\delta_k$ of~$q$. The bound is on the stage of the leaves. The tree can have arbitrary depth.
+
+Choose a single $k_0$ sufficiently large for Sections~8 and~9. The scheduled bound in Section~6 gives each $p$ a stage point at distance at most $b_{k_0}W(p)$, since $B\ge B_0$. Use each point as a one-leaf tree at the same starting depth $M_{k_0}=m_{k_0}$. At index $k$, clip a tree for $p$ at radius $\delta_k$. Keep each generator leaf and graft the inductive tree for each other leaf~$z$. With $V_0$ the clipped second moment, $\lambda$ the generator mass, and $q$ the grafted root, (4) and convexity of distance give
+\begin{equation*}
+  \sigma=b_kW(p)-d(p,q)
+  \ge b_k\left(\frac{V_0}{1+K\delta_k^2/3}+\lambda\right)
+  \ge 8B/k^{3/2}\,.
+\end{equation*}
+The last inequality uses $V_0\ge(1-\lambda)\delta_k^2$, $K\delta_k^2/3\le1$ and $k\ge8$.
+
+The grafted leaves lie in $H_{M_k}$ and within $(8+4B)/\sqrt{k}$ of~$q$. Apply Lemma~\ref{lem:fixed-depth} with its parameter $B$ replaced by $2B+2$, so a single block depth $L$ works at every $k\ge k_0$. The outer leaves belong to $H_{M_k+L}$ and lie within $\delta_k/2\le\delta_{k+1}$ of the new root. The expanded tree has the same leaf law as the grafted tree. Section~9 therefore bounds the new distance to $p$ by $b_{k+1}W(p)$. Set $M_{k+1}=M_k+L$.
+
+Selecting one leaf gives $d(p,H_{M_k})\le (2B+4)/\sqrt{k}$, and continuity extends the bound to~$Q$. At depth $m\ge M_{k_0}$ take $n=\lfloor(m-M_{k_0})/(L+1)\rfloor$. Then $M_{k_0}+Ln\le m$ and $m+1\le(M_{k_0}+L+1)(k_0+n)$. Take $C_\kappa=(2B+4)\sqrt{M_{k_0}+L+1}$. For the earlier depths, $C_\kappa/\sqrt{m+1}\ge1$, so the diameter bound suffices. For $D>0$, division of the metric by $D$ changes the curvature scale to $KD^2$ and preserves the segments and stages. Multiplying the resulting bound by $D$ proves the theorem.
+
+The Lean proof in \texttt{InterpolationDepthLogFree.lean} checks the choice of uniform constants, the induction and the rescaling.
+
+\section{A sharper deterministic estimate on a Hadamard manifold}
+Let $X$ be an $n$-dimensional Hadamard manifold. It suffices to have $-K\le\sec\le0$ on the closed $D$-neighborhood of $Q$. Such a $K$ exists by Hopf--Rinow. Set $L=\lceil\log_2(n+2)\rceil$. For every integer $k\ge1$, we obtain
+\[
+                 d_{\rm H}(H_{kL},Q)\le \min\{D,\tfrac{80}{3}KD^3/\sqrt k\}.        \tag{6}
+\]
+Let $U=\{z:\dist(z,Q)\le D\}$. Convexity of distance between corresponding points of two geodesics gives convexity of distance to $Q$, so $U$ is geodesically convex. Every test point in (3) lies in a ball of radius $\delta\le D$ about $p\in Q$. The test point and all tree nodes therefore lie in $U$, as do the radial geodesics used by the comparison.
+
+To see the upper inequality in (1), fix a radial geodesic from $b$ to $z$ in $U$, of length $\ell$ and parametrized on $[0,1]$. In a parallel frame, let $j$ be the Jacobi field with $j(0)=0$ and $j(1)=w$. Its equation is $j''+R_tj=0$. The curvature bound gives $-K\ell^2 I\le R_t\le0$. Completing squares in the derivative of $\ip{j'}{2tw-j}$ gives
+\begin{equation*}
+ \frac{d}{dt}\ip{j'}{2tw-j}\le\|w\|^2-\ip{R_t(tw)}{tw}
+ \le (1+K\ell^2t^2)\|w\|^2\,.
+\end{equation*}
+Gauss' lemma identifies $\ip{j'(1)}{w}$ with the Hessian of $d(b,\cdot)^2/2$ on $w$. Integration gives the factor $1+K\ell^2/3$. Along a side whose endpoints are within $R$ of $b$, convexity of distance gives $\ell\le R$, and the scalar second derivative bound gives the upper inequality in (1). The lower inequality is the ambient CAT(0) comparison. Taking the supremum over tangent directions in (3) now gives $\|\mu-\log_p q\|\le(C\delta/2)V$.
+
+Carath\'eodory's theorem applied to $(\log_p z,d(p,z)^2)\in\R^{n+1}$ preserves $(\mu,V)$ with new weights on at most $n+2$ leaves. Recombine these in a balanced tree of depth at most $L$. Applying (3) in norm to both trees gives $d(p,q_*)\le C\delta V$. The new weights satisfy
+\[
+   \E W(z)\le W(p)-(1-CD\delta)V ,
+\]
+by the radial lower bound $d(o,z)^2\ge d(o,p)^2-2\ip{\log_p o}{\log_p z}+d(p,z)^2$ and $\|\mu\|\le C\delta V/2$. Here the mass $\lambda$ on $S$ is computed with the new weights. The bound $V\ge(1-\lambda)\delta^2$ persists.
+
+For clarity, put $b_k=8CD/\sqrt k$ in this paragraph. With the original tree and $\delta=D$ no clipping is necessary. All leaves are generators, so one compression gives $d(p,H_L)\le CD^3$, settling $C=0$ and proving $d(p,H_{kL})\le b_k W(p)$ for $1\le k\le4$. For $k\ge4$ the next bound follows from diameter if $k+1\le64C^2D^4$. Otherwise $\delta=2D/\sqrt k$ gives $CD\delta\le1/2$ and $C\delta/b_k=1/4$. Replace nonterminal leaves as in Section 6. Then
+\[
+ d(p,H_{(k+1)L})\le C\delta V+b_k[W(p)-(1-CD\delta)V-\lambda D^2]
+ \le b_k[W(p)-D^2/k],
+\]
+since $V/4+\lambda D^2\ge D^2/k$. This closes the induction and proves (6).
+
+Lean proves~(6) in \texttt{CartanHadamardGlobalEstimates.lean}. It uses the constructed normal charts and derives the local upper comparison from the sectional bounds on~$U$ in the original atlas. The estimate includes $K=0$ and $D=0$.
+
+\textbf{Optimization consequence.} For any $A$-Lipschitz loss $g$, the error $\min_{H_m}g-\min_Q g$ lies between zero and $A\,d_{\rm H}(H_m,Q)$. Section~12 gives a finite set on which to evaluate the loss. The bound also applies to $\dist(x,H_m)-\dist(x,Q)$ with $A=1$.
+
+
+\section{An approximation with exact queries}
+In Theorem~\ref{thm:log-free}, take $S$ finite with $N=|S|>0$ and fix $0<\varepsilon<D$. Assume exact queries for interpolants and distances. With the theorem's constant $C_\kappa$, set
+\begin{equation*}
+  m=\lceil (2C_\kappa D/\varepsilon)^2\rceil+1,\qquad
+  \eta=\varepsilon/(4m),\qquad J=\lceil D/\eta\rceil\,.
+\end{equation*}
+If $D$ is not given, it can be computed with at most $N^2$ distance queries.
+
+Start with $A_0=S$. For every ordered pair in $A_i$, evaluate all grid joins at fractions $j/J$, $0\le j\le J$. Scan the resulting list in a fixed order. Keep a point exactly when its distance to every point already kept is greater than~$\eta$. The retained list is $A_{i+1}$. Each retained point can be recorded by its two parents and the grid index. Every rejected point is at distance at most $\eta$ from a point that remains on the list.
+
+Induction gives $A_i\subset H_i$. If every point of $H_i$ lies within $e_i$ of $A_i$, moving both endpoints of a join to $A_i$ costs at most $e_i$ by convexity of distance between corresponding segment points. Rounding its fraction down to the grid costs at most $D/J\le\eta$, and pruning costs at most another~$\eta$. Since $e_0=0$, this gives $e_m\le2m\eta=\varepsilon/2$. Theorem~\ref{thm:log-free} gives $d_{\rm H}(H_m,Q)<\varepsilon/2$, so $d_{\rm H}(A_m,Q)\le\varepsilon$.
+
+If $P$ bounds the size of a subset of $Q$ with pairwise distances greater than $\eta$, every retained list after the initial one has length at most~$P$. The algorithm makes at most $m(N+P)^2(J+1)$ interpolation queries. It makes at most $m(N+P)^2(J+1)P$ distance queries during pruning, since each scan compares a candidate with at most $P$ retained points. These counts include repeated candidates.
+
+\textbf{Finite dimensional query bound.} Suppose $X$ is an $n$-dimensional Hadamard manifold with $-K\le\sec\le0$. At $o\in S$, the identity $\|\log_o(x)\|=d(o,x)$ puts all logarithms of points in $Q$ in the tangent ball of radius~$D$. The exponential map on that ball is $L_D$-Lipschitz, with $L_D=\sinh(\sqrt K D)/(\sqrt K D)$ and value one at $K=0$. Section~13 proves this bound in exponential coordinates and includes the flat case. In orthonormal coordinates, $|v_j(x)|\le D$ and $d(x,y)\le L_D\sum_j |v_j(x)-v_j(y)|$.
+
+Divide each coordinate interval into cells of width~$r=\eta/[L_D(n+1)]$, assigning a boundary value to the cell on its right. Two points in the same cell in all coordinates have distance at most $L_Dnr\le\eta$. Thus one can take $P=(\lceil 2D/r\rceil+1)^n$. For $u=D/\varepsilon$ at fixed $n$ and $\kappa$, the chosen parameters satisfy $m=O(u^2)$, $J+1=O(u^3)$ and $P=O(u^{3n})$. The interpolation count is $O(u^5(N+u^{3n})^2)$, and the distance count including the initial diameter search is $O(N^2+u^{5+3n}(N+u^{3n})^2)$. The model charges one call per exact query. Bit complexity depends on how those queries are implemented.
+
+Under the global sectional bounds and~$KD^2\le\kappa$, Lean verifies the algorithm end to end in the smooth, complete, simply connected metric atlas model. The constructed normal atlas supplies squared comparison and coordinate packing, and the query schedule uses the same constant~$C_\kappa$ as the dimension-independent depth estimate.
+Lean checks a Hausdorff error of at most~$\varepsilon$ and the explicit and polynomial query bounds, including the optional search that computes~$D$ with~$N^2$ distance queries.
+The volume comparison below gives a separate written packing argument.
+
+\textbf{Packing by volume comparison.} Completeness gives compact closed balls, and $\sec\ge-K$ gives $\operatorname{Ric}\ge-(n-1)K$. Put $r=\eta/2$ and $B=B(o,D+r)$. For pairwise $\eta$-separated $x_1,\ldots,x_P\in Q$, the balls $B(x_i,r)$ are disjoint in $B$, and $B\subset B(x_i,2D+r)$. Bishop--Gromov comparison \cite[Theorem~1.34]{morgan} gives each small ball volume at least $\operatorname{vol}(B)v_{-K}(r)/v_{-K}(2D+r)$, where $v_{-K}$ is model ball volume. Summing and using the model radial scale bounds $t\le \sinh(\sqrt K t)/\sqrt K\le L_{5D/2}t$ for $0\le t\le 5D/2$, with scale $t$ at $K=0$, gives
+\begin{equation*}
+  P\le\frac{v_{-K}(2D+r)}{v_{-K}(r)}
+     \le (5D/\eta)^n L_{5D/2}^{\,n-1}\,.
+\end{equation*}
+This classical argument gives the same $O(u^{3n})$ packing bound.
+
+\section{Exponential map comparison}
+Write $g$ for the metric in the global exponential chart at $o$. Identify
+$g_0$ with the tangent inner product. Let $v$ lie in the tangent ball of radius $D$.
+The radial curve $t\mapsto tv$ has constant speed $\|v\|$ in $g$, and
+the radial variation $t\mapsto t(v+sw)$ has Jacobi field $Y(t)=tw$ in these
+coordinates. Equivalently, differentiating $\Gamma(t(v+sw))(v+sw,v+sw)=0$
+at $s=0$ verifies the Jacobi equation for $Y$ with $Y(0)=0$ and
+$\nabla_tY(0)=w$.
+
+In a parallel orthonormal frame, $Y$ has components $y$ satisfying
+$y''=-Ay$, where $A$ is the self-adjoint Jacobi operator along the radial
+curve. For $a=\sqrt K D$, the sectional bounds give
+$-a^2\|z\|^2\le\ip{Az}{z}\le0$ for each vector $z$. Polarization yields
+$\|Az\|\le a^2\|z\|$. Set $S_a(t)=\sinh(at)/a$ for $a>0$ and $S_0(t)=t$.
+
+For $\tau>0$, let
+$F(t)=\tau\cosh(at)+(\|w\|+\tau)S_a(t)$ and $G(t)=F'(t)$.
+On $[0,1]$ both functions are positive and $G'=a^2F$. Let $c$ be the
+maximum on $[0,1]$ of $\|y\|/F$ and $\|y'\|/G$. If $c>1$, integration
+of $\|y'\|\le cG$ gives $\|y(t)\|<cF(t)$, since $y(0)=0$ and $F(0)>0$.
+Integration of $\|y''\|\le c a^2F$ gives $\|y'(t)\|<cG(t)$,
+since $\|y'(0)\|=\|w\|<cG(0)$. This contradicts attainment of the
+maximum. Letting $\tau$ decrease to zero gives $\|y(1)\|\le S_a(1)\|w\|$.
+This is the upper Rauch bound in the normal chart, with
+$\|y(1)\|=\|d\exp_o|_v(w)\|$. See also \cite[Lemma~8]{dyer}.
+
+The straight segment between two tangent vectors of norm at most $D$
+stays in that ball. The length of its image under $\exp_o$ is at most
+$S_a(1)$ times the tangent distance, proving the Lipschitz bound.
+The same comparison applied to $S_b$ for $0\le b\le a$ gives
+$S_b(1)\le S_a(1)$. In Section~12, one may therefore replace $L_D$ in
+the budget by $S_{\sqrt\kappa}(1)$ whenever $KD^2\le\kappa$.
+
+\textbf{Radial distance.} Vary the initial velocity from $v$ to $v+s w$. Differentiating the constant squared speed $\|v+s w\|^2$ in $s$, and commuting the two first covariant derivatives of the variation, gives $g_{tv}(v,\nabla_tY)=\ip{v}{w}$. The velocity $v$ is parallel along $t\mapsto tv$, so integration from $Y(0)=0$ gives the Gauss identity $g_v(v,w)=\ip{v}{w}$.
+
+Along any piece of a path in the global chart, differentiate the regularized radius $\sqrt{\|v\|^2+\delta^2}$ for $\delta>0$. The Gauss identity and Cauchy--Schwarz bound its derivative above by the Riemannian speed. Integrate and let $\delta\downarrow 0$. The increase in radius on the piece is at most its length. Re-express each piece in the global chart, which preserves length, and sum. Every path from $o$ to $\exp_o v$ thus has length at least~$\|v\|$. The radial segment has length exactly~$\|v\|$, so the infimum of path lengths gives $d(o,\exp_o v)=\|v\|$.
+
+Lean derives the radial distance identity from the atlas path-length distance. The constructed charts of Section~14 then give the coordinate packing bound used in Section~12.
+
+\section{Nonpositive curvature excludes conjugate points}
+Let $\gamma:[0,1]\to X$ be a geodesic in a Riemannian chart, and assume that sectional curvature is nonpositive along it. For a Jacobi field $Y$, write $Z=\nabla_tY$. Metric compatibility and the Jacobi equation give
+\begin{equation*}
+  \frac{d^2}{dt^2}\|Y\|^2
+  =2\|Z\|^2-2\ip{R(Y,\dot\gamma)\dot\gamma}{Y}\ge0\,.
+\end{equation*}
+The squared norm is convex on the closed interval. If $Y$ vanishes at both endpoints, convexity bounds its squared norm above by zero throughout the interval. Positive definiteness gives $Y=0$, and the covariant derivative is then zero as well.
+
+For the geodesic endpoint map, vary the initial velocity by a tangent vector $w$ while fixing the initial point. The derivative at time one is the endpoint of the resulting Jacobi field, with $Y(0)=0$ and $Z(0)=w$. If the endpoint derivative annihilates $w$, the two-endpoint argument gives $w=0$. In finite dimension, the derivative is therefore an isomorphism.
+
+The norm itself is convex under the same curvature hypothesis. Put $F=\|Y\|^2$ and $f_\delta=\sqrt{F+\delta^2}$ for $\delta>0$. Cauchy--Schwarz and the curvature bound give $(F+\delta^2)F''-(F')^2/2\ge0$, so $f_\delta$ is convex. Passing to the limit gives convexity of $\|Y\|$, including at its zeros. If $Y(0)=0$, the right derivative of its norm at zero is $\|Z(0)\|$, as is seen in a parallel frame. Convexity then gives $\|Y(t)\|\ge t\|Z(0)\|$. In particular, the velocity derivative of the geodesic endpoint map does not decrease tangent norms.
+
+Lean obtains smooth dependence on initial velocity by composing short chart flows along a finite subdivision of the reference geodesic. At a chart change, the Hessian term from differentiating the ordinary velocity cancels against the change in the Christoffel symbols. The Jacobi field and its covariant derivative therefore transform by the same tangent map. The scalar energy quantities agree at each join, so the lower estimate holds along the whole geodesic.
+
+Lean uses metric completeness to continue geodesics through each finite time. The Jacobi lower estimate gives local inverses for the exponential map and bounds the speed of lifted paths. Continuation of these lifts makes the exponential a covering, and simple connectedness gives a global smooth inverse. The declaration \texttt{constructedExponentialChart} supplies the resulting chart. Adding these charts preserves distance and transports the sectional bounds.
+
+\section{The split for the lower-bound construction}
+We use the oscillatory metric in~\cite[Section~3]{almostconvex} to build a tree whose root lies above its terminal leaves. The estimate is uniform as the oscillation length decreases. Section~16 replaces the terminal leaves by points in the second interpolation stage of a fixed three-point set.
+
+Write $(u,h)=(x,y,h)$, with $y>0$, and put $o=(0,1)$. Fix a smooth cutoff $\chi(u)$ equal to one on $|u-o|\le1/4$ and zero on $|u-o|\ge1/2$. Set
+\begin{equation*}
+ A=a\delta^2\chi(u)\left(-\tfrac12\sin(2x/\delta)\,dx+
+                         \sin(x/\delta)\,dy\right),
+ \qquad
+ g=\frac{|du|^2+(dh+A)^2}{y^2}\,.
+\end{equation*}
+There are positive constants $a_0,b_0,\lambda,R_0,C$, depending only on the fixed cutoff, with the following property. Take $0<a\le a_0$ and $0<\delta\le R\le R_0$ and set
+\[
+ b(u)=b_0a\delta(R^2-|u-o|^2),\qquad H(u,h)=h-b(u).
+\]
+At any $(u,h)$ with $|u-o|<R$ and $0<h\le b(u)$, start the affine geodesic with initial velocity $(v,Db_u(v))$, where $v=(1,2\cos(x/\delta))$. Let $P_-,P_+$ be its points at times $-\lambda\delta,\lambda\delta$, and $P$ its initial point. Then
+\begin{equation*}\tag{7}\label{eq:oscillatory-split}
+ P=[P_-,P_+]_{1/2},\qquad
+ H(P_\pm)\le H(P)-\frac{a\lambda^2\delta^3}{4}\,.
+\end{equation*}
+If a child first reaches $h\le0$, its base lies within $2R$ of $o$ and $-Ca\delta^2R\le h\le0$.
+
+To see that the chord is minimizing, compare $g$ with the hyperbolic metric $g_0=y^{-2}(|du|^2+dh^2)$. The bound $|A|\le Ca\delta^2$ gives uniform equivalence of the quadratic forms and hence completeness. On the support of $\chi$, the coefficients of $g-g_0$ and their derivatives through order two are bounded by $Ca$ uniformly in $\delta$ and $h$. Each differentiation in $x$ costs at most $\delta^{-1}$ and $y$ stays bounded away from zero. The curvature formula, with the uniformly bounded inverse metric there, gives $|\sec_g+1|\le Ca$. Outside the support $g=g_0$. Decrease $a_0$ to put $\sec_g$ in $[-2,-1/2]$. The half-space is simply connected, so Cartan--Hadamard gives a unique minimizing chord between any two points of the geodesic.
+
+On the fixed collar $|u-o|\le1/4$, the Christoffel symbols are bounded uniformly in $\delta$ and $h$. In the coordinate sup norm, a fixed ball around the initial position and velocity stays inside the collar and has bounded velocities, once $R_0$ is small enough. The geodesic vector field is uniformly bounded on that ball. Picard--Lindelöf gives a solution on a time interval whose length is controlled by the bound on the vector field and the radius of the ball. Choose $\lambda$ so that $[-\lambda\delta,\lambda\delta]$ lies in its interior. Integrating the velocity and acceleration gives
+\begin{equation*}\tag{8}\label{eq:oscillatory-window}
+ |u'|+|u''|+|y'/y|\le C,\qquad
+ |u(t)-u(0)|+|u'(t)-v|\le C|t|\,.
+\end{equation*}
+
+In this collar, the symmetric derivative of $A$ is $a\delta B_s$ with
+\[
+ s=\cos(x/\delta),\qquad
+ B_s=\begin{pmatrix}1-2s^2&s/2\\s/2&0\end{pmatrix},\qquad
+ (1,2s)B_s(1,2s)^\top=1.
+\]
+If $s_0=\cos(x(0)/\delta)$, then $|s-s_0|\le C\lambda$ by
+\eqref{eq:oscillatory-window}. With $w=u'$, the two velocity errors
+$|w_1-1|$ and $|w_2-2s_0|$ are also at most $C\lambda$. Thus, after decreasing
+$\lambda$, each error is at most $1/52$. In fact, if the three errors are bounded by $\eta\le1/52$,
+\[
+ |w_2-2sw_1|\le5\eta,\qquad
+ |w^\top B_sw-1|
+ \le |w_1-1||w_1+1|+|s||w_1||w_2-2sw_1|\le13\eta.
+\]
+In particular $DA[u',u']\ge3a\delta/4$.
+
+The metric is independent of $h$. The Euler--Lagrange equation for $h$ gives the conserved momentum $p=y^{-2}(h'+A(u'))$. Its initial value and the collar bounds give
+$|p|\le Ca\delta(b_0R+\delta)$. Differentiating $h'=p y^2-A(u')$ yields
+\[
+ H''=2p y y'-DA[u',u']-A(u'')-(b\circ u)''.
+\]
+The three terms other than $-DA[u',u']$ are bounded in absolute value by $Ca\delta(b_0R+\delta)$, $Ca\delta^2$, and $Cb_0a\delta$, respectively. The last bound follows by differentiating $|u-o|^2$ twice and using \eqref{eq:oscillatory-window}. Choose $b_0$ small, then $R_0$ small, to make each bound at most $a\delta/12$. This gives $H''\le-a\delta/2$. Since $H'(0)=0$, integration on either side of zero gives $H(t)\le H(0)-a\delta t^2/4$. The midpoint statement in \eqref{eq:oscillatory-split} uses constant speed and uniqueness of the minimizing chord.
+
+Begin at $(o,b(o))$ and stop a branch when it reaches $h\le0$. The height deficit starts at zero and decreases by at least $d=a\lambda^2\delta^3/4$ per split. A node still at $h>0$ has $h\le b(u)$, so $|u-o|<R$ and $H>-b_0 a\delta R^2$. Hence every branch stops by depth $1+\lceil4b_0 R^2/(\lambda^2\delta^2)\rceil$. The last step moves the base by at most $C\lambda\delta\le R$ after reducing $\lambda$. Moreover $|h'|\le Ca\delta(b_0R+\delta)\le Ca\delta R$. Integrating from its positive-height parent bounds the stopped height below by $-Ca\delta^2R$.
+
+Lean checks the metric and its curvature bounds in \texttt{OscillatoryMetric.lean} and the affine split and height drop in \texttt{OscillatoryCollarSplit.lean}. In \texttt{OscillatoryNormalChart.lean}, the coordinates $q=p+\delta z$ give a smooth family across $\delta=0$, with the oscillatory phases treated as independent parameters. Compactness gives a common normal-chart radius in $z$. The radial Gauss comparison bounds lengths inside the chart, and an exit-length bound handles competitors that leave it. Equality of endpoint data in the chart gives uniqueness among affine chords. Lean thus checks the ambient length equality and the midpoint on the full interval $[-\lambda\delta,\lambda\delta]$, with $\lambda$ chosen uniformly.
+
+\section{The two-stage replacement}
+A stopped leaf of the tree in Section~15 lies within $O(a\delta^2R)$ of the zero-height plane. We now approximate its zero-height projection by a point obtained in two interpolation stages from the same three generators. The estimate uses the energy of a lifted base geodesic.
+
+Let $\alpha:[0,1]\to X$ be a path in a $\mathrm{CAT}(0)$ space with endpoints $x,y$, and let $\gamma(t)=[x,y]_t$. Suppose $f$ and $f^2$ are integrable on $[0,1]$ and that $d(x,\alpha(t))\le\int_0^t f$ and $d(\alpha(t),y)\le\int_t^1 f$ for every $t\in[0,1]$. Cauchy--Schwarz gives $d(x,\alpha(t))^2\le t\int_0^t f^2$ and $d(\alpha(t),y)^2\le(1-t)\int_t^1 f^2$. Vertex-to-side comparison at $\alpha(t)$ therefore gives
+\begin{equation*}\tag{9}\label{eq:fan-energy-excess}
+ d(\alpha(t),\gamma(t))^2\le t(1-t)\left(\int_0^1 f^2-d(x,y)^2\right)\,.
+\end{equation*}
+The interval inequality follows by integrating the square of the speed minus its mean. At $t=0,1$, both sides of~\eqref{eq:fan-energy-excess} vanish.
+
+In the metric of Section~15, the projection onto the hyperbolic base $g_B=y^{-2}|du|^2$ decreases lengths and hence distances. Write $\widehat u=(u,0)$. For a constant-speed base geodesic $\beta$ between $u,v$ of length $d_B(u,v)$, its zero-height lift has squared speed
+\begin{equation*}
+ f(t)^2=d_B(u,v)^2+\left|A(\dot\beta(t))/y(t)\right|^2
+        \le (1+\varepsilon^2)d_B(u,v)^2,
+ \qquad \varepsilon=\tfrac32 a\delta^2\,.
+\end{equation*}
+Here we take $0\le\chi\le1$ and use $|\dot\beta_i|/y\le d_B(u,v)$ for each coordinate. The ambient distance between the lifted endpoints is at least $d_B(u,v)$. Applying~\eqref{eq:fan-energy-excess} to the lift and using $t(1-t)\le1/4$ bounds the distance to its ambient chord by $\varepsilon d_B(u,v)/2$ at every fraction.
+
+Choose a base triangle $C$ with vertices $u_1,u_2,u_3$ containing $|u-o|\le2R$ and of base diameter at most $D_0R$. To obtain it, scale a fixed Euclidean triangle about the image of $o$ in a local Klein chart. On the fixed chart neighborhood, both coordinate changes and distances have bounded comparison constants. The Euclidean fan from one vertex covers that triangle, and the Klein chart takes each base segment to a straight segment. Thus every point of $C$ lies at some fraction $t$ on the base segment from $u_1$ to $v=[u_2,u_3]^B_s$ for some fraction $s$.
+
+Put $S=\{\widehat u_1,\widehat u_2,\widehat u_3\}$ and $w=[\widehat u_2,\widehat u_3]_s$. The side estimate gives $d(\widehat v,w)\le\varepsilon D_0R/2$. The apex estimate compares the zero-height lift of $[u_1,v]^B_t$ with $[\widehat u_1,\widehat v]_t$ at the same cost. Convexity of distance between paired geodesics charges at most $t\,d(\widehat v,w)$ when we replace $\widehat v$ by $w$. Hence the zero-height lift lies within $\varepsilon D_0R$ of $[\widehat u_1,w]_t\in H_2(S)$.
+
+For each stopped leaf $p=(u,h)$, the vertical segment to $\widehat u$ has length $|h|/y$. Section~15 places its base in $C$ and bounds this length by $V_0a\delta^2R$, since $y$ is bounded below. Each leaf is therefore within $(V_0+3D_0/2)a\delta^2R$ of $H_2(S)$. Replace every leaf and replay all the same interpolation fractions. At each join the new error is at most the weighted average of the child errors. If the original tree has depth at most $N$ and root $P=(o,b(o))$, the replay gives
+\begin{equation*}\tag{10}\label{eq:fan-root-replay}
+ z\in H_{N+2}(S),\qquad d(P,z)\le (V_0+3D_0/2)a\delta^2R\,.
+\end{equation*}
+
+Lean checks the energy inequality and finite-tree replay in \texttt{InterpolationEnergyFan.lean}. In \texttt{OscillatoryKleinFan.lean}, it constructs the Klein triangle and the zero-height lifts in the oscillatory metric. For $0<R\le1/1000$, it obtains the leaf bound $670a\delta^2R$ from one triple, using the ambient path-length identification and CAT(0) interpolation comparisons.
+
+\section{A height bound at every depth}
+For the three generators of Section~16, the height of any point of $H_m(S)$ is at most $Ca\delta^2R\sqrt m$. The estimate applies to every tree of depth at most $m$. We derive the chord height equation used in~\cite[Section~5]{almostconvex} and bound the weighted sum of squared chord lengths.
+
+Take a closed metric ball $U$ about $(o,0)$ of radius $D_1R$ containing $S$, where $D_1$ is a numerical constant. The metric balls are convex. By the comparison with the hyperbolic metric in Section~15, $U$ lies in the region where $\chi=1$ for small $R$. Decrease $R_0$ so that $2D_1R\le1$ and $ya\delta\le1$ on $U$. Put $f=(h/y)_+$ and parametrize a chord in $U$ with constant speed $\ell$ on $[0,1]$. Along it write $F=h/y$, $\omega=A(u')$, $Q=\omega/y$, and $k=h'+\omega$. Then $k=py^2$ for the constant momentum $p$, and
+\begin{equation*}
+ x'^2+y'^2+k^2=y^2\ell^2,\qquad
+ F''+Q'=\frac{2y'^2-y y''}{y^2}F+Q\frac{y'}{y}\,.
+\end{equation*}
+The latter equation follows by differentiating $F'=py-Q-Fy'/y$.
+
+Write $A=A_x\,dx+A_y\,dy$. The Euler--Lagrange equation for $y$ gives
+\begin{equation*}
+ \frac{d}{dt}\left(\frac{y'}{y^2}+p A_y\right)
+ =-\frac{\ell^2}{y}+p\,\partial_y A(u')\,.
+\end{equation*}
+Since $\partial_x A_y-\partial_y A_x=a\delta\cos(x/\delta)$ in $U$, this yields
+\begin{equation*}
+ 2y'^2-y y''=y^2\ell^2+y k\,a\delta\cos(x/\delta)\,x'
+             \ge y^2\ell^2(1-ya\delta)\ge0\,.
+\end{equation*}
+We also have $|Q|\le M=(3/2)a\delta^2\ell$ by the coefficient bound for $A$, and $|y'/y|\le\ell\le1$. Thus $F''+Q'\ge-M$ wherever $F>0$.
+
+Let $L_f$ be the affine interpolant of $f(0)$ and $f(1)$. If $F(t)>L_f(t)$, choose the nearest points $l<t<r$ on either side with $F\le L_f$. They exist by continuity and the endpoint inequalities. On $(l,r)$, $F>L_f\ge0$, so for $G(s)=F(s)-L_f(s)+Ms^2/2$ the function $G'+Q$ is nondecreasing. Apply the mean value theorem on $[l,t]$ and $[t,r]$. The bound on $Q$ shows that the first secant slope of $G$ exceeds the second by at most $2M$. With $F(l)\le L_f(l)$ and $F(r)\le L_f(r)$, rearrangement gives
+\begin{equation*}
+ F(t)-L_f(t)\le 2M\frac{(t-l)(r-t)}{r-l}+\frac M2(t-l)(r-t)
+              \le \frac52 M t(1-t)\,.
+\end{equation*}
+For the last inequality use $t-l\le t$ and $r-t\le1-t$, and that $uv/(u+v)$ is nondecreasing in each positive argument. At points with $F(t)\le L_f(t)$, the clipped height already lies below $L_f(t)$. We conclude for every chord in $U$ that
+\begin{equation*}\tag{11}\label{eq:shallow-chord-defect}
+ f([x,y]_t)\le(1-t)f(x)+tf(y)+\frac{15}{4}a\delta^2t(1-t)d(x,y)\,.
+\end{equation*}
+
+To sum~\eqref{eq:shallow-chord-defect}, let the root have mass one and pass fractions $1-t_i,t_i$ of the mass $\mu_i$ of each internal node $i$ to its children. Put $w_i=\mu_i t_i(1-t_i)$ and let $\ell_i$ be the child distance. Summing the height inequalities and using zero height at the generators gives $f(\mathrm{root})\le(15/4)a\delta^2\sum_i w_i\ell_i$. Since the mass at each level is at most one, $\sum_i w_i\le m/4$.
+
+At depth zero the claim follows from the zero generator heights. For $m\ge1$, take $p=(o,0)$. The squared-distance comparison bounds $w_i\ell_i^2$ above by the weighted mean child squared distance to $p$ minus the weighted parent squared distance. Summing telescopes, so $\sum_i w_i\ell_i^2\le (D_1R)^2$. Multiply $2L\ell_i\le\ell_i^2+L^2$ by $w_i$ and sum with $L=2D_1R/\sqrt m$ to get
+\begin{equation*}\tag{12}\label{eq:shallow-stage-height}
+ f(z)\le\frac{15}{8}D_1a\delta^2R\sqrt m\qquad(z\in H_m(S))\,.
+\end{equation*}
+A generator radius of zero gives a tree with all nodes equal. Each point of $H_m(S)$ has a tree of depth at most $m$ by induction on the stages.
+
+In \texttt{OscillatoryChordHeight.lean}, Lean derives the two momentum equations from the metric and checks the cutoff and speed bounds on the trapping ball. It proves~\eqref{eq:shallow-chord-defect} and~\eqref{eq:shallow-stage-height} with $D_1=600$ for the triple of Section~16, taking $R\le10^{-5}$ and $\delta\le1/2$. The proof uses the ambient path-length distance, its minimizing affine chords in the half-space chart, and the CAT(0) comparisons as inputs.
+
+\section{A matching lower bound in dimension three}
+\begin{proposition}\label{prop:depth-sharp}
+There is a numerical constant $c>0$ with the following property. For $K,D>0$ with $KD^2\le1$ and each integer $m\ge0$, there is a Hadamard three-manifold with $-K\le\sec\le-K/4$ and a three-point set $S$ of diameter at most $D$. Some point $z$ of a finite stage of $S$ satisfies
+\begin{equation*}
+ \dist(z,H_m(S))\ge c\frac{KD^3}{\sqrt{m+1}}\,.
+\end{equation*}
+In particular the same lower bound holds for $d_{\rm H}(H_m(S),Q)$.
+\end{proposition}
+
+Fix $a>0$ sufficiently small as in Section~15 and use its oscillatory metric with scale parameters $R,\delta$. The construction of Sections~15 and~16 gives a point $z$ of a finite stage with $d(P,z)\le Ca\delta^2R$, where $P=(o,b(o))$ and $C=V_0+3D_0/2$. Section~17 takes the generators in the convex metric ball $U$ of radius $D_1R$ about $(o,0)$. The point $P$ is also in $U$ for small $R$, since the vertical path from $(o,0)$ has length $b(o)=b_0a\delta R^2$. All finite stages stay in this ball.
+
+The height $f=(h/y)_+$ is $L$-Lipschitz on $U$ for a numerical $L$. Along a chord of speed~$\ell$, we have $|h'/y|\le(1+3a\delta^2/2)\ell$ by the momentum component of the speed and the bound on $|A(u')/y|$. Also $|y'/y|\le\ell$, and $|h/y|$ is uniformly bounded on the fixed coordinate patch. Differentiating $h/y$ and integrating along the chord gives the asserted Lipschitz bound, since taking the positive part is $1$-Lipschitz.
+
+Choose a fixed $0<\theta\le1$ with $\theta(LC+15D_1/8)\le b_0/2$. Set $\delta=\theta R/\sqrt{m+1}$. For every $w\in H_m(S)$, the replay and~\eqref{eq:shallow-stage-height} give
+\begin{equation*}
+ f(z)-f(w)\ge b_0a\delta R^2-a\delta^2R\left(LC+\tfrac{15}{8}D_1\sqrt m\right)
+ \ge\frac{b_0a\delta R^2}{2}\,.
+\end{equation*}
+The Lipschitz bound therefore gives $d(z,w)\ge b_0a\theta R^3/(2L\sqrt{m+1})$, including when $m=0$.
+
+Now multiply lengths by $s=\sqrt{2/K}$, which amounts to replacing $g$ by $s^2g$. This preserves the minimizing chords and their fractions. It takes $[-2,-1/2]$ to the curvature interval $[-K,-K/4]$. Put $R=\rho D/s$ for a fixed $0<\rho\le R_0$ with $2D_1\rho\le1$. The hypothesis $KD^2\le1$ gives $D\le s$, so $R\le R_0$. The diameter of $S$ after rescaling is at most $2sD_1R\le D$. Since $sR^3=\rho^3KD^3/2$, the rescaled distance from $z$ to every $w\in H_m(S)$ is at least
+\begin{equation*}
+ \frac{b_0a\theta\rho^3}{4L}\frac{KD^3}{\sqrt{m+1}}\,.
+\end{equation*}
+Taking the infimum over $w$ proves the distance bound. The witness $z$ belongs to $Q$, so the Hausdorff lower bound follows. For $m\ge3$, taking $k=\lfloor m/3\rfloor$ in Section~11 gives the matching upper rate in dimension three. The lower bound is for the worst case over the class: the wavelength and hence the metric may depend on $m$.
+
+Lean verifies Proposition~\ref{prop:depth-sharp} and the matching upper rate for~$m\ge3$. The rescaled example is complete and simply connected, with $-K\le\sec\le-K/4$. Its distance is the atlas path-length distance, and its finite stages use the unique ambient minimizing interpolation.
+
+\textbf{A lower bound for the number of leaves.} An expanded interpolation tree has one leaf for each occurrence of a generator. The next bound measures its size by this count, including repeated labels.
+
+\begin{corollary}\label{cor:expanded-leaf-lower}
+There is a numerical constant $c>0$ with the following property. For $K,D>0$ with $KD^2\le1$ and each integer $n\ge1$, there is a Hadamard three-manifold with $-K\le\sec\le-K/4$ and a three-point set $S$ of diameter at most $D$. Some point $z$ of a finite stage of $S$ satisfies
+\begin{equation*}
+ d(z,w)\ge c\frac{KD^3}{\sqrt{1+\log n}}
+\end{equation*}
+for every root $w$ of an interpolation tree with leaves in $S$ and at most $n$ leaf occurrences.
+\end{corollary}
+
+Let $p_j$ be the leaf masses of a tree, and let $\mu_i,t_i,\ell_i$ be the mass, fraction and chord length at each split. Set $h(t)=-t\log t-(1-t)\log(1-t)$ with $0\log0=0$. Splitting a mass $\mu$ into $\mu(1-t)$ and $\mu t$ increases entropy by $\mu h(t)$. Summing over the splits and using the entropy bound for $n$ outcomes gives
+\begin{equation*}
+ \sum_i\mu_i h(t_i)=-\sum_j p_j\log p_j\le\log n\,.
+\end{equation*}
+The inequality $-\log u\ge1-u$ gives $h(t)\ge2t(1-t)$, including the two endpoints. Thus $\sum_i\mu_i t_i(1-t_i)\le\frac12\log n$.
+
+Sum the linear chord defect~\eqref{eq:shallow-chord-defect} over the split nodes. The generator heights are zero, and the height at the root is at most $(15/4)a\delta^2\sum_i\mu_i t_i(1-t_i)\ell_i$. The CAT(0) energy bound gives $\sum_i\mu_i t_i(1-t_i)\ell_i^2\le (D_1R)^2$. Cauchy--Schwarz bounds the root height by $(15/8)D_1a\delta^2 R\sqrt{2\log n}$.
+
+In the proof of Proposition~\ref{prop:depth-sharp}, choose $m=\lceil 2\log n\rceil+1$ and keep $\delta=\theta R/\sqrt{m+1}$. The same height comparison separates the deep witness from every tree with at most $n$ leaves. Since $\sqrt{m+1}\le 2\sqrt{1+\log n}$, rescaling gives the claimed distance.
+
+For each sufficiently small $\varepsilon/(KD^3)$, choose $n=\lfloor\exp(c_0(KD^3/\varepsilon)^2)\rfloor$ with a fixed sufficiently small $c_0>0$. The resulting example requires more than $n$ leaf occurrences to reach accuracy~$\varepsilon$. The example may depend on the accuracy.
+
+Lean verifies Corollary~\ref{cor:expanded-leaf-lower} and the exponential lower bound on the expanded-leaf budget. The count includes every occurrence of a generator in the tree.
+
+\section{A cube-root lower bound for almost convex sets}
+A quadratic penalty turns the chord error of the clipped height into a uniform error. Its sublevel set contains the three generators, while the point from the finite replay stays a positive distance away.
+
+\begin{proposition}\label{prop:stability-cube-root}
+There is a numerical constant $c_*>0$ with the following property. Suppose $K,D>0$, $KD^2\le1$, and $0<\varepsilon\le KD^3$. There are a Hadamard three-manifold with $-K\le\sec\le-K/4$ and a nonempty compact set $\mathcal A$ of diameter at most $D$ such that
+\begin{equation*}
+ \dist([x,y]_t,\mathcal A)\le\varepsilon
+ \quad(x,y\in\mathcal A,\ 0\le t\le1).
+\end{equation*}
+Some point $z$ of the ordinary hull of $\mathcal A$ satisfies
+\begin{equation*}
+ \dist(z,\mathcal A)\ge c_* (KD^3)^{2/3}\varepsilon^{1/3}\,.
+\end{equation*}
+The same lower bound holds for the Hausdorff distance from $\mathcal A$ to its closed convex hull.
+\end{proposition}
+
+Use the oscillatory metric and generators of Sections~15 and~16, with $a>0$ fixed. In the coordinates $q=(u,h)$, put $q_0=(o,0)$ and $V(q)=|q-q_0|^2$. Choose a numerical $M$ so that the coordinate ball $U=\{V\le(MR)^2\}$ contains the generators and $P=(o,b(o))$. For small $R$, it lies in a fixed convex metric ball in the cutoff plateau. On that metric ball the Christoffel symbols are bounded and the metric is uniformly equivalent to the coordinate norm. Along a constant-speed chord of speed $\ell$, the coordinate acceleration satisfies $|q''|\le C_1|q'|^2$. Shrink the fixed ball so that $2C_1|q-q_0|\le1$. Then
+\begin{equation*}
+ V''=2|q'|^2+2\langle q-q_0,q''\rangle\ge |q'|^2\ge2c_0\ell^2
+\end{equation*}
+for a numerical $c_0>0$. Subtracting $c_0\ell^2t^2$ and using convexity gives a gain of $c_0t(1-t)\ell^2$ below the endpoint interpolant of $V$. In particular $U$ is convex. It is compact, and its diameter is at most $D_2R$ for a numerical $D_2$, by the coordinate straight paths and the upper metric bound.
+
+Set $f=(h/y)_+$, $\mu=\kappa a\delta$ with $\kappa>0$, and
+\begin{equation*}
+ G=f+\mu V,\qquad T=\mu(MR)^2,\qquad \mathcal A=\{q\in U:G(q)\le T\}\,.
+\end{equation*}
+The generators lie in $\mathcal A$, since their height is zero, and continuity makes $\mathcal A$ compact. With $\beta=(15/4)a\delta^2$, subtract the penalty gain from the chord error in~\eqref{eq:shallow-chord-defect}. The excess of $G$ over its endpoint interpolant is bounded above by
+\begin{equation*}
+ t(1-t)(\beta\ell-\mu c_0\ell^2)
+ \le \frac{\beta^2}{16\mu c_0}
+ = C_2 a\delta^3,\qquad C_2=\frac{225}{256\kappa c_0}\,.
+\end{equation*}
+
+For $q=(u,h)\in U$ take $e=(G(q)-T)_+$. If $e>0$, then $e\le f(q)$ by the cap $\mu V\le T$, so $h'=h-ye\ge0$. The vertical segment from $h$ to $h'$ remains in $U$, since $V$ decreases along it. At its endpoint $f(u,h')=f(q)-e$ and $G(u,h')\le G(q)-e=T$. The vertical metric coefficient is $y^{-2}$, so the segment has length exactly $e$. Continuity also gives a point on this segment where $G=T$. The case $e=0$ uses the original point. Thus a chord with endpoints in $\mathcal A$ is within $C_2a\delta^3$ of $\mathcal A$ at every interpolation fraction.
+
+Let $z$ be the finite-stage replay in~\eqref{eq:fan-root-replay} and put $C=V_0+3D_0/2$. Since $S\subset\mathcal A$, the point $z$ is in its ordinary hull. Let $L_f,L_G>0$ be uniform Lipschitz bounds of $f,G$ on $U$. The bound for $f$ is as in Section~18. The bound for $G$ follows by adding the derivative bound for $\mu V$ on the fixed coordinate patch. Choose $\kappa M^2\le b_0/4$. If $L_f C\delta\le b_0R/4$, the replay gives
+\begin{equation*}
+ G(z)-T\ge f(P)-L_fCa\delta^2R-T\ge b_0a\delta R^2/2\,.
+\end{equation*}
+The Lipschitz bound for $G$ converts this into $\dist(z,\mathcal A)\ge b_0a\delta R^2/(2L_G)$.
+
+As in Section~18, set $s=\sqrt{2/K}$ and $R=\rho D/s$. Choose $0<\rho\le R_0$ with $D_2\rho\le1$. Put
+\begin{equation*}
+ r=\left(\frac{\varepsilon}{KD^3}\right)^{1/3},\qquad \delta=\theta Rr\,.
+\end{equation*}
+Here $0<r\le1$. Choose a fixed $0<\theta\le1$ so that $L_f C\theta\le b_0/4$ and $C_2a\theta^3\rho^3/2\le1$. Length rescaling by $s$ gives the stated curvature interval. It makes the diameter at most $D$ and the chord error at most $s C_2 a\delta^3\le\varepsilon$. The distance from the witness to the rescaled set is at least
+\begin{equation*}
+ \frac{b_0a\theta\rho^3}{4L_G}(KD^3)^{2/3}\varepsilon^{1/3}\,,
+\end{equation*}
+since $sR^3=\rho^3KD^3/2$. The witness is in the ordinary hull, so its distance to the set also bounds the Hausdorff distance from below.
+
+Lean verifies Proposition~\ref{prop:stability-cube-root}. The cube-root example is the case~$q=0$ of the pinched manifold construction, with a compact sublevel set and a finite-stage witness for the lower distance bound.
+
+\section{Sharp stability for power defects}
+An error of order $\ell^2$ on short chords combines with the uniform error of Section~19 to give the stability exponent $1/(3-q)$. We use the convention $\ell^0=1$, including at $\ell=0$.
+
+\begin{proposition}\label{prop:stability-powers}
+Let $0\le q\le2$, $K,D>0$, $KD^2\le1$, and $0<\varepsilon\le KD^{3-q}$. Put $\alpha=1/(3-q)$. Among nonempty compact sets $\mathcal A$ of diameter at most $D$ in Hadamard three-manifolds with $\sec\ge-K$ on the closed $D$-neighborhood of their closed convex hulls and
+\begin{equation*}
+ \dist([x,y]_{1/2},\mathcal A)\le\varepsilon d(x,y)^q
+ \qquad(x,y\in\mathcal A),
+\end{equation*}
+the supremum of the Hausdorff distance to the closed convex hull is bounded above and below by positive numerical multiples of $K^{1-\alpha}D^2\varepsilon^\alpha$. The lower examples satisfy the defect bound at every fraction $t\in[0,1]$ and have $-K\le\sec\le-K/4$.
+\end{proposition}
+
+Use the cutoff plateau and chord coordinates of Section~17, with $\ell=d(x,y)$ and $F=h/y$. Write $Q=\omega/y$ for $\omega=A(u')$, and $Y=y'/y$. From the height equation of Section~17,
+\begin{equation*}
+ F''=\frac{2y'^2-y y''}{y^2}F-\frac{\omega'}{y}+2QY\,.
+\end{equation*}
+Coordinate speeds are bounded by $C\ell$ and coordinate accelerations by $C\ell^2$ by the metric bounds and the geodesic equation on the fixed patch. The coefficients of $A$ have size $O(a\delta^2)$ and their first derivatives have size $O(a\delta)$. Differentiating $A(u')$ gives $|\omega'|\le Ca\delta\ell^2$. Also $|QY|\le Ca\delta^2\ell^2$. Since the coefficient of $F$ is nonnegative, $F''\ge-Ca\delta\ell^2$ where $F>0$.
+
+The positive-part comparison in Section~17, with the derivative term set to zero, bounds the excess of $f=F_+$ by $Ca\delta\ell^2t(1-t)$. For the penalized height $G$ of Section~19, the convex penalty preserves this bound. Its uniform bound from that section is $Ca\delta^3$. Hence the exact vertical correction gives
+\begin{equation*}
+ \dist([x,y]_t,\mathcal A)\le Ca\min(\delta^3,\delta\ell^2)
+ \le Ca\delta^{3-q}\ell^q\,.
+\end{equation*}
+For the last inequality compare $\ell$ with $\delta$. If $\ell\ge\delta$, use the first term and $\delta^q\le\ell^q$. If $0<\ell\le\delta$, use the second term and $\ell^{2-q}\le\delta^{2-q}$. The quadratic bound gives zero at a chord of length zero.
+
+As in Section~19, set $s=\sqrt{2/K}$ and $R=\rho D/s$. Take $r=(\varepsilon/(KD^{3-q}))^\alpha$ and $\delta=\theta Rr$ with fixed sufficiently small $\theta,\rho>0$. We have $r\le1$, so the same witness gap and diameter bounds apply. Rescaling lengths by $s$ multiplies the defect coefficient by $s^{1-q}$. In particular
+\begin{equation*}
+ Ca s^{1-q}\delta^{3-q}=\tfrac12 Ca(\theta\rho)^{3-q}\varepsilon\le\varepsilon
+\end{equation*}
+with one choice of constants for $0\le q\le2$. The physical gap has size at least $cs a\delta R^2=c' K^{1-\alpha}D^2\varepsilon^\alpha$. At $q=0,1,2$ the exponents are $1/3,1/2,1$, respectively. The corresponding scales are $K^{2/3}D^2\varepsilon^{1/3}$, $K^{1/2}D^2\varepsilon^{1/2}$, and $D^2\varepsilon$.
+
+\textbf{Upper estimate.} We give the midpoint replay argument of~\cite[Section~2]{almostconvex}. Fix a point of $H_m(\mathcal A)$ with $m\ge1$ and choose a tree of depth at most $m$ for it. At each split, write $[x,y]_t$ as the midpoint of $x$ and $[x,y]_{2t}$ for $t\le1/2$, or of $[x,y]_{2t-1}$ and $y$ for $t>1/2$. In each split, truncate the parameter recursion after $n$ midpoint steps by returning the left child subtree in place of the remaining interpolant. The terminal replacement therefore uses a subtree with leaves in $\mathcal A$. Each midpoint toward the root halves the remaining mass and the propagated error. Thus the expected number of midpoint steps per split is at most two, and the error per split is at most $D/2^n$. Convexity of paired distances gives an error at the root of at most $mD/2^n$. The finite midpoint trees have expected depth $W\le2m$, uniformly in $n$.
+
+Replay the midpoint tree from its leaves. At each internal node $i$, replace the midpoint of its two replayed children by a nearest point of the compact set $\mathcal A$. Let $e_i$ be the distance of this move, $\ell_i$ the distance between the children, and $\mu_i$ the node mass. Put $E=\sum_i\mu_i e_i$ and $W=\sum_i\mu_i$. Convexity of paired distances bounds the error at the root by $E$. For a fixed $o\in\mathcal A$, the replayed points and their midpoints are within $D$ of $o$. A move of length $e_i$ changes squared distance to $o$ by at most $2De_i$. The squared-distance comparison and cancellation of internal contributions give
+\begin{equation*}
+ \sum_i\mu_i\ell_i^2\le4D^2+8DE\,.
+\end{equation*}
+Put $M=2m$, $p=q/2$, and $B=\varepsilon D^q M^{1-p}$. Since $s^p\le1+s$ for $s\ge0$ and $0\le p\le1$, the midpoint hypothesis gives $e_i\le(B/M)(1+M\ell_i^2/D^2)$. Weighting by $\mu_i$ and using the energy estimate gives
+\begin{equation*}
+ E\le 5B+\frac{8B}{D}E\,.
+\end{equation*}
+If $16B\le D$ then $E\le10B$. If $16B>D$, the distance to $\mathcal A$ is at most $D$ because the ball of radius $D$ about $o$ contains the hull. In both cases the distance from the root of the midpoint tree to $\mathcal A$ is at most $16B$. Letting $n\to\infty$ yields the bound $32\varepsilon D^q m^{1-q/2}$ at every point of $H_m(\mathcal A)$, including for $q=0$ and $q=2$.
+
+Apply (6) at depth $3k$ in dimension three. The replay uses the ambient CAT(0) comparison, and (6) uses the sectional lower bound on the closed $D$-neighborhood of the hull. With $\sigma=\varepsilon D^{q-1}$ and $\kappa=KD^2$, the Hausdorff error divided by $D$ is at most
+$C(\sigma k^{1-q/2}+\kappa/\sqrt{k})$. For $0<\sigma\le\kappa$, choose
+$k=\lceil(\kappa/\sigma)^{2/(3-q)}\rceil$. Both terms are at most numerical multiples of $\kappa^{1-\alpha}\sigma^\alpha$, which gives the stated upper estimate after multiplication by $D$.
+
+Lean verifies both bounds on the supremum in Proposition~\ref{prop:stability-powers}. The lower examples satisfy global pinching and the defect bound at every chord fraction, with one positive lower-bound constant for~$0\le q\le2$. The upper bound with constant~$368$ uses the midpoint defect and the sectional lower bound on the closed $D$-neighborhood of the hull.
+
+\section*{Formal verification}
+The numbered results listed in the accompanying \href{https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth}{theorem-to-Lean index} have been verified end to end in Lean~4.19.0. The index identifies the Lean declaration for each statement. Lean verifies the packing bound in normal coordinates. Section~12 also gives a Bishop--Gromov proof.
+
+\section*{Disclosure on AI Use}
+OpenAI models assisted with proof review and Lean formalization, including the interpolation-depth bounds and the sharpness examples. AI tools also assisted with manuscript editing. I take responsibility for the paper.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{alexander} S. Alexander, V. Kapovitch and A. Petrunin, \href{https://anton-petrunin.github.io/book/arXiv.pdf}{\emph{Alexandrov geometry: foundations}}, Chapters 8--9, especially lower triangle comparison and first variation in CAT spaces.
+
+\bibitem{goodwin} A. Goodwin, \emph{A finite set with noncompact closed convex hull in a Hadamard space}, \href{https://arxiv.org/abs/2609.06455}{arXiv:2609.06455}.
+
+\bibitem{lytchak} A. Lytchak, \emph{Non-compact convex hulls in CAT(0) spaces revisited}, \href{https://arxiv.org/abs/2609.12189}{arXiv:2609.12189}.
+
+\bibitem{petrunin} A. Petrunin, \href{https://mathoverflow.net/questions/6627/convex-hull-in-cat0}{\emph{Convex hull in CAT(0)}}, MathOverflow, 23 November 2009, question 6627.
+
+\bibitem{dyer} R. Dyer, G. Vegter and M. Wintraecken, \href{https://doi.org/10.1007/s10711-015-0069-5}{\emph{Riemannian simplices and triangulations}}, Geom. Dedicata \textbf{179} (2015), 91--138, Lemma~8.
+
+\bibitem{morgan} J. Morgan and G. Tian, \href{https://www.claymath.org/wp-content/uploads/2022/03/Ricci-pdf.pdf\#page=62}{\emph{Ricci Flow and the Poincaré Conjecture}}, Clay Mathematics Monographs 3 (2007), Theorem~1.34.
+
+\bibitem{almostconvex} \emph{How close is an almost convex set to its hull?}, unsigned, unpublished research note, 12 December 2026, 6 pp.
+
+\bibitem{kuperberg} G. Kuperberg, \href{https://mathoverflow.net/questions/6627/convex-hull-in-cat0/7974\#7974}{Answer to \emph{Convex hull in CAT(0)}}, MathOverflow, 6 December 2009.
+\end{thebibliography}
+\end{document}
