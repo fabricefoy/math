@@ -29,7 +29,7 @@ The project pins Lean 4.19.0. See the [build instructions](lean/BUILD.md) for ma
 
 ## Author
 
-[Fabrice A. Foy](https://orcid.org/0000-0002-2694-9877) works on metric geometry, geodesic convexity, and formalization in Lean.
+[Fabrice A. Foy](https://orcid.org/0000-0002-2694-9877) is a Chicago- and Paris-based mathematician, machine learning researcher, and quantitative portfolio manager. His work spans differential geometry, functional analysis, formal verification in Lean, and statistical learning. His mathematics centers on Riemannian geometry, including three-point geodesic hulls, constant sectional curvature rigidity, and Einstein manifolds, plus convex analysis and KKM spaces. His applied research covers representation geometry, neuro-symbolic reasoning, high-dimensional factor modeling, and stochastic optimization. He holds two mathematics MSc degrees (Université Bordeaux I and Université Blaise Pascal), an MSc in Data Science (Illinois Tech), and an MBA (Stuart School of Business).
 
 ## Licenses
 
