@@ -180,33 +180,37 @@ In Lean~4.19.0, \nolinkurl{cycle_game_paper} in
 \nolinkurl{FoldedAnnulusNashKKM.lean} combines all three assertions of
 Theorem~\ref{thm:nash} for the same game and hulls. The checked properties include joint continuity, quasiconcavity with respect to the hulls, absence of a pure equilibrium for the full game, and existence of a pure equilibrium for each proper restriction and each fixed outside profile. See \nolinkurl{FoldedAnnulusCycleNash.lean}. The module \nolinkurl{FoldedAnnulusNashKKM.lean} checks failure of both full-label KKM principles on the full product and success on every proper subproduct. Lean derives failure from a general result about maps that avoid coincidence. The proof above constructs the KKM witnesses using the square. The proper subproduct proof transports universality from the ordered product and handles empty and singleton subproducts directly. The nonconsecutive active set \(\{0,2,3\}\) in the four-player game is an explicit instance. The discussion of Park's and Tkacz's results uses the cited papers. See \href{https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md\#kkm-nash}{theorem-to-Lean index}.
 
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
 
 \bibitem{Hol69}
-W. Holszty\'nski, \emph{On the composition and products of universal
-mappings}, Fund. Math. \textbf{64} (1969), 181--188.
-\href{https://doi.org/10.4064/fm-64-2-181-188}{DOI}.
+W.~Holszty\'nski, \emph{On the composition and products of universal
+mappings}, Fund. Math. \textbf{64} (1969), no.~2, 181--188.
+\href{https://doi.org/10.4064/fm-64-2-181-188}{doi:10.4064/fm-64-2-181-188}.
 
 \bibitem{HS}
-W. Holszty\'nski and R. Strube, \emph{Universal maps of Cartesian
-products}, Fund. Math. \textbf{105} (1980), 171--178.
-\href{https://doi.org/10.4064/fm-105-3-171-178}{DOI}.
+W.~Holszty\'nski and R.~Strube, \emph{Universal maps of Cartesian
+products}, Fund. Math. \textbf{105} (1980), no.~3, 171--178.
+\href{https://doi.org/10.4064/fm-105-3-171-178}{doi:10.4064/fm-105-3-171-178}.
 
 \bibitem{Park}
-S. Park, \emph{Generalizations of the Nash equilibrium theorem in the
+S.~Park, \emph{Generalizations of the Nash equilibrium theorem in the
 KKM theory}, Fixed Point Theory Appl. \textbf{2010}, article 234706.
-\href{https://doi.org/10.1155/2010/234706}{DOI}.
+\href{https://doi.org/10.1155/2010/234706}{doi:10.1155/2010/234706}.
 
 \bibitem{Strube}
-R. F. E. Strube, \emph{A map of a polyhedron onto a disk}, Canad.
-Math. Bull. \textbf{19} (1976), 483--485.
-\href{https://doi.org/10.4153/CMB-1976-072-3}{DOI}.
+R.~F.~E.~Strube, \emph{A map of a polyhedron onto a disk}, Canad.
+Math. Bull. \textbf{19} (1976), no.~4, 483--485.
+\href{https://doi.org/10.4153/CMB-1976-072-3}{doi:10.4153/CMB-1976-072-3}.
 
 \bibitem{Tkacz}
-P. Tkacz, \emph{KKM, \(L^*\), Sperner principles and Nash equilibrium},
+P.~Tkacz, \emph{KKM, \(L^*\), Sperner principles and Nash equilibrium},
 J. Fixed Point Theory Appl. \textbf{28} (2026), article 24.
-\href{https://doi.org/10.1007/s11784-026-01279-7}{DOI}.
+\href{https://doi.org/10.1007/s11784-026-01279-7}{doi:10.1007/s11784-026-01279-7}.
 
 \end{thebibliography}
 \end{document}
