@@ -1,0 +1,544 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Midpoint maximum principles and projective flatness}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Midpoint maximum principles and projective flatness},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Linear maximum bounds for approximately midpoint-convex Lipschitz functions
+on small three-point hull closures characterize local projective flatness
+of smooth torsion-free connections in dimension at least three. A finite-tree
+cost shows that an omitted extreme point precludes any such bound. The
+same condition on a connected Riemannian manifold characterizes constant
+sectional curvature.
+\end{abstract}
+
+\section{Short hulls and the maximum bound}
+Let $\nabla$ be a smooth torsion-free connection on a manifold $M$.
+Near each $p$, use the endpoint inverse near zero velocity to select
+the short geodesic $c_{xy}:[0,1]\to M$ from $x$ to $y$, with affine
+parameter $t\in[0,1]$. Put $m(x,y)=c_{xy}(1/2)$. In a coordinate chart,
+the geodesic equation gives
+\begin{equation*}
+ (|x-p|^2)''=2\bigl(|\dot x|^2-\langle x-p,\Gamma_x(\dot x,\dot x)\rangle\bigr)
+ \ge |\dot x|^2
+\end{equation*}
+where $|x-p|\|\Gamma_x\|\le 1/2$. Continuous dependence at zero velocity
+ensures that the selected chords for sufficiently close endpoints stay
+in this region. Convexity of the squared radius then makes every
+sufficiently small closed coordinate ball centered at $p$ a compact trap.
+Any two endpoint inverses agree on a common smaller trap by uniqueness
+of the geodesic flow and of the local endpoint inverse. A change of
+coordinates transports both the chord and its affine parameter.
+
+For a triple $S$ in the trap, set $\mathcal H_0(S)=S$ and
+\begin{equation*}
+ \mathcal H_{j+1}(S)=\{c_{xy}(t):x,y\in\mathcal H_j(S),\ 0\le t\le1\},
+ \qquad \mathcal H(S)=\bigcup_{j\ge0}\mathcal H_j(S),\quad
+ Q(S)=\overline{\mathcal H(S)}.
+\end{equation*}
+Constant segments make the stages increasing. The union is closed
+under selected segments, and the closure has the same property by
+continuity in the endpoints. All stages stay in the trap, so $Q(S)$
+is compact. The stages agree for endpoint selections on neighborhoods
+containing a common trap. In the Riemannian case, choose the trap
+inside a strongly convex normal neighborhood where the selected
+segments are the unique constant-speed ambient minimizing segments.
+
+On $Q(S)$ use the Euclidean distance of the chosen coordinates.
+The \emph{maximum bound} for $S$ means that some $C_S\in\R$ has the
+following property. For every $\varepsilon>0$ and every $1$-Lipschitz
+$f:Q(S)\to\R$, the inequality
+\begin{equation}\label{eq:mid}
+ f(m(x,y))\le \tfrac12(f(x)+f(y))+\varepsilon \qquad(x,y\in Q(S))
+\end{equation}
+implies
+\begin{equation}\label{eq:bound}
+ \max_{Q(S)}f\le \max_S f+C_S\varepsilon.
+\end{equation}
+The local property at $p$ requires this bound for every
+$S=\{p,b,c\}$ with $b,c$ in a neighborhood $U_p$ inside the trap.
+The constant may depend on $S$. If two coordinate distances satisfy
+$d_2\le Ld_1$, a $1$-Lipschitz function for $d_2$ becomes
+$1$-Lipschitz for $d_1$ upon division by $L$. Dividing the defect by
+the same factor preserves $C_S$. Thus the property is invariant
+under bi-Lipschitz changes of coordinate distance.
+Appendix~\ref{app:formal} records the scope of the Lean checks.
+
+\section{A finite-tree obstruction}
+The midpoint operation in the next lemma need not be symmetric.
+
+\begin{lemma}\label{lem:tree}
+Let $(Q,d)$ be a compact metric space, $m:Q^2\to Q$ continuous, and
+$S\subset Q$ nonempty and closed. Suppose $P\in Q\setminus S$ and
+$m(x,y)=P$ implies $x=y=P$. For every $C\in\R$ there is $\delta>0$
+such that for each $0<\varepsilon<\delta$ there is a $1$-Lipschitz
+$f:Q\to\R$ with $f|_S=0$, satisfying the midpoint inequality in
+\eqref{eq:mid} and $f(P)>C\varepsilon$.
+\end{lemma}
+\begin{proof}
+For a nonnegative integer $k$, consider paths of length $0\le j\le k$, with $x_0=P$,
+$x_1,\ldots,x_j\in Q$ and siblings $y_0,\ldots,y_{j-1}\in Q$.
+Let $r_k$ be the minimum, over these choices, of
+\[
+ d(x_j,S)+\sum_{i=0}^{j-1}
+ \min\{d(x_i,m(x_{i+1},y_i)),d(x_i,m(y_i,x_{i+1}))\}.
+\]
+Each fixed-length domain is compact, the expression is continuous, and
+there are finitely many lengths. If the attained minimum were zero,
+extremality would force $x_1=P$, then $x_2=P$, and so on. The terminal
+distance would give $P\in S$, a contradiction. Thus $r_k>0$.
+
+Label a finite full ordered binary tree by points of $Q$, with root $x$.
+At an internal node with label $z$ and children $z_0,z_1$, charge
+$\varepsilon+d(z,m(z_0,z_1))$. At a leaf with label $z$, charge $d(z,S)$.
+Weight a charge at depth $i$ by $2^{-i}$. Define $f(x)$ as the infimum
+of total costs over these trees. Costs are nonnegative, and the one-node
+tree gives $f(x)\le d(x,S)$, so $f|_S=0$. Changing only the root changes
+its charge by at most the distance moved, proving the Lipschitz bound
+by taking infima in both directions. Graft two nearly optimal trees
+under a new root labeled by the exact midpoint of their roots.
+The new root costs $\varepsilon$ and all subtree weights are halved.
+Letting the approximation error tend to zero gives the midpoint inequality.
+
+For a tree rooted at $P$ with a leaf at depth $j\le k$, the costs along
+that branch are at least $2^{-k}r_k$: all weights on it are at least
+$2^{-k}$ and the ordered discrepancies dominate their minima above.
+Otherwise every node at depths $0,\ldots,k$ is internal. Each of
+these $k+1$ levels has total weight one and contributes at least
+$\varepsilon$, so the cost is at least $(k+1)\varepsilon$.
+Taking the infimum yields
+\[
+ f(P)\ge\min\{2^{-k}r_k,(k+1)\varepsilon\}.
+\]
+Choose $k+1>C$ and $\delta=2^{-k}r_k/(k+1)$. The lower bound is then
+$(k+1)\varepsilon>C\varepsilon$.
+\end{proof}
+The weights are the probabilities of reaching each node when its two
+children are chosen with equal probability. The proof adapts the finite
+argument of~\cite[pp.~1--2]{maximum} to possibly asymmetric operations
+by taking the smaller of the two ordered discrepancies. For related estimates on
+Euclidean simplices, see Dilworth, Howard and Roberts~\cite{dhr}.
+
+\section{Projective curvature}
+Throughout this section $n\ge3$.
+Use the convention
+\[
+ R(A,B)C=\nabla_A\nabla_B C-\nabla_B\nabla_A C-\nabla_{[A,B]}C .
+\]
+The following algebraic test does not require symmetric Ricci curvature.
+Put
+\[
+ \rho(b,c)=\tr[a\mapsto R(a,b)c],\qquad
+ P(b,c)=\frac{n\rho(b,c)+\rho(c,b)}{n^2-1}
+\]
+and define the projective Weyl tensor by
+\begin{equation}\label{eq:weyl}
+ W(a,b)c=R(a,b)c-
+ \bigl(P(b,c)a-P(a,c)b-(P(a,b)-P(b,a))c\bigr).
+\end{equation}
+\begin{lemma}\label{lem:planes}
+At a point, $W=0$ if and only if $R(a,b)$ preserves
+$\operatorname{span}(a,b)$ for every independent pair $a,b$.
+\end{lemma}
+\begin{proof}
+The subtracted tensor preserves planes, satisfies the first Bianchi
+identity and has Ricci contraction $nP(b,c)-P(c,b)=\rho(b,c)$.
+Thus $W$ satisfies Bianchi and has zero Ricci contraction. Tracing Bianchi
+also gives $\tr[c\mapsto W(a,b)c]=0$.
+
+Suppose every plane is preserved. For fixed $b\ne0$, the map
+$a\mapsto W(a,b)b$ kills $b$ and induces a line-preserving map on the
+quotient by $\R b$. Testing independent vectors and their sum shows
+that this induced map is scalar. Its trace is zero, so it is zero.
+Consequently $W(a,b)b=k_b b$ for each fixed $a$ and $b\ne0$.
+
+Fix $a,b$ with $b\ne0$ and set $L(c)=W(a,b)c+W(a,c)b$.
+For $c$ independent of $b$, apply the preceding conclusion at $b+c$
+and $b-c$. Comparing the coefficients of $b,c$ gives
+$L(c)=k_b c+k_c b$. For $c$ proportional to $b$, the same quotient
+conclusion is immediate. Hence $L$ is $k_b I$ modulo $\R b$ and
+$L(b)=2k_b b$. Its trace is $(n+1)k_b$, but both summands of $L$
+have zero trace by the two contractions of $W$. Thus $k_b=0$.
+Polarization of $W(a,b)b=0$ makes $W$ alternating in its last two
+arguments. It is already alternating in its first two, so Bianchi
+gives $3W=0$. The converse follows directly from
+\eqref{eq:weyl}.
+\end{proof}
+
+\section{Maximum principles and straight paths}
+\begin{theorem}\label{thm:main}
+For a smooth torsion-free affine connection in dimension $n\ge3$,
+local projective flatness is equivalent to the maximum bound
+\eqref{eq:bound} at every point on all sufficiently small anchored triples.
+In the projectively flat case one can take $C_S=4$.
+\end{theorem}
+\begin{proof}
+In a straight-path chart, selected affine geodesics have straight
+segment traces. Shrink to a convex coordinate neighborhood inside a
+common trap. In these coordinates $\mathcal H(S)$ is the Euclidean triangle.
+Each point is on a segment from a vertex to the opposite side, and
+the triangle contains all its joining segments. Compactness gives
+$Q(S)=\mathcal H(S)$. This includes coincident and collinear vertices.
+
+On a selected chord $c:[0,1]\to Q$ with endpoints $x,y$, let $z=c(t)$
+maximize $f$ on the chord. If $t\le1/2$, then $z$ is the affine midpoint
+of $x,c(2t)$. If $t\ge1/2$, it is the midpoint of $c(2t-1),y$.
+The selected subchords agree by uniqueness and affine reparametrization.
+With $B=\max(f(x),f(y))$, the midpoint inequality gives
+$f(z)\le(B+f(z))/2+\varepsilon$. Thus the chord maximum is at most
+$B+2\varepsilon$. Applying this twice to the triangle gives
+$\max_Q f\le\max_S f+4\varepsilon$. The straight chart need not
+parametrize affine time at constant speed.
+
+Conversely, suppose the bound holds at every point. If $W_p\ne0$,
+Lemma~\ref{lem:planes} supplies an independent pair $a,b$ whose plane
+is not preserved by $R_p(a,b)$. In centered normal coordinates take
+$S_r=\{0,ra,rb\}$. For every sufficiently small $r>0$ this triple is
+in the prescribed neighborhood of $p$. Proposition~\ref{prop:cubic}
+gives a compact closure with a missing chord-extreme point. The
+connection law intertwines the geodesic sprays under a coordinate
+change $q$:
+\[
+ D^2q(a,b)+\Gamma(Dq\,a,Dq\,b)=Dq\,\Lambda(a,b).
+\]
+Flow uniqueness and the common trap identify the selected chords in
+both charts and hence every stage and its closure. On this small compact
+trap the coordinate distances are bi-Lipschitz equivalent. The rescaling
+argument in Section~1 transfers~\eqref{eq:bound} to normal coordinates
+with the same $C_S$. The midpoint on $Q$ is continuous.
+If $m(x,y)$ equals the missing point, extremality forces $x=y$,
+and a constant segment has its own endpoint as midpoint.
+The point is not in $S$. The finite-tree lemma, with $C=C_S$,
+contradicts \eqref{eq:bound}. Hence $W$ vanishes at every point.
+
+For a smooth torsion-free connection in dimension at least three,
+vanishing of $W$ on a neighborhood gives a local straight-path chart
+by Burstall and Rawnsley~\cite[Theorem~5.6]{burstall}.
+\end{proof}
+
+\begin{corollary}\label{cor:riem}
+On a connected smooth Riemannian manifold of dimension $n\ge3$, the
+maximum bound on all sufficiently small anchored triples at every point,
+using the Levi-Civita connection, is equivalent to constant sectional
+curvature.
+\end{corollary}
+\begin{proof}
+The theorem and Lemma~\ref{lem:planes} give preservation of each
+curvature plane. For a unit $u$, the linear map $v\mapsto R(v,u)u$
+preserves $u^\perp$ by metric skew symmetry and preserves every line
+there. It is scalar, say $k_u I$. Orthogonal unit vectors have the same
+factor by sectional symmetry. Any two unit vectors admit a common
+perpendicular in dimension at least three, so the factor is $k(p)$.
+Polarization of the sectional curvature identity gives
+\[
+ R(a,b)c=k(p)\bigl(g(b,c)a-g(a,c)b\bigr).
+\]
+The factor is smooth locally, for example by taking the scalar
+curvature divided by $n(n-1)$. Contracted Bianchi with
+$\operatorname{Ric}=(n-1)kg$ gives $(n-2)\,dk=0$. Connectedness
+makes $k$ constant. Conversely the displayed identity for constant
+sectional curvature gives $P=kg$ and $W=0$ in \eqref{eq:weyl}, and
+Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\appendix
+\section{The cubic obstruction in an affine trap}\label{app:cubic}
+We give the affine proof used in Theorem~\ref{thm:main}. It follows the
+cubic contact argument of the companion preprint
+\cite[Proposition~3 and the appendices on signed contacts and traps]{companion}.
+We use an auxiliary Euclidean inner product to measure coordinate errors.
+
+\begin{proposition}[Cubic obstruction]\label{prop:cubic}
+Let a torsion-free connection have $C^2$ symbols in centered normal
+coordinates on a finite-dimensional vector space $E$. Select short
+segments by the endpoint inverse near $(0,0)$. For independent $a,b$ put
+$L=\operatorname{span}(a,b)$. If either $R_0(a,b)a$ or $R_0(a,b)b$
+has nonzero image in $E/L$, then for every sufficiently small $r>0$
+the local hull of $\{0,ra,rb\}$ has compact closure and a point in its
+closure outside the hull that is interior to no nonconstant selected
+segment with endpoints in that closure. The stages agree for two
+endpoint selections of the same connection on neighborhoods containing
+a common shrinking trap.
+\end{proposition}
+
+The proof confines a corrected height maximum to the interior of the
+limiting triangle. A signed Jacobi inequality then rules out every chord
+through that maximum.
+
+\subsection{Scaling and height}
+Choose an auxiliary Euclidean norm on $E$ and write $E=L\oplus N$
+orthogonally. Choose $D>\max(1,|a|^2,|b|^2)$. In coordinates $X=x a+y b+Z$,
+$Z\in N$, scale the original coordinates by $r$, so that the vertices are
+$0,a,b$. The scaled closed ball $|X|\le\sqrt D$ is a compact trap for
+small $r$: the squared radius estimate in the first section applies in
+the unscaled ball. The endpoint inverse and flow at rest bound the
+unscaled speed of its segments by $O(r)$, uniformly on $[0,1]$.
+Write $H_r$ for the increasing union of stages and $Q_r$ for its
+closure in scaled coordinates. It is compact and closed under segments.
+
+For a scaled affine geodesic with $V=X'$ the acceleration is
+\begin{equation}\label{eq:acc}
+ X''=-\tfrac23r^2R_0(X,V)V+O(r^3)|V|^2 .
+\end{equation}
+Indeed, write $A(X;V,W)=D\Gamma_0[X](V,W)$. The radial equation
+$\Gamma(X)(X,X)=0$ gives
+$A(X;V,V)+2A(V;X,V)=0$ by polarization. Since $\Gamma(0)=0$,
+$R_0(X,V)V=A(X;V,V)-A(V;X,V)=\frac32 A(X;V,V)$.
+Taylor expansion of $-r\Gamma(rX)(V,V)$ proves \eqref{eq:acc}
+uniformly in the ball.
+
+Let $\Delta=\operatorname{conv}\{0,a,b\}$. For each unit covector $e$,
+$e(X)+Cr^2|X|^2$ is convex in affine time along these segments for
+a common $C$, by \eqref{eq:acc} and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Its maximum over the stages is bounded
+by the maximum at the vertices. Taking all unit covectors and passing
+to the closure gives
+\begin{equation}\label{eq:near}
+ \operatorname{dist}(X,\Delta)=O(r^2),\quad |Z|=O(r^2),\quad
+ s\ge-C_0r^2\quad(s=x,y,1-x-y)
+\end{equation}
+on $Q_r$. The distance bound follows from the support description of
+the Euclidean $O(r^2)$ neighborhood of $\Delta$.
+
+Choose a unit $\nu\in N$ detecting one of the two transverse curvature
+vectors. Put
+\[
+ u=\tfrac13\langle\nu,R_0(a,b)a\rangle,\quad
+ v=\tfrac13\langle\nu,R_0(a,b)b\rangle,\quad \gamma=v-u .
+\]
+Reverse $\nu$ if necessary to ensure $\gamma uv\ge0$. The pair $(u,v)$ is nonzero.
+Define $z=r^{-2}\langle\nu,Z\rangle$ and $\phi=z-\gamma xy$.
+Write $V=\xi a+\eta b+W$ with $W\in N$. Equations
+\eqref{eq:acc} and \eqref{eq:near} give
+\begin{align}
+ \phi''&=\mathcal P+O(r|V|^2+|W|\,|V|),\label{eq:height}\\
+ \mathcal P&=-2(x\eta-y\xi)(u\xi+v\eta)-2\gamma\xi\eta.\notag
+\end{align}
+In fact the normal component of \eqref{eq:acc}, divided by $r^2$,
+gives the first term of $\mathcal P$. Terms involving $Z,W$ have the indicated
+error. The second term is the mixed derivative of $-\gamma xy$.
+
+\subsection{The boundary and centroid tests}
+For any of the three slacks $s=x,y,1-x-y$, the polynomial $\mathcal P$
+vanishes when $s=s'=0$. For the third slack this uses
+$x+y=1$, $\eta=-\xi$, and $\gamma=v-u$. Consequently, on the bounded
+trap,
+\[
+ |\mathcal P|\le C\bigl(|s||V|^2+|s'|\,|V|\bigr).
+\]
+We claim that if $r_j\downarrow0$, $X_j\in Q_{r_j}$ and $X_j$ tends to
+a point of the relative boundary of $\Delta$, then
+\begin{equation}\label{eq:edge}
+ \phi(X_j)\longrightarrow0.
+\end{equation}
+Fix a slack $s$ zero at that limit. For either sign consider
+\[
+ G=\pm \phi+(\delta+Ks)(|X|^2-D)+M\bigl(s(s-1)+|Z|^2\bigr),
+ \qquad \delta,K,M>0.
+\]
+Its values at the vertices are nonpositive. Along a segment in $Q_r$,
+the product rule, \eqref{eq:acc} and \eqref{eq:height} give, with a
+constant $C$ independent of these three parameters,
+\begin{align*}
+ G''\ \ge{}&
+ [2\delta+2Ks-C|s|-Cr-C(\delta+K+M)r^2]|V|^2\\
+ &+2M((s')^2+|W|^2)-C((1+K)|s'|+|W|)|V|.
+\end{align*}
+Here $s''$ and $Z''$ are $O(r^2)|V|^2$, and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Increase $C$ to work for all slacks.
+Take $K=C+1$ and
+\[
+ M=\frac{C^2((1+K)^2+1)+1}{\delta}.
+\]
+Completing the two squares costs at most $\delta|V|^2/2$.
+By \eqref{eq:near}, $2Ks-C|s|\ge -(2K+C)C_0r^2$.
+For fixed $\delta$, sufficiently small $r$ absorbs the remaining
+terms into $\delta|V|^2/2$. Thus $G''\ge\delta|V|^2$.
+Convexity gives $G\le0$ on each stage and then on $Q_r$. Since
+$s(X_j),Z(X_j)\to0$, both signs give $\limsup |\phi(X_j)|\le\delta D$.
+Letting $\delta\downarrow0$ proves \eqref{eq:edge}.
+
+For fixed $A,B\in\Delta$ write $d=B-A$ and
+$\omega(A,B)=x_Ay_B-y_Ax_B$. If the endpoints of a scaled chord
+$X(t)$ differ by $O(r^2)$ from $A,B$, respectively, then
+$X(t)=(1-t)A+tB+O(r^2)$ in $C^1$: its speed is bounded and
+\eqref{eq:acc} bounds its acceleration, while its endpoint errors
+are $O(r^2)$. The normal component of \eqref{eq:acc} gives
+\[
+ z''=-2\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+Integrating with the actual endpoint heights gives
+\[
+ z(t)=(1-t)z(0)+tz(1)
+       +t(1-t)\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+From each vertex travel to the midpoint of the opposite side and
+take the point at affine time $2/3$ on that chord. These three
+points belong to stage two and tend to $(a+b)/3$. The displayed
+formula gives their limiting $z$ values, in order $0,a,b$,
+\[
+ \frac{\gamma}{6},\quad\frac{v-2u}{18},\quad
+ \frac{2v-u}{18}.
+\]
+The limiting $\phi$ values are therefore $(\gamma,-v,u)/18$. They sum
+to zero and are not all zero. Write $h>0$ for their maximum.
+
+\subsection{A signed Jacobi test}
+Let $q=\sigma(0)$ be interior to a selected nonconstant chord in a
+segment-closed set $Q$. Here the affine time is shifted to put $q$ at
+zero, and $U=\dot\sigma(0)$. Let $K_q$ be the closure of the initial
+velocities of differentiable one-sided arcs in $Q$ starting at $q$.
+It is a closed convex cone: nonnegative multiples come from
+reparametrization, and the midpoint of two such arcs has initial
+velocity half the sum, since $Dm_{(q,q)}(v,w)=(v+w)/2$.
+Write $K_q^\circ$ for the covectors nonpositive on this cone. We claim
+\begin{equation}\label{eq:signed}
+ \lambda\in K_q^\circ,\quad w\in K_q,\quad \lambda(w)=0
+ \quad\Longrightarrow\quad \lambda(R(w,U)U)\le0.
+\end{equation}
+The two-midpoint map
+\[
+ \Phi_\epsilon(z)=m\bigl(\sigma(-\epsilon),
+                  m(\sigma(2\epsilon),z)\bigr)
+\]
+uses the midpoint operation $m(x,y)$. For small $\epsilon>0$ both fixed
+endpoints belong to the chord. The map fixes $q$ and maps nearby points
+of $Q$ into $Q$. Thus its derivative preserves $K_q$.
+
+In a common parallel frame along $\sigma$, the endpoint variation field
+on an interval of signed affine length $\ell$, parametrized by
+$0\le t\le1$, satisfies $Y''=-\ell^2 B(t)Y$, with $Y(0)=0$ and $Y(1)=w$.
+Here $B$ is the transported operator $R(\,\cdot\,,\dot\sigma)\dot\sigma$
+at the relevant time, using the parallel extension of the affine velocity.
+As the intervals shrink,
+$B(t)=B_0+o(1)$ uniformly, with $B_0=R(\,\cdot\,,U)U$ at $q$.
+The Dirichlet inverse of the second derivative is bounded in the
+supremum norm. Its integral equation first gives $Y=tw+O(\ell^2)|w|$,
+then
+\[
+ Y(t)=tw+\frac{\ell^2}{6}(t-t^3)B_0w+o(\ell^2)|w|.
+\]
+The error is in operator norm. At the midpoint the correction is
+$\ell^2 B_0w/16$. Both midpoint factors have $\ell^2=4\epsilon^2$.
+Composing in the same frame gives
+\begin{equation}\label{eq:two}
+ 4D\Phi_\epsilon(q)=I+\epsilon^2 R(\,\cdot\,,U)U+o(\epsilon^2).
+\end{equation}
+The unperturbed intermediate point is $\sigma(\epsilon)$, so the
+frames in the composition are those of the same parallel transport.
+Pair \eqref{eq:two} with $\lambda$ on $w$. Since $D\Phi_\epsilon(q)w\in K_q$
+and $\lambda(w)=0$, division by $\epsilon^2$ proves \eqref{eq:signed}.
+No smoothness of the boundary of $Q$ is required.
+
+\subsection{The maximizing contact}
+Fix $0<\alpha<h/(2D)$ and maximize on $Q_r$
+\[
+ F=\phi+\alpha|X|^2+r^{-2}|Z|^2.
+\]
+Let $q_r$ be a maximizer. The last term is uniformly $O(r^2)$.
+The centroid tests give $\liminf_{r\to0}\max F\ge h$, whereas any
+subsequence tending to the relative boundary has $\limsup F\le\alpha D$
+by \eqref{eq:edge}. Thus every limiting contact is in the relative
+interior of $\Delta$. The vertex values of $F$ are at most $\alpha D$,
+so the vertices cannot be maximizers for small $r$.
+
+Suppose there are $r_j\downarrow0$ with a maximizing contact in the
+interior of a nonconstant segment of $Q_{r_j}$. At that contact normalize
+the segment's coordinate velocity to $|V|=1$, by affine rescaling.
+At the maximizing contact $F''\le0$, and
+\begin{equation}\label{eq:max}
+ F''=\mathcal P+O(r+|W|)+2\alpha+2r^{-2}|W|^2+O(r^2).
+\end{equation}
+The last error follows from $Z=O(r^2)$ and $Z''=O(r^2)|V|^2$.
+Thus $W=O(r)$, and along a subsequence $V\to U=\xi_0a+\eta_0b$ with
+$|U|=1$. Put $J_r=r^{-2}R^{(r)}(\,\cdot\,,V)V$ at $q_r$, where
+$R^{(r)}$ is the curvature in scaled coordinates. Then
+$J_r\to J_U=R_0(\,\cdot\,,U)U$.
+
+Let $K_r$ be the cone at $q_r$ above. The outward covector
+$\mu_r=r^2dF(q_r)$ tends to $\mu_0=\langle\nu,\,\cdot\,\rangle$ by
+\eqref{eq:near}. Every limit of outward covectors annihilates $L$:
+after passing to $q_r\to q$ in the relative interior of $\Delta$,
+the initial velocities of the segments from $q_r$ to $A=0,a,b$
+belong to $K_r$ and tend to $A-q$. A limiting covector is nonpositive
+on each $A-q$. Their positive barycentric combination is zero, so it
+vanishes on all three vectors, which span $L$.
+
+By \eqref{eq:signed}, $\mu(J_rw)\le0$ for $\mu\in K_r^\circ$ and
+$w\in K_r$ with $\mu(w)=0$. Choose $t>0$ with $t\|J_r\|<1$ uniformly
+for small $r$. We show $(I-tJ_r)^{-1}K_r\subset K_r$. If
+$(I-tJ_r)y\in K_r$, project $y$ orthogonally onto $K_r$ and write
+$y=b_0+z_0$, where $b_0\in K_r$, $z_0\perp b_0$ and
+$\langle z_0,\cdot\rangle\in K_r^\circ$. Then
+\[
+ 0\ge\langle z_0,(I-tJ_r)y\rangle
+   \ge(1-t\|J_r\|)|z_0|^2 .
+\]
+Here the term $-\langle z_0,tJ_rb_0\rangle$ is nonnegative by the
+signed inequality. Thus $z_0=0$ and $y\in K_r$.
+It follows that $\mu_r\circ(I-tJ_r)^{-1}\in K_r^\circ$.
+Its limit $\mu_0\circ(I-tJ_U)^{-1}$ vanishes on $L$, as does $\mu_0$.
+Subtract, divide by $t$ and let $t\downarrow0$ to obtain
+$\mu_0(J_UT)=0$ for every $T\in L$.
+
+For $T$ independent of $U$ in $L$, this last equation is
+\[
+ 0=3\det\nolimits_{(a,b)}(T,U)(u\xi_0+v\eta_0).
+\]
+Consequently $(\xi_0,\eta_0)=\kappa(v,-u)$ for some nonzero
+$\kappa$. The first term of $\mathcal P$ vanishes in the limit,
+and its second tends to $2\kappa^2\gamma uv\ge0$. Equation
+\eqref{eq:max} now gives $\liminf F''\ge2\alpha>0$, a contradiction.
+
+For every sufficiently small $r$, no maximizing contact is interior to
+a nonconstant selected segment in $Q_r$. Every nongenerator of $H_r$
+first occurs on such a segment at a finite stage. Since the vertices
+are not maximizing contacts, a maximizer belongs to $Q_r\setminus H_r$.
+This proves Proposition~\ref{prop:cubic}. The common-trap argument in
+the first section gives the asserted agreement of stages and closures.
+
+\section{Formal verification}\label{app:formal}
+Lean~4.19.0 checks the five numbered results. The formal proof of
+Theorem~\ref{thm:main} carries the midpoint inequality and hull closure
+through the original affine charts and proves the bound with
+coefficient $4$. For Corollary~\ref{cor:riem}, it derives the Levi-Civita
+connection from the metric and identifies every sufficiently small
+minimizing stage and its hull closure in the original chart. The
+identification preserves the affine parameter of the ambient minimizing
+segments. The Lean declarations are listed in the accompanying
+\href{https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles}{theorem-to-Lean index}.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{maximum}
+\emph{A maximum principle for projective flatness},
+unsigned unpublished research note, 12 December 2026.
+\bibitem{dhr}
+S.~J. Dilworth, R. Howard and J.~W. Roberts,
+\emph{Extremal approximately convex functions and estimating the size
+of convex hulls}, Adv. Math. \textbf{148} (1999), no.~1, 1--43.
+\href{https://doi.org/10.1006/aima.1999.1836}{doi:10.1006/aima.1999.1836}.
+\bibitem{burstall}
+F.~Burstall and J.~Rawnsley, \emph{Affine connections with $W=0$},
+\href{https://arxiv.org/abs/math/0702032}{arXiv:math/0702032} (2007).
+\bibitem{companion}
+F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls},
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25507680}{doi:10.5281/zenodo.25507680}.
+\end{thebibliography}
+\end{document}

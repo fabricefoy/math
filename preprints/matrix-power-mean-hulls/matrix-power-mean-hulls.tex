@@ -1,0 +1,522 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\SPD}{\mathcal P}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\co}{\operatorname{conv}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Nonclosed three-point hulls under matrix power means}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Nonclosed three-point hulls under matrix power means},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every power strictly between $-1$ and $1$, the same three positive
+definite real symmetric $2\times2$ matrices generate a nonclosed hull under
+the binary weighted power means. Its closure is compact and lies in the
+positive definite cone. In hyperbolic base and height coordinates, a signed
+Jacobi inequality constrains a chord through the lower boundary of the
+closure. Transporting the supporting covector to earlier chord endpoints
+shows that, on a patch of positive area, the base points at which the
+lower graph has a nonzero differential and is attained have area zero.
+\end{abstract}
+
+\section{The fixed triple}
+Let $\SPD$ be the cone of positive definite real symmetric $2\times2$
+matrices. For $X,Y\in\SPD$, $s\in\R$ and $0\le t\le1$, define
+\begin{equation}\label{eq:mean}
+ M_{s,t}(X,Y)=X^{1/2}f_{s,t}(X^{-1/2}YX^{-1/2})X^{1/2},
+\end{equation}
+where functional calculus is applied to
+$f_{s,t}(z)=((1-t)+tz^s)^{1/s}$ for $s\ne0$ and $f_{0,t}(z)=z^t$.
+The values $s=1,0,-1$ give the weighted arithmetic, geometric and harmonic means, respectively. The harmonic mean is
+$((1-t)X^{-1}+tY^{-1})^{-1}$. For $s=0$, the companion paper~\cite[Corollary~26]{geodesic-hulls}
+uses product coordinates $\HH\times\R$ for the trace metric to give a triple whose geometric-mean hull is nonclosed and has compact closure.
+Theorem~\ref{th:main} gives a different triple that works for the entire range $-1<s<1$.
+Write $H_s(S)$ for the smallest subset of $\SPD$ containing $S$ and
+closed under every $M_{s,t}$, and $Q_s(S)$ for its closure in the vector
+space of real symmetric matrices.
+Equivalently, put $H_0=S$ and
+$H_{k+1}=H_k\cup\{M_{s,t}(X,Y):X,Y\in H_k,\ 0\le t\le1\}$.
+Then $H_s(S)=\bigcup_{k\ge0}H_k$ by monotonicity and minimality.
+
+\begin{theorem}\label{th:main}
+Let
+\begin{equation}\label{eq:triple}
+ A=I_2,\qquad B=\begin{pmatrix}3&0\\0&1\end{pmatrix},\qquad
+ C=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\end{equation}
+For every $-1<s<1$, including $s=0$, the set
+$H_s(\{A,B,C\})$ is not closed and its closure $Q_s(\{A,B,C\})$
+is compact and contained in $\SPD$.
+\end{theorem}
+
+P\'alfia identifies the weighted means with geodesics of an affine
+connection~\cite[Section~7, equation~(49)]{palfia}. The parameter in
+\eqref{eq:mean} is $s=1-\kappa$ in that equation.
+We describe their traces in determinant and height coordinates. In
+Proposition~\ref{pr:trace}, $t$ is the mean weight and $r$ is affine time
+for the connection used here.
+
+\section{Determinant and height coordinates}
+On the vector space of symmetric matrices put
+\begin{equation}\label{eq:polar}
+ D(P,R)=\tfrac12\bigl(\det(P+R)-\det P-\det R\bigr).
+\end{equation}
+The form has signature $(+,-,-)$: with
+$T=(P_{11}+P_{22})/2$ and
+$\mathbf y=((P_{11}-P_{22})/2,P_{12})$, one has
+$D(P,P)=T^2-|\mathbf y|^2$.
+The sheet $\{P\in\SPD:\det P=1\}$ is the hyperbolic plane $\HH$
+with metric $-D$ on its tangent spaces. In particular,
+$D(P,R)=\cosh d_{\HH}(P,R)$ on this sheet. The Klein coordinates
+$\mathbf y/T$ identify the sheet with the open unit disk and its
+geodesics with straight chords as point sets.
+
+Fix $s$ and write $c=s^2$. Define
+\begin{equation}\label{eq:coordinates}
+ P=\frac{X}{\sqrt{\det X}},\qquad
+ h=\begin{cases}(\det X)^{-s/2},&s\ne0,\\
+ \tfrac12\log\det X,&s=0.\end{cases}
+\end{equation}
+This is a smooth bijection with smooth inverse between $\SPD$ and
+$\HH\times I$, where $I=(0,\infty)$ for $s\ne0$ and $I=\R$ for $s=0$.
+The inverse is $X=h^{-1/s}P$ in the first case and $X=e^hP$ in the
+second.
+
+\begin{proposition}\label{pr:trace}
+The traces of~\eqref{eq:mean} in these coordinates are the geodesics
+between the two endpoints for the torsion-free connection
+\begin{equation}\label{eq:connection}
+ \mathcal D_{(u,a)}(v,b)
+ =\bigl(\nabla^{\HH}_{(u,a)}v,\ (u,a)b-ch\ip{u}{v}_{\HH}\bigr).
+\end{equation}
+The first component is the pullback of the hyperbolic connection;
+the derivative of the height component is taken in product coordinates.
+There is a unique such chord for any two endpoints in the model,
+including equal base points. Its affine parametrization depends smoothly
+on the endpoints locally.
+\end{proposition}
+
+\begin{proof}
+Diagonalize $X^{-1/2}YX^{-1/2}=U\operatorname{diag}(e^p,e^q)U^{\mathsf T}$.
+Put $G=X^{1/2}U$, $d=|\det G|$, and
+$L_t(v)=\log f_{s,t}(e^v)$. The normalized lift of the mean is
+\begin{equation}\label{eq:lift}
+ P(\tau)=d^{-1}G\operatorname{diag}(e^\tau,e^{-\tau})G^{\mathsf T},
+ \qquad \tau=\tfrac12(L_t(p)-L_t(q)).
+\end{equation}
+The determinant is one, and
+$D(P(\tau),P(\sigma))=\cosh(\tau-\sigma)$, so $\tau$ is signed
+hyperbolic arclength. Since
+$0\le L_t'(v)=te^{sv}/(1-t+te^{sv})\le1$, with $L_t'=t$ at $s=0$,
+$\tau$ lies between $0$ and $(p-q)/2$. Continuity in $t$ and the
+endpoint values show that the entire base segment is traced.
+
+Write $\sigma=\tfrac12(L_t(p)+L_t(q))$. For $s\ne0$ and $p\ne q$,
+set $\alpha=e^{sp}-1$ and $\beta=e^{sq}-1$. The equations
+$e^{s\sigma}e^{s\tau}=1+t\alpha$ and
+$e^{s\sigma}e^{-s\tau}=1+t\beta$ give
+\begin{equation}\label{eq:height}
+ h=d^{-s}e^{-s\sigma}
+ =d^{-s}\frac{\alpha e^{-s\tau}-\beta e^{s\tau}}{\alpha-\beta}.
+\end{equation}
+Thus $d^2h/d\tau^2=ch$. For $s=0$ and $p\ne q$, the height
+$h=\log d+\tau(p+q)/(p-q)$ is affine in arclength. If $p=q$,
+the base point is fixed. The scalar mean stays between its endpoint
+values, and the height transformation is monotone on the positive
+scalars. Continuity and the endpoint values give the full height interval.
+
+With affine time $r$, a $\mathcal D$-geodesic satisfies $\nabla_r u=0$ and
+$h''=ch|u|^2$, where $u$ is the base velocity. For a base segment of
+length $L$, the unique affine solution with prescribed endpoint heights is
+\begin{equation}\label{eq:interpolation}
+ h(r)=w_{\sqrt cL}(1-r)h_0+w_{\sqrt cL}(r)h_1,\qquad
+ w_d(r)=\begin{cases}\sinh(dr)/\sinh d,&d>0,\\r,&d=0.\end{cases}
+\end{equation}
+For $c=0$ this means ordinary affine interpolation. For $c>0$ the
+coefficients are positive in the interior and nonnegative at the ends,
+so the solution stays in $I$. The base segment is unique, and when
+$L=0$ the height is linear. These facts give uniqueness and identify
+the mean trace from~\eqref{eq:height} with the affine geodesic.
+To see smooth dependence at coincident base points, set
+$C(z)=\sum_{j\ge0}z^j/(2j)!$ and $S(z)=\sum_{j\ge0}z^j/(2j+1)!$.
+Since $C'(0)=1/2$, the identity $C(L^2)=D(P,R)$ gives a smooth
+$L^2$ near $P=R$ by the inverse function theorem. The weights are
+$w_d(r)=rS(r^2d^2)/S(d^2)$, including $d=0$. This applies to
+$d=L$ for the base and $d=\sqrt cL$ for the height. Away from
+coincident base points the original formulas are smooth. The
+connection is symmetric because the base
+connection is torsion free and the metric term is symmetric.
+\end{proof}
+
+For later use, the base lift along a unit-time segment from $P$ to $R$
+is $P(r)=w_L(1-r)P+w_L(r)R$, with $L=d_{\HH}(P,R)$.
+This follows by solving the hyperboloid geodesic equation in the
+two-plane of the endpoints, including the constant limit.
+
+\section{Support along a chord}
+We give the local argument for the connection statements used in the
+proof. It does not require a metric on the total space.
+
+\subsection{Velocity cones and endpoint variation}
+Let $\gamma:[0,1]\to M$ be an affinely parametrized geodesic for a
+smooth torsion-free connection, with a convex set $Q$ containing its trace. Here convex means that
+the selected short geodesic between any two sufficiently close points
+of $Q$ lies in $Q$. At $q\in Q$, let $K_q$ be the closure of the
+initial velocities of one-sided arcs in $Q$ starting at $q$ and
+differentiable at zero. The chain rule makes this definition independent
+of coordinates. Constant arcs and nonnegative rescalings give a closed cone.
+
+Near the zero section the time-one endpoint map has a smooth local inverse
+in the velocity variable, since its derivative at zero velocity is the
+identity. Write $m(x,y)$ for the
+midpoint in affine time of this selected chord. Its evaluation
+$m_t(x,y)$ at any fixed $t\in[0,1]$ is smooth on the same endpoint
+neighborhood. If the endpoints of a short segment are varied along
+one-sided arcs in $Q$, the evaluated point remains in $Q$. Differentiating
+at zero and passing to closures shows
+\begin{equation}\label{eq:variation}
+ Dm_t(x,y)(K_x\times K_y)\subset K_{m_t(x,y)}.
+\end{equation}
+Indeed the assertion first holds for the two arc velocities; continuity
+of the linear derivative and closedness of the target cone give the
+general assertion. It also holds with one endpoint fixed. Along the
+geodesic use a parallel frame and write $K(t)$ for the cone in that
+frame, and $J(t)$ for $W\mapsto R(W,\dot\gamma)\dot\gamma$ in that
+frame, with $R(X,Y)Z=\mathcal D_X\mathcal D_YZ-
+\mathcal D_Y\mathcal D_XZ-\mathcal D_{[X,Y]}Z$.
+
+\begin{lemma}\label{lem:transport}
+In the parallel frame, the cones $K(t)$ agree for $0<t<1$ and
+$K(1)\subseteq K(t)$ for each $0<t<1$. Consequently a covector that is
+nonnegative on the cone at one interior point remains nonnegative on
+the cones at all interior points and at the terminal endpoint under
+parallel transport.
+\end{lemma}
+
+\begin{proof}
+We first work on a sufficiently short subinterval with room on both
+sides, so the selected chords agree with the subsegments of $\gamma$.
+For a time step $h$ use a chord from $\gamma(t)$ to $\gamma(t+2h)$.
+Vary the first endpoint by a vector $v\in K(t)$, fixing the second.
+In the parallel frame the variation field satisfies
+\begin{equation}\label{eq:jacobi}
+ Y''(z)=-4h^2J(t+2hz)Y(z),\quad Y(0)=v,\quad Y(1)=0 .
+\end{equation}
+The midpoint derivative is $Y(1/2)$, and~\eqref{eq:variation} places
+$2Y(1/2)$ in $K(t+h)$. On a compact interval of times the operator
+norm of $J$ is bounded by $M$. Integrating twice with zero endpoint
+data shows that the difference from $(1-z)v$ has sup norm at most
+$4h^2M\sup|Y|$, since the Dirichlet Green kernel has integral at most one.
+For small $h$ this gives $\sup|Y|\le2\norm v$ and
+\begin{equation}\label{eq:step}
+ \norm{2Y(1/2)-v}\le 16Mh^2\norm v .
+\end{equation}
+For $a<b$ interior to this window, divide $[a,b]$ into $n$ steps
+$h=(b-a)/n$, with $n$ large enough that the extra final step stays
+in the window. Starting with $v_0\in K(a)$, choose $v_{i+1}$ by
+the above midpoint derivative from $t=a+ih$. Then
+$\norm{v_i}\le(1+16Mh^2)^i\norm{v_0}$, and
+$\norm{v_n-v_0}\le((1+16Mh^2)^n-1)\norm{v_0}\to0$.
+Since $v_n\in K(b)$ and $K(b)$ is closed, $v_0\in K(b)$.
+Negative steps give the reverse inclusion by the same estimate.
+This proves equality within the window. Overlapping windows give
+equality throughout the open chord.
+
+Fix $a<1$ close to $1$ and vary the terminal endpoint with velocity
+$v\in K(1)$, keeping $\gamma(a)$ fixed. The Jacobi field has values $0$
+and $v$ at the ends. At fraction $z\in(0,1)$ of the subsegment, its
+parallel coordinates lie in $K((1-z)a+z)=K(a)$ by~\eqref{eq:variation}.
+As $z\uparrow1$ they tend to $v$, so closedness gives
+$K(1)\subseteq K(a)$. A covector nonnegative on $K(a)$ is therefore
+nonnegative on $K(1)$ in the same frame.
+\end{proof}
+
+\subsection{The signed Jacobi inequality}
+The same local setup gives a sign even at a nonsmooth boundary point.
+Shift the time origin to an interior point $\gamma(0)=q$ of a selected
+geodesic in $Q$, and put $U=\dot\gamma(0)$. For every inward covector $\mu$,
+so $\mu(K_q)\subseteq[0,\infty)$, and $w\in K_q$ with $\mu(w)=0$,
+\begin{equation}\label{eq:signed}
+ \mu(R(w,U)U)\ge0\,.
+\end{equation}
+To prove the inequality, let $m_{1/2}$ be the local midpoint map and set
+\begin{equation*}
+\Phi_\epsilon(z)=m_{1/2}(\gamma(-\epsilon),
+ m_{1/2}(\gamma(2\epsilon),z)).
+\end{equation*}
+For small positive $\epsilon$ the unperturbed inner midpoint is
+$\gamma(\epsilon)$ and the outer one is $q$. The map preserves $Q$
+near $q$ by local convexity. Hence $D\Phi_\epsilon(q)K_q\subset K_q$.
+
+In a parallel frame, a moving endpoint variation on a chord of signed
+length in affine time $l$ satisfies $Y''=-l^2J_lY$ on $[0,1]$,
+where $J_l(z)$ tends uniformly to $J=R(\,\cdot\,,U)U$ at the contact.
+For fixed first endpoint the boundary data are $0,w$. Integration with
+the zero-endpoint Green kernel gives
+\begin{equation}\label{eq:midder}
+ Y(z)=zw+\frac{l^2}{6}(z-z^3)Jw+o(l^2)\norm{w}
+\end{equation}
+uniformly in $z$ and in unit $w$. Indeed, the difference from $zw$
+is bounded by $l^2\sup\norm{J_l}\sup\norm{Y}$, so for small $l$ the
+solution is bounded by $2\norm{w}$. Replacing $Y$ by $zw$ and $J_l$
+by $J$ in the integral leaves $o(l^2)\norm{w}$, and twice
+integrating the polynomial with zero endpoint values gives the
+displayed correction. At the midpoint, $l^2=4\epsilon^2$ in both
+factors. Composing in the same parallel frame gives
+$4D\Phi_\epsilon(q)=I+\epsilon^2J+o(\epsilon^2)$ in operator norm.
+Apply $\mu$ to $4D\Phi_\epsilon(q)w$, divide by $\epsilon^2$ and pass
+to the limit. The term $\mu(w)$ vanishes, proving~\eqref{eq:signed}.
+
+\section{The model curvature and parallel support}
+Write a tangent vector to $\HH\times I$ as $(u,a)$, with $a$ its
+height derivative. Along a curve $(x(t),h(t))$ with velocity $(u,a)$,
+parallelism for~\eqref{eq:connection} means
+\begin{equation}\label{eq:parallel}
+ \nabla^{\HH}_t w=0,\qquad z'=ch\ip{u}{w}_{\HH}
+\end{equation}
+for a field $(w,z)$. Along an affine geodesic of unit base speed,
+$\nabla_t^{\HH}u=0$ and $a'=ch$. In particular
+$z-a\ip{u}{w}_{\HH}$ is constant on parallel fields.
+
+The curvature action for $T=(v,b)$ and $W=(w,z)$ is
+\begin{equation}\label{eq:jacmodel}
+ R(W,T)T=\bigl(-\norm{v}^2w+\ip{v}{w}v,\
+       -c(\norm{v}^2z-b\ip{v}{w})\bigr).
+\end{equation}
+All base inner products here are hyperbolic. To see the vertical term,
+subtract the product connection from $\mathcal D$. For a vector
+$X=(X_H,X_h)$ with base and height components, the difference tensor is
+$B(X,Y)=(0,-ch\ip{X_H}{Y_H})$. Since $B$ vanishes on a vertical input,
+its quadratic terms vanish. Its product covariant derivative is
+$(\nabla_X B)(Y,Z)=(0,-cX_h\ip{Y_H}{Z_H})$.
+The difference $(\nabla_W B)(T,T)-(\nabla_T B)(W,T)$ yields the
+vertical component in~\eqref{eq:jacmodel}. The base curvature is $-1$.
+
+For a base covector $\xi$ write $\ell(w,z)=z-\xi(w)$. If
+$\ell(T)=\ell(W)=0$,~\eqref{eq:jacmodel} gives
+\begin{equation}\label{eq:pair}
+ \ell(R(W,T)T)=(1-c)
+  (\norm{v}^2z-b\ip{v}{w})\,.
+\end{equation}
+The formula will be used only with the inward sign in
+\eqref{eq:signed}.
+
+\section{Compact closure and the lower graph}
+Fix $-1<s<1$ and use the determinant and height model. Let $H$ be
+the geodesic hull of the triple in~\eqref{eq:triple} and $Q$ its
+closure in the model. Proposition~\ref{pr:trace} identifies $H$ with
+the mean hull. Continuous
+endpoint interpolation makes $Q$ geodesically convex: approximate
+both endpoints by points of $H$ and pass to the limit. Let $\Delta$
+be the hyperbolic triangle of the three normalized generators. Its
+Klein image has vertices $(0,0),(1/2,0),(0,1/2)$. Projection to the
+base commutes with geodesics, so the projection of $H$ is precisely
+$\Delta$: it is convex, contains the vertices, and no stage leaves
+the triangle. The triangle is compact.
+
+For $c>0$, let $\Phi(P)=P_{22}>0$. On an affine base segment of
+speed $L$, the lift satisfies $P''=L^2P$, hence $\Phi''=L^2\Phi$.
+Choose $m>0$ so $h\ge m\Phi$ at all three generators. The inequality
+persists on any chord with endpoints satisfying it. Indeed
+$w=h-m\Phi$ satisfies
+$w''=cL^2w-m(1-c)L^2\Phi$. If $L>0$, a negative interior minimum
+would have $w''<0$, a contradiction; if $L=0$, $w$ is affine.
+The largest generator height bounds $h$ from above by convexity
+of $h$ on each chord. Induction and closure give uniform positive
+lower and finite upper bounds on the compact base.
+
+For $c=0$ the height is affine on each chord and is bounded between
+the generator heights. A different lower bound proves that the
+lower graph is nonconstant. Put
+$\ell_0(P)=P_{11}-P_{22}+2P_{12}$. Its values at the normalized
+vertices are $0,2/\sqrt3,2/\sqrt3$. It is nonnegative on $\Delta$,
+positive except at the first vertex. For sufficiently small $m>0$,
+$h\ge m\ell_0(P)$ at the generators. The base lift is a sum of
+endpoint lifts with weights $w_L(1-t),w_L(t)$, each bounded by
+$1-t,t$ respectively. Thus $h\ge m\ell_0(P)$ persists under every
+chord, and on $Q$. In either case $Q$ is compact in $\HH\times I$,
+so its inverse image is compact in $\SPD$ and is also closed in the
+ambient vector space of symmetric matrices.
+
+For $x\in\Delta$ define
+\begin{equation}\label{eq:lower}
+ f(x)=\min\{h:(x,h)\in Q\}.
+\end{equation}
+The fibres are nonempty and compact. For $c>0$, the chord between
+two lowest points gives $f(\gamma(t))\le h(t)$, and $h(t)$ is strictly
+below the affine interpolation of its endpoint heights when the base
+points differ and $0<t<1$. Thus $f$ is strictly geodesically convex.
+For $c=0$ it is geodesically convex and positive away from the first
+vertex by the lower bound. The median from the first vertex to the
+midpoint of the other two has a lift in $Q$ of height
+$t\log(3)/2$, with $t$ its affine base parameter. Therefore along
+the open median $0<f\le t\log(3)/2$, and $f$ is nonconstant also
+in this case.
+
+The function $f$ is locally Lipschitz in the interior of $\Delta$.
+Here are the estimates in Klein coordinates. Choose a small
+Euclidean ball of radius $\rho$ whose concentric ball of radius
+$3\rho$ lies in the triangle. Extend the straight line from $x$
+through $y$ to a point $z$ at Euclidean distance $2\rho$ from $x$.
+For $x,y$ in the small ball the straight fraction is
+$\lambda=|x-y|/(2\rho)$. On the corresponding hyperbolic segment
+with affine parameter $t$, the lift formula gives
+\[
+ \lambda=\frac{w_L(t)T(R)}{T(P(t))},
+\]
+where $R$ is the terminal lift. Choose $N>0$ bounding the base
+lengths and half traces on $\Delta$. Since $T(R)\ge1$ and
+$w_L(t)\ge w_N(t)\ge Nt/\sinh N$, one gets
+$t\le\lambda\sinh N$. The first inequality follows from monotonicity
+of $\sinh(Lt)/\sinh L$ in $L$ for $0\le t\le1$: differentiate
+its logarithm for $0<t<1$ and use the fact that $x\coth x$ is increasing for
+$x>0$. Convexity bounds $f(y)-f(x)$ by $t(f(z)-f(x))$.
+The uniform height bounds and the same estimate with $x,y$ interchanged
+give the Lipschitz bound.
+
+There exist interior points $x_*$ and an open interior patch on
+which $f(x)>f(x_*)$. For $c>0$ this follows from strict convexity;
+for $c=0$ it follows from the median bound and positivity. By
+Rademacher's theorem $f$ is differentiable at almost every point of
+the patch. At any such point,
+\begin{equation}\label{eq:nonzero}
+ df_x(\log_x x_*)\le f(x_*)-f(x)<0\,.
+\end{equation}
+The first inequality follows by restricting the convex function to
+the base geodesic from $x$ to $x_*$. In particular $df_x\ne0$.
+
+\section{Characteristic support and finite descent}
+Fix a differentiability point in the patch. Suppose $(x,f(x))$
+belongs to $H$. It is not a generator, and at its least stage it
+lies in the interior of a nonconstant chord with endpoints in the
+preceding stage. The base projection of this chord is nonconstant:
+a vertical chord has affine height, and an interior lowest point
+would force it to be constant. Parametrize the base by unit speed
+and write the velocity at contact as $U=(u,a)$, $\norm{u}=1$.
+
+At the contact the covector $\ell(w,z)=z-df_x(w)$ is inward on the
+closed velocity cone. Indeed each $(w,z)$ obtained by a one-sided
+arc in $Q$ satisfies $z\ge df_x(w)$ by differentiability, and
+the inequality passes to the closure. Conversely the graph arcs
+through $(x,f(x))$ give both signs of every $(w,df_x(w))$ in the
+cone. The chord velocity satisfies $a=df_x(u)$ because both signs
+are in the cone. Applying~\eqref{eq:signed} to both signs of the
+graph tangent, with $T=U$, gives equality in~\eqref{eq:pair}:
+\[
+ 0=(1-c)(df_x(w)-a\ip{u}{w})\,.
+\]
+Since $c<1$, $df_x(w)=a\ip{u}{w}$. By~\eqref{eq:nonzero},
+$a\ne0$; reverse the chord if necessary so that $a>0$.
+
+Transport this covector along the chord. The transport lemma
+keeps it inward at interior times and at the terminal endpoint.
+By~\eqref{eq:parallel}, in the base and height splitting it has
+the form
+\begin{equation}\label{eq:characteristic}
+ \ell_t(w,z)=z-a(t)\ip{u(t)}{w},\qquad a'=ch,\quad \norm{u}=1\,.
+\end{equation}
+In particular $a(t)>0$ along the forward chord, since $ch\ge0$ in
+both height models. At the endpoint, the transported covector has
+vertical coefficient one. A lower point in the same fibre would
+give a downward vertical direction in the cone, contradicting
+inwardness. Hence the endpoint is again lowest in its fibre.
+
+Suppose this endpoint lies in the interior of an earlier
+nonconstant chord, and let $T=(v,b)$ be its velocity there.
+Both signs of $T$ are in the cone, so $b=a\ip{u}{v}$.
+The incoming direction $-U$ is in the cone and is annihilated by
+$\ell_t$. Apply~\eqref{eq:signed} on the earlier chord to get
+\[
+ 0\le \ell_t(R(-U,T)T)
+ =-(1-c)a\norm{v-\ip{u}{v}u}^2\,.
+\]
+Consequently $v=\ip{u}{v}u$ and $T=\ip{u}{v}U$, including its
+height component. The proportionality is nonzero by uniqueness
+of the geodesic initial-value problem. Orient and rescale the
+earlier chord to match the arriving velocity. Its geodesic
+continues the same oriented path. The endpoint transport argument
+can now be repeated on the forward part of that chord.
+
+At each repetition choose the least stage containing the current
+endpoint. If it is not a generator, it lies in an open chord from
+the preceding stage; either endpoint of that chord is in a strictly
+earlier stage. Choose the forward endpoint after the preceding
+collinearity argument. Thus the process terminates at a generator
+whose base point $v_0$ is reached along the same oriented base
+geodesic from $x$. The initial base direction toward $v_0$ is $u$.
+
+For its normalized lift $V$, put $\lambda_V(P)=D(P,V)$.
+The base lift of the chord from $P$ to $V$ has initial derivative
+$\dot P=A_0P+B_0V$ with $B_0=w_L'(0)>0$ in unit time, since
+$L>0$. For any tangent lift $W$ at $P$, $D(P,W)=0$ and
+$D(\dot P,W)=-\ip{\dot x}{w}$. It follows that
+\[
+ d\lambda_V(w)=-\ip{\dot x}{w}/B_0\,.
+\]
+Thus $df_x$ is a strictly negative multiple of $d\lambda_V$:
+the gradient of $f$ points toward the generator $v_0$.
+
+\section{Omitted lower points}
+Fix a generator base point $v_0$ and a distance $d>0$ from it.
+At most one differentiability point in the interior of $\Delta$
+on this distance circle can have gradient pointing strictly toward
+$v_0$. Indeed, suppose there were two such points $x,y$.
+The geodesic joining them stays in $\Delta$.
+The function $\lambda_V=\cosh d_{\HH}(\,\cdot\,,v_0)$ is strictly
+convex along nonconstant base geodesics, since
+$\lambda_V''=L^2\lambda_V>0$. Its equal endpoint values imply
+strictly negative initial derivative toward the other point at
+both ends. The assumed gradient relation makes the derivative of
+$f$ toward the other point strictly positive at both ends. A convex
+function on an interval cannot have both of these inward derivatives
+positive, proving the assertion.
+
+For each generator the set of differentiability points with
+$df_x=-\alpha\,d\lambda_V$ for some $\alpha>0$ is measurable away
+from the generator: the differentiability set and derivative are
+Borel in coordinates, as seen from difference quotients of the
+locally Lipschitz function. The proportionality and sign are Borel
+conditions there. Hyperbolic polar integration about $v_0$ has area
+element $\sinh d\,dd\,d\theta$. Since each circle section has at
+most one point, the set has area zero. The union over the three
+generators still has area zero.
+
+The patch from~\eqref{eq:nonzero} has positive area. Every attained
+lower point at a differentiability point of the patch belongs to
+that null union, by finite descent. Choose a differentiability point
+outside the union. Its lower point lies in $Q\setminus H$. Hence
+$H$ is nonclosed, and the compactness statement proved above
+completes the theorem.
+
+\paragraph{Formal verification.}
+Lean~4.19.0 checks the fixed-triple theorem and its supporting results
+in the hyperbolic base and height model. These include the full affine
+trace and smooth dependence at coincident base points, cone transport
+along the chord, finite descent, and the area estimate on the lower graph.
+The accompanying \href{https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls}{theorem-to-Lean index}
+maps the three numbered results to their Lean declarations.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{geodesic-hulls}
+F.~A.~Foy, \emph{Three-point geodesic hulls and constant sectional curvature},
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25507429}{doi:10.5281/zenodo.25507429}.
+\bibitem{palfia}
+M. P\'alfia, \emph{Semigroups of operator means and generalized Karcher
+equations}, \href{https://arxiv.org/abs/1208.5603v5}{arXiv:1208.5603v5}
+(2013).
+\end{thebibliography}
+\end{document}

@@ -24,11 +24,11 @@ Short three-point hulls in Lorentzian dimension four — catalogued
 
 ### matrix-power-mean-hulls
 
-Nonclosed three-point hulls under matrix power means — catalogued
+Nonclosed three-point hulls under matrix power means · [PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf) · [TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex) · [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls)
 
 ### midpoint-maximum-principle
 
-Midpoint maximum principles and projective flatness — catalogued
+Midpoint maximum principles and projective flatness · [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) · [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles)
 
 ## Geodesic approximation
 
