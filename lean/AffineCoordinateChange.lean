@@ -81,17 +81,15 @@ private theorem phase_follows {Γ Λ : Symbols E} {q : E → E} {z : ℝ → E �
 
 variable [CompleteSpace E]
 
-/-- A nonlinear affine coordinate change sends selected short chords to the
-selected short chords of the other spray, with the same affine parameter. -/
-theorem eventually_segment_coordinate_change {Γ Λ : Symbols E} {q : E → E} {x p : E}
+/-- Close to a resting phase, an affine coordinate change transports both
+position and velocity along the same parametrized geodesic. -/
+private theorem eventually_phase_coordinate_change {Γ Λ : Symbols E} {q : E → E} {x : E}
     (g₀ : ShortExponential (christoffelAcceleration Λ) x)
-    (g : ShortExponential (christoffelAcceleration Γ) p) (hqp : q x = p)
+    (g : ShortExponential (christoffelAcceleration Γ) (q x))
     (hq : ContDiffAt ℝ 2 q x) (hΓ : ContDiffAt ℝ 1 Γ (q x))
     (hconn : ∀ᶠ y in 𝓝 x, ConnectionLaw Γ Λ q y) :
-    ∀ᶠ ab in 𝓝 (x,x),
-      ab ∈ g₀.segmentDomain ∧ (q ab.1,q ab.2) ∈ g.segmentDomain ∧
-      EqOn (fun t => q (g₀.segment ab t)) (g.segment (q ab.1,q ab.2)) (Icc 0 1) := by
-  subst p
+    ∀ᶠ z in 𝓝 (x,(0:E)), phase q z ∈ g.endpointChart.source ∧
+      EqOn (phase q ∘ g₀.path z) (g.path (phase q z)) (Icc 0 1) := by
   obtain ⟨K,S,hS,hL⟩ := christoffel_locallyLipschitz hΓ
   have hc := phase_continuousAt hq (0:E)
   have hpzero : phase q (x,0) = (q x,0) := by simp [phase]
@@ -103,27 +101,38 @@ theorem eventually_segment_coordinate_change {Γ Λ : Symbols E} {q : E → E} {
   have hdiff : ∀ᶠ z in 𝓝 (x,(0:E)), ∀ t ∈ Icc 0 1,
       ContDiffAt ℝ 2 q (g₀.path z t).1 ∧ ConnectionLaw Γ Λ q (g₀.path z t).1 :=
     g₀.stays_near _ ((hq.eventually (by decide)).and hconn)
-  have hz : ∀ᶠ z in 𝓝 (x,(0:E)), phase q z ∈ g.endpointChart.source ∧
-      EqOn (phase q ∘ g₀.path z) (g.path (phase q z)) (Icc 0 1) := by
-    filter_upwards [g₀.source_open.mem_nhds g₀.rest_mem,
-      hp.eventually (g.source_open.mem_nhds g.rest_mem),
-      hp.eventually (g.endpointChart.open_source.mem_nhds g.endpointChart_rest_mem),
-      hp.eventually (shortExponential_phase_stays_near g hS),hsmall,hdiff]
-      with z hz₀ hzg hzg' hright hleft hzd
-    refine ⟨hzg',?_⟩
-    have hf (t : ℝ) (ht : t ∈ Icc 0 1) :=
-      phase_follows (g₀.follows z hz₀ t ht) (hzd t ht).1 (hzd t ht).2
-    exact ODE_solution_unique_of_mem_Icc_right
-      (v := fun _ => spray (christoffelAcceleration Γ)) (s := fun _ => S) (fun _ _ => hL)
-      (fun t ht => (hf t ht).continuousWithinAt)
-      (fun t ht => (hf t (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
-        (Icc_mem_nhdsGE_of_mem ht))
-      (fun t ht => hleft t (Ico_subset_Icc_self ht))
-      (fun t ht => (g.follows _ hzg t ht).continuousWithinAt)
-      (fun t ht => (g.follows _ hzg t (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
-        (Icc_mem_nhdsGE_of_mem ht))
-      (fun t ht => hright t (Ico_subset_Icc_self ht))
-      (by simp [g₀.initial z hz₀,g.initial _ hzg])
+  filter_upwards [g₀.source_open.mem_nhds g₀.rest_mem,
+    hp.eventually (g.source_open.mem_nhds g.rest_mem),
+    hp.eventually (g.endpointChart.open_source.mem_nhds g.endpointChart_rest_mem),
+    hp.eventually (shortExponential_phase_stays_near g hS),hsmall,hdiff]
+    with z hz₀ hzg hzg' hright hleft hzd
+  refine ⟨hzg',?_⟩
+  have hf (t : ℝ) (ht : t ∈ Icc 0 1) :=
+    phase_follows (g₀.follows z hz₀ t ht) (hzd t ht).1 (hzd t ht).2
+  exact ODE_solution_unique_of_mem_Icc_right
+    (v := fun _ => spray (christoffelAcceleration Γ)) (s := fun _ => S) (fun _ _ => hL)
+    (fun t ht => (hf t ht).continuousWithinAt)
+    (fun t ht => (hf t (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem ht))
+    (fun t ht => hleft t (Ico_subset_Icc_self ht))
+    (fun t ht => (g.follows _ hzg t ht).continuousWithinAt)
+    (fun t ht => (g.follows _ hzg t (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem ht))
+    (fun t ht => hright t (Ico_subset_Icc_self ht))
+    (by simp [g₀.initial z hz₀,g.initial _ hzg])
+
+/-- A nonlinear affine coordinate change sends selected short chords to the
+selected short chords of the other spray, with the same affine parameter. -/
+theorem eventually_segment_coordinate_change {Γ Λ : Symbols E} {q : E → E} {x p : E}
+    (g₀ : ShortExponential (christoffelAcceleration Λ) x)
+    (g : ShortExponential (christoffelAcceleration Γ) p) (hqp : q x = p)
+    (hq : ContDiffAt ℝ 2 q x) (hΓ : ContDiffAt ℝ 1 Γ (q x))
+    (hconn : ∀ᶠ y in 𝓝 x, ConnectionLaw Γ Λ q y) :
+    ∀ᶠ ab in 𝓝 (x,x),
+      ab ∈ g₀.segmentDomain ∧ (q ab.1,q ab.2) ∈ g.segmentDomain ∧
+      EqOn (fun t => q (g₀.segment ab t)) (g.segment (q ab.1,q ab.2)) (Icc 0 1) := by
+  subst p
+  have hz := eventually_phase_coordinate_change g₀ g hq hΓ hconn
   have hpair : ContinuousAt (fun ab : E × E => (q ab.1,q ab.2)) (x,x) :=
     (hq.continuousAt.comp continuousAt_fst).prodMk (hq.continuousAt.comp continuousAt_snd)
   filter_upwards [g₀.segmentDomain_open.mem_nhds g₀.segmentDomain_base,
@@ -140,5 +149,21 @@ theorem eventually_segment_coordinate_change {Γ Λ : Symbols E} {q : E → E} {
   change q (g₀.path z t).1 = (g.path (g.endpointChart.symm (q ab.1,q ab.2)) t).1
   rw [hin,← hp'.2 ht]
   rfl
+
+/-- The coordinate representatives of a unit-time geodesic endpoint
+agree when the initial velocity is transported by the tangent map. -/
+theorem eventually_endpoint_coordinate_change {Γ Λ : Symbols E} {q : E → E} {x p : E}
+    (g₀ : ShortExponential (christoffelAcceleration Λ) x)
+    (g : ShortExponential (christoffelAcceleration Γ) p) (hqp : q x = p)
+    (hq : ContDiffAt ℝ 2 q x) (hΓ : ContDiffAt ℝ 1 Γ (q x))
+    (hconn : ∀ᶠ y in 𝓝 x, ConnectionLaw Γ Λ q y) :
+    ∀ᶠ v in 𝓝 (0 : E),
+      q (g₀.endpoint (x,v)) = g.endpoint (p,fderiv ℝ q x v) := by
+  subst p
+  have h := eventually_phase_coordinate_change g₀ g hq hΓ hconn
+  have hcont : Tendsto (fun v : E => (x,v)) (𝓝 0) (𝓝 (x,0)) :=
+    (continuous_const.prodMk continuous_id).continuousAt
+  filter_upwards [hcont.eventually h] with v hv
+  exact congrArg Prod.fst (hv.2 (show (1 : ℝ) ∈ Icc 0 1 by simp))
 
 end KKM.AffineCoordinateChange

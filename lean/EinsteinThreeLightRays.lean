@@ -489,7 +489,7 @@ variable [CompleteSpace E] [FiniteDimensional ℝ E] [ProperSpace E]
 
 /-- For three prescribed future null rays, some two of the original
 representatives generate nonclosed short affine hulls at all small radii. -/
-theorem eventually_nonclosed_light_ray_hulls (m : MetricConnection E) (p : E) (f : V ≃ₗ[ℝ] E)
+theorem eventually_nonclosed_light_ray_hulls_with_weyl (m : MetricConnection E) (p : E) (f : V ≃ₗ[ℝ] E)
     (hf : ∀ a b, m.g p (f a) (f b) = eta a b)
     (hx : m.domain ∈ 𝓝 p) (hg : ContDiffAt ℝ 2 m.g p)
     (hΓ : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ m.Γ x)
@@ -498,6 +498,9 @@ theorem eventually_nonclosed_light_ray_hulls (m : MetricConnection E) (p : E) (f
     (k : Fin 3 → V) (hNull : ∀ i, eta (k i) (k i) = 0) (hFuture : ∀ i, 0 < k i 0)
     (hDistinct : ∀ i j, i ≠ j → ∀ s : ℝ, k j ≠ s • k i) :
     ∃ (g : ShortExponential (christoffelAcceleration m.Γ) p) (i j : Fin 3), i < j ∧
+      ∃ height : E →L[ℝ] ℝ, height (f (k i)) = 0 ∧ height (f (k j)) = 0 ∧
+      (height (einsteinWeyl m p lam (f (k i)) (f (k j)) (f (k i))) ≠ 0 ∨
+        height (einsteinWeyl m p lam (f (k i)) (f (k j)) (f (k j))) ≠ 0) ∧
       ∀ᶠ r : ℝ in 𝓝[>] 0,
         let H := shortHull g ({p, g.endpoint (p,r • f (k i)),
           g.endpoint (p,r • f (k j))} : Set E)
@@ -511,7 +514,8 @@ theorem eventually_nonclosed_light_ray_hulls (m : MetricConnection E) (p : E) (f
   have hEq (z : E) : height (einsteinWeyl m p lam a b z) = height (riemann m.Γ p a b z) := by
     simp [einsteinWeyl,ha,hb]
   change height (einsteinWeyl m p lam a b a) ≠ 0 ∨ height (einsteinWeyl m p lam a b b) ≠ 0 at hWab
-  rw [hEq,hEq] at hWab
+  have hRab := hWab
+  rw [hEq,hEq] at hRab
   have ha₀ : a ≠ 0 := by
     intro hz
     have hf₀ : k i = 0 := f.injective (hz.trans f.map_zero.symm)
@@ -522,8 +526,26 @@ theorem eventually_nonclosed_light_ray_hulls (m : MetricConnection E) (p : E) (f
     apply f.injective
     simpa only [map_smul] using hz
   obtain ⟨g,hg'⟩ := eventually_nonclosed_hulls_of_transverse p a b height hΓ
-    (eventually_of_mem hx m.torsion_free) ha₀ hb₀ ha hb hWab
-  exact ⟨g,i,j,hij,hg'⟩
+    (eventually_of_mem hx m.torsion_free) ha₀ hb₀ ha hb hRab
+  exact ⟨g,i,j,hij,height,ha,hb,hWab,hg'⟩
+
+theorem eventually_nonclosed_light_ray_hulls (m : MetricConnection E) (p : E) (f : V ≃ₗ[ℝ] E)
+    (hf : ∀ a b, m.g p (f a) (f b) = eta a b)
+    (hx : m.domain ∈ 𝓝 p) (hg : ContDiffAt ℝ 2 m.g p)
+    (hΓ : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ m.Γ x)
+    (lam : ℝ) (he : ∀ a b, ricci (curvature m.Γ p) a b = lam * m.g p a b)
+    (hW : ∃ a b u, einsteinWeyl m p lam a b u ≠ 0)
+    (k : Fin 3 → V) (hNull : ∀ i, eta (k i) (k i) = 0) (hFuture : ∀ i, 0 < k i 0)
+    (hDistinct : ∀ i j, i ≠ j → ∀ s : ℝ, k j ≠ s • k i) :
+    ∃ (g : ShortExponential (christoffelAcceleration m.Γ) p) (i j : Fin 3), i < j ∧
+      ∀ᶠ r : ℝ in 𝓝[>] 0,
+        let H := shortHull g ({p, g.endpoint (p,r • f (k i)),
+          g.endpoint (p,r • f (k j))} : Set E)
+        IsCompact (closure H) ∧ ¬ IsClosed H := by
+  obtain ⟨g,i,j,hij,_,_,_,_,hh⟩ :=
+    eventually_nonclosed_light_ray_hulls_with_weyl m p f hf hx hg hΓ lam he hW
+      k hNull hFuture hDistinct
+  exact ⟨g,i,j,hij,hh⟩
 
 end Metric
 

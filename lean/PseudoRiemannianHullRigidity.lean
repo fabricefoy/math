@@ -298,7 +298,7 @@ section Atlas
 variable {M ι : Type*} [TopologicalSpace M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem affine_overlap (A : PseudoMetricAtlas ι E M) {i j : ι} {x : E}
+theorem affine_overlap (A : PseudoMetricAtlas ι E M) {i j : ι} {x : E}
     (hx : x ∈ (A.chart i).target) (hy : (A.chart i).symm x ∈ (A.chart j).source) :
     AffineCoordinateChange.ConnectionLaw (A.metric j).Γ (A.metric i).Γ
       (A.chart j ∘ (A.chart i).symm) x := by

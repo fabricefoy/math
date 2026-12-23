@@ -305,14 +305,14 @@ set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1200000 in
 /-- The error comes from the Schur remainder divided by the squared scale and
 from evaluating the curvature map at the measured shape. -/
-theorem reconstruction_bound {r : ℝ} (hr : 0 < r) {C : Shape} {G : Matrix Event Event ℝ}
+theorem reconstruction_bound_of_readings {r : ℝ} (hr : 0 < r) {C : Shape} {G : Matrix Event Event ℝ}
     {c : Coefficients} {B L Ex Es : ℝ}
     (hunit : IsUnit (design (anchorCoordinates G)))
     (hB : ‖(design (anchorCoordinates G))⁻¹‖ ≤ B)
     (hL : 0 ≤ L)
     (hdesign : ‖design (anchorCoordinates G)-design C‖ ≤ L*‖anchorCoordinates G-C‖)
     (hcoord : ‖anchorCoordinates G-C‖ ≤ Ex)
-    (hschur : ‖schur G-r^2 • compress C (curvatureTable C c)‖ ≤ Es) :
+    (hschur : ‖select (schur G)-r^2 • readings C c‖ ≤ Es) :
     ‖reconstruct r G-c‖ ≤ B*(Es/r^2+L*Ex*‖c‖) := by
   set M := design (anchorCoordinates G)
   set P := schur G
@@ -336,7 +336,9 @@ theorem reconstruction_bound {r : ℝ} (hr : 0 < r) {C : Shape} {G : Matrix Even
       _ ≤ Es/r^2+L*Ex*‖c‖ := by
         apply add_le_add
         · rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg r)),div_eq_inv_mul]
-          exact mul_le_mul_of_nonneg_left ((select_norm _).trans hschur) (by positivity)
+          have he : select (P-r^2 • Z) = select P-r^2 • readings C c := rfl
+          rw [he]
+          exact mul_le_mul_of_nonneg_left hschur (by positivity)
         · exact (Matrix.linfty_opNorm_mulVec _ _).trans
             (mul_le_mul_of_nonneg_right
               (hdesign.trans (mul_le_mul_of_nonneg_left hcoord hL)) (norm_nonneg _))
@@ -347,6 +349,19 @@ theorem reconstruction_bound {r : ℝ} (hr : 0 < r) {C : Shape} {G : Matrix Even
     _ ≤ ‖M⁻¹‖*‖v‖ := Matrix.linfty_opNorm_mulVec _ _
     _ ≤ B*‖v‖ := mul_le_mul_of_nonneg_right hB (norm_nonneg v)
     _ ≤ _ := mul_le_mul_of_nonneg_left hv hB₀
+
+/-- A bound on the full Schur matrix implies the bound on its selected entries. -/
+theorem reconstruction_bound {r : ℝ} (hr : 0 < r) {C : Shape} {G : Matrix Event Event ℝ}
+    {c : Coefficients} {B L Ex Es : ℝ}
+    (hunit : IsUnit (design (anchorCoordinates G)))
+    (hB : ‖(design (anchorCoordinates G))⁻¹‖ ≤ B)
+    (hL : 0 ≤ L)
+    (hdesign : ‖design (anchorCoordinates G)-design C‖ ≤ L*‖anchorCoordinates G-C‖)
+    (hcoord : ‖anchorCoordinates G-C‖ ≤ Ex)
+    (hschur : ‖schur G-r^2 • compress C (curvatureTable C c)‖ ≤ Es) :
+    ‖reconstruct r G-c‖ ≤ B*(Es/r^2+L*Ex*‖c‖) := by
+  apply reconstruction_bound_of_readings hr hunit hB hL hdesign hcoord
+  exact (select_norm _).trans hschur
 
 /-- Rescale the explicit errors to the rate in the signed interval variables.
 Here `α` is the anchor inverse norm, `β` is the compression factor, and `γ`

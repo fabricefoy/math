@@ -1124,8 +1124,8 @@ private theorem eventually_shiftedTime_increases {X : Positions ℝ} (hX : Chron
 
 /-- Exact proper-time ambiguity by short future timelike chords in
 a flat metric and quadratic metrics of scalar curvature one. -/
-def ExactTenEventAmbiguity (X : Positions ℝ) : Prop :=
-    ∃ (w : ℝ → Variables) (limit : Coefficients) (δ₀ δ₁ R : ℝ),
+def TenEventWitness (X : Positions ℝ) (w : ℝ → Variables) (limit : Coefficients)
+    (δ₀ δ₁ R : ℝ) : Prop :=
       w 0 = 0 ∧ ContinuousAt w 0 ∧ Tendsto (physicalCoefficients w) (𝓝[>] 0) (𝓝 limit) ∧
       0 < δ₀ ∧ 0 < δ₁ ∧ 0 < R ∧
       ∀ᶠ r : ℝ in 𝓝[>] 0,
@@ -1157,6 +1157,10 @@ def ExactTenEventAmbiguity (X : Positions ℝ) : Prop :=
               (∀ t ∈ Icc (0 : ℝ) 1, ((c,a t),((0 : Coefficients),b t)) ∈
                 ball ((limit,(0 : V)),(0 : ParameterPoint)) δ₁) →
               EqOn a q' (Icc 0 1))
+
+def ExactTenEventAmbiguity (X : Positions ℝ) : Prop :=
+  ∃ (w : ℝ → Variables) (limit : Coefficients) (δ₀ δ₁ R : ℝ),
+    TenEventWitness X w limit δ₀ δ₁ R
 
 set_option maxHeartbeats 1200000 in
 theorem exact_tenEvent_ambiguity_at {X : Positions ℝ} (hX : Chronological X)
@@ -1318,7 +1322,7 @@ theorem exact_tenEvent_properTime_ambiguity :
               (∀ t ∈ Icc (0 : ℝ) 1, ((c,a t),((0 : Coefficients),b t)) ∈
                 ball ((limit,(0 : V)),(0 : ParameterPoint)) δ₁) →
               EqOn a q' (Icc 0 1)) := by
-  simpa only [ExactTenEventAmbiguity,eventPosition_witness,shiftedEventAt_witness] using
+  simpa only [ExactTenEventAmbiguity,TenEventWitness,eventPosition_witness,shiftedEventAt_witness] using
     exact_tenEvent_ambiguity_at chronological_witness configurationMinor_witness
 
 /-- The configurations with exact ten-event ambiguity contain an open dense
