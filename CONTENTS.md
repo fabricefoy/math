@@ -20,7 +20,7 @@ Three-dimensional Finsler hulls and reversible sprays — catalogued
 
 ### lorentzian-three-point-hulls
 
-Short three-point hulls in Lorentzian dimension four — catalogued
+Short three-point hulls in Lorentzian dimension four · [PDF](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.pdf) · [TeX](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.tex) · [Lean](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#lorentzian-three-point-hulls)
 
 ### matrix-power-mean-hulls
 
@@ -58,4 +58,4 @@ Sharpness of the product KKM hypothesis for pure Nash equilibria · [PDF](prepri
 
 ### curvature-from-eleven-events
 
-Curvature from eleven events — catalogued
+Curvature from eleven events · [PDF](preprints/curvature-from-eleven-events/curvature-from-eleven-events.pdf) · [TeX](preprints/curvature-from-eleven-events/curvature-from-eleven-events.tex) · [Lean](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#curvature-from-eleven-events)

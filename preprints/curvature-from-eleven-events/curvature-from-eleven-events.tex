@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.87in,bottom=.9in,left=.94in,right=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\definecolor{navy}{HTML}{163856}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Curvature from eleven events},pdfauthor={Fabrice A. Foy}}
+\newtheorem{proposition}{Proposition}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\DeclareMathOperator{\Riem}{R}
+\title{Curvature from eleven events}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We recover pointwise curvature in a four-dimensional Lorentzian manifold from squared proper times of selected local future timelike chords. The data give one value for every pair of labelled events and identify the marked origin and the observation scale~$r$. The event positions are unknown. For eleven events near a pair-sum reference design, the 55 measurements give an estimate of the lowered Riemann tensor in the true normalized anchor basis. Under the stated conditioning bounds, the error is~$O(r+\varepsilon/r^4)$ for absolute squared-time error~$\varepsilon$. For each shape in an open dense set of chronological ten-event configurations and every sufficiently small~$r>0$, a curved metric and adjusted positions reproduce all 45 squared proper times of the corresponding flat configuration. The curved metric has scalar curvature one at the marked origin. The metric and positions may depend on~$r$.
+\end{abstract}
+
+\section{Measurement model and short intervals}
+
+The measured data for a chronological configuration are squared proper times. Their negatives give the signed squared intervals used to form a Gram matrix. The leading curvature correction is fourth order in the configuration scale. A uniform fifth-order remainder lets one compare all pairs at the same scale.
+
+\begin{proposition}\label{prop:interval}
+Let $g$ be a smooth Lorentzian metric with mostly-plus signature near~$p$. Write $x$ and $y$ in the tangent coordinates of the exponential chart at~$p$, put $\eta=g_p$, and use the convention $\Riem(a,b)c=([\nabla_a,\nabla_b]-\nabla_{[a,b]})c$. Fix a Euclidean norm in the tangent coordinates and a radius~$M$. For small enough $r>0$, let $S_r(x,y)$ be the signed squared speed of the short affine geodesic from $\exp_p(rx)$ to $\exp_p(ry)$ on the unit interval. Put $d=y-x$ and $\mathcal R(x,y)=\eta(\Riem(y,x)x,y)$. Then
+\begin{equation}\label{eq:interval}
+ S_r(x,y)=r^2\eta(d,d)-\frac{r^4}{3}\mathcal R(x,y)+O(r^5)\,,
+\end{equation}
+uniformly for $\lVert x\rVert,\lVert y\rVert\le M$. For any fixed $\kappa>0$, the short chord is timelike on the pairs with $\eta(d,d)\le-\kappa$ for sufficiently small~$r$. Its squared proper time is $-S_r(x,y)$.
+\end{proposition}
+
+\begin{proof}
+In the exponential chart let $J=D\Gamma(0)$. The radial identity $\Gamma(z)(z,z)=0$ and torsion freeness give $J[z](z,z)=0$ and symmetry in the last two slots. Polarizing $J[z](z,z)=0$ at $z=x$ in direction~$v$ gives $J[v](x,x)+2J[x](x,v)=0$. The curvature formula at $\Gamma(0)=0$ yields $\Riem(v,x)x=J[v](x,x)-J[x](v,x)$, so
+\begin{equation}\label{eq:radial}
+ J[x](x,v)=-\tfrac13\Riem(v,x)x\,.
+\end{equation}
+
+Along the radius $sz$ with $0\le s\le1$, metric compatibility gives $\frac{d}{ds}g_{sz}(v,v)=2g_{sz}(\Gamma(sz)(z,v),v)$. Taylor's estimate for $\Gamma$ gives $\Gamma(sz)=sJ[z]+O(s^2\lVert z\rVert^2)$ in operator norm. The bound $g_{sz}-\eta=O(s\lVert z\rVert)$ therefore gives
+\begin{equation}\label{eq:metric}
+ g_z(v,v)=\eta(v,v)-\tfrac13\eta(\Riem(v,z)z,v)
+       +O(\lVert z\rVert^3\lVert v\rVert^2)\,.
+\end{equation}
+Indeed, after subtracting $s^2\eta(J[z](z,v),v)$ the derivative error is bounded by a constant times $s^2\lVert z\rVert^3\lVert v\rVert^2$. The constant holds on a fixed coordinate ball.
+
+Write the actual chord as $rZ(t)$ and its velocity as $rV(t)$. The endpoint map has identity derivative in the initial velocity at rest. Local inversion and bounded dependence of the flow give bounds on $Z,V$ for all pairs in the normalized ball. Since $\Gamma(0)=0$, the scaled equation gives $V'=O(r^2)$. With $Y(t)=x+td$, the two endpoint conditions give $Z-Y=O(r^2)$ and $V-d=O(r^2)$ uniformly on $[0,1]$.
+
+The function $t\mapsto\eta(d,Z(t)-Y(t))$ vanishes at both endpoints. At an interior stationary point it satisfies $\eta(d,V-d)=0$. There $\eta(V,V)-\eta(d,d)=\eta(V-d,V-d)=O(r^4)$. The remaining velocity error in $g_{rZ}(V,V)-g_{rZ}(d,d)$ is $O(r^3)$ because $g_{rZ}-\eta=O(r)$ and $V-d=O(r^2)$. Replacing $rZ$ by $rY$ in $g_{rZ}(d,d)$ costs $O(r^3)$ by local Lipschitz continuity of the metric.
+
+The curvature symmetries give $\eta(\Riem(d,Y)Y,d)=\mathcal R(x,y)$ for every $t$. In fact adding a multiple of $d$ to $x$ changes neither the first curvature pair nor the last contracted pair. Applying~\eqref{eq:metric} at $z=rY$ and using constant signed squared speed proves~\eqref{eq:interval}. The estimates use one constant for all the endpoints in the normalized ball. A fixed negative margin in the leading term makes $S_r<0$ for small~$r$. Integrating the constant speed $\sqrt{-S_r}$ over the unit interval then gives the proper-time assertion.
+\end{proof}
+
+\section{Curvature reconstruction}
+
+\subsection{The anchored Gram matrix}
+Label the events $0$ through $10$, mark event $0$ as the origin, and choose labels $1$ through $4$ as anchors. The normalized directions are unknown, and the scale $r$ is supplied. The measurement error bound is in squared proper times, before normalization.
+
+For normalized events $x_0=0,x_1,\ldots,x_{10}$, set
+\begin{equation*}
+ G_{ij}=\frac{S_r(0,x_i)+S_r(0,x_j)-S_r(x_i,x_j)}{2r^2}\,.
+\end{equation*}
+The radial intervals have vanishing fourth-order terms. Polarization of the flat part and~\eqref{eq:interval} give
+\begin{equation}\label{eq:gram}
+ G_{ij}=\eta(x_i,x_j)+\frac{r^2}{6}\mathcal R(x_i,x_j)+O(r^3)\,,
+\end{equation}
+with one error bound for the whole table. For chronological data the entries of $S_r$ are the negatives of the measured squared proper times. The sign of the curvature term in~\eqref{eq:gram} follows from subtracting the off-diagonal signed interval.
+
+\subsection{Stability in measured anchor coordinates}
+Assume the four normalized anchor directions form a basis. Let~$A$ be their Gram matrix for~$\eta$ and let~$C$ have the coordinates of the remaining events as its columns. The flat Gram matrix~$G_0$ has blocks~$A$, $AC$, $C^\mathsf T A$ and~$C^\mathsf T AC$, with the anchors first. Set~$\mathcal L_C(P)=P_{22}-P_{21}C-C^\mathsf T P_{12}+C^\mathsf T P_{11}C$ for any matrix~$P$ with those block sizes.
+
+Let~$\widehat G$ be the normalized Gram matrix from signed intervals measured to absolute error~$\varepsilon$ before division by~$r^2$. Put~$K_{ij}=\mathcal R(x_i,x_j)/6$ and use the maximum absolute row sum norm. From~\eqref{eq:gram}, uniformly for sufficiently small~$r>0$,
+\begin{equation*}
+ \|\widehat G-G_0-r^2K\|\le \delta,\qquad
+ \delta=10\left(c_0r^3+\frac{3\varepsilon}{2r^2}\right),\qquad e=r^2\|K\|+\delta\,.
+\end{equation*}
+Each Gram entry combines three measurements with coefficients of absolute value~$1/(2r^2)$.
+
+If~$\|A^{-1}\|e\le 1/2$, the measured anchor block~$\widehat G_{11}$ is invertible. Define the observable coordinates~$\widehat C=\widehat G_{11}^{-1}\widehat G_{12}$ and the measured Schur complement~$\widehat S=\widehat G_{22}-\widehat G_{21}\widehat C$. Then
+\begin{align*}
+ \|\widehat C-C\| &\le 2\|A^{-1}\|(1+\|C\|)e\,,\\
+ \|\widehat S-r^2\mathcal L_C(K)\|
+  &\le (1+\|C\|)(1+\|C^\mathsf T\|)
+                 \bigl(\delta+2\|A^{-1}\|e^2\bigr)\,.
+\end{align*}
+Indeed, for~$P=\widehat G-G_0$ one has
+\begin{align*}
+ \widehat C-C&=(A+P_{11})^{-1}(P_{12}-P_{11}C)\,,\\
+ \widehat S-\mathcal L_C(P)&=-(P_{21}-C^\mathsf T P_{11})(\widehat C-C)\,.
+\end{align*}
+Here~$\|(A+P_{11})^{-1}\|\le 2\|A^{-1}\|$, each block of~$P$ has norm at most~$e$, and the triangle inequality gives~$\|\mathcal L_C(P)\|\le(1+\|C\|)(1+\|C^\mathsf T\|)\|P\|$. For fixed events and bounded~$\varepsilon/r^2$ in this regime, the two errors are respectively~$O(r^2+\varepsilon/r^2)$ and~$O(r^3+\varepsilon/r^2)$.
+
+\subsection{Rank and curvature reconstruction}
+In the anchor basis let~$c\in\mathbb R^{20}$ be the entries of the symmetric bivector matrix of the lowered curvature tensor. Index its rows and columns by~$01,02,03,12,13,23$ and take the upper triangle in row order, omitting the entry~$(03,12)$. The first Bianchi identity sets the omitted entry equal to the $(02,13)$ entry minus the $(01,23)$ entry. Let~$K_C(c)$ be the curvature coefficient matrix from~\eqref{eq:gram} evaluated on the four basis vectors and the six columns of~$C$. Select the same twenty entries of~$\mathcal L_C(K_C(c))$ in the corresponding order and denote the resulting linear map by~$M(C)$.
+
+Let~$C_*$ have the six pairwise sums of basis vectors as columns. At~$C_*$ each column of the kernel matrix is the formal combination~$[a+b]-[a]-[b]$ of event labels. Applying each combination to the corresponding index of the curvature table gives the compressed readings. After multiplication by three, the selected readings form the vector~$3M(C_*)c$. Its entries are~$c_j$ except at indices~$3,4,5,9,10,16$, counted from zero. At~$3,4,10,16$ they are~$-c_j$, while at~$5,9$ they are~$c_5-2c_9$ and~$c_9-2c_5$. The latter block has determinant~$-3$. Thus the selected minor is invertible and the full compressed curvature map has rank twenty.
+
+For a chronological realization choose the anchor directions~$(100,0,0,0)$, $(200,1,0,0)$, $(400,0,1,0)$ and~$(800,0,0,1)$ in a Lorentz orthonormal frame with the time coordinate first. The origin, these four directions and their six pairwise sums have distinct time coordinates. Every time gap is at least~$100$, while each spatial difference has Euclidean norm at most~$\sqrt{3}$. The strict timelike margin persists for short chords by Proposition~\ref{prop:interval}.
+
+The polynomial matrix~$M(C)$ has a Lipschitz bound~$L$ in the row sum norm on a ball about~$C_*$. Shrink the ball until~$\|M(C_*)^{-1}\|\|M(C)-M(C_*)\|\le 1/2$. The same inverse estimate used for the anchor block gives~$\|M(C)^{-1}\|\le B=2\|M(C_*)^{-1}\|$. For measured shapes in this ball, set
+\begin{equation*}
+ \widehat c=M(\widehat C)^{-1}\operatorname{select}(\widehat S/r^2)\,.
+\end{equation*}
+Write~$E_X$ and~$E_S$ for the bounds above on~$\|\widehat C-C\|$ and~$\|\widehat S-r^2\mathcal L_C(K_C(c))\|$. If~$C$ lies in the ball of half the neighborhood radius and~$E_X$ is at most half that radius, then~$\widehat C$ lies in the neighborhood. Subtracting~$M(\widehat C)c$ from the measured readings and applying the inverse gives
+\begin{equation}\label{eq:reconstruction-error}
+ \|\widehat c-c\|_\infty\le B\bigl(E_S/r^2+L E_X\|c\|_\infty\bigr)\,.
+\end{equation}
+Selecting entries has norm at most one from the row sum norm to the maximum entry norm. For a fixed configuration, put~$w=\varepsilon/r^2$. Then~$e=O(r^2+w)$ and, for~$r,w\le 1$, $e^2=O(r^3+w)$. Thus~$E_S/r^2=O(r+\varepsilon/r^4)$ and~$E_X=O(r^2+\varepsilon/r^2)$. The bound~\eqref{eq:reconstruction-error} is~$O(r+\varepsilon/r^4)$ in the true normalized anchor basis at~$p$. For a fixed well-conditioned configuration, consistency follows when~$\varepsilon=o(r^4)$, with both the anchor and design inversion margins above satisfied.
+
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies the short-interval expansion, the anchor estimates and the conditioned reconstruction bound. The rate and consistency are checked in \path{LorentzianElevenRates.lean}.
+
+For Proposition~\ref{prop:ten-events}, \texttt{Lorentzian\allowbreak TenEventIntervals.lean} checks the open dense result for all forty-five proper times, including the common Lorentzian ball, future timelike chords, local uniqueness, and the scalar curvatures zero and one at the marked origin. The finite rank and pair enumeration computations use \texttt{native\_decide}, which accounts for the \texttt{Lean.ofReduceBool} dependency. The uniform derivative bounds for the same curved metric family are checked in \path{LorentzianQuadraticBounds.lean}.
+
+The observation model and pair-sum configuration are from the archived draft \emph{Curvature from eleven events}, Sections 1 to 4.
+
+\section{Generic ambiguity with ten events}
+
+\begin{proposition}\label{prop:ten-events}
+In the space of strictly chronological ten-event configurations in~$\mathbb R^{1,3}$ with the first event fixed at the origin, there is an open dense set~$\mathcal U$ with the following property. For each~$X^0\in\mathcal U$ and every sufficiently small~$r>0$, there is a smooth Lorentzian metric and a chronological configuration whose squared proper-time table agrees with the flat table at~$rX^0$ on all forty-five pairs. The first event remains at the origin and the normalized positions tend to~$X^0$. The curved metric has scalar curvature~$1$ at the origin. For fixed~$X^0$, the curved metrics are defined on a common ball and have uniformly bounded derivatives of every fixed order on a smaller ball.
+\end{proposition}
+
+\begin{proof}
+In Lorentz coordinates let~$T_\beta(a,b,u,v)=g(R(a,b)u,v)$ denote the algebraic curvature tensor with coefficients~$\beta\in\mathbb R^{20}$. Define
+\begin{equation*}
+ g_\beta(z)(u,v)=\eta(u,v)+\tfrac13 T_\beta(z,u,z,v)\,.
+\end{equation*}
+The curvature symmetries give a symmetric metric with~$g_\beta(z)(z,\cdot)=\eta(z,\cdot)$. Its first partials vanish at zero. The coordinate curvature formula applied to the second partials gives~$R_{g_\beta}(0)=T_\beta$ in lowered slots, using the first Bianchi identity. Its scalar curvature at zero is a linear functional~$\sigma(\beta)$.
+
+Let~$F(X,\beta)$ be the signed interval table for~$g_\beta$ at the normalized positions~$X$, with the origin fixed. Near any flat configuration~$(X^0,0)$ one can construct~$F$ in one short endpoint chart. Fix a small~$\rho>0$, use the positions~$\rho X$ in~$g_{\beta/\rho^2}$, and freeze the coefficient as an extra variable in the geodesic equation. The augmented endpoint map has invertible derivative at rest. Its smooth local inverse gives the chords of all pairs. Divide their signed squared speeds by~$\rho^2$ to recover~$F$ by dilation.
+
+For a pair~$x_i,x_j$ of~$X^0$, put~$d=x_j-x_i$. Vary the positions by~$h_i,h_j$ and the coefficients by~$c$. Along the flat chord the metric part of the energy derivative is constant since~$(x_i+td)\wedge d=x_i\wedge x_j$. It equals~$T_c(x_i,x_j,x_i,x_j)/3$. The full energy derivative is constant along the chord, so the path part~$2\eta(d,Y')$ is constant too, where~$Y$ is the chord variation. Its integral is~$2\eta(d,h_j-h_i)$.
+
+The derivative of~$\Phi=(3F,\sigma)$ at~$(X^0,0)$ thus has linear position columns, quartic curvature columns, and a constant scalar row as functions of~$X^0$. To construct the witness~$X_*$, omit the last pair sum~$(1200,0,1,1)$ from the eleven-event witness and order the remaining events by time. Order the first 45 rows lexicographically by increasing label pairs and place the scalar row last. The first 36 columns are the four coordinates, time first, of the nine nonorigin events in order. The last 20 use the bivector order of reconstruction in the fixed Lorentz coordinates. Retain the columns in order after omitting the zero-based indices $26,30,31,33,34,35,46,49,52,54$. Elimination gives determinant~$671$ modulo~$1009$. The modular inverse is verified in \path{LorentzianTenEventRank.lean}. The determinant~$P$ of that same minor is a polynomial in the nine free positions and satisfies~$P(X_*)\ne0$. Along the line from any configuration to~$X_*$ its restriction is a nonzero one-variable polynomial. Points where~$P\ne0$ therefore approach every configuration. Continuity of~$P$ and openness of strict chronology give the claimed open dense set~$\mathcal U$, which contains~$X_*$.
+
+Fix~$X^0\in\mathcal U$. Restrict~$\Phi$ to the affine slice through~$(X^0,0)$ defined by a linear right inverse of its derivative. The inverse function theorem lifts the output line~$(3F(X^0,0),t)$ to a differentiable curve~$(X(t),\beta(t))$ starting at~$(X^0,0)$. For small positive~$r$ we have
+\begin{equation*}
+ F(X(r^2),\beta(r^2))=F(X^0,0),\qquad \sigma(\beta(r^2))=r^2\,.
+\end{equation*}
+Set~$b_r=r^{-2}\beta(r^2)$ and take the positions~$rX(r^2)$ in~$g_{b_r}$. Dilation by~$r$ carries the normalized affine chords to the physical chords and multiplies their signed intervals by~$r^2$. Strict timelikeness and future orientation persist. The physical phases approach rest, so the rescaled chords belong to the short endpoint chart. Since~$b_r\to\beta'(0)$, the quadratic formula keeps the metrics Lorentzian on a common small ball and gives the uniform derivative bounds. Linearity gives~$\sigma(b_r)=1$.
+\end{proof}
+
+The metric and positions may depend on $r$. The equality compares exact observations at each scale.
+
+\section{Reconstruction with a nonzero curvature derivative}
+
+Use the metric~$-dt^2+dw^2+dy^2+a(y)\,dz^2$ with~$a(y)=1+2y^2+2y^3$. In the~$(y,z)$ plane the curvature component~$g(R(\partial_y,\partial_z)\partial_z,\partial_y)$ is~$-a''/2+(a')^2/(4a)$. Its value at the origin is~$-2$ and its covariant $y$-derivative is~$-6$. The other factor is flat. With anchors~$(2,0,0,0)$, $(4,1,0,0)$, $(8,0,1,0)$ and~$(16,0,0,1)$, the only nonzero entry in the selected coefficient vector is~$c_{19}=2$. Use the origin, the four anchors, and their six pairwise sums.
+
+We generated events by integrating the radial geodesic equation at the origin. For each pair we solved the surface endpoint problem and computed the signed interval as~$-\Delta t^2+\Delta w^2+\ell^2$, where~$\ell$ is the surface geodesic length. A second computation used the conserved momentum~$a(y)\dot z$ and integrated the arc length. The estimator used the signed interval tables. Repeating the flat case returned zero curvature at every tested scale. The largest change in the reconstructed coefficients between the two surface solvers was~$4.4\times10^{-11}$.
+
+Write~$u=(y,z)$ and~$v=(Y,Z)$ for the surface components of two normalized tangent directions. The scaled radial equation has acceleration components~$(2r^2y+3r^3y^2)\dot z^2$ and~$-(4r^2y+6r^3y^2)\dot y\dot z/(1+2r^2y^2+2r^3y^3)$. Substituting the straight radial path~$su$ and integrating twice gives the scaled endpoint~$u+r^2(yz^2/3,-2y^2z/3)+r^3(y^2z^2/4,-y^3z/2)+O(r^4)$. The difference from the straight path in position and velocity is~$O(r^2)$, so reevaluation of the scaled acceleration on the true path changes it by~$O(r^4)$.
+
+The scaled connecting chord likewise differs from the straight line~$(1-s)u+sv$ by~$O(r^2)$ in position and velocity. In its flat energy the linear term in the velocity difference integrates to the endpoint corrections, and the quadratic term is~$O(r^4)$. In the metric perturbation, replacing the chord by the straight line also costs~$O(r^4)$. The cubic metric term contributes~$2(Z-z)^2\int_0^1((1-s)y+sY)^3\,ds$. Multiplication by~$r^2$ converts the scaled energy to the physical signed interval with remainder~$O(r^6)$. Adding the endpoint corrections gives the physical fifth-order coefficient
+\begin{equation*}
+ \tfrac12(y+Y)(yZ-zY)^2\,.
+\end{equation*}
+In the last diagonal Schur entry, the signed contributions from the~$(y,z)$ anchor pair and the two joins to their sum give~$1$. The reference design divides the last curvature coefficient by~$3$. Since the measured shape changes by~$O(r^2)$, this gives~$\widehat c_{19}=2+3r+O(r^2)$. Lean checks the metric curvature and its covariant derivative, the radial and connecting geodesic expansions with their remainder bounds, and the resulting estimate for the last reconstructed coefficient. The declarations for the signed interval and the estimator are in \path{LorentzianWarpedInterval.lean} and \path{LorentzianWarpedReadout.lean}. See \href{https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md\#curvature-from-eleven-events}{theorem-to-Lean index}.
+
+We tested~$r=2^{-k}$ for~$k=3,\ldots,10$. The noiseless max-norm error fell from~$0.350$ to~$0.00293$. Over the last four scales the error divided by~$r$ rose from~$2.989$ to~$2.999$. We added a single seeded direction of max norm one to the signed squared intervals, scaled by~$\varepsilon$. Figure~\ref{fig:warped-regression} shows that the noise shift nearly halved at each step for~$\varepsilon=r^5/8$ and grew by about sixteen for fixed~$\varepsilon=2^{-34}$. The measured design matrix had two-norm condition number between~$3.000$ and~$3.011$ throughout the noiseless experiment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.65cm,y=0.100cm, font=\small]
+\draw[gray!24] (3,-20) grid[xstep=1,ystep=4] (10,12);
+\draw[gray!70] (3,-20) rectangle (10,12);
+\foreach \i in {3,...,10} \node[below=2pt] at (\i,-20) {\i};
+\foreach \j in {-20,-12,-4,4,12} \node[left=3pt] at (3,\j) {$2^{\j}$};
+\node[below=16pt] at (6.5,-20) {$k=-\log_2 r$};
+\node[rotate=90] at (0.5,-4) {Max-norm error or shift};
+\draw[navy,thick] plot[mark=*] coordinates {(3,-1.516083) (4,-2.460387) (5,-3.436393) (6,-4.425385) (7,-5.420129) (8,-6.417562) (9,-7.416298) (10,-8.415624)};
+\draw[black!68,thick,densely dashed] plot[mark=triangle*] coordinates {(3,-3.274934) (4,-4.239975) (5,-5.235495) (6,-6.234937) (7,-7.234867) (8,-8.234853) (9,-9.234818) (10,-10.234818)};
+\draw[black,thick,dashdotted] plot[mark=square*] coordinates {(3,-19.234857) (4,-15.234859) (5,-11.234867) (6,-7.234897) (7,-3.235017) (8,0.764505) (9,4.762590) (10,8.754893)};
+\draw[navy,thick] plot[mark=*] coordinates {(10.34,5) (10.68,5)};
+\node[right] at (10.76,5) {Noiseless error};
+\draw[black!68,thick,densely dashed] plot[mark=triangle*] coordinates {(10.34,1) (10.68,1)};
+\node[right] at (10.76,1) {Noise shift, $\varepsilon=r^5/8$};
+\draw[black,thick,dashdotted] plot[mark=square*] coordinates {(10.34,-3) (10.68,-3)};
+\node[right] at (10.76,-3) {Noise shift, $\varepsilon=2^{-34}$};
+\end{tikzpicture}
+\caption{Computed max-norm errors and noise shifts for the warped metric. Each scale uses the same seeded perturbation direction of max norm one. Each shift is the norm of the difference between the noisy and noiseless reconstructions at the same~$r$. The shift for fixed absolute noise exceeds the noiseless error from~$k=7$ onward.}
+\label{fig:warped-regression}
+\end{figure}
+
+\section{Related observations}
+Brewin~\cite{brewin} reconstructs curvature from leg lengths in smooth lattices using local normal coordinates. The clock compass of Puetzfeld, Obukhov and Lämmerzahl~\cite{clock} uses prepared clocks and their relative motion. Madsen~\cite{madsen} reconstructs curvature from causal order and element counts in a sampled causal set. Here the input is the complete table of pairwise proper times with unknown event positions. Proposition~\ref{prop:ten-events} concerns exact ambiguity in that observation model.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{brewin}
+L.~Brewin, \emph{Riemann normal coordinates, smooth lattices and numerical relativity},
+Class. Quantum Grav. \textbf{15} (1998), 3085--3120.
+\href{https://doi.org/10.1088/0264-9381/15/10/014}{doi:10.1088/0264-9381/15/10/014}.
+\bibitem{clock}
+D.~Puetzfeld, Y.~N.~Obukhov and C.~L\"ammerzahl,
+\emph{Gravitational clock compass in general relativity},
+Phys. Rev. D \textbf{98} (2018), 024032.
+\href{https://doi.org/10.1103/PhysRevD.98.024032}{doi:10.1103/PhysRevD.98.024032}.
+\bibitem{madsen}
+N.~Madsen, \emph{Reconstruction of the Riemann tensor from causal order and element counts},
+preprint, 2026, \href{https://arxiv.org/abs/2610.36695}{arXiv:2610.36695}.
+\href{https://doi.org/10.48550/arXiv.2610.36695}{doi:10.48550/arXiv.2610.36695}.
+\end{thebibliography}
+
+\end{document}

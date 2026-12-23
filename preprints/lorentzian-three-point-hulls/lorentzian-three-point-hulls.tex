@@ -1,0 +1,554 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Short three-point hulls in Lorentzian dimension four}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Short three-point hulls in Lorentzian dimension four},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Six planes in a Lorentz frame detect curvature modulo the space-form line
+in dimension four. A transverse curvature value makes the local hull of
+a small radial triple nonclosed with compact closure. At an Einstein point
+with nonzero Weyl curvature, any three distinct future null rays contain a
+pair with this property, using the original representatives. The proof
+gives exact elimination certificates and the affine cubic obstruction.
+\end{abstract}
+
+\section{Local affine hulls}
+Let $M$ be a smooth Lorentzian four-manifold with metric $g$ and
+Levi-Civita connection $\nabla$. Fix $p\in M$. Use the curvature convention
+\[
+ R(A,B)C=\nabla_A\nabla_B C-\nabla_B\nabla_A C-\nabla_{[A,B]}C,
+ \qquad T(a,b,u,v)=g(R(a,b)u,v).
+\]
+The Ricci contraction is $\operatorname{Ric}(b,c)=
+\tr[a\mapsto R(a,b)c]$. The hull stages may use spacelike, timelike
+or null geodesics.
+
+Near $p$, use the endpoint inverse near zero velocity to select the
+short geodesic $c_{xy}:[0,1]\to M$ with affine parameter $t$. For a finite set
+$S$ in a sufficiently small compact trap define
+\begin{align}
+ H_0(S)&=S,\qquad H_{j+1}(S)=\{c_{xy}(t):x,y\in H_j(S),\ 0\le t\le1\},
+ \label{eq:stages}\\
+ H(S)&=\bigcup_{j\ge0}H_j(S),\qquad Q(S)=\overline{H(S)} . \notag
+\end{align}
+The closure is in the manifold. Constant chords make the stages increasing,
+so $H(S)$ is the least set containing $S$ closed under the selected chords.
+We call $H(S)$ the ordinary local affine hull.
+
+\begin{lemma}[Common trap]\label{lem:trap}
+In centered exponential coordinates at $p$, equip the tangent space with
+any auxiliary Euclidean norm. For all sufficiently small $\rho>0$, the
+closed coordinate ball of radius $\rho$ traps the selected chords between
+its points. Two local coordinate selections for the same connection
+give identical finite stages and closures on a common sufficiently small
+trap. These statements hold also in any prescribed neighborhood of $p$.
+\end{lemma}
+\begin{proof}
+In coordinates centered at the origin, the squared Euclidean radius along
+a geodesic $X$ has second derivative
+\[
+ (|X|^2)''=2\bigl(|X'|^2-\langle X,\Gamma_X(X',X')\rangle\bigr)
+ \ge |X'|^2
+\]
+in a small neighborhood, since $|X|\,\|\Gamma_X\|\le1/2$ there.
+The flow and endpoint inverse are continuous at rest. For sufficiently
+close endpoints the entire selected chord stays in that neighborhood,
+so convexity of the squared radius gives the trap. The same argument
+works in any centered chart. The endpoint inverse and the flow give
+unique small initial velocities and their affine parametrizations.
+Under a coordinate change, the transformed geodesic solves the same
+equation, so the inverses agree after shrinking. A compact ball inside
+both domains is a common trap. Induction in~\eqref{eq:stages} identifies
+the stages, and the coordinate homeomorphism identifies their closures
+on the trap. Balls can be chosen inside any given neighborhood.
+\end{proof}
+
+By continuity of $(x,y,t)\mapsto c_{xy}(t)$, the compact closure of
+the hull is itself closed under selected chords: approximate both
+endpoints by points of the union. In exponential coordinates
+$q(X)=\exp_p X$, the derivative at zero is the identity and
+$q(ra)=\exp_p(ra)$. Thus a result in the centered normal chart applies
+to these very vertices on $M$, with the same radius $r$.
+
+\begin{theorem}[Six fixed planes]\label{thm:fixed}
+In a Lorentz frame $(e_0,e_1,e_2,e_3)$ at $p$ with
+$g_p=\operatorname{diag}(-1,1,1,1)$, take the six rows of
+Table~\ref{tab:planes}. The linear map of algebraic curvature tensors
+to their $24$ readings $T(a_i,b_i,u,n_{i\ell})$,
+$u\in\{a_i,b_i\}$, $\ell=1,2$, has rank $19$. Its kernel is the
+space-form line
+\begin{equation}\label{eq:sf}
+ R(a,b)u=s\bigl(g_p(b,u)a-g_p(a,u)b\bigr),\qquad s\in\R .
+\end{equation}
+If $R_p$ is outside this line, one fixed row gives, for every sufficiently
+small $r>0$, a nonclosed ordinary local affine hull of
+$\{p,\exp_p(ra_i),\exp_p(rb_i)\}$ with compact closure.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{c|cccc}
+$i$ & $a_i$ & $b_i$ & $n_{i1}$ & $n_{i2}$\\ \hline
+1 & $e_1+e_3$ & $e_0+2e_2$ & $e_1-e_3$ & $2e_0+e_2$\\
+2 & $e_2$ & $e_1+e_3$ & $e_0$ & $e_1-e_3$\\
+3 & $e_1$ & $e_0$ & $e_2$ & $e_3$\\
+4 & $e_3$ & $e_2$ & $e_0$ & $e_1$\\
+5 & $e_3$ & $e_1+e_2$ & $e_0$ & $e_1-e_2$\\
+6 & $e_2+e_3$ & $e_0$ & $e_1$ & $e_2-e_3$
+\end{tabular}
+\caption{The fixed planes and bases of their orthogonal complements.}
+\label{tab:planes}
+\end{table}
+
+\begin{theorem}[Three future null rays]\label{thm:null}
+Suppose $\operatorname{Ric}_p=\lambda g_p$ and the conformal Weyl tensor
+$W_p$ is nonzero. Choose any three distinct future null rays at $p$ and
+any representatives $k_0,k_1,k_2$ on them. There exist
+$0\le i<j\le2$ and a covector $\zeta$ annihilating $k_i,k_j$ such that
+\[
+ \zeta(W_p(k_i,k_j)k_i)\ne0\quad\text{or}\quad
+ \zeta(W_p(k_i,k_j)k_j)\ne0 .
+\]
+For that same pair, for every sufficiently small $r>0$ the ordinary
+local affine hull of $\{p,\exp_p(rk_i),\exp_p(rk_j)\}$ is nonclosed
+with compact closure.
+The radius threshold may depend on the representatives.
+\end{theorem}
+
+\section{Curvature coordinates and exact certificates}
+The symmetries of the Levi-Civita curvature tensor give alternation in
+each pair, pair exchange and the first Bianchi identity. In an ordered
+basis $e_0,\ldots,e_3$, use the bivector order
+\[
+ 01,\ 02,\ 03,\ 12,\ 13,\ 23.
+\]
+Write $C_{ij,kl}=T(e_i,e_j,e_k,e_l)$ in this order. The matrix $C$ is
+symmetric and Bianchi gives $C_{03,12}=C_{02,13}-C_{01,23}$.
+Conversely these conditions give all algebraic curvature tensors:
+the remaining Bianchi equations follow by alternation and pair
+exchange from this one four-distinct-index identity. There are $20$
+free entries. Order them lexicographically in the upper triangle,
+omitting $C_{03,12}$, and call the resulting vector $c$.
+For vectors $a,b$ let $a\wedge b$ have components $a_i b_j-a_j b_i$
+for $i<j$, where subscripts here denote basis coefficients. Then
+\begin{equation}\label{eq:eval}
+ T(a,b,u,v)=(a\wedge b)^{\mathsf T}C(u\wedge v).
+\end{equation}
+Equation~\eqref{eq:eval} gives the rows of both test matrices.
+
+For a Gram matrix $G$ and inverse $(G^{rs})$, the trace convention is
+\begin{equation}\label{eq:ric}
+ \operatorname{Ric}_{ij}=\sum_{r,s=0}^3
+ G^{rs}T(e_r,e_i,e_j,e_s).
+\end{equation}
+Indeed the trace of $z\mapsto R(z,e_i)e_j$ is the sum of its
+pairings with the dual basis. The space-form tensor of curvature $s$ is
+\[
+ T_s(a,b,u,v)=s\bigl(g(b,u)g(a,v)-g(a,u)g(b,v)\bigr).
+\]
+Substitution in~\eqref{eq:ric} gives $\operatorname{Ric}(T_s)=3sG$.
+In particular, in the Lorentz frame $T_1$ has diagonal bivector
+matrix $\operatorname{diag}(1,1,1,-1,-1,-1)$.
+
+\subsection{The six-plane map}
+Each row of Table~\ref{tab:planes} has $g(a_i,b_i)=0$ and both
+vectors are nonnull. The displayed normals are orthogonal to both
+generators and independent. Thus they span the orthogonal complement
+of the nondegenerate plane. Each reading of~\eqref{eq:eval} vanishes
+on $T_s$.
+
+Order the $24$ rows by $i=1,\ldots,6$, then $u=a_i,b_i$, then
+$n_{i1},n_{i2}$. Delete the first column $C_{01,01}$ and select the
+following $19$ rows in the displayed order to form a square minor.
+\begin{equation}\label{eq:sixrows}
+ (4,2,3,1,7,24,11,5,19,15,12,10,13,9,8,16,18,14,6).
+\end{equation}
+For reproducibility, ordinary elimination without row exchanges gives
+the diagonal pivots
+\[
+ 3,4,4,2,-2,-1,1,1,\tfrac32,1,\tfrac12,1,1,
+ -\tfrac54,2,1,1,1,-\tfrac25 .
+\]
+Their product is $144$. Equations~\eqref{eq:eval} and
+$C_{03,12}=C_{02,13}-C_{01,23}$ determine these pivots by exact
+arithmetic. Hence the rank is at least $19$. Since the nonzero
+space-form line is in the kernel, the rank is exactly $19$ and the
+kernel is that line.
+
+\subsection{The null-plane map and the Ricci trace}
+Put $\boldsymbol{1}=(1,1,1)^{\mathsf T}$. Use a basis
+$(e_0,e_1,e_2,e_3)$ with Gram matrix
+\[
+ G=\begin{pmatrix}I_3-\boldsymbol{1}\boldsymbol{1}^{\mathsf T}&0\\
+ 0&1\end{pmatrix},\qquad
+ G^{-1}=\begin{pmatrix}I_3-\tfrac12\boldsymbol{1}\boldsymbol{1}^{\mathsf T}&0\\
+ 0&1\end{pmatrix}.
+\]
+For $i<j$ in $\{0,1,2\}$ and remaining index $m$, test
+$T(e_i,e_j,u,n)$ for $u=e_i,e_j$ and
+$n=e_i+e_j-e_m,e_3$. Append the ten rows~\eqref{eq:ric} in
+lexicographic order $00,01,02,03,11,12,13,22,23,33$.
+The first twelve rows are ordered by pair $01,02,12$, then by $u$,
+then by $n$. With all twenty columns retained, the rows in the order
+\begin{equation}\label{eq:nullrows}
+ (1,3,2,5,4,16,7,6,9,19,8,13,14,15,18,10,12,17,22,20)
+\end{equation}
+have elimination pivots, with no exchanges,
+\[
+ 1,-1,1,1,1,-\tfrac12,-1,1,-1,-\tfrac32,\quad
+ 1,-1,-1,-1,-2,1,1,-1,3,-1.
+\]
+Their product is $-9/2$. Thus the map consisting of these tests and
+the Ricci trace has zero kernel. In particular, if $\operatorname{Ric}
+=\lambda G$ and all twelve tests vanish, subtract $T_{\lambda/3}$.
+Its tests vanish and its Ricci tensor is $\lambda G$ by~\eqref{eq:ric}. The difference has zero tests and zero Ricci trace,
+so it is zero. This proves $T=T_{\lambda/3}$ in the adapted basis.
+
+\section{The geometric deductions}
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+The certificate~\eqref{eq:sixrows} gives the rank and kernel.
+For curvature outside the space-form line, some reading
+$T(a_i,b_i,u,n_{i\ell})$ is nonzero. The covector
+$\zeta=g_p(\,\cdot\,,n_{i\ell})$ annihilates $a_i,b_i$, and
+$\zeta(R(a_i,b_i)u)\ne0$.
+The two generators are independent. In centered exponential coordinates
+apply Proposition~\ref{prop:cubic} to these generators and this
+transverse covector. Lemma~\ref{lem:trap} transfers the stages and
+their closure to $M$ for the same row and every sufficiently small
+positive $r$. The omitted point is outside the union of all finite
+stages. Its presence in the closure proves nonclosedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:null}]
+In a Lorentz frame with $e_0$ future-directed, future null vectors
+$u,v$ satisfy
+\[
+ \sum_{j=1}^3(u_0v_j-v_0u_j)^2=-2u_0v_0\,g_p(u,v).
+\]
+The sum vanishes exactly when the vectors are positive multiples of
+one another. Since $u_0,v_0>0$, distinct rays have strictly negative
+mutual products. Put
+\[
+ \beta_0=-g_p(k_1,k_2),\quad
+ \beta_1=-g_p(k_0,k_2),\quad
+ \beta_2=-g_p(k_0,k_1),\quad d=\sqrt{\beta_0\beta_1\beta_2}.
+\]
+Set $l_i=(\beta_i/d)k_i$ for $i=0,1,2$. All scales are positive
+and $g_p(l_i,l_j)=-1$ for $i\ne j$.
+The orthogonal complement of the span of these three vectors has
+dimension at least one. A nonzero vector there is spacelike because
+it is orthogonal to the timelike vector $l_0+l_1$. Normalize it to
+a unit vector $n$. The Gram matrix of $(l_0,l_1,l_2,n)$ is the
+invertible matrix $G$, so the four vectors form a basis.
+
+For a pair $i<j$, let $m$ be the remaining index. The vectors
+$l_i+l_j-l_m$ and $n$ span the orthogonal complement of the pair plane. If all twelve readings vanished,
+the second certificate would give $T=T_{\lambda/3}$. At an Einstein
+point in dimension four the conformal Weyl tensor is
+\[
+ W_p(a,b)u=R_p(a,b)u-\tfrac{\lambda}{3}
+ \bigl(g_p(b,u)a-g_p(a,u)b\bigr).
+\]
+In the Ricci decomposition, the Ricci terms contribute
+$\lambda$ times the space-form expression with unit curvature,
+and the scalar term subtracts $(4\lambda/6)$ times that expression.
+Thus $T=T_{\lambda/3}$ would give $W_p=0$. Some reading is nonzero.
+The space-form term pairs to zero against the normals of that pair,
+so the same reading of $W_p$ is nonzero.
+
+Return to the original representatives $k_i,k_j$. Multilinearity
+multiplies the test value by a nonzero product of the positive scales.
+The covector given by pairing with the chosen normal annihilates
+both generators. Hence the same pair has a nonzero transverse
+curvature reading for $R_p$, and for $W_p$. Apply
+Proposition~\ref{prop:cubic} to $k_i,k_j$ in the centered exponential
+chart. The selected short geodesics and their stages agree by
+Lemma~\ref{lem:trap}. This gives the conclusion for the original
+vertices and every sufficiently small positive $r$. The later hull
+stages use all selected short chords.
+\end{proof}
+
+\section{Formal verification}
+Lean~4.19.0 verifies the rank and kernel in Theorem~\ref{thm:fixed}, the transverse Weyl test in Theorem~\ref{thm:null}, and both local affine hull conclusions for the original Levi-Civita exponential. The chart-change proof preserves the affine parameter, each finite hull stage, and the closure in Lemma~\ref{lem:trap}. The proof of Proposition~\ref{prop:cubic} also gives the omitted point and its chord-extreme property. The main declarations are in \path{LorentzianHullPaper.lean}, \path{LorentzianHullChart.lean}, and \path{CubicHullAffinePaper.lean}. See \href{https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md\#lorentzian-three-point-hulls}{theorem-to-Lean index}.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\appendix
+\section{The cubic obstruction in an affine trap}\label{app:cubic}
+The argument follows the affine cubic proof in Foy's midpoint preprint
+\cite[Appendix~A]{midpoint}, adapted from the companion cubic argument
+\cite[Proposition~3 and its signed-contact and trapping appendices]{companion}.
+The auxiliary inner product measures coordinate errors only.
+
+\begin{proposition}[Cubic obstruction]\label{prop:cubic}
+Let a torsion-free connection have $C^2$ symbols in centered normal
+coordinates on a finite-dimensional vector space $E$. Select short
+segments by the endpoint inverse near $(0,0)$. For independent $a,b$ put
+$L=\operatorname{span}(a,b)$. If either $R_0(a,b)a$ or $R_0(a,b)b$
+has nonzero image in $E/L$, then for every sufficiently small $r>0$
+the local hull of $\{0,ra,rb\}$ has compact closure and a point in its
+closure outside the hull that is interior to no nonconstant selected
+segment with endpoints in that closure. The stages agree for two
+endpoint selections of the same connection on neighborhoods containing
+a common shrinking trap.
+\end{proposition}
+
+The proof confines a corrected height maximum to the interior of the
+limiting triangle. A signed Jacobi inequality then rules out every chord
+through that maximum.
+
+\subsection{Scaling and height}
+Choose an auxiliary Euclidean norm on $E$ and write $E=L\oplus N$
+orthogonally. Choose $D>\max(1,|a|^2,|b|^2)$. In coordinates $X=x a+y b+Z$,
+$Z\in N$, scale the original coordinates by $r$, so that the vertices are
+$0,a,b$. The scaled closed ball $|X|\le\sqrt D$ is a compact trap for
+small $r$: the squared radius estimate in the first section applies in
+the unscaled ball. The endpoint inverse and flow at rest bound the
+unscaled speed of its segments by $O(r)$, uniformly on $[0,1]$.
+Write $H_r$ for the increasing union of stages and $Q_r$ for its
+closure in scaled coordinates. It is compact and closed under segments.
+
+For a scaled affine geodesic with $V=X'$ the acceleration is
+\begin{equation}\label{eq:acc}
+ X''=-\tfrac23r^2R_0(X,V)V+O(r^3)|V|^2 .
+\end{equation}
+Indeed, write $A(X;V,W)=D\Gamma_0[X](V,W)$. The radial equation
+$\Gamma(X)(X,X)=0$ gives
+$A(X;V,V)+2A(V;X,V)=0$ by polarization. Since $\Gamma(0)=0$,
+$R_0(X,V)V=A(X;V,V)-A(V;X,V)=\frac32 A(X;V,V)$.
+Taylor expansion of $-r\Gamma(rX)(V,V)$ proves \eqref{eq:acc}
+uniformly in the ball.
+
+Let $\Delta=\operatorname{conv}\{0,a,b\}$. For each unit covector $e$,
+$e(X)+Cr^2|X|^2$ is convex in affine time along these segments for
+a common $C$, by \eqref{eq:acc} and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Its maximum over the stages is bounded
+by the maximum at the vertices. Taking all unit covectors and passing
+to the closure gives
+\begin{equation}\label{eq:near}
+ \operatorname{dist}(X,\Delta)=O(r^2),\quad |Z|=O(r^2),\quad
+ s\ge-C_0r^2\quad(s=x,y,1-x-y)
+\end{equation}
+on $Q_r$. The distance bound follows from the support description of
+the Euclidean $O(r^2)$ neighborhood of $\Delta$.
+
+Choose a unit $\nu\in N$ detecting one of the two transverse curvature
+vectors. Put
+\[
+ u=\tfrac13\langle\nu,R_0(a,b)a\rangle,\quad
+ v=\tfrac13\langle\nu,R_0(a,b)b\rangle,\quad \gamma=v-u .
+\]
+Reverse $\nu$ if necessary to ensure $\gamma uv\ge0$. The pair $(u,v)$ is nonzero.
+Define $z=r^{-2}\langle\nu,Z\rangle$ and $\phi=z-\gamma xy$.
+Write $V=\xi a+\eta b+W$ with $W\in N$. Equations
+\eqref{eq:acc} and \eqref{eq:near} give
+\begin{align}
+ \phi''&=\mathcal P+O(r|V|^2+|W|\,|V|),\label{eq:height}\\
+ \mathcal P&=-2(x\eta-y\xi)(u\xi+v\eta)-2\gamma\xi\eta.\notag
+\end{align}
+In fact the normal component of \eqref{eq:acc}, divided by $r^2$,
+gives the first term of $\mathcal P$. Terms involving $Z,W$ have the indicated
+error. The second term is the mixed derivative of $-\gamma xy$.
+
+\subsection{The boundary and centroid tests}
+For any of the three slacks $s=x,y,1-x-y$, the polynomial $\mathcal P$
+vanishes when $s=s'=0$. For the third slack this uses
+$x+y=1$, $\eta=-\xi$, and $\gamma=v-u$. Consequently, on the bounded
+trap,
+\[
+ |\mathcal P|\le C\bigl(|s||V|^2+|s'|\,|V|\bigr).
+\]
+We claim that if $r_j\downarrow0$, $X_j\in Q_{r_j}$ and $X_j$ tends to
+a point of the relative boundary of $\Delta$, then
+\begin{equation}\label{eq:edge}
+ \phi(X_j)\longrightarrow0.
+\end{equation}
+Fix a slack $s$ zero at that limit. For either sign consider
+\[
+ G=\pm \phi+(\delta+Ks)(|X|^2-D)+M\bigl(s(s-1)+|Z|^2\bigr),
+ \qquad \delta,K,M>0.
+\]
+Its values at the vertices are nonpositive. Along a segment in $Q_r$,
+the product rule, \eqref{eq:acc} and \eqref{eq:height} give, with a
+constant $C$ independent of these three parameters,
+\begin{align*}
+ G''&\ge [2\delta+2Ks-C|s|-Cr-C(\delta+K+M)r^2]|V|^2\\
+ &+2M((s')^2+|W|^2)-C((1+K)|s'|+|W|)|V|.
+\end{align*}
+Here $s''$ and $Z''$ are $O(r^2)|V|^2$, and
+$(|X|^2)''=2|V|^2+O(r^2)|V|^2$. Increase $C$ to work for all slacks.
+Take $K=C+1$ and
+\[
+ M=\frac{C^2((1+K)^2+1)+1}{\delta}.
+\]
+Completing the two squares costs at most $\delta|V|^2/2$.
+By \eqref{eq:near}, $2Ks-C|s|\ge -(2K+C)C_0r^2$.
+For fixed $\delta$, sufficiently small $r$ absorbs the remaining
+terms into $\delta|V|^2/2$. Thus $G''\ge\delta|V|^2$.
+Convexity gives $G\le0$ on each stage and then on $Q_r$. Since
+$s(X_j),Z(X_j)\to0$, both signs give $\limsup |\phi(X_j)|\le\delta D$.
+Letting $\delta\downarrow0$ proves \eqref{eq:edge}.
+
+For fixed $A,B\in\Delta$ write $d=B-A$ and
+$\omega(A,B)=x_Ay_B-y_Ax_B$. If the endpoints of a scaled chord
+$X(t)$ differ by $O(r^2)$ from $A,B$, respectively, then
+$X(t)=(1-t)A+tB+O(r^2)$ in $C^1$: its speed is bounded and
+\eqref{eq:acc} bounds its acceleration, while its endpoint errors
+are $O(r^2)$. The normal component of \eqref{eq:acc} gives
+\[
+ z''=-2\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+Integrating with the actual endpoint heights gives
+\[
+ z(t)=(1-t)z(0)+tz(1)
+       +t(1-t)\omega(A,B)(u d_x+v d_y)+O(r).
+\]
+From each vertex, follow the selected chord to the midpoint of the opposite side and
+take the point at affine time $2/3$ on that chord. These three
+points belong to stage two and tend to $(a+b)/3$. The displayed
+formula gives their limiting $z$ values, in order $0,a,b$,
+\[
+ \frac{\gamma}{6},\quad\frac{v-2u}{18},\quad
+ \frac{2v-u}{18}.
+\]
+The limiting $\phi$ values are therefore $(\gamma,-v,u)/18$. They sum
+to zero and are not all zero. Write $h>0$ for their maximum.
+
+\subsection{A signed Jacobi test}
+Let $q=\sigma(0)$ be interior to a selected nonconstant chord in a
+segment-closed set $Q$. Here the affine time is shifted to put $q$ at
+zero, and $U=\dot\sigma(0)$. Let $K_q$ be the closure of the initial
+velocities of differentiable one-sided arcs in $Q$ starting at $q$.
+It is a closed convex cone: nonnegative multiples come from
+reparametrization, and the midpoint of two such arcs has initial
+velocity half the sum, since $Dm_{(q,q)}(v,w)=(v+w)/2$.
+Write $K_q^\circ$ for the covectors nonpositive on this cone. We claim
+\begin{equation}\label{eq:signed}
+ \lambda\in K_q^\circ,\quad w\in K_q,\quad \lambda(w)=0
+ \quad\Longrightarrow\quad \lambda(R(w,U)U)\le0.
+\end{equation}
+The two-midpoint map
+\[
+ \Phi_\epsilon(z)=m\bigl(\sigma(-\epsilon),
+                  m(\sigma(2\epsilon),z)\bigr)
+\]
+uses the midpoint operation $m(x,y)$. For small $\epsilon>0$ both fixed
+endpoints belong to the chord. The map fixes $q$ and maps nearby points
+of $Q$ into $Q$. Thus its derivative preserves $K_q$.
+
+In a common parallel frame along $\sigma$, the endpoint variation field
+on an interval of signed affine length $\ell$, parametrized by
+$0\le t\le1$, satisfies $Y''=-\ell^2 B(t)Y$, with $Y(0)=0$ and $Y(1)=w$.
+Here $B$ is the transported operator $R(\,\cdot\,,\dot\sigma)\dot\sigma$
+at the relevant time, using the parallel extension of the affine velocity.
+As the intervals shrink,
+$B(t)=B_0+o(1)$ uniformly, with $B_0=R(\,\cdot\,,U)U$ at $q$.
+The Dirichlet inverse of the second derivative is bounded in the
+supremum norm. Its integral equation first gives $Y=tw+O(\ell^2)|w|$,
+then
+\[
+ Y(t)=tw+\frac{\ell^2}{6}(t-t^3)B_0w+o(\ell^2)|w|.
+\]
+The error is in operator norm. At the midpoint the correction is
+$\ell^2 B_0w/16$. Both midpoint factors have $\ell^2=4\epsilon^2$.
+Composing in the same frame gives
+\begin{equation}\label{eq:two}
+ 4D\Phi_\epsilon(q)=I+\epsilon^2 R(\,\cdot\,,U)U+o(\epsilon^2).
+\end{equation}
+The unperturbed intermediate point is $\sigma(\epsilon)$, so the
+frames in the composition are those of the same parallel transport.
+Pair \eqref{eq:two} with $\lambda$ on $w$. Since $D\Phi_\epsilon(q)w\in K_q$
+and $\lambda(w)=0$, division by $\epsilon^2$ proves \eqref{eq:signed}.
+No smoothness of the boundary of $Q$ is required.
+
+\subsection{The maximizing contact}
+Fix $0<\alpha<h/(2D)$ and maximize on $Q_r$
+\[
+ F=\phi+\alpha|X|^2+r^{-2}|Z|^2.
+\]
+Let $q_r$ be a maximizer. The last term is uniformly $O(r^2)$.
+The centroid tests give $\liminf_{r\to0}\max F\ge h$, whereas any
+subsequence tending to the relative boundary has $\limsup F\le\alpha D$
+by \eqref{eq:edge}. Thus every limiting contact is in the relative
+interior of $\Delta$. The vertex values of $F$ are at most $\alpha D$,
+so the vertices cannot be maximizers for small $r$.
+
+Suppose there are $r_j\downarrow0$ with a maximizing contact in the
+interior of a nonconstant segment of $Q_{r_j}$. At that contact normalize
+the segment's coordinate velocity to $|V|=1$, by affine rescaling.
+At the maximizing contact, $F''\le0$ along the segment, and
+\begin{equation}\label{eq:max}
+ F''=\mathcal P+O(r+|W|)+2\alpha+2r^{-2}|W|^2+O(r^2).
+\end{equation}
+The last error follows from $Z=O(r^2)$ and $Z''=O(r^2)|V|^2$.
+Thus $W=O(r)$, and along a subsequence $V\to U=\xi_0a+\eta_0b$ with
+$|U|=1$. Put $J_r=r^{-2}R^{(r)}(\,\cdot\,,V)V$ at $q_r$, where
+$R^{(r)}$ is the curvature in scaled coordinates. Then
+$J_r\to J_U=R_0(\,\cdot\,,U)U$.
+
+Let $K_r$ be the cone at $q_r$ above. The outward covector
+$\mu_r=r^2dF(q_r)$ tends to $\mu_0=\langle\nu,\,\cdot\,\rangle$ by
+\eqref{eq:near}. Every limit of outward covectors annihilates $L$:
+after passing to $q_r\to q$ in the relative interior of $\Delta$,
+the initial velocities of the segments from $q_r$ to $A=0,a,b$
+belong to $K_r$ and tend to $A-q$. A limiting covector is nonpositive
+on each $A-q$. Their positive barycentric combination is zero, so it
+vanishes on all three vectors, which span $L$.
+
+By \eqref{eq:signed}, $\mu(J_rw)\le0$ for $\mu\in K_r^\circ$ and
+$w\in K_r$ with $\mu(w)=0$. Choose $t>0$ with $t\|J_r\|<1$ uniformly
+for small $r$. We show $(I-tJ_r)^{-1}K_r\subset K_r$. If
+$(I-tJ_r)y\in K_r$, project $y$ orthogonally onto $K_r$ and write
+$y=b_0+z_0$, where $b_0\in K_r$, $z_0\perp b_0$ and
+$\langle z_0,\cdot\rangle\in K_r^\circ$. Then
+\[
+ 0\ge\langle z_0,(I-tJ_r)y\rangle
+   \ge(1-t\|J_r\|)|z_0|^2 .
+\]
+Here the term $-\langle z_0,tJ_rb_0\rangle$ is nonnegative by the
+signed inequality. Thus $z_0=0$ and $y\in K_r$.
+It follows that $\mu_r\circ(I-tJ_r)^{-1}\in K_r^\circ$.
+Its limit $\mu_0\circ(I-tJ_U)^{-1}$ vanishes on $L$, as does $\mu_0$.
+Subtract, divide by $t$ and let $t\downarrow0$ to obtain
+$\mu_0(J_UT)=0$ for every $T\in L$.
+
+For $T$ independent of $U$ in $L$, this last equation is
+\[
+ 0=3\det\nolimits_{(a,b)}(T,U)(u\xi_0+v\eta_0).
+\]
+Consequently $(\xi_0,\eta_0)=\kappa(v,-u)$ for some nonzero
+$\kappa$. The first term of $\mathcal P$ vanishes in the limit,
+and its second tends to $2\kappa^2\gamma uv\ge0$. Equation
+\eqref{eq:max} now gives $\liminf F''\ge2\alpha>0$, a contradiction.
+
+For every sufficiently small $r$, no maximizing contact is interior to
+a nonconstant selected segment in $Q_r$. Every nongenerator of $H_r$
+first occurs on such a segment at a finite stage. Since the vertices
+are not maximizing contacts, a maximizer belongs to $Q_r\setminus H_r$.
+This proves Proposition~\ref{prop:cubic}. The common-trap argument in
+the first section gives the asserted agreement of stages and closures.
+
+\begin{thebibliography}{9}
+\bibitem{midpoint}
+F.~A.~Foy, \emph{Midpoint maximum principles and projective flatness},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.25549042}{doi:10.5281/zenodo.25549042}.
+\bibitem{companion}
+F.~A.~Foy, \emph{A cubic test for nonclosed three-point hulls},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.25507680}{doi:10.5281/zenodo.25507680}.
+\end{thebibliography}
+\end{document}
