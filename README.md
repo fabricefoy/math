@@ -20,7 +20,7 @@ Research preprints and Lean 4 formalizations on geodesic convexity, curvature an
 - **Lytchak–Petrunin Conjecture 1.3 (2021 preprint, 2022 journal).** Compactness of every ordinary three-point hull forces constant sectional curvature on a connected smooth Riemannian manifold of dimension at least three. The cubic paper proves this from a weaker local hypothesis. [Preprint](https://arxiv.org/html/2103.15189v1#S1) · [Journal](https://doi.org/10.1515/crelle-2021-0058) · [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L282)
 - **Petrunin’s CAT(0) question (2009).** Compact sets in complete CAT(0) spaces with a global lower Alexandrov curvature bound have compact closed convex hulls. The general case has counterexamples. [Question](https://mathoverflow.net/questions/6627/convex-hull-in-cat0) · [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/lean/InterpolationDepthCompactness.lean#L193) · [Counterexample](https://arxiv.org/abs/2609.06455v2)
 
-The [paper catalogue](CONTENTS.md) also covers curvature reconstruction from proper times and KKM principles for products, subhulls, and Nash equilibria. The [first-batch version manifest](preprints/VERSION-MANIFEST.md) lists the r9 release files and the Chen–Teo certificate.
+The [paper catalogue](CONTENTS.md) includes work on reconstructing curvature from proper times and on KKM principles for products, subhulls, and Nash equilibria.
 
 ## Build the Lean formalizations
 
@@ -34,6 +34,8 @@ lake build
 ```
 
 The project pins Lean 4.19.0. See the [build instructions](lean/BUILD.md) for macOS linker settings. The [theorem-to-Lean index](THEOREM-LEAN-INDEX.md) maps paper results to checked declarations and describes their scope.
+
+The [version manifest](preprints/VERSION-MANIFEST.md) lists the release files for the first three papers and the Chen–Teo certificate.
 
 ## Author
 
