@@ -30,6 +30,10 @@ Nonclosed three-point hulls under matrix power means · [PDF](preprints/matrix-p
 
 Midpoint maximum principles and projective flatness · [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) · [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles)
 
+### nested-hulls-hadamard
+
+Nested ordinary convex hulls in Hadamard manifolds · [PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) · [TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds)
+
 ## Geodesic approximation
 
 ### geodesic-interpolation-depth
@@ -48,7 +52,7 @@ Successful subproducts and failing powers in KKM spaces — catalogued
 
 ### kkm-nash
 
-Sharpness of the product KKM hypothesis for pure Nash equilibria — catalogued
+Sharpness of the product KKM hypothesis for pure Nash equilibria · [PDF](preprints/kkm-nash/kkm-nash.pdf) · [TeX](preprints/kkm-nash/kkm-nash.tex) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#kkm-nash)
 
 ## Curvature reconstruction
 
