@@ -2,22 +2,17 @@
 
 Research preprints and Lean 4 formalizations on geodesic convexity, curvature, and the approximation of convex hulls.
 
-## Released papers
+## Papers
 
-| Paper | Main result | Files | Version DOI | Pinned Lean index |
+| Paper | Main result | Files | DOI / deposit status | Pinned Lean index |
 | --- | --- | --- | --- | --- |
 | A cubic test for nonclosed three-point hulls | A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls. | [PDF](preprints/cubic/three-point-hull-cubic-proof.pdf) · [TeX](preprints/cubic/three-point-hull-cubic-proof.tex) | [10.5281/zenodo.25507680](https://doi.org/10.5281/zenodo.25507680) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity) |
 | Three-point geodesic hulls and constant sectional curvature | Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane. | [PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf) · [TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex) | [10.5281/zenodo.25507429](https://doi.org/10.5281/zenodo.25507429) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature) |
 | Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds | Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics. | [PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf) · [TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex) | [10.5281/zenodo.25507719](https://doi.org/10.5281/zenodo.25507719) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md) |
 | Approximating closed convex hulls by finite geodesic interpolation | Gives Hausdorff error $O(D/\sqrt{m+1})$ at depth $m$ for generator diameter $D$ under a lower curvature bound, with dimension-independent constants and matching examples in dimension three. | [PDF](preprints/interpolation-depth/geodesic-interpolation-depth.pdf) · [TeX](preprints/interpolation-depth/geodesic-interpolation-depth.tex) | [10.5281/zenodo.25544295](https://doi.org/10.5281/zenodo.25544295) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth) |
 | Three-dimensional Finsler hulls and reversible sprays | Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls. | [PDF](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf) · [TeX](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex) | [10.5281/zenodo.25544335](https://doi.org/10.5281/zenodo.25544335) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls) |
-
-## Additional preprints
-
-| Paper | Main result | Files | Pinned Lean index |
-| --- | --- | --- | --- |
-| Nonclosed three-point hulls under matrix power means | The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1. | [PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf) · [TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex) | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls) |
-| Midpoint maximum principles and projective flatness | A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature. | [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles) |
+| Nonclosed three-point hulls under matrix power means | The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1. | [PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf) · [TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex) | Deposit on hold | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls) |
+| Midpoint maximum principles and projective flatness | A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature. | [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) | Deposit on hold | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles) |
 
 ## Questions answered
 
