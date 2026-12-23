@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\title{Nested ordinary convex hulls in Hadamard manifolds}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+
+\date{}
+\hypersetup{pdftitle={Nested ordinary convex hulls in Hadamard manifolds},pdfauthor={Fabrice A. Foy}}
+
+\begin{document}
+\maketitle
+
+\section{The nesting estimate}
+
+Let $M$ be a smooth finite-dimensional Hadamard manifold. Write $H(S)$ for the ordinary geodesic convex hull of~$S$, the union of all finite stages of geodesic interpolation. Each point of $H(S)$ is the root of a finite binary interpolation tree with leaves in~$S$. Petrunin asked whether $\overline{H(F)}$ lies in the interior of $H(W)$ when $F$ is finite and $W$ is a neighborhood of~$F$~\cite{petrunin-nested}.
+
+\begin{theorem}\label{thm:nesting}
+Let $F$ be finite and nonempty. Suppose $a>0$ and all the balls $\overline B(f,a)$ for $f\in F$ are contained in $W\cap B(o,R)$. If $K\ge0$ and $-K\le\sec\le0$ on $\overline B(o,R)$, then
+\begin{equation}
+  \bigl\{y\in M:\dist(y,\overline{H(F)})<a e^{-KR^2/2}\bigr\}\subseteq H(W)\,.
+  \label{eq:nesting}
+\end{equation}
+\end{theorem}
+
+For a finite nonempty $F$, choose a common $a>0$ so that the closed balls about its points lie in $W$, and take $R$ large enough that the same balls lie in $B(o,R)$. A local curvature bound is available on $\overline B(o,R)$. Indeed, in the exponential chart at $o$ this closed ball has compact coordinate image~$D$. If the model space has positive dimension, the positive continuous function $(x,u)\mapsto g_x(u,u)$ has a positive minimum $\varepsilon$ on $D$ times the Euclidean unit sphere. Every metric unit vector over $D$ therefore has Euclidean norm at most $\varepsilon^{-1/2}$. The curvature numerator is continuous on $D$ times two copies of that Euclidean closed ball, so its absolute value is bounded there. On a metric orthonormal pair it equals sectional curvature. This gives a common $K$ on the enclosing ball. In dimensions zero and one there are no tangent two-planes.
+
+The open neighborhood in~\eqref{eq:nesting} contains $\overline{H(F)}$, so it gives the interior inclusion in Petrunin's question. The inclusion for empty~$F$ is immediate.
+
+The proof first bounds the motion of one endpoint required to move a chord point. It then composes two such motions at each split and uses the CAT(0) variance inequality to bound their accumulated cost. A compact minimum turns the resulting local motion estimate into the same output radius at every finite tree root.
+
+\section{The derivative at one endpoint}
+
+Fix $b\in M$. For $0\le p\le 1$ set $\phi_p(x)=\exp_b(p\log_b x)$. The curvature input for its derivative at~$x$ consists of the sectional bounds along the one chord from~$b$ to~$x$.
+
+\begin{proposition}\label{prop:radial}
+Let $\ell=d(b,x)$, and suppose $-K\le\sec\le0$ for $K\ge0$ along $\phi_t(x)$ for $0\le t\le1$. Then for $w\in T_x M$,
+\begin{equation}
+ \norm{D\phi_p(x)w}\ge p e^{-K\ell^2(1-p^2)/6}\norm{w}\,.
+ \label{eq:forward}
+\end{equation}
+For $p>0$ the inverse is $\phi_p^{-1}(z)=\exp_b(p^{-1}\log_b z)$. At $z=\phi_p(x)$ it satisfies
+\begin{equation}
+ \norm{D\phi_p^{-1}(z)v}\le p^{-1}e^{K\ell^2(1-p^2)/6}\norm{v}
+ \qquad (v\in T_zM)\,.
+ \label{eq:inverse}
+\end{equation}
+At $x=b$ the derivatives are $pI$ and, for $p>0$, $p^{-1}I$.
+\end{proposition}
+
+\begin{proof}
+In the global exponential chart centered at~$b$, the curve is $t\mapsto t\log_b x$. Varying its endpoint gives the Jacobi field $J(t)=D\phi_t(x)w$, with $J(0)=0$ and $J(1)=w$. Work in a parallel orthonormal frame along the chord, and use a prime for the derivative in that frame. With $C=K\ell^2$, the symmetric curvature endomorphism $A(t)$ in $J''+AJ=0$ satisfies $-CI\le A(t)\le0$. The constant speed is~$\ell$, so the bounds apply also to a field with a tangential component.
+
+For $0<s\le1$ use the linear trial field $V(t)=(t/s)J(s)$ on $[0,s]$. Put $I_s(Y,Z)=\int_0^s(\ip{Y'}{Z'}-\ip{AY}{Z})\,dt$. Integration by parts and the Jacobi equation give $I_s(J,V-J)=0$, since $V-J$ vanishes at both ends. The upper curvature bound gives $I_s(V-J,V-J)\ge0$. Consequently $I_s(J,J)\le I_s(V,V)$. Integrating the bound for the trial field and integrating by parts for $J$ give
+\begin{equation}
+ \ip{J'(s)}{J(s)}=I_s(J,J)\le I_s(V,V)
+ \le\left(\frac1s+\frac{Cs}{3}\right)\norm{J(s)}^2\,.
+ \label{eq:index}
+\end{equation}
+It follows that $\norm{J(s)}^2/(s^2e^{Cs^2/3})$ is nonincreasing for $s>0$. Its values at $p$ and~$1$ give~\eqref{eq:forward} for $p>0$, and at $p=0$ the map is constant. The squared norm makes the argument valid even when the field vanishes. The inverse formula is scalar dilation by~$p^{-1}$ in the same chart. Apply~\eqref{eq:forward} to $w=D\phi_p^{-1}(z)v$ to get~\eqref{eq:inverse}. At the anchor the chart is centered at zero and its metric there is the tangent inner product, so both scalar derivative formulas hold there as well.
+\end{proof}
+
+\section{Local balls of tree outputs}
+
+The inverse estimate lets one move the output of a split by moving its two inputs in succession. The same construction can then be applied inside each subtree.
+
+Let $U\subset M$ be geodesically convex and suppose $-K\le\sec\le0$ on~$U$ for $K\ge0$. Write $[a,b]_p$ for the point at fraction~$p$ from $a$ to~$b$. For $p\in(0,1]$ and $L\ge0$ put
+\begin{equation}
+  A_p(L)=p\exp\left(-\frac{KL^2(1-p^2)}{6}\right)\,.
+  \label{eq:endpoint-factor}
+\end{equation}
+Fix an anchor $b\in U$ and an endpoint $a$ with $\overline B(a,\eta)\subset U$. Set $z_0=[b,a]_p$. Suppose a target $z$ satisfies
+\begin{equation}
+  d(b,a)+p^{-1}d(z,z_0)\le L,\qquad d(z,z_0)<A_p(L)\eta\,.
+  \label{eq:lift-hypotheses}
+\end{equation}
+Lift the segment from $z_0$ to~$z$ by the inverse of $x\mapsto[b,x]_p$. If $y$ lies on the target segment and $x$ is its lift, then $pd(b,x)=d(b,y)$. The triangle inequality gives $d(b,x)\le L$ by~\eqref{eq:lift-hypotheses}. Until the lift first reaches the boundary of $B(a,\eta)$, the radial chords from $b$ to points of the lifted path lie in~$U$. Integrating~\eqref{eq:inverse} over that prefix bounds its length by $d(z,z_0)/A_p(L)<\eta$. A boundary point would have distance~$\eta$ from~$a$. Thus the whole lift stays inside the ball and ends at an endpoint $a'$ with
+\begin{equation}
+  [b,a']_p=z,\qquad d(a',a)\le d(z,z_0)/A_p(L)\,.
+  \label{eq:lift-distance}
+\end{equation}
+
+\begin{proposition}\label{prop:binary}
+Let $a,b$ be interior points of~$U$ and let $0<p<1$. Suppose that for all sufficiently small $r>0$, two families of child outputs contain $B(a,ur)$ and $B(b,vr)$, respectively, where $u,v>0$. Then the outputs of the split at weight~$p$ contain $B([a,b]_p,cr)$ for all sufficiently small $r>0$, for each
+\begin{equation}
+  0<c<A_{1-p}(d(a,b))u+A_p(d(a,b))v\,.
+  \label{eq:binary-coeff}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $q=1-p$ and choose $L>d(a,b)$ close enough that $c<S$, where $S=A_q(L)u+A_p(L)v$. For $z\in B([a,b]_p,cr)$ put $m$ at fraction $A_q(L)u/S$ along the segment from $[a,b]_p$ to~$z$. Its two parts have lengths strictly less than $A_q(L)ur$ and $A_p(L)vr$.
+
+Keep $b$ fixed and lift the first part with weight~$q$. By~\eqref{eq:lift-distance}, its endpoint $a'$ satisfies $d(a',a)<ur$ and $[a',b]_p=m$. Now keep $a'$ fixed and lift the second part with weight~$p$. Its endpoint $b'$ satisfies $d(b',b)<vr$ and $[a',b']_p=z$. Both applications of~\eqref{eq:lift-hypotheses} hold for small~$r$. For the first lift the radial length cap follows from $d(a,b)+cr/q<L$. For the second it follows from $d(a,b)+ur+cr/p<L$. The ball conditions follow by taking the same $r$ small enough that $B(a,ur)$ and $B(b,vr)$ lie in closed balls about $a,b$ contained in~$U$. The chosen $a'$ and $b'$ are among the permitted child outputs, so $z$ is a permitted split output.
+\end{proof}
+
+For a finite interpolation tree~$T$, let $x_T$ be the value at its root. Define $C_T=0$ at a leaf. At a split with child trees $T_a,T_b$ and weights $q=1-p,p$, set
+\begin{equation}
+  C_T=qC_{T_a}+pC_{T_b}+qp\,d(x_{T_a},x_{T_b})^2\,.
+\end{equation}
+Each occurrence of a leaf may move independently, even when two occurrences have the same starting point.
+
+\begin{proposition}\label{prop:tree-ball}
+Suppose all leaves of~$T$ lie in $B(o,R)$, with $-K\le\sec\le0$ on $\overline B(o,R)$ for $K\ge0$. For each
+\begin{equation}
+  0<c<\exp\left(-\frac K2\bigl(R^2-d(o,x_T)^2\bigr)\right)\,,
+  \label{eq:root-coeff}
+\end{equation}
+every point of $B(x_T,cr)$ is obtained by moving each leaf by less than~$r$, for all sufficiently small $r>0$.
+\end{proposition}
+
+\begin{proof}
+Induct on the tree, initially using $e^{-KC_T/2}$ as the upper endpoint for~$c$. At a leaf, the coefficient is one. At weights zero and one only the child with weight one enters the value and the cost. For $0<p<1$, put $\ell=d(x_{T_a},x_{T_b})$ and apply Proposition~\ref{prop:binary} with coefficients strictly below $e^{-KC_{T_a}/2}$ and $e^{-KC_{T_b}/2}$. The child roots are in $B(o,R)$ by CAT(0). By convexity of the exponential and the identity $q(1-q^2)+p(1-p^2)=3qp$, the sum of the two coefficients at their upper endpoints satisfies
+\begin{equation}
+ A_q(\ell)e^{-KC_{T_a}/2}+A_p(\ell)e^{-KC_{T_b}/2}\ge e^{-KC_T/2}\,.
+\end{equation}
+Given $c<e^{-KC_T/2}$, choose the two child coefficients close enough to their upper endpoints that the sum still exceeds~$c$. This proves the claimed local ball with the cost coefficient.
+
+Apply the CAT(0) squared-distance inequality at every split, weighted by the product of the weights from the root to that split. The squared distances at internal nodes cancel. With $w_j$ the resulting leaf weights and $x_j$ the starting leaves, this gives
+\begin{equation}
+ C_T+d(x_T,o)^2\le\sum_j w_j d(x_j,o)^2\le R^2\,.
+\end{equation}
+Substitution yields~\eqref{eq:root-coeff}.
+\end{proof}
+
+Every coefficient strictly between zero and $e^{-KR^2/2}$ works for all the trees in Proposition~\ref{prop:tree-ball}. The displacement threshold can depend on the tree and the starting leaves.
+
+\section{A fixed neighborhood of the hull closure}
+
+Let $T$ be a finite tree with leaves $x_j\in F$. Let $f_T$ send a tuple of leaf positions to the root of the tree with those positions. Equip the tuple space with the metric $D(u,v)=\max_j d(u_j,v_j)$. The domain for the minimization is the compact product
+\begin{equation}
+ P_T=\prod_j\overline B(x_j,a)\,.
+\end{equation}
+Write $u_0=(x_j)_j$ and $C=e^{-KR^2/2}$. We prove that $f_T(P_T)$ contains $B(f_T(u_0),aC)$.
+
+Fix $y$ in this ball, and choose $\mu$ and~$c$ with $d(f_T(u_0),y)/a<\mu<c<C$. By the CAT(0) comparison for chords with a common endpoint and the triangle inequality, each split moves by at most the weighted mean of its two endpoint displacements. Induction gives $d(f_T(u),f_T(v))\le D(u,v)$. Hence the function
+\begin{equation}
+  G(u)=d(f_T(u),y)+\mu D(u,u_0)
+\end{equation}
+is continuous on~$P_T$ and attains its minimum at some~$u_*$. Since $G(u_0)<\mu a$, the minimizer satisfies $D(u_*,u_0)<a$.
+
+Suppose $d(f_T(u_*),y)>0$, and choose $\nu$ with $\mu<\nu<c$. Apply Proposition~\ref{prop:tree-ball} to the same tree with starting leaves~$u_*$. These leaves lie in $B(o,R)$. For all sufficiently small $r>0$, moving the leaves by less than~$r$ can realize every target in $B(f_T(u_*),cr)$. Choose $r$ also smaller than $a-D(u_*,u_0)$ and such that $\nu r<d(f_T(u_*),y)$. Take the target at distance $\nu r$ along the segment from $f_T(u_*)$ to~$y$, and let $v$ realize it with $D(u_*,v)<r$. The new tuple belongs to~$P_T$. The first term of $G$ decreases by $\nu r$, while the second increases by at most~$\mu r$. This contradicts minimality. Therefore $f_T(u_*)=y$.
+
+Every point of $H(F)$ is a finite tree root. Since each closed leaf ball lies in~$W$, the corresponding ball of radius $aC$ lies in~$H(W)$. If $\dist(y,\overline{H(F)})<aC$, density gives a point of $H(F)$ at distance less than $aC$ from~$y$. The ball about that root contains $y$, proving~\eqref{eq:nesting}. The neighborhood is open and contains $\overline{H(F)}$, so $\overline{H(F)}\subseteq\operatorname{int}H(W)$.
+
+\paragraph{Lean formalization.}
+Lean~4.19.0 verifies the endpoint derivative bounds, the binary and
+tree output-ball estimates, and the nesting theorem. The declarations
+\nolinkurl{ordinary_nested_hulls} and
+\nolinkurl{petrunin_ordinary_nested_hulls} state the quantitative bound
+and qualitative inclusion for the ordinary hulls of the original metric
+atlas. For the qualitative inclusion, Lean obtains the local curvature
+bound in a global normal chart and chooses a common leaf radius for the
+finite set.
+
+\begin{thebibliography}{1}
+\bibitem{petrunin-nested}
+A. Petrunin, \emph{Nested convex hulls in Hadamard manifold}, MathOverflow, 4 February 2024.
+\url{https://mathoverflow.net/q/463476}.
+\end{thebibliography}
+
+\end{document}

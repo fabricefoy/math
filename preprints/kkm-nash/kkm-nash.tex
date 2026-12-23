@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\disk}{\overline{\mathbb D}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title{Sharpness of the product KKM hypothesis for pure Nash equilibria}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Sharpness of the product KKM hypothesis for pure Nash equilibria},pdfauthor={Fabrice A. Foy}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every \(N\ge2\) we construct an \(N\)-player game on compact
+two-dimensional KKM strategy spaces. Its payoffs are jointly continuous
+and quasiconcave in each player's own action with respect to the given
+hulls. Every proper rectangular subproduct of the strategy spaces is
+KKM, and every proper restriction of the game has a pure equilibrium
+for each fixed outside profile. The full game has no pure equilibrium.
+The construction uses only the original folded-annulus strategy spaces,
+with each payoff depending on its own action and one opponent's action.
+\end{abstract}
+
+\section{The hypothesis and the example}
+
+Park's Theorem~9.4~\cite[p.~15]{Park} asserts existence of a pure Nash equilibrium for a finite family of compact abstract convex strategy spaces whose product satisfies the partial KKM principle. It assumes upper semicontinuity and quasiconcavity in each player's own action and lower semicontinuity in the opponents' actions. Tkacz's Example~4~\cite[pp.~11--12]{Tkacz} meets those hypotheses and has no pure equilibrium. His corrected theorem~\cite[Theorem~5, p.~12]{Tkacz} assumes joint upper semicontinuity and retains the product condition in its equivalent \(L^*\) form. We show that even with jointly continuous payoffs, KKM on every proper rectangular subproduct is insufficient.
+
+We work with
+labels equal to the strategy spaces. For finite nonempty label sets
+\(A\), the product hull is
+\(\Gamma_\times(A)=\prod_j\Gamma_j(\pi_j A)\).
+A family \(G\) is KKM if each hull \(\Gamma_\times(A)\) is covered by
+the values \(G(d)\) with \(d\in A\). The closed-valued and open-valued
+KKM principles assert the finite intersection property for families
+of those two types.
+
+For positive integers \(a,b\), let \(X(a,b)\) be the annulus
+\(S^1\times[0,1]\) with bottom points identified by equality of
+their \(a\)-th powers and top points by equality of their \(b\)-th
+powers. It is a compact metrizable two-dimensional finite CW complex.
+The map
+\[
+  f_{a,b}:X(a,b)\longrightarrow\disk,\qquad [z,t]\longmapsto t z^b
+\]
+is well defined, continuous and onto. On each copy of \(X(a,b)\)
+use the full-label hulls
+\[
+  H(A)=f_{a,b}^{-1}\!\left(\conv f_{a,b}(A)\right).
+\]
+These hulls are nonempty, compact and monotone. A singleton hull is
+the entire fiber over its label's image. For example, an interior
+nonzero disk point has two preimages when \(b=2\). Here and below
+quasiconcavity means that upper contours contain the hulls of their
+finite subsets.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:nash}
+For every \(N\ge2\), there is a game with \(N\) players, each with
+strategy space \(X(2^N,2)\) and the full-label hulls \(H\) above,
+with the following properties.
+\begin{enumerate}
+\item Each payoff is jointly continuous and quasiconcave in the
+      player's own action. The full game has no pure Nash equilibrium.
+\item For any proper set of players and any fixed strategies of the
+      other players, the restricted game has a pure equilibrium.
+\item Every proper rectangular subproduct satisfies both KKM
+      principles. The full rectangular product fails both principles.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof}
+
+Write \(x_j=[z_j,t_j]\) and \(f=f_{2^N,2}\). The target for player~1 is
+\(q_1(x_N)=\tfrac12 z_N^{2^N}\). For \(2\le j\le N\) the target is
+\[
+  q_j(x_{j-1})=\lambda_j\,t_{j-1}(1-t_{j-1})\,z_{j-1},
+  \qquad
+  \lambda_2=\mathrm i,\quad \lambda_j=1\quad(j\ge3).
+\]
+The first target respects both identifications since \(2\mid2^N\).
+Each of the other targets is zero at both ends of the annulus.
+Thus the targets descend continuously to the quotient and take
+values in the disk. Write \(Q_j(x)\) for the value of the \(j\)-th
+target at the opponent specified above. Give player \(j\) the payoff
+\[
+  u_j(x)=-|f(x_j)-Q_j(x)|^2.
+\]
+With opponents fixed, every upper contour is the preimage of a
+convex set, namely the intersection of a Euclidean ball with the disk
+when the contour is nonempty. Thus the payoffs have the required
+quasiconcavity and are jointly continuous.
+
+Surjectivity of \(f\) makes zero the maximal attainable payoff for
+each player against each fixed opponent profile. At an equilibrium
+one must therefore have \(f(x_j)=Q_j(x)\) for all \(j\). Taking moduli,
+\(t_1=\tfrac12\) and \(t_j=t_{j-1}(1-t_{j-1})\) for \(j\ge2\).
+Thus every \(t_j\) lies in \((0,1)\).
+The phase equations are
+\[
+ z_1^2=z_N^{2^N},\qquad z_2^2=\mathrm i z_1,\qquad
+ z_j^2=z_{j-1}\quad(3\le j\le N).
+\]
+Successive squaring gives \(z_N^{2^N}=z_2^4=-z_1^2\), a contradiction.
+For \(N=2\) the two target formulas reduce to
+\(q_1([w,s])=w^4/2\) and \(q_2([z,t])=\mathrm i\,t(1-t)z\).
+The first matching equation forces \(t=\tfrac12\) and \(z=\pm w^2\),
+and the second would require \(s=\pm \mathrm i/4\).
+
+The directed dependencies form a cycle. With some players fixed,
+the remaining players form directed paths, each entered from a fixed
+player. Along each path, choose an action matching the current target,
+using surjectivity of \(f\), and continue to the next player. All
+remaining players attain zero, giving the claimed equilibrium in every
+proper restriction. The empty restriction has no best-response conditions.
+
+We now check the KKM assertions in the same hull structure. The empty
+product is a point, on which the singleton-label cover condition gives
+both KKM principles. For \(k\ge1\) copies of \(f\), the classical relative
+orientation criterion
+\cite[Propositions 2 and 3]{HS} gives universality exactly when
+\(2^N\nmid 2^k\). The frontier preimage consists of the points with at least one
+coordinate on its top circle. Its complement has dimension at most
+\(2k\). Relative to the top circle the two-cell in each annulus has
+incidence \(-2^N\) on the bottom circle, and its disk
+degree is \(2\). The relative top cohomology of the product is
+\(\mathbb Z/2^N\mathbb Z\) and the pullback of the orientation is
+\([2^k]\). The one-factor disk maps and the case \(X(4,2)^2\) are
+classical \cite{Hol69,Strube}.
+
+If \(F=\prod_j f\) is universal, a finite family of closed KKM values
+with empty intersection would give a competing map by the normalized
+distances to its values. Specifically, take \(h_j(x)\) to be the
+weighted average of the images \(f(d_j)\) of the witness labels \(d\),
+using the distance from \(x\) to \(G(d)\) as weight before normalization.
+At a coincidence the positive-weight labels have a rectangular hull
+containing \(x\), while their values all omit \(x\). This contradicts the
+KKM covering condition for that set of labels. Open values can first
+be shrunk on the finitely many compact hulls of subsets of the witness
+labels. This proves both KKM principles for \(k<N\).
+
+For the full game, every target lies in the inscribed square with
+vertices \((\pm1\pm\mathrm i)/\sqrt2\). Choose lifts of its vertices
+as labels in each factor. For \(d\) in the product of those finite
+label sets and \(v_j(x)=Q_j(x)-f(x_j)\), define
+\[
+  s_d(x)=\max_j\left(
+    \tfrac12 |v_j(x)|^2-\operatorname{Re}
+        \big(\overline{v_j(x)}(f(d_j)-f(x_j))\big)\right).
+\]
+At \(x\) in the rectangular hull of any nonempty subset \(A\) of
+these labels, choose \(j\) with \(v_j(x)\ne0\). Convex averaging over
+the projected labels gives some \(d\in A\) whose inner product in
+coordinate \(j\) is nonpositive, hence \(s_d(x)>0\).
+For any \(x\), the target in each coordinate is in the square.
+Independently choose a vertex in each coordinate with inner product at
+least \(|v_j(x)|^2\), giving a product label with \(s_d(x)\le0\).
+Thus the open values \(\{s_d>0\}\) cover the required hulls and have
+empty intersection. A common positive threshold, using compactness
+of the finitely many hulls, gives closed values. Give every other
+label the whole product. This proves the final assertion.
+
+\section{Scope and related work}
+
+Tkacz's Example~4~\cite[pp.~11--12]{Tkacz} has two players with compact interval strategy spaces. The rectangular hull on the product is formed from the ordinary interval hulls, and the product satisfies the partial KKM principle. Each payoff is affine in the player's own action and lower semicontinuous in the opponent's action. The game has no pure equilibrium. For player~1, action~\(0\), and tolerance~\(1/2\), the set of profiles at which that action earns strictly more than the maximal payoff minus the tolerance is \([0,1]\times[0,\tfrac12]\). The set fails to be open in the product.
+
+Tkacz's Theorem~5~\cite[p.~12]{Tkacz} guarantees a pure equilibrium when the full rectangular product of compact strategy spaces has the \(L^*\) property. It requires joint upper semicontinuity of each payoff, lower semicontinuity in the opponents' profile, and quasiconcavity in the player's own action. Taking complements of the sets in a finite open cover gives the equivalence between \(L^*\) and the closed-valued KKM principle. For a finite witness, assign the entire product to labels outside its index set. Compactness and joint upper semicontinuity make the best response value upper semicontinuous in the opponents' profile. For a fixed own action, the payoff is lower semicontinuous in that profile, so the set where the payoff exceeds the best response value minus a given tolerance is open.
+
+Theorem~\ref{thm:nash} tests the product hypothesis under jointly continuous payoffs. For every \(N\ge2\), the full product fails both KKM principles and the full game has no pure equilibrium. Every proper rectangular subproduct is KKM, and every proper game restriction has a pure equilibrium for each fixed outside profile.
+
+\subsection*{Formal verification}
+In Lean~4.19.0, \nolinkurl{cycle_game_paper} in
+\nolinkurl{FoldedAnnulusNashKKM.lean} combines all three assertions of
+Theorem~\ref{thm:nash} for the same game and hulls. The checked properties include joint continuity, quasiconcavity with respect to the hulls, absence of a pure equilibrium for the full game, and existence of a pure equilibrium for each proper restriction and each fixed outside profile. See \nolinkurl{FoldedAnnulusCycleNash.lean}. The module \nolinkurl{FoldedAnnulusNashKKM.lean} checks failure of both full-label KKM principles on the full product and success on every proper subproduct. Lean derives failure from a general result about maps that avoid coincidence. The proof above constructs the KKM witnesses using the square. The proper subproduct proof transports universality from the ordered product and handles empty and singleton subproducts directly. The nonconsecutive active set \(\{0,2,3\}\) in the four-player game is an explicit instance. The discussion of Park's and Tkacz's results uses the cited papers.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Hol69}
+W. Holszty\'nski, \emph{On the composition and products of universal
+mappings}, Fund. Math. \textbf{64} (1969), 181--188.
+\href{https://doi.org/10.4064/fm-64-2-181-188}{DOI}.
+
+\bibitem{HS}
+W. Holszty\'nski and R. Strube, \emph{Universal maps of Cartesian
+products}, Fund. Math. \textbf{105} (1980), 171--178.
+\href{https://doi.org/10.4064/fm-105-3-171-178}{DOI}.
+
+\bibitem{Park}
+S. Park, \emph{Generalizations of the Nash equilibrium theorem in the
+KKM theory}, Fixed Point Theory Appl. \textbf{2010}, article 234706.
+\href{https://doi.org/10.1155/2010/234706}{DOI}.
+
+\bibitem{Strube}
+R. F. E. Strube, \emph{A map of a polyhedron onto a disk}, Canad.
+Math. Bull. \textbf{19} (1976), 483--485.
+\href{https://doi.org/10.4153/CMB-1976-072-3}{DOI}.
+
+\bibitem{Tkacz}
+P. Tkacz, \emph{KKM, \(L^*\), Sperner principles and Nash equilibrium},
+J. Fixed Point Theory Appl. \textbf{28} (2026), article 24.
+\href{https://doi.org/10.1007/s11784-026-01279-7}{DOI}.
+
+\end{thebibliography}
+\end{document}

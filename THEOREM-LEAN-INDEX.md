@@ -96,6 +96,16 @@ The [original-basis jet proof](lean/EinsteinImageJet.lean#L29) transports the lo
 | Riemannian constant sectional curvature | [`ambientLocalMaximum_iff_constant_sectional`](lean/RiemannianMidpointPaper.lean#L345), [`eventually_ambient_anchored_model`](lean/RiemannianMidpointPaper.lean#L265) | The same bound characterizes constant sectional curvature on the connected manifold. The model transports every minimizing stage and the closure to the original chart, with the affine parameter of all ambient minimizers. |
 | Cubic obstruction | [`affine_obstruction_in_common_trap`](lean/CubicHullAffinePaper.lean#L44), [`eventually_cubic_midpoint_violation`](lean/AffineMidpointMaximum.lean#L76) | A transverse curvature image gives a common omitted extreme point and the finite-tree obstruction to a linear maximum bound. |
 
+## Nested ordinary convex hulls in Hadamard manifolds
+
+| Statement | Lean declarations | Coverage |
+| --- | --- | --- |
+| [Quantitative nesting](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex#L25) | [`ordinary_nested_hulls`](lean/NestedHullsCompactCurvature.lean#L195) | The $a\exp(-KR^2/2)$ neighborhood of the closure of the ordinary minimizing hull lies in the ordinary hull of $W$. The curvature bound is local to the enclosing closed ball. |
+| [Petrunin's interior inclusion](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex#L35) | [`constructed_sectionalBounds_closedBall`](lean/NestedHullsCompactCurvature.lean#L168), [`petrunin_ordinary_nested_hulls`](lean/NestedHullsCompactCurvature.lean#L207) | For nonempty finite $F\subseteq\operatorname{int}W$, Lean chooses the curvature bound and common leaf radius. The empty set is handled directly. |
+| [One-endpoint derivative](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex#L43) | [`constructed_radial_estimates`](lean/NestedHullsEndpoint.lean#L298), [`constructed_radial_at_anchor`](lean/NestedHullsEndpoint.lean#L338) | The differential and inverse estimates use curvature only along the radial chord. At coincidence the differential factors are exact. |
+| [Binary output ball](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex#L90) | [`constructed_radial_lifts`](lean/NestedHullsTree.lean#L363), [`constructed_split_imageBall`](lean/NestedHullsTree.lean#L550) | The minimizing split in the original metric has the stated coefficient. Interior endpoints supply the two closed balls in the curvature region. |
+| [Tree output ball and fixed radius](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex#L110) | [`constructed_tree_imageBall`](lean/NestedHullsTree.lean#L515), [`constructed_tree_fixed_ball`](lean/NestedHullsClosure.lean#L295) | The tree estimate tracks the distance of the root from the ball center. Properness and compact minimization give the fixed output radius. Repeated leaf occurrences may move independently. |
+
 ## Lorentzian three-point hulls
 
 | Statement | Lean declarations | Coverage |
@@ -217,6 +227,7 @@ The table gives the scope of the Lean 4.19.0 checks and identifies the arguments
 
 | Manuscript | Lean 4.19.0 declarations | Coverage |
 | --- | --- | --- |
+| [Main theorem](preprints/kkm-nash/kkm-nash.tex#L65) | [`cycle_game_paper`](lean/FoldedAnnulusNashKKM.lean#L268) | A single statement gives all three assertions for one game on $m+2$ players with the same full-label hulls, for every $m\ge0$. The restricted equilibrium retains each prescribed outside action. |
 | [Cyclic game theorem](CONTENTS.md#kkm-nash) | [`continuous_cyclePayoff`](lean/FoldedAnnulusCycleNash.lean#L58), [`cyclePayoff_quasiconcave`](lean/FoldedAnnulusCycleNash.lean#L74), [`cycleNashOn_iff`](lean/FoldedAnnulusCycleNash.lean#L86), [`cycle_no_pure_nash`](lean/FoldedAnnulusCycleNash.lean#L260), [`cycle_proper_restriction_has_nash`](lean/FoldedAnnulusCycleNash.lean#L99) | Joint continuity and own-action quasiconcavity for the hulls. The full game has no pure Nash equilibrium. Every proper restriction has a pure equilibrium with the outside actions fixed. |
 | [KKM on proper subproducts](CONTENTS.md#kkm-nash) | [`cycle_proper_full_label_kkm`](lean/FoldedAnnulusNashKKM.lean#L225) | Lean checks both KKM principles for every proper active subproduct in the full-label disk model. The manuscript uses the classical orientation criterion to obtain universality below the threshold. |
 | [KKM failure on the full product](CONTENTS.md#kkm-nash) | [`cycle_no_simultaneous_targets`](lean/FoldedAnnulusCycleNash.lean#L162), [`cycle_full_label_kkm_failure`](lean/FoldedAnnulusNashKKM.lean#L23) | Lean proves failure of both principles by applying a general result about maps that avoid coincidence. The manuscript gives explicit square-based witnesses. |

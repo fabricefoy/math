@@ -263,6 +263,30 @@ example :
 #print axioms two_player_proper_full_label_kkm
 #print axioms cycle_proper_full_label_kkm_of_comparison
 
+/-- The three assertions of the Nash preprint for the same cyclic game and
+full-label hulls. Every player count at least two is of the form `m + 2`. -/
+theorem cycle_game_paper (m : ℕ) :
+    (∀ j : CyclePlayer m, Continuous (fun x => cyclePayoff x j)) ∧
+    (∀ (x : CycleProfile m) (j : CyclePlayer m) (r : ℝ)
+      (S : Set (CycleFactor m)), S.Nonempty →
+      (∀ y ∈ S, r ≤ cyclePayoff (Function.update x j y) j) →
+      ∀ y ∈ matchingHull S, r ≤ cyclePayoff (Function.update x j y) j) ∧
+    (¬ ∃ x : CycleProfile m, IsCycleNashOn Set.univ x) ∧
+    (∀ active : Set (CyclePlayer m), active ≠ Set.univ →
+      ∀ outside : CycleProfile m,
+        ∃ x : CycleProfile m, (∀ j ∉ active, x j = outside j) ∧
+          IsCycleNashOn active x) ∧
+    (∀ active : Finset (CyclePlayer m), active ≠ Finset.univ →
+      FullLabelDisk.HasPrinciple (fun _ : active => @toDisk (2 ^ (m + 2)) 2) IsClosed ∧
+      FullLabelDisk.HasPrinciple (fun _ : active => @toDisk (2 ^ (m + 2)) 2) IsOpen) ∧
+    ((¬ FullLabelDisk.HasPrinciple (fun _ : CyclePlayer m => @toDisk (2 ^ (m + 2)) 2) IsClosed) ∧
+      (¬ FullLabelDisk.HasPrinciple (fun _ : CyclePlayer m => @toDisk (2 ^ (m + 2)) 2) IsOpen)) :=
+  ⟨continuous_cyclePayoff, fun x j r _ => cyclePayoff_quasiconcave x j r,
+    cycle_no_pure_nash m, cycle_proper_restriction_has_nash,
+    cycle_proper_full_label_kkm, cycle_full_label_kkm_failure m⟩
+
+#print axioms cycle_game_paper
+
 end
 
 end KKM.FoldedAnnulus
