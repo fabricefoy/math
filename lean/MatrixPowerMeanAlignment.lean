@@ -2,7 +2,7 @@ import MatrixPowerMeanDescent
 
 /-! The radial alignment of attained regular points of the lowest graph. -/
 
-open Set Filter Matrix
+open Set Filter Matrix MeasureTheory
 open scoped Topology unitInterval Matrix
 
 namespace KKM.MatrixPowerMeanAlignment
@@ -405,6 +405,19 @@ theorem attained_regular_contact_radial {s : ℝ} (hs : s ∈ Ioo (-1 : ℝ) 1) 
   obtain ⟨A,hA,rfl⟩ := hV
   exact ⟨⟨A,hA⟩,negativeMultiple_of_scalar hg0 ha hEq⟩
 
+/-- On an open patch of the fixed lower graph, the regular contacts have
+positive planar area and the attained regular contacts have zero area. -/
+theorem fixed_regular_contact_area {s : ℝ} (hs : s ∈ Ioo (-1 : ℝ) 1) :
+    let g := lowest (closedChartHull s generators) ∘ matrixAt
+    ∃ U : Set Plane, IsOpen U ∧
+      0 < volume {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0} ∧
+      volume {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0 ∧
+        (matrixAt z,g z) ∈ hull (chord s) (chart s '' generators)} = 0 := by
+  have hs' : |s| ≤ 1 := abs_le.mpr ⟨hs.1.le,hs.2.le⟩
+  obtain ⟨U,_,hU,hne,hTri,hD,hLip,A,hA,hgap⟩ := fixed_lipschitz_patch hs'
+  exact ⟨U,hU,fixed_regular_contact_area_of_radial_alignment hs' hU hne
+    hD hLip ⟨A,hA,hgap⟩ (fun z hz => attained_regular_contact_radial hs (hTri z hz))⟩
+
 /-- The fixed three integer matrices have a nonclosed ordinary power-mean
 hull at every interior power, including the logarithmic branch. -/
 theorem fixed_matrix_power_mean_hull_nonclosed {s : ℝ} (hs : s ∈ Ioo (-1 : ℝ) 1) :
@@ -433,3 +446,5 @@ end KKM.MatrixPowerMeanAlignment
 #print axioms KKM.MatrixPowerMeanAlignment.fixed_matrix_power_mean_hull_nonclosed
 
 #print axioms KKM.MatrixPowerMeanAlignment.fixed_matrix_power_mean_hull
+
+#print axioms KKM.MatrixPowerMeanAlignment.fixed_regular_contact_area

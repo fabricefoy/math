@@ -747,7 +747,7 @@ theorem unattained_lowest_of_null_cover {ι : Type*} [Fintype ι] {μ : Measure 
 geometric inputs are a Lipschitz patch separated in height from one
 fiber and the radial alignment of every attained regular contact.
 All the radial classes are Borel and null in the same plane. -/
-theorem fixed_unattained_lowest_of_radial_contacts {s : ℝ} (hs : |s| ≤ 1)
+theorem fixed_regular_contact_area_of_radial_alignment {s : ℝ} (hs : |s| ≤ 1)
     {U : Set Plane} (hU : IsOpen U) (hne : U.Nonempty) {C : ℝ≥0} :
     let Q := closedChartHull s generators
     let D := Prod.fst '' Q
@@ -761,7 +761,9 @@ theorem fixed_unattained_lowest_of_radial_contacts {s : ℝ} (hs : |s| ≤ 1)
       ∃ A : {A : PositiveMatrix // A ∈ generators},
         negativeMultiple (fderiv ℝ g z)
           (fderiv ℝ (fun w => radial (chart s A.1).1 (matrixAt w)) z)) →
-    ∃ P, IsLeast (fiber Q P) (f P) ∧ (P,f P) ∉ hull (chord s) (chart s '' generators) := by
+    0 < volume {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0} ∧
+      volume {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0 ∧
+        (matrixAt z,g z) ∈ hull (chord s) (chart s '' generators)} = 0 := by
   dsimp only
   intro hUbase hLip hsep hcover
   let Q := closedChartHull s generators
@@ -769,7 +771,7 @@ theorem fixed_unattained_lowest_of_radial_contacts {s : ℝ} (hs : |s| ≤ 1)
   let f := lowest Q
   let g := f ∘ matrixAt
   obtain ⟨A,hA,ha⟩ := hsep
-  obtain ⟨_,_,_,hK,_,hbounds,hconv⟩ := closedChartHull_lower_graph generators_finite
+  obtain ⟨_,_,_,_,_,hbounds,hconv⟩ := closedChartHull_lower_graph generators_finite
     generators_nonempty hs
   have hpd (P : Mat₂) (hp : P ∈ D) : P.PosDef ∧ P.det=1 := by
     obtain ⟨p,hp,he⟩ := hp
@@ -807,11 +809,43 @@ theorem fixed_unattained_lowest_of_radial_contacts {s : ℝ} (hs : |s| ≤ 1)
     have hh := eq_of_same_radius_of_toward hP hR hpd hf (ht z hz) (ht w hw) he
       (radial_positive (hcenter a).1 (matrixAt_posDef z) (hcenter a).2 (matrixAt_det z))
     simpa only [spatial_matrixAt] using congrArg spatial hh
-  refine unattained_lowest_of_null_cover matrixAt hreg.ne' hnull hK
-    (fun z hz => hUbase z hz.1) ?_
-  intro z hz hh
-  obtain ⟨a,ha⟩ := hcover z hz.1 hz.2.1 hz.2.2 hh
-  exact mem_iUnion.mpr ⟨a,hz,ha⟩
+  refine ⟨hreg,measure_mono_null (t := ⋃ a, radialClass a) ?_ (measure_iUnion_null hnull)⟩
+  intro z hz
+  obtain ⟨a,ha⟩ := hcover z hz.1 hz.2.1 hz.2.2.1 hz.2.2.2
+  exact mem_iUnion.mpr ⟨a,⟨hz.1,hz.2.1,hz.2.2.1⟩,ha⟩
+
+/-- A positive-area patch with a null attained subset contains an omitted
+lower point. -/
+theorem fixed_unattained_lowest_of_radial_contacts {s : ℝ} (hs : |s| ≤ 1)
+    {U : Set Plane} (hU : IsOpen U) (hne : U.Nonempty) {C : ℝ≥0} :
+    let Q := closedChartHull s generators
+    let D := Prod.fst '' Q
+    let f := lowest Q
+    let g := f ∘ matrixAt
+    (∀ z ∈ U, matrixAt z ∈ D) →
+    LipschitzOnWith C g U →
+    (∃ A ∈ D, ∀ z ∈ U, f A < g z) →
+    (∀ z ∈ U, DifferentiableAt ℝ g z → fderiv ℝ g z ≠ 0 →
+      (matrixAt z,g z) ∈ hull (chord s) (chart s '' generators) →
+      ∃ A : {A : PositiveMatrix // A ∈ generators},
+        negativeMultiple (fderiv ℝ g z)
+          (fderiv ℝ (fun w => radial (chart s A.1).1 (matrixAt w)) z)) →
+    ∃ P, IsLeast (fiber Q P) (f P) ∧ (P,f P) ∉ hull (chord s) (chart s '' generators) := by
+  dsimp only
+  intro hD hLip hsep hcover
+  let Q := closedChartHull s generators
+  let f := lowest Q
+  let g := f ∘ matrixAt
+  obtain ⟨hpos,hnull⟩ := fixed_regular_contact_area_of_radial_alignment hs hU hne
+    hD hLip hsep hcover
+  let R := {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0}
+  let W := {z ∈ U | DifferentiableAt ℝ g z ∧ fderiv ℝ g z ≠ 0 ∧
+    (matrixAt z,g z) ∈ hull (chord s) (chart s '' generators)}
+  have hRW : ¬ R ⊆ W := fun h => hpos.ne' (measure_mono_null h hnull)
+  obtain ⟨z,hz,hzw⟩ := not_subset.mp hRW
+  obtain ⟨_,_,_,hK,_,_,_⟩ :=
+    closedChartHull_lower_graph generators_finite generators_nonempty hs
+  exact ⟨matrixAt z,lowest_isLeast hK (hD z hz.1),fun h => hzw ⟨hz.1,hz.2.1,hz.2.2,h⟩⟩
 
 private theorem coordinates_unchart {s : ℝ} {p : Point} (hp : p.1.det=1)
     (hh : s=0 ∨ 0 < p.2) : coordinates s (unchart s p) = p := by
