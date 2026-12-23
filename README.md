@@ -1,6 +1,6 @@
 # Geodesic hulls, curvature, and KKM theory
 
-Research preprints and Lean 4 formalizations on geodesic convexity, curvature, and the approximation of convex hulls.
+Research preprints and Lean 4 formalizations on geodesic convexity, curvature and rigidity, convex hull approximation, and KKM principles for products, subhulls, and equilibria.
 
 ## Papers
 
