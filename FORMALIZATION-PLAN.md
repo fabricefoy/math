@@ -47,8 +47,8 @@ Astra passed both proof reviews and the final changes in visible AGO thread `01a
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [Nested Hulls TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) | `f683500eaefdfcec5931c1337c17b7693ae6497e629859d7ef55339755a58e4e` |
-| [Nested Hulls PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) | `83694f8b12a33325b1f74d66fe5551127a02441e9e1f65d7e8d71825e4dee580` |
+| [Nested Hulls TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) | `a985021c115718f5f06b341b53f360cdabbddd802b9281a5924d0e8fb38c28cd` |
+| [Nested Hulls PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) | `1ee4a6ecf0ceb15555125a93f0e02278a61a007b431eaf9da2b871850c8f40be` |
 | [Nash TeX](preprints/kkm-nash/kkm-nash.tex) | `fab10377562c47e418b715038544469d21b0e2dc9a77374fe296c181124019ee` |
 | [Nash PDF](preprints/kkm-nash/kkm-nash.pdf) | `e2b22acac7f5781725ebe2597743705d6c40a52353c9f19ee9047ea26d164002` |
 
