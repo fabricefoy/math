@@ -1,0 +1,378 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\fin}[1]{\langle #1\rangle}
+\newcommand{\sat}{\widehat{\Gamma}}
+
+\title{The KKM principles for subsets of finite convex hulls}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={The KKM principles for subsets of finite convex hulls},pdfauthor={Fabrice A. Foy}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(D\subseteq E\subseteq V\), where \(V\) is a real Hausdorff
+topological vector space and \(E\) contains \(\conv D\). For each nonempty
+finite \(A\subseteq D\), choose a nonempty set \(\Gamma(A)\subseteq\conv A\)
+and put \(\sat(A)=\bigcup_{\varnothing\ne B\subseteq A}\Gamma(B)\).
+The closed-valued KKM principle holds exactly when \(\sat(A)\) is dense
+in \(\conv A\) for every \(A\). The open-valued principle holds exactly
+when \(\sat(A)=\conv A\) for every \(A\). A missing point in an embedded
+simplex yields an explicit witness, and the same argument gives a
+characterization for subhulls of finite geodesic hulls in real trees.
+Both principles admit equivalent tests in reduced singular homology.
+A punctured triangle shows that normal hull values can coexist with the
+closed-valued principle and failure of the open-valued one.
+\end{abstract}
+
+\section{Setting and prior results}
+
+Write \(\fin D\) for the nonempty finite subsets of a set \(D\).
+For an abstract convex space \((E,D;\Gamma)\) in Park's sense
+\cite{Park2010}, a map \(G:D\to 2^E\) is KKM if
+\[
+  \Gamma(A)\subseteq \bigcup_{a\in A}G(a)
+  \qquad (A\in\fin D).
+\]
+The closed-valued and open-valued KKM principles respectively assert that
+every such map of the indicated type has the finite intersection
+property. The closed-valued principle alone defines a partial KKM space.
+A KKM space satisfies both principles.
+
+Kulpa and Szyma\'nski \cite[Proposition 2.7 and Example 2.8]{KS}
+gave a closed-hull sufficiency result for normal Hausdorff spaces and a
+punctured-interval counterexample separating the two principles. Their
+discussion of \(L^*\)-operators in Section 3 also establishes that taking
+dense subsets of the hulls preserves the closed-valued principle.
+Tkacz \cite[Theorem~3]{Tkacz} proves the equivalence of the open-valued
+KKM and open-cover \(L^*\) properties for a normal ambient space with
+closed hull values, without a regularity assumption. His Remark~2
+\cite{Tkacz} discusses open and closed formulations of Theorem~1. Taking complements identifies the open-cover \(L^*\) property
+with the closed-valued KKM principle. Thus the two KKM principles agree
+in that setting. Here we classify arbitrary nonempty subhulls of finite
+convex hulls, allowing nonclosed and nonmonotone values. For each nonempty finite \(A\subseteq D\), consider the union of the subhulls of all nonempty subsets of \(A\).
+The closed-valued principle holds exactly when each union is dense in \(\conv A\). The open-valued principle holds exactly when each union equals \(\conv A\).
+
+Lee and Kim~\cite[Theorem~2.3]{LK} state a closed-to-open implication for multimaps with normal hull images. With the identity multimap in Example~\ref{ex:triangle}, the hull images are normal. The union for the full triangle is dense and misses the centroid.
+In the class of subhulls considered here, a partial KKM space satisfies the open-valued principle exactly when each such union is closed in \(E\).
+
+Meshulam's lemma uses vanishing homology in degree \(|I|-2\) for
+subcomplexes induced by color sets \(I\) \cite[Proposition 2.6]{DGM}.
+Musin \cite[Sections 2--3]{Musin} uses extension obstructions for
+maps to spheres in KKM-type covering theorems. In our setting, the
+boundary class of a smallest incomplete simplex hull gives a homology
+test on the hull for the open-valued principle and on its closure for
+the closed-valued principle.
+
+\Needspace{5\baselineskip}
+The operation
+\[
+  \sat(A)=\bigcup_{B\in\fin A}\Gamma(B)
+\]
+is Park's \(\Gamma\)-convex hull of \(A\). It is monotone in \(A\)
+and has the same KKM maps as \(\Gamma\). Indeed, a KKM map for \(\Gamma\)
+covers \(\Gamma(B)\) by values indexed by \(B\), hence by values indexed
+by \(A\) whenever \(B\subseteq A\). The converse follows from
+\(\Gamma(A)\subseteq\sat(A)\). We use this operation to state the
+characterization without imposing monotonicity on \(\Gamma\).
+
+\Needspace{8\baselineskip}
+\section{A simplex test for missing points}
+
+\begin{lemma}\label{lem:test}
+Let \(E\) be completely regular Hausdorff and let \(S\subseteq E\) be a
+simplex embedded in \(E\), with vertices indexed bijectively by a finite
+set \(B\subseteq D\), \(|B|\ge 2\). For every \(C\in\fin B\) let \(S_C\) be
+the corresponding face and assume \(\varnothing\ne\Gamma(C)\subseteq S_C\).
+For a point \(p\) in the relative interior of \(S\), the following hold.
+\begin{enumerate}
+\item If \(p\notin\Gamma(B)\), there is an open-valued KKM map \(G\)
+      with \(\bigcap_{b\in B}G(b)=\varnothing\).
+\item If \(p\notin\overline{\Gamma(B)}^{\,E}\), there is a closed-valued
+      KKM map \(G\) with \(\bigcap_{b\in B}G(b)=\varnothing\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write \(\lambda_b\) for the coordinates transported from the standard
+simplex to \(S\). Each coordinate extends continuously to \(E\), by
+viewing \(S\) as a closed subset of the Stone--\v{C}ech compactification
+of \(E\) and using Tietze's extension theorem. Extend all but one of the
+coordinates this way and define the last as one minus their sum. Thus
+\(\sum_{b\in B}\lambda_b=1\) on \(E\). Write \(t_b=\lambda_b(p)>0\).
+
+For \(x\in S_C\) with \(C\subsetneq B\), one has
+\(\sum_{c\in C}\lambda_c(x)=1>\sum_{c\in C}t_c\).
+Thus some \(\lambda_c(x)-t_c\) with \(c\in C\) is positive. The same
+claim
+holds when \(C=B\) and \(x\in S\setminus\{p\}\), because the difference
+vector is nonzero and its coordinates sum to zero.
+
+For the open-valued case, set \(G(b)=\{x\in E:\lambda_b(x)>t_b\}\)
+for \(b\in B\), and \(G(d)=E\) for \(d\notin B\). The inequalities
+give the KKM covering for every \(C\subseteq B\), and any finite set
+containing an index outside \(B\) is covered by the value \(E\).
+The sum of the coordinates rules out a common point of the \(G(b)\).
+
+For the closed-valued case, the same strict inequalities hold on
+\(\overline{\Gamma(C)}^{\,E}\) for every \(C\in\fin B\). These sets
+are compact, since each lies in its compact face \(S_C\).
+The finitely many positive minima of
+\(\max_{c\in C}(\lambda_c-t_c)\) on those sets have a positive
+minimum \(\varepsilon\). Take
+\(G(b)=\{x\in E:\lambda_b(x)\ge t_b+\varepsilon\}\) on \(B\)
+and again set \(G(d)=E\) elsewhere. The same covering and sum
+arguments apply.
+\end{proof}
+
+\section{Ordinary and geodesic convex hulls}
+
+\begin{theorem}\label{thm:main}
+Let \(V\) be a real Hausdorff topological vector space and
+\(\varnothing\ne D\subseteq E\subseteq V\) with \(\conv D\subseteq E\).
+Suppose \(\varnothing\ne\Gamma(A)\subseteq\conv A\) for every \(A\in\fin D\).
+Then
+\begin{align*}
+  (E,D;\Gamma)\text{ satisfies the closed-valued KKM principle}
+   &\ \Longleftrightarrow\
+     \overline{\sat(A)}^{\,E}=\conv A \text{ for all }A\in\fin D,\\
+  (E,D;\Gamma)\text{ satisfies the open-valued KKM principle}
+   &\ \Longleftrightarrow\
+     \sat(A)=\conv A \text{ for all }A\in\fin D.
+\end{align*}
+In particular, a partial KKM space of this form is a KKM space exactly
+when every \(\sat(A)\) is closed in \(E\).
+\end{theorem}
+
+\begin{proof}
+For necessity, fix \(A\in\fin D\) and \(p\in\conv A\).
+A convex representation with minimal support gives an affinely independent
+\(B\subseteq A\) with \(p\) in the relative interior of \(\conv B\).
+The affine map from the standard simplex onto \(\conv B\) is an embedding
+since it is a continuous bijection from a compact space to a Hausdorff
+space. Also, \(E\) is completely regular as a subspace of the Hausdorff
+topological vector space \(V\).
+If \(p\notin\sat(A)\), then \(p\notin\Gamma(B)\).
+If \(p\notin\overline{\sat(A)}^{\,E}\), then
+\(p\notin\overline{\Gamma(B)}^{\,E}\).
+In either case \(|B|\ge 2\), since \(\Gamma(\{b\})=\{b\}\).
+Apply Lemma~\ref{lem:test} with \(S_C=\conv C\) to rule out the
+respective KKM principle. The reverse containments are automatic since
+\(\conv A\) is compact and closed in \(E\).
+
+For sufficiency, let \(G\) be a KKM map for \(\Gamma\). The values indexed
+by \(A\) cover \(\sat(A)\). When the values are closed they also cover
+its closure, since the union is finite. Under the respective right-hand
+condition, \(G\) is therefore KKM for the ordinary convex hulls. Apply
+the classical closed or open simplex KKM lemma to the pullbacks of
+the values along the affine map from the simplex on \(A\) onto
+\(\conv A\) \cite{KKM,Park}.
+\end{proof}
+
+\paragraph{The original hull values.}
+Equivalently, it suffices to test finite affinely independent sets \(B\).
+The open-valued principle requires
+\(\operatorname{relint}(\conv B)\subseteq\Gamma(B)\) for every such \(B\).
+The closed-valued principle requires
+\(\overline{\Gamma(B)}^{\,E}=\conv B\) for every such \(B\).
+Indeed, the proper faces of \(\conv B\) are closed and contain all
+\(\Gamma(C)\) for proper nonempty \(C\subsetneq B\), so they supply no
+relative interior points, even after closure. The relative interior is
+dense in \(\conv B\). Conversely, every point of \(\conv A\) belongs to
+the relative interior of a simplex on some \(B\subseteq A\), by choosing
+a convex representation of minimal support. Either principle is therefore
+unchanged by arbitrary reassignments on affinely dependent label sets
+within the allowed nonempty subhulls.
+
+\Needspace{5\baselineskip}
+For the affine simplices in Theorem~\ref{thm:main}, if \(V\) is normed,
+Hahn--Banach extends the linear parts of the affine coordinates from
+the translated finite-dimensional span. The resulting affine extensions
+give witness values that are intersections of \(E\) with open or closed
+affine halfspaces.
+If \(D\) has finite affine dimension \(d\), a failure of either principle
+can be witnessed using at most \(d+1\) indices, with value \(E\) at
+every other index.
+
+\begin{corollary}\label{cor:tree}
+Let \(E\) be a real tree, \(D\subseteq E\) nonempty, and \(H(A)\) the
+geodesic convex hull of \(A\in\fin D\). If
+\(\varnothing\ne\Gamma(A)\subseteq H(A)\) for every \(A\), then the
+closed-valued principle holds exactly when
+\(\overline{\sat(A)}^{\,E}=H(A)\) for every \(A\). The open-valued
+principle holds exactly when \(\sat(A)=H(A)\) for every \(A\).
+\end{corollary}
+
+\begin{proof}
+The finite geodesic hull \(H(A)\) is the union of the segments \([a,b]\)
+for \(a,b\in A\), including the singleton segments. Each point can
+therefore be tested on a singleton or in the interior of a segment.
+Lemma~\ref{lem:test} gives the two necessary conditions, as in the
+proof of Theorem~\ref{thm:main}. For sufficiency, pass to \(\sat\)
+and, for closed values, to its closure. In either case, the values
+indexed by \(C\) cover \(H(C)\) for each \(C\in\fin D\).
+For a finite test set \(A\), map the simplex on \(A\) into \(H(A)\)
+so that the face indexed by \(C\subseteq A\) maps into \(H(C)\).
+Send each vertex to its label. Extend over faces in order of dimension:
+the map on the boundary of a face indexed by \(C\) lands in the subtree
+\(H(C)\), which contracts continuously along geodesics to any of its
+points. Coning the boundary map using this contraction gives the required
+extension. Pull back the values along the resulting map and apply the
+open or closed simplex KKM lemma.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{A homological criterion}
+
+\begin{corollary}\label{cor:homology}
+Under the hypotheses of Theorem~\ref{thm:main}, the open-valued KKM
+principle holds if and only if
+\[
+  \widetilde H_{|A|-2}\bigl(\sat(A);\mathbb Z\bigr)=0
+\]
+for every finite affinely independent \(A\subseteq D\) with \(|A|\geq 2\).
+The closed-valued KKM principle holds if and only if
+\[
+  \widetilde H_{|A|-2}\bigl(\overline{\sat(A)}^{\,E};\mathbb Z\bigr)=0
+\]
+for every such \(A\). Here \(\widetilde H\) denotes reduced singular
+homology.
+\end{corollary}
+
+\begin{proof}
+Write \(K(A)=\sat(A)\) in the open-valued case and
+\(K(A)=\overline{\sat(A)}^{\,E}\) in the closed-valued case. In both
+cases \(K\) is monotone, \(K(A)\subseteq\conv A\), and
+\(K(\{a\})=\{a\}\). If the corresponding KKM principle holds, then
+\(K(A)=\conv A\) by Theorem~\ref{thm:main}, so the indicated homology
+groups vanish.
+
+Conversely, suppose \(K(A)\neq\conv A\) for some finite \(A\).
+This inequality must occur for an affinely independent set. Indeed,
+each point of \(\conv A\) lies in \(\conv B\) for some affinely
+independent \(B\subseteq A\), and \(K(B)\subseteq K(A)\). Choose an
+affinely independent set \(A\) of smallest cardinality \(m\) among
+those for which \(K(A)\neq\conv A\). Then \(m\geq 2\) and every
+proper face of \(S=\conv A\) lies in \(K(A)\), because for every
+proper nonempty \(B\subsetneq A\) we have \(\conv B=K(B)\subseteq K(A)\).
+
+Take \(p\in S\setminus K(A)\). It lies in the relative interior of
+\(S\). The radial retraction \(r:S\setminus\{p\}\to\partial S\)
+is given in barycentric coordinates \(\lambda_a\) on \(S\) by
+\[
+  r(x)=p+\frac{x-p}{\displaystyle
+           \max_{a\in A}\bigl(1-\lambda_a(x)/\lambda_a(p)\bigr)}.
+\]
+The denominator is positive for \(x\neq p\), since some coordinate
+of \(x\) is smaller than that of \(p\). Each coordinate of \(r(x)\)
+is nonnegative and at least one is zero. When \(x\in\partial S\),
+the denominator is \(1\). Thus \(r|_{K(A)}\) is a continuous left
+inverse to the inclusion \(i:\partial S\hookrightarrow K(A)\).
+Consequently \(r_*\circ i_*=\mathrm{id}\), so \(i_*\) is a split
+injection in reduced singular homology.
+Since \(\partial S\cong S^{m-2}\), the group
+\(\widetilde H_{m-2}(K(A);\mathbb Z)\) contains \(\mathbb Z\) as
+a direct summand. This also covers \(m=2\), where \(\partial S\)
+is a two-point space and the obstruction is in reduced degree zero.
+\end{proof}
+
+\section{An example and the role of closedness}
+
+\begin{example}\label{ex:triangle}
+Let \(E\) be a triangle with vertex set \(D\), and let \(p\) be its
+centroid. Put \(\Gamma(D)=E\setminus\{p\}\) and
+\(\Gamma(B)=\conv B\) on the proper nonempty subsets. The hull
+operator is monotone and its values are path-connected. The space
+is partial KKM by Theorem~\ref{thm:main}. The three open
+values \(\{\lambda_b>1/3\}\) are KKM and have empty intersection.
+The punctured hull has nonzero reduced homology in degree one, while
+its closure is the whole triangle.
+\end{example}
+
+Lee and Kim \cite[Theorem 2.3]{LK} state an implication from the
+closed-valued to the open-valued principle for multimaps under
+normality of the hull images. The proof treats the closed shrinkings
+in each hull image as closed sets in the ambient space. The argument
+is valid if the hull images are also closed in the ambient space.
+With the identity as the multimap, Example~\ref{ex:triangle} corrects
+this claimed implication by showing that normal hull images do not
+suffice for the closed-valued principle to imply the open-valued one.
+The earlier metric example of Kulpa and Szyma\'nski
+\cite[Example 2.8]{KS} also shows this.
+Lee and Kim~\cite[Remark~2.4]{LK} describe Kulpa and Szyma\'nski's punctured interval as nonnormal.
+The punctured interval is metrizable in its subspace topology and hence normal.
+Theorem~\ref{thm:main} identifies the exact role of closedness for the class of subhulls considered here.
+
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies the missing-point witnesses, including the affine halfspace witnesses in normed spaces, and both convex subhull equivalences. It identifies relative interior by positive barycentric coordinates, verifies both real tree equivalences, and proves the reduced singular homology criterion, including degree zero. For the punctured triangle, Lean checks normality, path connectedness, the distinction between the two KKM principles, and a nonzero reduced homology class in degree one. See the \href{https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md\#kkm-principles-for-subsets-of-finite-convex-hulls}{theorem-to-Lean index}.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{DGM}
+J. A. De Loera, X. Goaoc, F. Meunier, and N. H. Mustafa,
+\emph{The discrete yet ubiquitous theorems of Carath\'eodory, Helly,
+Sperner, Tucker, and Tverberg},
+Bull. Amer. Math. Soc. \textbf{56} (2019), no.~3, 415--511.
+\href{https://doi.org/10.1090/bull/1653}{doi:10.1090/bull/1653}.
+
+\bibitem{KKM}
+B. Knaster, K. Kuratowski, and S. Mazurkiewicz,
+\emph{Ein Beweis des Fixpunktsatzes f\"ur \(n\)-dimensionale Simplexe},
+Fund. Math. \textbf{14} (1929), 132--137.
+\href{https://doi.org/10.4064/fm-14-1-132-137}{doi:10.4064/fm-14-1-132-137}.
+
+\bibitem{KS}
+W. Kulpa and A. Szyma\'nski,
+\emph{Some remarks on Park's abstract convex spaces},
+Topol. Methods Nonlinear Anal. \textbf{44} (2014), no.~2, 369--379.
+\href{https://doi.org/10.12775/TMNA.2014.051}{doi:10.12775/TMNA.2014.051}.
+
+\bibitem{LK}
+W. Lee and H. Kim,
+\emph{Examples of \(\mathfrak{KC}\)-maps and \(\mathfrak{KO}\)-maps
+on topological ordered spaces},
+Lett. Nonlinear Anal. Appl. \textbf{1} (2023), no.~2, 82--88.
+\href{https://doi.org/10.66147/lnaa.20231210}{doi:10.66147/lnaa.20231210}.
+
+\bibitem{Musin}
+O. R. Musin,
+\emph{Homotopy invariants of covers and KKM-type lemmas},
+Algebr. Geom. Topol. \textbf{16} (2016), no.~3, 1799--1812.
+\href{https://doi.org/10.2140/agt.2016.16.1799}{doi:10.2140/agt.2016.16.1799}.
+
+\bibitem{Park}
+S.~Park,
+\emph{From simplices to abstract convex spaces: A brief history of the KKM theory},
+Results Nonlinear Anal. \textbf{1} (2018), no.~1, 1--12.
+\href{https://dergipark.org.tr/en/pub/rna/article/415415}{Journal}.
+
+\bibitem{Park2010}
+S.~Park,
+\emph{The KKM principle in abstract convex spaces: Equivalent formulations
+and applications},
+Nonlinear Anal. \textbf{73} (2010), 1028--1042.
+\href{https://doi.org/10.1016/j.na.2010.04.029}{doi:10.1016/j.na.2010.04.029}.
+
+\bibitem{Tkacz}
+P. Tkacz,
+\emph{KKM, \(L^*\), Sperner principles and Nash equilibrium},
+J. Fixed Point Theory Appl. \textbf{28} (2026), article 24.
+\href{https://doi.org/10.1007/s11784-026-01279-7}{doi:10.1007/s11784-026-01279-7}.
+\end{thebibliography}
+\end{document}

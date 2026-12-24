@@ -44,11 +44,11 @@ Approximating closed convex hulls by finite geodesic interpolation — catalogue
 
 ### kkm-subhulls
 
-The KKM principles for subsets of finite convex hulls — catalogued
+The KKM principles for subsets of finite convex hulls · [PDF](preprints/kkm-subhulls/kkm-subhulls.pdf) · [TeX](preprints/kkm-subhulls/kkm-subhulls.tex) · [Lean](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-principles-for-subsets-of-finite-convex-hulls)
 
 ### kkm-products
 
-Successful subproducts and failing powers in KKM spaces — catalogued
+Successful subproducts and failing powers in KKM spaces · [PDF](preprints/kkm-products/kkm-products.pdf) · [TeX](preprints/kkm-products/kkm-products.tex) · [Lean](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-products)
 
 ### kkm-nash
 

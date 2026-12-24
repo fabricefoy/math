@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fin}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{Successful subproducts and failing powers in KKM spaces}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Successful subproducts and failing powers in KKM spaces},pdfauthor={Fabrice A. Foy}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a negative answer to Park's 2010 question about rectangular
+products of KKM spaces. The product of two compact two-dimensional KKM
+spaces can fail both KKM principles even with three labels per factor
+and compact monotone hulls. Every finite simplicial complex on a nonempty
+vertex set occurs as the pattern of successful subproducts of such spaces. For every \(N\ge2\),
+there is such a space whose \(m\)-fold rectangular power satisfies both
+KKM principles exactly when \(1\le m<N\). We obtain these results by relating Park's rectangular
+hulls to universality of folded-annulus maps and applying the classical
+orientation test of Holszty\'nski and Strube. We show that compact finite
+hulls in Hausdorff factors allow every failure in an arbitrary product
+to be detected in a finite subproduct. We also give the universality
+equivalence for full-label disk hulls and an elementary counterexample
+with a square and an interval.
+\end{abstract}
+
+\section{Rectangular hulls and universal maps}
+
+An abstract convex space \((X,D;\Gamma)\) consists of a topological
+space \(X\), a nonempty label set \(D\), and nonempty hulls
+\(\Gamma(A)\subseteq X\) for \(A\in\fin D\), the nonempty finite
+subsets of \(D\). A family \(G(d)\subseteq X\) is KKM if
+\[
+  \Gamma(A)\subseteq\bigcup_{d\in A} G(d)
+  \qquad(A\in\fin D).
+\]
+The closed-valued and open-valued principles assert the finite
+intersection property for such families of the indicated type. A
+KKM space satisfies both principles. For a family of factors Park uses
+\[
+  \Gamma_\times(A)=\prod_{i\in I}\Gamma_i(\pi_i A)
+  \quad\text{on }X=\prod_{i\in I} X_i,\qquad D=\prod_{i\in I} D_i,
+\]
+where \(\pi_i\) denotes projection on the label sets. Park raises the
+closure question after Lemma~3.5~\cite[pp.~5--6]{Park}. A related example
+with all points as labels appears in the Nash equilibrium setting
+in~\cite{FoyNash}. In the setting of
+universal maps into cubes, Holszty\'nski already gave a folded-annulus
+product failure \cite[Example 3.10]{Hol69}. Strube gave the explicit
+self-square example \cite{Strube}, and Holszty\'nski and Strube proved
+the relative orientation and tensor-product criteria
+\cite[Propositions 2 and 3]{HS}. The equivalences below transfer those
+results to Park's hull operator, including tests indexed by
+nonrectangular subsets of the labels. The realization theorem in
+Section~\ref{sec:patterns} describes all possible success patterns for
+finite lists of KKM factors.
+
+Given a finite nonempty set \(D\), write \(\Delta_D\) for its probability
+simplex and \(\Delta_A\) for the face supported on \(A\subseteq D\).
+A continuous map \(F:X\to P\) is universal if it has a coincidence with
+every continuous map \(h:X\to P\).
+
+\begin{proposition}\label{prop:bridge}
+For \(1\le i\le m\), let \(X_i\) be compact metric, \(D_i\) finite and
+nonempty, and \(f_i:X_i\to\Delta_{D_i}\) continuous with every vertex in
+its image. Let \(\Gamma_i(A)=f_i^{-1}(\Delta_A)\). For the rectangular
+product the closed-valued principle, the open-valued principle, and
+universality of \(F=\prod_i f_i\) are equivalent.
+\end{proposition}
+
+\begin{proof}
+Write \(P=\prod_i\Delta_{D_i}\) and \(F_i(x)=f_i(x_i)\).
+If a continuous \(h:X\to P\) avoids coincidence with \(F\), put
+\[
+  s_\ell(x)=\max_{1\le i\le m}
+             \bigl(F_i(x)_{\ell_i}-h_i(x)_{\ell_i}\bigr),
+  \qquad \ell\in D .
+\]
+For each \(x\), some coordinate difference is positive because the
+differences in each factor sum to zero and \(F(x)\ne h(x)\).
+If \(x\in\Gamma_\times(A)\), a positive difference in factor \(i\) has
+index in \(\supp F_i(x)\subseteq\pi_i A\). Thus \(s_\ell(x)>0\) for
+some \(\ell\in A\). For every \(x\), choosing a nonpositive difference
+in each factor gives a label \(\ell\in D\) with \(s_\ell(x)\le0\).
+Hence \(\{s_\ell>0\}\), indexed by \(\ell\in D\), is an open KKM family
+with empty intersection. On each nonempty compact hull
+\(\Gamma_\times(A)\), the continuous maximum of the \(s_\ell\) over
+\(\ell\in A\) has positive minimum. There are finitely many \(A\).
+Any positive \(\varepsilon\) at most the least of these minima gives
+the closed KKM family \(\{s_\ell\ge\varepsilon\}\), again with empty
+intersection.
+
+Conversely, suppose a closed KKM family \(G(\ell)\) has empty
+intersection. Each \(G(\ell)\) is nonempty because the associated
+singleton hull is nonempty. Normalize the functions
+\(d(x,G(\ell))\) by their positive sum to obtain weights \(w_\ell(x)\).
+Define \(h:X\to P\) by taking coordinate marginals,
+\[
+  h_i(x)_j=\sum_{\ell\in D:\,\ell_i=j} w_\ell(x).
+\]
+If \(F(x)=h(x)\), let \(W=\{\ell:w_\ell(x)>0\}\).
+Then \(\supp F_i(x)=\pi_i W\) for each \(i\), so
+\(x\in\Gamma_\times(W)\). Yet \(x\notin G(\ell)\) for every \(\ell\in W\),
+contradicting the KKM covering for \(W\). This applies to any nonempty
+\(W\), whether or not \(W\) is a rectangle.
+
+Finally, an open KKM family with empty intersection can be shrunk on
+each compact hull separately to a closed cover subordinate to the
+given values on that hull. This uses the finite shrinking lemma on a
+compact metric space. The resulting closed subsets are closed in \(X\).
+At each label take the finite union of its shrinkings across the hulls
+where the label occurs. The values still cover every required hull and
+have empty intersection. Thus a failure for open values also gives a
+failure for closed values.
+\end{proof}
+
+\begin{proposition}\label{prop:disk}
+For \(1\le i\le m\), let \(f_i:X_i\to\overline{\mathbb D}\) be continuous
+surjections from compact metric spaces. Use all points as labels and
+set
+\(\Gamma_i(A)=f_i^{-1}(\operatorname{conv} f_i(A))\), with Euclidean
+convex hull in the disk. For the rectangular product, universality
+of \(F=\prod_i f_i\) is equivalent to each KKM principle.
+\end{proposition}
+
+\begin{proof}
+If a closed KKM family has a finite subfamily \(G(d)\), \(d\in M\),
+with empty intersection, form the normalized distance weights
+\(w_d(x)\) as in Proposition~\ref{prop:bridge}. Each value is nonempty
+because its singleton hull is nonempty. Use the target with
+\(i\)-th coordinate \(\sum_{d\in M}w_d(x)f_i(d_i)\).
+At a coincidence, \(x\) lies in the rectangular hull of the
+positive-weight labels and outside all their values. For an open
+failure, shrink the covers on the finitely many compact hulls of
+subsets of \(M\). This gives the same contradiction using the closed
+shrinkings.
+
+Conversely, suppose \(h:X\to\overline{\mathbb D}^{\,m}\) avoids \(F\).
+Compactness gives \(\delta=\min_x\max_i|h_i(x)-F_i(x)|>0\).
+Choose an inscribed regular polygon \(P\) whose inradius exceeds
+\(1-\delta/2\). Orthogonal projection of each \(h_i\) onto \(P\)
+gives a continuous target \(q\) that still avoids \(F\), since every
+point of the disk is within \(\delta/2\) of \(P\).
+For each \(i\) choose a finite set \(L_i\) of labels lifting the
+vertices of \(P\), and write \(L=\prod_i L_i\).
+With \(v_i(x)=q_i(x)-F_i(x)\), put
+\[
+ s_d(x)=\max_i\left(
+       \frac{|v_i(x)|^2}{2}
+       -\big\langle v_i(x), f_i(d_i)-F_i(x)\big\rangle
+              \right) \qquad (d\in L),
+\]
+where the inner product is real. If \(x\in\Gamma_\times(A)\) for a
+nonempty \(A\subseteq L\), choose \(i\) with \(v_i(x)\ne0\).
+The inner products in that coordinate average to zero under a convex
+representation of \(F_i(x)\) in the projected labels. Thus some
+\(d\in A\) has \(s_d(x)>0\). On the other hand, \(q_i(x)\in P\) implies
+there is a vertex label \(d_i\in L_i\) with inner product at least
+\(|v_i(x)|^2\). Selecting these labels independently gives \(d\in L\)
+with \(s_d(x)\le0\). The open values \(\{s_d>0\}\) cover all the
+required hulls and have empty intersection. A common positive
+threshold, obtained by taking minima of \(\max_{d\in A}s_d\) on
+the finitely many compact hulls, gives closed values with the same
+properties. Assign the whole product to every label outside \(L\).
+\end{proof}
+
+\section{Annulus quotients and their products}
+
+We use the annulus quotients of Holszty\'nski
+\cite[Example 2.1 and Theorem 2.2]{Hol69}. For positive integers
+\(a,b\), form \(X(a,b)\) from the annulus
+\(S^1\times[0,1]\) by identifying bottom points with the same
+\(a\)-th power and top points with the same \(b\)-th power.
+The image \(B\) of the top boundary is a circle, identified with
+\(S^1\) by \([z,1]\mapsto z^b\). Denote the bottom circle by \(C\).
+The map to the closed disk
+\[
+  [z,t]\longmapsto t z^b
+\]
+is well defined and continuous. Its boundary preimage is exactly \(B\)
+and its restriction to \(B\) is a homeomorphism. Map the disk
+homeomorphically to a triangle \(\Delta\), taking the radial segment
+from \(0\) to \(1\) to a segment from the center to a vertex.
+Call the resulting map \(f_{a,b}:X(a,b)\to\Delta\). Use the three
+preimages of the vertices as labels and the inverse images of the
+faces as hulls. The singleton hulls are their labels, the two-label
+hulls are arcs of \(B\), and the top hull is \(X(a,b)\).
+In particular, the hulls are compact and monotone.
+
+\begin{theorem}\label{thm:gcd}
+Let \(m\ge1\) and \(a_i,b_i\) be positive integers for \(1\le i\le m\).
+For Park's rectangular product of the spaces \(X(a_i,b_i)\) just
+defined, each of the two KKM principles holds if and only if
+\[
+  \gcd(a_1,\ldots,a_m)\nmid b_1\cdots b_m .
+\]
+\end{theorem}
+
+\begin{proof}
+Set \(X=\prod_i X(a_i,b_i)\), \(P=\Delta^m\),
+and \(F=\prod_i f_{a_i,b_i}\). The boundary preimage
+\(A=F^{-1}(\partial P)\) is the union of the products with at least
+one coordinate in its top circle \(B_i\). Cutting each annulus along
+the radial segment at \(1\) gives a finite CW structure with the two
+circle vertices, the two circle edges, one joining edge and one
+two-cell \(e_i\). Thus \(X\) is a compact metric finite CW complex of
+dimension \(2m\), with \(A\) a subcomplex. The image of the top face of
+the annulus traverses \(B_i\) with degree \(b_i\), and the bottom face
+traverses \(C_i\) with degree \(a_i\). With the same symbols for
+the oriented circle edges, the cellular boundary of \(e_i\) is
+\(b_i B_i-a_i C_i\). The two sides from the radial cut cancel.
+Relative to \(B_i\), its boundary is \(-a_i C_i\).
+
+Give the target disk a CW structure with one interior vertex, one
+boundary vertex, one joining edge, one boundary edge and one two-cell
+\(u\). The map to the disk is cellular for these structures. It sends
+the top circle homeomorphically to the boundary and collapses the
+bottom circle to the interior vertex. Commutation with cellular
+boundaries shows that the top cellular map sends \(e_i\) to \(b_i u\)
+with compatible orientations. Transport this structure to \(\Delta\).
+
+The relative product CW chain group in degree \(2m\) is generated by
+\(e_1\times\cdots\times e_m\). In its boundary, replacing \(e_i\) by
+the bottom circle edge gives coefficient \(-a_i\). The sign from the
+preceding factors is \((-1)^{2(i-1)}=1\), the joining-edge terms have
+coefficient zero, and the top-circle terms vanish in the relative
+complex. Thus the image of
+the top cellular coboundary is the ideal \((a_1,\ldots,a_m)\) of
+\(\mathbb Z\), and \(H^{2m}(X,A;\mathbb Z)\cong
+\mathbb Z/\gcd(a_1,\ldots,a_m)\).
+The product top cell maps with coefficient \(\prod_i b_i\) by the
+cellular cross product. The orientation of \((P,\partial P)\) is the
+class of the cochain evaluating to \(1\) on \(u^{\times m}\). Its
+cellular pullback evaluates to \(\prod_i b_i\) on
+\(e_1\times\cdots\times e_m\). Choose the generator of \(H^{2m-1}(\partial P;\mathbb Z)\) whose
+connecting class evaluates to \(+1\) on the oriented target cell.
+The natural cellular--singular cohomology comparison for these CW
+pairs therefore identifies the
+singular pullback with the residue class of \(\prod_i b_i\) in this
+quotient \cite[Section 3.1]{Hat}.
+
+Choose a homeomorphism of pairs
+\((P,\partial P)\cong (I^{2m},\partial I^{2m})\). Under this
+homeomorphism the boundary preimage remains \(A\), and
+\(\dim(X\setminus A)\le 2m\) because \(X\setminus A\) is an open
+subspace of the metrizable \(2m\)-dimensional finite CW complex \(X\).
+For these compact finite CW pairs, the natural comparison with
+integral \v{C}ech cohomology carries the singular pullback just
+computed to the pullback of the relative orientation in
+\cite[Proposition 2]{HS}. That proposition makes universality
+equivalent to nonvanishing of this class. Proposition
+\ref{prop:bridge} gives the assertion for both KKM principles.
+\end{proof}
+
+\begin{corollary}\label{cor:power}
+For each integer \(N\ge2\), the KKM space \(X(2^N,2)\) has both
+principles in its \(m\)-fold rectangular power exactly when
+\(1\le m<N\).
+\end{corollary}
+
+\begin{proof}
+The divisibility test from Theorem~\ref{thm:gcd} is
+\(2^N\nmid 2^m\), which is equivalent to \(m<N\).
+\end{proof}
+
+The disk map used here is Holszty\'nski's \(f^1_{a,b}\) after
+reparameterizing the radial coordinate. His Theorem 2.2 gives
+the one-factor divisibility criterion. The general divisibility test
+also follows from the classical tensor test
+\cite[Proposition 3]{HS}. By Proposition~\ref{prop:disk}, the same
+test applies when every point is a label and the hulls are Euclidean
+convex preimages in the disk.
+
+\section{Success patterns and finite detection}\label{sec:patterns}
+
+Failure of either KKM principle on a subproduct lifts to every larger
+rectangular product. Pull the witness values back along the coordinate
+projection and index them by the projected labels. The KKM covering
+condition follows from the product hull formula. Each witness label
+has a lift, so the lifted values still have a finite subfamily with
+empty intersection. Thus success for either principle is downward
+closed among subproducts.
+
+\begin{theorem}\label{thm:patterns}
+Let \(K\) be a finite simplicial complex on the nonempty vertex set
+\(\{1,\dots,r\}\). There are compact two-dimensional KKM spaces
+\(X_1,\dots,X_r\), each with three labels and compact monotone hulls,
+such that, for every nonempty \(J\subseteq\{1,\dots,r\}\), the
+rectangular subproduct on \(J\) satisfies each KKM principle exactly
+when \(J\in K\).
+\end{theorem}
+
+\begin{proof}
+Assign a distinct prime \(p_T\) to each maximal face \(T\) of \(K\),
+including singleton maximal faces. Let
+\(a_i=\prod_{T\ni i}p_T\) and take \(X_i=X(a_i,1)\).
+Every vertex lies in a maximal face, so \(a_i>1\). Theorem~\ref{thm:gcd}
+makes success on \(J\) equivalent to \(\gcd(a_i:i\in J)>1\).
+A prime divides all these degrees exactly when its maximal face
+contains \(J\). This is equivalent to \(J\in K\).
+\end{proof}
+
+For the boundary of a triangle one may use \(X(6,1)\), \(X(10,1)\),
+and \(X(15,1)\). Every pair succeeds and the triple fails.
+
+\begin{theorem}\label{thm:finite}
+Suppose a nonempty family of Hausdorff factors has compact finite
+hulls. Then the product satisfies
+both KKM principles if and only if every nonempty finite subproduct
+satisfies the closed-valued principle.
+\end{theorem}
+
+\begin{proof}
+The forward implication follows by lifting a failed closed KKM family.
+For the converse, suppose that an open or closed KKM family \(G\) on
+the product has a finite subfamily indexed by a nonempty \(M\) with
+empty intersection. For a closed family, restrict each value at
+\(d\in M\) to the union of the hulls of all nonempty subsets of \(M\).
+For an open family, shrink its finite cover separately on each such
+hull and collect the compact pieces for each label. The hulls are
+compact Hausdorff by the product hypothesis. In both cases the
+resulting compact sets \(C_d\) are nonempty by the singleton hull
+condition. They cover each required hull and have empty intersection.
+
+In the compact space \(\prod_{d\in M} C_d\), require that the selected
+points all agree in coordinate \(i\). Each such condition is closed
+because the \(i\)-th factor is Hausdorff. The intersection over all
+coordinates is empty. Choose finitely many coordinates witnessing
+this, and enlarge the finite set \(J\) of chosen coordinates to be
+nonempty and to distinguish the labels in \(M\). Then the compact
+projections \(\pi_J C_d\) are closed and have empty intersection.
+The projection of each original hull is the corresponding hull in
+the subproduct by the rectangular formula and nonemptiness of the
+factor hulls. Assign \(\pi_J C_d\) to the distinct labels \(\pi_J d\)
+and the whole subproduct to all other labels. This is a closed KKM
+family with a finite witness to failure.
+\end{proof}
+
+Theorem B of \cite{Hol76} gives the related finite-subproduct test for
+universal maps. Theorem~\ref{thm:finite} uses the rectangular hull
+operator directly.
+\section{An elementary compact product counterexample}
+
+Take the ordinary convex hull on \(Q=[-1,1]^2\), with all points as
+labels. On \(I=[-2,2]\), also with all points as labels, take
+\(\Gamma_I(S)=[\min S,\max S]\) when \(|S|\le2\) and \(\Gamma_I(S)=S\)
+otherwise. Both factors satisfy both principles. Indeed, a KKM family
+on \(I\) covers every ordinary interval hull using the values at
+its extreme labels, so the usual KKM lemma applies.
+
+In the product mark the four labels \(b_i=(u_i,h_i)\) given by
+\[
+  (b_1,b_2,b_3,b_4)=
+  \bigl((1,1,1),(1,-1,-1),(-1,1,-2),(-1,-1,2)\bigr).
+\]
+Set \(v_i=(u_i,\operatorname{sgn} h_i)\). For
+any nonempty subset of the marked labels and any point \(x\) in its
+rectangular hull, at least one selected score \(v_i\cdot x\) is
+at least \(1\). For a singleton this follows by evaluation at its
+label. For an adjacent pair of square corners the average score is
+\(1\) because their common horizontal coordinate is fixed and the
+other terms cancel. For an opposite pair the horizontal terms
+cancel and the heights have a common sign, so the average is at
+least \(1\). For a selection of three or four labels, the height is
+one of the selected heights. If both corners of that sign are present,
+their average score is at least \(1\). Otherwise the corner of that
+sign has its opposite absent, so its horizontal score is nonnegative
+on the convex hull of the selected corners. Its vertical score is
+at least \(1\).
+
+The sets \(\{x:v_i\cdot x>0\}\) are therefore open KKM values on the
+marked labels, and \(\{x:v_i\cdot x\ge1/2\}\) are closed KKM values.
+Assign the entire product to every other label. In either case the
+four marked values have empty intersection because \(\sum_i v_i=0\).
+All factor hulls in this example are compact. The interval operator
+is nonmonotone, and the folded-annulus examples show that monotonicity alone does
+not restore product closure.
+
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies both product universality equivalences, the folded-annulus criterion, the threshold for every positive power, the prescribed subproduct patterns, and finite detection. Its proof of the folded-annulus criterion detects the orientation obstruction and constructs a frontier extension when the residue vanishes. Lean also checks that the folded factors have covering dimension two and verifies the real square and interval example, including both factor principles and the two product counterfamilies. See the \href{https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md\#kkm-products}{theorem-to-Lean index}.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{FoyNash}
+F.~A.~Foy, \emph{Sharpness of the product KKM hypothesis for pure Nash
+equilibria}, preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25573431}{doi:10.5281/zenodo.25573431}.
+
+\bibitem{Hat}
+A.~Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}{Online edition}.
+
+\bibitem{Hol69}
+W.~Holszty\'nski,
+\emph{On the composition and products of universal mappings},
+Fund. Math. \textbf{64} (1969), no.~2, 181--188.
+\href{https://doi.org/10.4064/fm-64-2-181-188}{doi:10.4064/fm-64-2-181-188}.
+
+\bibitem{Hol76}
+W.~Holszty\'nski,
+\emph{On the product and composition of universal mappings of manifolds
+into cubes}, Proc. Amer. Math. Soc. \textbf{58} (1976), no.~1, 311--314.
+\href{https://doi.org/10.1090/S0002-9939-1976-0407832-0}{doi:10.1090/S0002-9939-1976-0407832-0}.
+
+\bibitem{HS}
+W.~Holszty\'nski and R.~Strube,
+\emph{Universal maps of Cartesian products},
+Fund. Math. \textbf{105} (1980), no.~3, 171--178.
+\href{https://doi.org/10.4064/fm-105-3-171-178}{doi:10.4064/fm-105-3-171-178}.
+
+\bibitem{Park}
+S.~Park, \emph{Generalizations of the Nash equilibrium theorem in the
+KKM theory}, Fixed Point Theory Appl. \textbf{2010}, article 234706.
+\href{https://doi.org/10.1155/2010/234706}{doi:10.1155/2010/234706}.
+
+\bibitem{Strube}
+R.~F.~E.~Strube, \emph{A map of a polyhedron onto a disk},
+Canad. Math. Bull. \textbf{19} (1976), no.~4, 483--485.
+\href{https://doi.org/10.4153/CMB-1976-072-3}{doi:10.4153/CMB-1976-072-3}.
+\end{thebibliography}
+
+\end{document}
