@@ -1,56 +1,145 @@
 # Geodesic hulls, curvature, and KKM theory
 
-Research preprints and Lean 4 formalizations on geodesic convexity, curvature and rigidity, convex hull approximation, and KKM principles for products, subhulls, and equilibria.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="An abstract family of curved geodesics" src="assets/banner-light.svg">
+</picture>
 
-## Papers
+Research preprints and Lean 4 formalizations on geodesic convexity, curvature and rigidity, hull approximation, and KKM principles.
 
-| Paper | Main result | Files | DOI / deposit status | Pinned Lean index |
-| --- | --- | --- | --- | --- |
-| A cubic test for nonclosed three-point hulls | A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls. | [PDF](preprints/cubic/three-point-hull-cubic-proof.pdf) · [TeX](preprints/cubic/three-point-hull-cubic-proof.tex) | [10.5281/zenodo.25507680](https://doi.org/10.5281/zenodo.25507680) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity) |
-| Three-point geodesic hulls and constant sectional curvature | Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane. | [PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf) · [TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex) | [10.5281/zenodo.25507429](https://doi.org/10.5281/zenodo.25507429) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature) |
-| Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds | Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics. | [PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf) · [TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex) | [10.5281/zenodo.25507719](https://doi.org/10.5281/zenodo.25507719) | [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md) |
-| Approximating closed convex hulls by finite geodesic interpolation | Gives Hausdorff error $O(D/\sqrt{m+1})$ at depth $m$ for generator diameter $D$ under a lower curvature bound, with dimension-independent constants and matching examples in dimension three. | [PDF](preprints/interpolation-depth/geodesic-interpolation-depth.pdf) · [TeX](preprints/interpolation-depth/geodesic-interpolation-depth.tex) | [10.5281/zenodo.25544295](https://doi.org/10.5281/zenodo.25544295) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth) |
-| Three-dimensional Finsler hulls and reversible sprays | Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls. | [PDF](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf) · [TeX](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex) | [10.5281/zenodo.25544335](https://doi.org/10.5281/zenodo.25544335) | [Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls) |
-| Nonclosed three-point hulls under matrix power means | The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1. | [PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf) · [TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex) | [10.5281/zenodo.25548992](https://doi.org/10.5281/zenodo.25548992) | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls) |
-| Midpoint maximum principles and projective flatness | A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature. | [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) | [10.5281/zenodo.25549042](https://doi.org/10.5281/zenodo.25549042) | [Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles) |
-| Nested ordinary convex hulls in Hadamard manifolds | A quantitative neighborhood of the closure of a finite ordinary hull lies in the ordinary hull of the larger neighborhood in a Hadamard manifold. | [PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) · [TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) | [10.5281/zenodo.25572931](https://doi.org/10.5281/zenodo.25572931) | [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds) |
-| Sharpness of the product KKM hypothesis for pure Nash equilibria | A continuous cyclic game has an equilibrium on every proper restriction and both KKM principles on every proper subproduct, while the full game has no pure equilibrium. | [PDF](preprints/kkm-nash/kkm-nash.pdf) · [TeX](preprints/kkm-nash/kkm-nash.tex) | [10.5281/zenodo.25573431](https://doi.org/10.5281/zenodo.25573431) | [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#kkm-nash) |
-| Short three-point hulls in Lorentzian dimension four | Six fixed planes detect curvature modulo the space-form line in dimension four, and at an Einstein point with nonzero Weyl curvature any three distinct future null rays contain a pair producing a nonclosed local hull with compact closure. | [PDF](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.pdf) · [TeX](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.tex) | [10.5281/zenodo.25581281](https://doi.org/10.5281/zenodo.25581281) | [Lean](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#lorentzian-three-point-hulls) |
-| Curvature from eleven events | Recovers the curvature tensor from squared proper times of eleven local events, exhibits ten-event ambiguity on an open dense chronological set, and gives a warped curvature-derivative example. | [PDF](preprints/curvature-from-eleven-events/curvature-from-eleven-events.pdf) · [TeX](preprints/curvature-from-eleven-events/curvature-from-eleven-events.tex) | [10.5281/zenodo.25581327](https://doi.org/10.5281/zenodo.25581327) | [Lean](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#curvature-from-eleven-events) |
-| Successful subproducts and failing powers in KKM spaces | Answers Park's rectangular product question in the negative and realizes every finite simplicial complex as a pattern of successful subproducts. | [PDF](preprints/kkm-products/kkm-products.pdf) · [TeX](preprints/kkm-products/kkm-products.tex) | [10.5281/zenodo.25597776](https://doi.org/10.5281/zenodo.25597776) | [Lean](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-products) |
-| The KKM principles for subsets of finite convex hulls | Classifies the open and closed KKM principles for subhulls and gives a punctured triangle example with normal hull values. | [PDF](preprints/kkm-subhulls/kkm-subhulls.pdf) · [TeX](preprints/kkm-subhulls/kkm-subhulls.tex) | [10.5281/zenodo.25597850](https://doi.org/10.5281/zenodo.25597850) | [Lean](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-principles-for-subsets-of-finite-convex-hulls) |
-| Convex hulls in pinched negative curvature | Answers Bowditch’s question by bounding hull volume linearly in the number of finite or ideal generators, with a constant depending only on dimension and curvature pinching. | [PDF](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf) · [TeX](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.tex) | [10.5281/zenodo.25597584](https://doi.org/10.5281/zenodo.25597584) | [Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature) |
+[Questions answered](#questions-answered) · [Featured papers](#featured-papers) · [Geodesic hulls](#geodesic-hulls-and-rigidity) · [Curvature reconstruction](#curvature-reconstruction) · [KKM theory](#kkm-theory) · [Verify the proofs](#verify-the-proofs)
 
 ## Questions answered
 
-- **Innami’s three-point question (1983, p. 86).** If every sufficiently small ordinary three-point hull equals its second interpolation stage, then a connected smooth Riemannian manifold of dimension at least three has constant sectional curvature. [Original question](https://www.jstage.jst.go.jp/article/jmath1948/35/1/35_1_85/_pdf/-char/en#page=2) · [A cubic test for nonclosed three-point hulls](https://doi.org/10.5281/zenodo.25507680) · [Three-point geodesic hulls and constant sectional curvature](https://doi.org/10.5281/zenodo.25507429) (independent proof, Theorem 2 and Corollary 3) · [Lean for the cubic proof](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L291)
-- **Petrunin’s CAT(0) question and Kuperberg’s tree-depth proposal (2009).** Compact sets in complete CAT(0) spaces with a global lower Alexandrov curvature bound have compact closed convex hulls. For generators of diameter $D$ and a lower curvature bound $-K$, choose $\kappa \ge KD^2$. After $m$ interpolation stages, the Hausdorff error is at most
+- **Innami’s three-point question (1983, p. 86).** Yes: on a connected smooth Riemannian manifold of dimension at least three, local two-stage stabilization of every sufficiently small ordinary three-point hull forces constant sectional curvature. [Original question](https://www.jstage.jst.go.jp/article/jmath1948/35/1/35_1_85/_pdf/-char/en#page=2) · [Cubic](https://doi.org/10.5281/zenodo.25507680) · [Independent proof](https://doi.org/10.5281/zenodo.25507429) (Theorem 2, Corollary 3) · [Cubic Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L291)
+- **Petrunin’s CAT(0) question and Kuperberg’s tree-depth proposal (2009).** In a complete CAT(0) space with a global lower Alexandrov curvature bound, compact sets have compact closed convex hulls. For generator diameter $D$ and lower bound $-K$, the Hausdorff error after $m$ stages is at most
 
-  $`C_\kappa\,\frac{D}{\sqrt{m+1}},`$
+  $$
+  C_\kappa\,\frac{D}{\sqrt{m+1}},
+  $$
 
-  where $C_\kappa$ depends only on $\kappa$. The unrestricted compactness question has counterexamples. [Original question](https://mathoverflow.net/questions/6627/convex-hull-in-cat0) · [Kuperberg’s proposal](https://mathoverflow.net/a/7974) · [Approximating closed convex hulls by finite geodesic interpolation](https://doi.org/10.5281/zenodo.25544295) · [Lean compactness](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/lean/InterpolationDepthCompactness.lean#L193) · [Lean depth bound](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/lean/InterpolationDepthLogFree.lean#L455) · [Counterexample](https://arxiv.org/abs/2609.06455v2)
-- **Park’s KKM product-closure question (2010, after Lemma 3.5).** Compact KKM spaces can have a rectangular product that fails both KKM principles. The deposited Nash paper gives a two-factor counterexample. The [products paper](preprints/kkm-products/kkm-products.pdf) gives compact two-dimensional counterexamples with three labels per factor and compact monotone hulls. [Lean for the products paper](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-products) For any number of players at least two, it also gives a continuous-payoff game in which all proper subproducts are KKM and all proper restrictions have an equilibrium, while the full game has no pure equilibrium. [Original question](https://link.springer.com/article/10.1155/2010/234706#Sec3) · [Sharpness of the product KKM hypothesis for pure Nash equilibria](https://doi.org/10.5281/zenodo.25573431) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/lean/FoldedAnnulusNashKKM.lean#L268)
-- **Lytchak–Petrunin Conjecture 1.3 (2021 preprint, 2022 journal).** Compactness of every ordinary three-point hull forces constant sectional curvature on a connected smooth Riemannian manifold of dimension at least three. The cubic paper proves this from a weaker local hypothesis. [Original conjecture](https://arxiv.org/html/2103.15189v1#S1) · [Journal](https://doi.org/10.1515/crelle-2021-0058) · [A cubic test for nonclosed three-point hulls](https://doi.org/10.5281/zenodo.25507680) · [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L282)
-- **Petrunin’s nested-hull question (2024).** In a smooth finite-dimensional Hadamard manifold, the closure of the ordinary geodesic convex hull of a finite set lies in the interior of the ordinary hull of any neighborhood of that set. [Original question](https://mathoverflow.net/questions/463476/nested-convex-hulls-in-hadamard-manifold) · [Nested ordinary convex hulls in Hadamard manifolds](https://doi.org/10.5281/zenodo.25572931) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/lean/NestedHullsCompactCurvature.lean#L207)
+  where $\kappa\ge KD^2$. Without the lower bound, the compactness question has counterexamples. [Petrunin](https://mathoverflow.net/questions/6627/convex-hull-in-cat0) · [Kuperberg](https://mathoverflow.net/a/7974) · [Paper](https://doi.org/10.5281/zenodo.25544295) · [Compactness Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/lean/InterpolationDepthCompactness.lean#L193) · [Depth Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/lean/InterpolationDepthLogFree.lean#L455) · [Counterexample](https://arxiv.org/abs/2609.06455v2)
+- **Park’s KKM product question (2010, after Lemma 3.5).** Two compact two-dimensional KKM spaces, each with three labels and compact monotone hulls, can have a rectangular product failing both principles. Products also gives power thresholds and success patterns. Nash gives jointly continuous, own-action-quasiconcave games with no pure equilibrium on the full product, though every proper subproduct is KKM and every proper game restriction has a pure equilibrium for each fixed outside profile. [Park](https://link.springer.com/article/10.1155/2010/234706#Sec3) · [Products](https://doi.org/10.5281/zenodo.25597776) · [Products Lean](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-products) · [Nash](https://doi.org/10.5281/zenodo.25573431) · [Nash Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/lean/FoldedAnnulusNashKKM.lean#L268)
+- **Lytchak–Petrunin Conjecture 1.3 (2021 preprint, 2022 journal).** Compactness of every ordinary three-point hull forces constant sectional curvature on a connected smooth Riemannian manifold of dimension at least three. The cubic result needs only local anchored closedness. [Original conjecture](https://arxiv.org/html/2103.15189v1#S1) · [Journal](https://doi.org/10.1515/crelle-2021-0058) · [Cubic](https://doi.org/10.5281/zenodo.25507680) · [Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/lean/CubicHullConjectures.lean#L282)
+- **Petrunin’s nested-hull question (2024).** In a smooth finite-dimensional Hadamard manifold, the closure of the ordinary hull of a finite set lies in the interior of the ordinary hull of any neighborhood of that set. [Original question](https://mathoverflow.net/questions/463476/nested-convex-hulls-in-hadamard-manifold) · [Nested hulls](https://doi.org/10.5281/zenodo.25572931) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/lean/NestedHullsCompactCurvature.lean#L207)
+- **Bowditch’s linear volume question (1994, §4).** In a complete simply connected $d$-manifold with $-\kappa^2\le\sec\le-1$, the closed hull of $N$ finite or ideal points has volume in the manifold at most $C(d,\kappa)N$. Bowditch proved the constant-curvature case in the appendix. [Original](https://bhbowditch.com/papers/bhb-convexhulls.pdf#page=19) · [Volume bound](https://doi.org/10.5281/zenodo.25597584) · [Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature)
 
-The [paper catalogue](CONTENTS.md) includes work on reconstructing curvature from proper times and on KKM principles for products, subhulls, and Nash equilibria.
+## Featured papers
 
-## Build the Lean formalizations
+<a href="preprints/cubic/three-point-hull-cubic-proof.pdf"><img src="assets/three-point-hull-cubic-proof.jpg" width="400" alt="A cubic test for nonclosed three-point hulls"></a> <a href="preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf"><img src="assets/bowditch-linear-hull-volume.jpg" width="400" alt="Convex hulls in pinched negative curvature"></a>
 
-[![Lean CI on main](https://github.com/fabricefoy/math/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/fabricefoy/math/actions/workflows/lean.yml?query=branch%3Amain)
+<a href="preprints/interpolation-depth/geodesic-interpolation-depth.pdf"><img src="assets/geodesic-interpolation-depth.jpg" width="400" alt="Approximating closed convex hulls by finite geodesic interpolation"></a> <a href="preprints/kkm-products/kkm-products.pdf"><img src="assets/kkm-products.jpg" width="400" alt="Successful subproducts and failing powers in KKM spaces"></a>
 
-Install [Lean via elan](https://lean-lang.org/install/). From the repository root, run:
+[Browse all 14 papers](#all-papers) · [Full catalogue](CONTENTS.md)
+
+## All papers
+
+### Geodesic hulls and rigidity
+
+**A cubic test for nonclosed three-point hulls**
+
+A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls.
+
+[PDF](preprints/cubic/three-point-hull-cubic-proof.pdf) · [TeX](preprints/cubic/three-point-hull-cubic-proof.tex) · [10.5281/zenodo.25507680](https://doi.org/10.5281/zenodo.25507680) · [Lean index](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity)
+
+**Three-point geodesic hulls and constant sectional curvature**
+
+Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane.
+
+[PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf) · [TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex) · [10.5281/zenodo.25507429](https://doi.org/10.5281/zenodo.25507429) · [Lean index](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature)
+
+**Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds**
+
+Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics.
+
+[PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf) · [TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex) · [10.5281/zenodo.25507719](https://doi.org/10.5281/zenodo.25507719) · [Lean index](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md)
+
+**Approximating closed convex hulls by finite geodesic interpolation**
+
+Gives Hausdorff error $O(D/\sqrt{m+1})$ at depth $m$ for generator diameter $D$ under a lower curvature bound, with dimension-independent constants and matching examples in dimension three.
+
+[PDF](preprints/interpolation-depth/geodesic-interpolation-depth.pdf) · [TeX](preprints/interpolation-depth/geodesic-interpolation-depth.tex) · [10.5281/zenodo.25544295](https://doi.org/10.5281/zenodo.25544295) · [Lean index](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth)
+
+**Three-dimensional Finsler hulls and reversible sprays**
+
+Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls.
+
+[PDF](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf) · [TeX](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex) · [10.5281/zenodo.25544335](https://doi.org/10.5281/zenodo.25544335) · [Lean index](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls)
+
+**Nonclosed three-point hulls under matrix power means**
+
+The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1.
+
+[PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf) · [TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex) · [10.5281/zenodo.25548992](https://doi.org/10.5281/zenodo.25548992) · [Lean index](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls)
+
+**Midpoint maximum principles and projective flatness**
+
+A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature.
+
+[PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf) · [TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex) · [10.5281/zenodo.25549042](https://doi.org/10.5281/zenodo.25549042) · [Lean index](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles)
+
+**Nested ordinary convex hulls in Hadamard manifolds**
+
+A quantitative neighborhood of the closure of a finite ordinary hull lies in the ordinary hull of the larger neighborhood in a Hadamard manifold.
+
+[PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) · [TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) · [10.5281/zenodo.25572931](https://doi.org/10.5281/zenodo.25572931) · [Lean index](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds)
+
+**Short three-point hulls in Lorentzian dimension four**
+
+Six fixed planes detect curvature modulo the space-form line in dimension four, and at an Einstein point with nonzero Weyl curvature any three distinct future null rays contain a pair producing a nonclosed local hull with compact closure.
+
+[PDF](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.pdf) · [TeX](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.tex) · [10.5281/zenodo.25581281](https://doi.org/10.5281/zenodo.25581281) · [Lean index](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#lorentzian-three-point-hulls)
+
+**Convex hulls in pinched negative curvature**
+
+Answers Bowditch’s question by bounding hull volume linearly in the number of finite or ideal generators, with a constant depending only on dimension and curvature pinching.
+
+[PDF](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf) · [TeX](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.tex) · [10.5281/zenodo.25597584](https://doi.org/10.5281/zenodo.25597584) · [Lean index](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature)
+
+### Curvature reconstruction
+
+**Curvature from eleven events**
+
+Recovers the curvature tensor from squared proper times of eleven local events, exhibits ten-event ambiguity on an open dense chronological set, and gives a warped curvature-derivative example.
+
+[PDF](preprints/curvature-from-eleven-events/curvature-from-eleven-events.pdf) · [TeX](preprints/curvature-from-eleven-events/curvature-from-eleven-events.tex) · [10.5281/zenodo.25581327](https://doi.org/10.5281/zenodo.25581327) · [Lean index](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#curvature-from-eleven-events)
+
+### KKM theory
+
+Products answers Park’s closure question; Nash tests the equilibrium hypothesis. For nonempty subhulls, the closed-valued criterion is density of the saturated hull for every finite label set; the open-valued criterion is equality with the convex hull.
+
+**Successful subproducts and failing powers in KKM spaces**
+
+Answers Park's rectangular product question in the negative and realizes every finite simplicial complex as a pattern of successful subproducts.
+
+[PDF](preprints/kkm-products/kkm-products.pdf) · [TeX](preprints/kkm-products/kkm-products.tex) · [10.5281/zenodo.25597776](https://doi.org/10.5281/zenodo.25597776) · [Lean index](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-products)
+
+**The KKM principles for subsets of finite convex hulls**
+
+Classifies the open and closed KKM principles for subhulls and gives a punctured triangle example with normal hull values.
+
+[PDF](preprints/kkm-subhulls/kkm-subhulls.pdf) · [TeX](preprints/kkm-subhulls/kkm-subhulls.tex) · [10.5281/zenodo.25597850](https://doi.org/10.5281/zenodo.25597850) · [Lean index](https://github.com/fabricefoy/math/blob/f55a61f075aac9eb26fdc20f17d08a94df541654/THEOREM-LEAN-INDEX.md#kkm-principles-for-subsets-of-finite-convex-hulls)
+
+**Sharpness of the product KKM hypothesis for pure Nash equilibria**
+
+A continuous cyclic game has an equilibrium on every proper restriction and both KKM principles on every proper subproduct, while the full game has no pure equilibrium.
+
+[PDF](preprints/kkm-nash/kkm-nash.pdf) · [TeX](preprints/kkm-nash/kkm-nash.tex) · [10.5281/zenodo.25573431](https://doi.org/10.5281/zenodo.25573431) · [Lean index](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#kkm-nash)
+
+## Verify the proofs
+
+[![Lean CI on main](https://github.com/fabricefoy/math/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/fabricefoy/math/actions/workflows/lean.yml?query=branch%3Amain) · [Theorem-to-Lean index](THEOREM-LEAN-INDEX.md) · [Build instructions](lean/BUILD.md) · [Version manifest](preprints/VERSION-MANIFEST.md)
+
+Install [Lean via elan](https://lean-lang.org/install/). From the repository root:
 
 ```sh
 cd lean
 lake build
 ```
 
-The project pins Lean 4.19.0. See the [build instructions](lean/BUILD.md) for macOS linker settings. The [theorem-to-Lean index](THEOREM-LEAN-INDEX.md) maps paper results to checked declarations and describes their scope.
+The project pins Lean 4.19.0. The index identifies checked declarations and their scope; the build does not certify every sentence of every manuscript. The version manifest lists the release files for the first three papers and the Chen–Teo certificate.
 
-The [version manifest](preprints/VERSION-MANIFEST.md) lists the release files for the first three papers and the Chen–Teo certificate.
-
-## Author
+## About the author
 
 [Fabrice A. Foy](https://orcid.org/0000-0002-2694-9877) is a Chicago- and Paris-based mathematician, machine learning researcher, and quantitative portfolio manager. His work spans differential geometry, functional analysis, formal verification in Lean, and statistical learning. His mathematics centers on Riemannian geometry, including three-point geodesic hulls, constant sectional curvature rigidity, and Einstein manifolds, plus convex analysis and KKM spaces. His applied research covers representation geometry, neuro-symbolic reasoning, high-dimensional factor modeling, and stochastic optimization. He holds two mathematics MSc degrees (Université Bordeaux I and Université Blaise Pascal), an MSc in Data Science (Illinois Tech), and an MBA (Stuart School of Business).
 

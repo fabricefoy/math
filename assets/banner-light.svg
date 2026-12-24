@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f5fafb"/><stop offset="1" stop-color="#e4eff3"/></linearGradient>
+ <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#4176a3" stop-opacity=".25"/><stop offset=".53" stop-color="#087f91"/><stop offset="1" stop-color="#4176a3" stop-opacity=".7"/></linearGradient>
+ <clipPath id="frame"><rect width="1000" height="150" rx="10"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="1000" height="150" fill="url(#bg)"/>
+ <g fill="none" stroke="url(#ink)"><circle cx="700" cy="240" r="165" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="205" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="255" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="320" stroke-width="2.7" opacity="0.88"/>
+<circle cx="700" cy="240" r="375" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="435" stroke-width="2.7" opacity="0.88"/>
+<circle cx="700" cy="240" r="505" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="585" stroke-width="1.7" opacity="0.56"/>
+<circle cx="700" cy="240" r="675" stroke-width="1.7" opacity="0.56"/></g>
+</g>
+</svg>
