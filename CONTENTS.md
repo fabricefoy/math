@@ -34,6 +34,10 @@ Midpoint maximum principles and projective flatness · [PDF](preprints/midpoint-
 
 Nested ordinary convex hulls in Hadamard manifolds · [PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf) · [TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds)
 
+### bowditch-linear-hull-volume
+
+Convex hulls in pinched negative curvature · [PDF](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf) · [TeX](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.tex) · [Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature)
+
 ## Geodesic approximation
 
 ### geodesic-interpolation-depth

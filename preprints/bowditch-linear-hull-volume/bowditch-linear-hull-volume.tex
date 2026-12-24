@@ -1,0 +1,413 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\setlength{\emergencystretch}{1em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Convex hulls in pinched negative curvature}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+
+\title{Convex hulls in pinched negative curvature}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{}
+\hypersetup{pdftitle={Convex hulls in pinched negative curvature},pdfauthor={Fabrice A. Foy}}
+
+\begin{document}
+\maketitle
+
+Bowditch asked whether the volume bound for the closed convex hull of~$N$ points in the visual compactification of a pinched negatively curved Hadamard manifold can be made linear in~$N$~\cite[\S4]{bowditch}. For finite points on a common sphere, separation at an earlier radius bounds the number of levels near generator projections. The remaining levels form consecutive runs, and each run contributes a uniformly bounded volume.
+
+\section{Counting levels near generator projections}
+
+Let~$M$ be a complete simply connected Riemannian manifold with sectional curvature at most~$-1$. Fix~$N$ distinct unit-speed rays~$\gamma_i$ from a point~$o$, and let $p_j=\gamma_j(T)$ for a common radius~$T>0$. Write~$\ell_i$ for the complete line extending~$\gamma_i$ and use the signed arc length parameter on~$\ell_i$ that agrees with the ray parameter.
+
+Put $K=\lfloor T\rfloor$. At each integer level $0\le k\le K$, choose a maximal set~$I_k$ of indices for which the points~$\gamma_i(k)$ have pairwise distance at least one. Require that $I_k\subseteq I_{k+1}$. The distance between two rays at the same radius is nondecreasing, so the representatives at~$k$ can be retained when choosing~$I_{k+1}$. By maximality, every ray at level~$k$ is within distance one of some representative in~$I_k$.
+
+Fix an integer $L\ge1$ and set $m=L+3$. A pair~$(i,k)$ with $i\in I_k$ is an \emph{endpoint pair} if $k<m$ or $k+m>K$. At an interior level, call~$(i,k)$ \emph{exceptional} if the projection of some point in~$\{o,p_1,\dots,p_N\}$ onto~$\ell_i$ has parameter in~$[k-L,k+L]$.
+
+Nearest-point projection to a complete line is well defined because the distance to a fixed point tends to infinity along both ends of the line. Let $q,q'$ be projections of $p,p'$. The CAT($0$) midpoint inequality on the diagonal $[p,q']$ and the triangle inequality from $q$ to $p'$ through its midpoint give
+\begin{equation*}
+  d(p,q')^2+d(q,p')^2\le d(p,q)^2+d(q,q')^2+d(q',p')^2+d(p',p)^2\,.
+\end{equation*}
+Projection Pythagoras applied at $q$ and $q'$ bounds the left side below by $d(p,q)^2+d(q',p')^2+2d(q,q')^2$. Cancelling gives~$d(q,q')\le d(p,p')$. In particular, the signed projection coordinate is $1$-Lipschitz.
+
+If $o$ is on the line and $q$ projects $p$, put $\ell=d(o,q)$, $a=d(q,p)$ and $b=d(o,p)$. For $\ell>0$, the upper cosh profile along $[q,o]$ is at least $\cosh a$ everywhere by minimality. It equals $\cosh a$ at zero, so its right derivative there is nonnegative. That derivative is $\ell(\cosh b-\cosh\ell\cosh a)/\sinh\ell$. Hence $\cosh\ell\cosh a\le\cosh b$, which also holds when $\ell=0$. Section~\ref{sec:finite-ideal-generators} proves the upper cosh comparison used here. Bowditch records the underlying curvature comparison in Lemma~1.1~\cite{bowditch}.
+
+\begin{proposition}\label{prop:activation}
+There are at most~$3mN$ exceptional pairs at interior levels and at most~$2mN$ endpoint pairs.
+\end{proposition}
+
+\begin{proof}
+The first and last~$m$ levels account for at most~$2mN$ pairs, including when their ranges overlap. Fix an exceptional pair~$(i,k)$ at an interior level and choose a witnessing projection. Its parameter~$s$ satisfies $0<s<T$ because $m\le k$ and $k+m\le K$. Thus the witnessing generator is some~$p_j$, since~$o$ projects at parameter zero. Put $q=\gamma_i(s)$ and $r=d(q,p_j)$. The projection inequality gives $\cosh s\cosh r\le\cosh T$. Apply the equal-radius sinh comparison to the sides of lengths $s,T$ and opposite side $r$. Since $\sinh(T-s)\ge0$, we have $\sinh s\cosh T\le\sinh T\cosh s$ and therefore $\sinh s\cosh r\le\sinh T$. It follows that
+\begin{equation*}
+  \sinh^2\!\left(\tfrac12 d(\gamma_i(s),\gamma_j(s))\right)
+  \le \frac{\sinh s\,\sinh^2(r/2)}{\sinh T}
+  \le \tfrac12\,.
+\end{equation*}
+Thus the distance at radius~$s$ is at most two. Moving both points to level~$k$ costs at most~$2L$. At the later level~$k+m$, the projection property gives $d(\gamma_i(k+m),p_j)\ge r$. Since $r\ge T-s$, the triangle inequality then gives $d(\gamma_i(k+m),\gamma_j(k+m))\ge k+m-s\ge3$.
+
+Choose~$h\in I_{k+m}$ with $d(\gamma_h(k+m),\gamma_j(k+m))\le1$. The later separation implies $h\ne i$, and monotonicity of the distance between~$\gamma_h$ and~$\gamma_j$ gives
+\begin{equation*}
+  d(\gamma_i(k),\gamma_h(k))\le 2L+3\,.
+\end{equation*}
+The equal-radius distance estimate at radius~$k-m$ for the two sides of length~$k$ gives
+\begin{equation*}
+  d(\gamma_i(k-m),\gamma_h(k-m))
+  \le 2e^{-m}\sinh\!\left(\tfrac12 d(\gamma_i(k),\gamma_h(k))\right)
+  \le e^{-3/2}<\tfrac12\,.
+\end{equation*}
+The last inequality uses $m=L+3$ and $2\sinh z\le e^z$ for $z\ge0$.
+
+If~$i$ is absent from~$I_{k-m}$, charge the exception to~$i$. Its first active level~$a(i)$ lies in~$(k-m,k]$, so it receives at most~$m$ charges of this kind. If $i\in I_{k-m}$, charge the exception to~$h$. The separation in~$I_{k-m}$ and the half-unit bound force $h\notin I_{k-m}$, so $k-m<a(h)\le k+m$. For fixed~$h$ and~$k$, two distinct indices in~$I_{k-m}$ cannot both be charged to~$h$, because their distance at~$k-m$ would be less than one. Thus~$h$ receives at most one charge per level of the second kind, and there are at most~$2m$ eligible levels. Summing both counts over the~$N$ rays proves the interior bound.
+\end{proof}
+
+\section{The common-sphere volume bound}
+
+Each ball in the radial cover has bounded volume. A consecutive run of good levels may be long, but all its balls project into one band with no generator projections nearby. Bowditch's estimate bounds the volume over the whole band at once.
+
+\begin{proposition}\label{prop:finite-volume}
+Let~$M$ have dimension~$d\ge2$ and satisfy $-\kappa^2\le\sec\le-1$. There is a finite constant~$C(d,\kappa)$ such that for every $T>0$ and every set of~$N\ge1$ distinct points~$p_j$ at distance~$T$ from~$o$,
+\begin{equation}
+  \operatorname{Vol}_d\!\bigl(\operatorname{hull}\{o,p_1,\ldots,p_N\}\bigr)
+  \le C(d,\kappa)N\,.
+  \label{eq:finite-volume}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $G=\{o,p_1,\ldots,p_N\}$ and $H=\operatorname{hull}(G)$. The convex hull is taken closed. The ball of radius~$T$ about~$o$ is compact and convex, so the hull lies in~$M$ and agrees with Bowditch's closed hull in the visual compactification. Every generator chord lies within distance~$\delta$ of the radial segments~$[o,p_j]$ by triangle thinness, with~$\delta=2$ by the comparison in Section~\ref{sec:finite-ideal-generators}. Section~\ref{sec:cone-separation} proves the finite case of Bowditch's Lemma~2.6 with a radius~$\sigma(d,\kappa)$. Thus every point of~$H$ lies within distance~$\sigma(d,\kappa)+\delta$ of some~$\gamma_j(t)$ with $0\le t\le T$. Set $k=\lfloor t\rfloor$ and choose $i\in I_k$ within distance one of~$\gamma_j(k)$. Rounding costs less than one unit, so the closed balls of radius
+\begin{equation*}
+  B=\sigma(d,\kappa)+\delta+2
+\end{equation*}
+at all representative pairs~$(i,k)$ cover~$H$.
+
+Let $\omega_d$ be the Euclidean unit ball volume and set $\Lambda_\kappa(R)=\sinh(\kappa R)/(\kappa R)$ for $R>0$. The global exponential at~$p$ takes the tangent ball of radius~$r$ onto $\overline B(p,r)$. By Rauch comparison, its differential expands lengths and has norm at most $\Lambda_\kappa(R)$ on the tangent ball of radius~$R$~\cite[Ch.~6]{petersen}. Integrating the upper bound along straight tangent segments gives the same Lipschitz bound for the exponential on the ball. Integrating the bound for the inverse differential along ambient paths gives a $1$-Lipschitz logarithm. Riemannian volume equals the $d$-dimensional Hausdorff measure normalized to agree with Euclidean volume, as shown in Section~\ref{sec:volume-identification}. Applying the two Lipschitz bounds to these measures gives
+\begin{equation}\label{eq:normal-ball-volume}
+  \omega_d r^d \le \operatorname{Vol}_d\bigl(\overline B(p,r)\bigr)
+  \le \Lambda_\kappa(R)^d\,\omega_d r^d
+  \qquad (0<r\le R).
+\end{equation}
+
+Choose $L=\lceil B\rceil+2$ and $m=L+3$. Cover the endpoint pairs and the interior exceptional pairs by their individual balls. There are at most~$5mN$ such balls by Proposition~\ref{prop:activation}. With $r=R=B$, inequality~\eqref{eq:normal-ball-volume} bounds the volume of each ball.
+
+Clip each ray's active levels to the integer interval~$[m,K-m]$. The result is an interval or is empty. Delete the interior exceptional levels, leaving maximal runs of consecutive good levels. Each deletion increases the number of runs by at most one. There were at most~$N$ nonempty intervals before the deletions, so there are at most~$(1+3m)N$ runs.
+
+Fix one such run~$[a,b]$ for ray~$i$ and write~$\pi_i$ for the signed coordinate of the nearest-point projection onto~$\ell_i$. The intervals~$[k-L,k+L]$ for $k=a,\ldots,b$ overlap consecutively and cover~$[a-L,b+L]$. No generator projects into this band. Each ball in the run projects into~$[a-B,b+B]$ by nonexpansiveness of nearest-point projection. Every generator therefore has its finite projection coordinate in one of the two outer regions, ending at~$a-L$ and beginning at~$b+L$.
+
+Apply the finite slab estimate of Section~\ref{sec:tapered-slab}, which is the finite-generator case of Bowditch's Proposition~3.5~\cite[Proposition 3.5]{bowditch}. The four projection coordinates on~$\ell_i$ are~$a-L,a-B,b+B,b+L$, and the two buffers have width~$L-B>0$. The middle band has positive width even when~$a=b$. The slab estimate bounds the part of~$H$ in the band by~$K_0(d,\kappa,L-B)$.
+
+The exceptional and endpoint balls together with these parts of~$H$ cover~$H$. Subadditivity gives~\eqref{eq:finite-volume} with
+\begin{equation*}
+  C(d,\kappa)=5m\,\Lambda_\kappa(B)^d\,\omega_d B^d+(1+3m)\,K_0(d,\kappa,L-B)\,.
+\end{equation*}
+The radius~$B$ and the integer parameters~$L$ and~$m$ depend only on dimension and curvature pinching.
+\end{proof}
+
+\section{Finite and ideal generators}\label{sec:finite-ideal-generators}
+
+The common-sphere estimate extends to any finite set of points of~$M$. Fix a center~$o$ and a finite set~$F$. Choose $T>0$ larger than every distance~$d(o,x)$ with $x\in F$. For each $x\ne o$ in~$F$, extend~$[o,x]$ to a point on the radius-$T$ sphere. The resulting set has at most~$|F|$ points. Its hull with~$o$ contains~$F\cup\{o\}$, so Proposition~\ref{prop:finite-volume} bounds the volume of the latter hull by~$C(d,\kappa)|F|$. If every point of~$F$ equals~$o$, or if~$F$ is empty, the augmented hull is a point and has zero volume. The same estimate for the unaugmented hull follows by containment.
+
+The increasing union used below consists of compact convex hulls. A point added by closure has an exterior ball at every scale. This follows from squared-distance comparison, so the argument also applies in metric spaces.
+
+\begin{proposition}\label{prop:closure-volume}
+Let~$X$ be a proper, geodesically complete $\operatorname{CAT}(0)$ space with a locally finite, uniformly locally doubling Borel measure~$\mu$. Let~$(H_n)$ be an increasing sequence of nonempty compact geodesically convex sets and put $U=\bigcup_n H_n$. For every $x\in\overline U\setminus U$ and $r>0$ there is $z$ such that $d(x,z)=r$ and $B(z,r)\cap\overline U=\varnothing$. In particular, $\overline U\setminus U$ is contained in the boundary of~$\overline U$ and is $\mu$-null.
+\end{proposition}
+
+\begin{proof}
+Fix $x\in\overline U\setminus U$ and $r>0$. Choose a nearest point~$p_n\in H_n$ to~$x$. For any $y\in H_n$, compare squared distances to~$x$ along the segment from~$p_n$ to~$y$. At a fraction $s\in(0,1)$ the distance is at least $d(p_n,x)$ by minimality. The $\operatorname{CAT}(0)$ inequality, followed by division by~$s$ and passage to $s\downarrow0$, gives
+\begin{equation*}
+  d(p_n,x)^2+d(p_n,y)^2\le d(x,y)^2.
+\end{equation*}
+Since $p_n\ne x$, extend the segment $[p_n,x]$ beyond~$x$ by length~$r$ to~$z_n$. Put $t=d(p_n,x)/d(p_n,z_n)$. Squared-distance comparison at~$x$ now gives
+\begin{equation*}
+  d(x,y)^2\le (1-t)d(p_n,y)^2+t\,d(z_n,y)^2
+                   -t(1-t)d(p_n,z_n)^2 .
+\end{equation*}
+Combining the two inequalities and substituting $d(p_n,x)=t\,d(p_n,z_n)$ yields
+$d(z_n,y)^2\ge d(p_n,z_n)^2+d(p_n,y)^2$. In particular, $d(z_n,y)\ge r$ for every $y\in H_n$.
+
+The sphere of radius~$r$ about~$x$ is compact. Choose a subsequence of the centers converging to~$z$ on this sphere. Each $y\in U$ lies in every sufficiently late stage, so $d(z,y)\ge r$. Continuity extends the inequality to~$\overline U$. This gives the exterior ball and proves boundary membership, since $r$ can be arbitrarily small.
+
+The closed ball $\overline B(z,r/2)$ lies in $\overline B(x,2r)\setminus\overline U$, and $\overline B(x,2r)\subseteq\overline B(z,4r)$. If $D\ge1$ is a uniform local doubling constant, three doublings give
+\begin{equation*}
+  \mu\bigl(\overline B(z,r/2)\bigr)
+  \ge D^{-3}\mu\bigl(\overline B(x,2r)\bigr)
+\end{equation*}
+for all sufficiently small~$r$. Thus the Borel set $\overline U\setminus U$ has density at most $1-D^{-3}$ at each of its points where the ball measure is positive. The doubling-measure density theorem gives nullity.
+\end{proof}
+
+A complete Riemannian Hadamard manifold is proper by Hopf--Rinow, and its geodesics extend as minimizing lines by Cartan--Hadamard. Its distance satisfies the $\operatorname{CAT}(0)$ comparison~\cite[Ch.~9]{alexandrov}. With $R=2$, the two bounds in~\eqref{eq:normal-ball-volume} give a doubling constant $2^d\Lambda_\kappa(2)^d$ for $0<r\le1$. Thus the proposition applies to the nested sample hulls.
+
+\paragraph{Comparison in negative curvature.}
+Along a radial geodesic of speed~$\rho>0$ on~$[0,1]$, write a Jacobi field with zero initial value in a parallel frame. Its radial component is linear. For its transverse component~$J$, the equation~$J''=-\mathcal R J$ and the curvature bound give~$\langle J'',J\rangle\ge \rho^2\|J\|^2$. Take~$Z(t)=\sinh(\rho t)J(1)/\sinh\rho$. Differentiating~$\langle J',J\rangle-2\langle J,Z'\rangle+\langle Z,Z'\rangle$ gives at least~$\|J'-Z'\|^2+\rho^2\|J-Z\|^2$. The expression vanishes at zero and equals~$\langle J'(1),J(1)\rangle-\rho\coth\rho\,\|J(1)\|^2$ at one. Thus the transverse endpoint index is at least~$\rho\coth\rho\,\|J(1)\|^2$.
+
+The endpoint index is the Hessian of half the squared distance in the endpoint vector. Together with the radial component this gives~$\operatorname{Hess} r\ge \coth r\,(g-dr\otimes dr)$ away from the vertex, where~$r$ is distance to the vertex. Along a chord of speed~$L>0$, the function~$f=\cosh r$ therefore satisfies~$f''\ge L^2 f$. If the chord passes through the vertex at time~$t_0$, the function is~$\cosh(L(t-t_0))$ and the same inequality holds with equality. With the endpoint distances denoted by~$a,b$, comparison for this scalar boundary problem gives
+\begin{equation*}
+  f(t)\le \frac{\sinh((1-t)L)\cosh a+\sinh(tL)\cosh b}{\sinh L}\,.
+\end{equation*}
+Indeed, the difference between the interpolating solution and~$f$ vanishes at the endpoints. At a negative interior minimum its second derivative would be at least zero and at most~$L^2$ times its negative value.
+
+Let two sides of positive lengths~$A,B$ meet at a vertex, with opposite side~$D$. Apply the comparison first on the side of length~$A$ with the point at radius~$r$ on the other side as vertex, then on the side of length~$B$ with the far endpoint of the first side as vertex. Writing~$d$ for the distance between the two radius~$r$ points, the identity~$\sinh(A-r)=\sinh A\cosh r-\cosh A\sinh r$ and its version for~$B$ give
+\begin{equation*}
+  \cosh d-1\le\frac{\sinh^2 r}{\sinh A\,\sinh B}
+       \bigl(\cosh D-\cosh(A-B)\bigr)
+  \le\frac{2\sinh^2 r\,\sinh^2(D/2)}{\sinh A\,\sinh B}\,.
+\end{equation*}
+Since~$\cosh d-1=2\sinh^2(d/2)$ and~$\sinh r/\sinh A\le e^{r-A}$ for~$0\le r\le A$, we get~$d\le 2e^{r-(A+B)/2}\sinh(D/2)$. In particular~$d\le2$ whenever~$2r\le A+B-D$. The cutoff from one endpoint of a side and the cutoff from its other endpoint cover the side, since their sum equals its length. This proves $2$-thinness. A side of length zero gives just its endpoint.
+
+For two unit-speed lines~$\alpha,\beta$ with the same oriented ends, take~$M\ge0$ so the distances between their equal-time points at~$\pm T$ are bounded by~$M$. Let~$L_T=d(\alpha(-T),\beta(T))$. Then~$2T-M\le L_T\le2T+M$. For~$T>M$, mark the point~$z_T$ on this diagonal at distance~$T$ from~$\alpha(-T)$. The equal-radius estimate at that endpoint bounds~$d(\alpha(0),z_T)$ by~$2e^{M/2-T}\sinh(M/2)$. At~$\beta(T)$ both~$z_T$ and~$\beta(2T-L_T)$ are at radius~$L_T-T$, and the same bound applies to their distance. Consequently~$\alpha(0)$ lies in the closed image of~$\beta$. Starting at arbitrary points on either line proves equality of their images.
+
+\begin{proposition}\label{prop:ideal-volume}
+Let~$M$ be complete and simply connected, with dimension~$d\ge2$ and $-\kappa^2\le\sec\le-1$. The closed convex hull of any finite set~$F$ in the visual compactification has volume in~$M$ at most~$C(d,\kappa)|F|$, with the constant of Proposition~\ref{prop:finite-volume}.
+\end{proposition}
+
+\begin{proof}
+Choose any $o\in M$. For each positive integer~$n$, replace each ideal generator by the point at radius~$n$ on its ray from~$o$, and keep every finite generator fixed. Call the resulting finite set~$F_n$ and put $H_n=\operatorname{hull}(F_n\cup\{o\})$. Each $H_n$ is compact and convex. The sequence is increasing because each earlier ideal sample is on the radial segment to the later one. The finite estimate with the given center gives $\operatorname{Vol}_d(H_n)\le C(d,\kappa)|F|$. Put $U=\bigcup_n H_n$ and let $C_o=\overline U$ in the metric topology. The union is convex by nesting, and its metric closure is convex by the $\operatorname{CAT}(0)$ comparison of corresponding points on two segments. Proposition~\ref{prop:closure-volume} and continuity from below give
+\begin{equation*}
+  \operatorname{Vol}_d(C_o)=\lim_{n\to\infty}\operatorname{Vol}_d(H_n)
+     \le C(d,\kappa)|F|\,.
+\end{equation*}
+
+Use the closed unit ball in~$T_oM$ as the cone compactification. The finite point~$x$ has coordinate~$v/(1+\|v\|)$ for~$v=\log_o x$. On the open ball the inverse is~$w\mapsto\exp_o(w/(1-\|w\|))$. A unit-speed ray~$\xi$ from~$o$ has coordinate~$u=\log_o(\xi(1))$ on the sphere, and every unit vector gives a ray~$\xi(t)=\exp_o(tu)$. Convergence to a boundary point in these coordinates means that the radii tend to infinity and the unit directions converge. In the global normal chart this is equivalent to convergence on every bounded interval of the radial geodesics from~$o$, as in the cone topology~\cite[Ch.~II.8]{bridson-haefliger}.
+
+For~$R>0$, radial truncation on the closed ball is
+\begin{equation*}
+  \operatorname{trunc}_R(w)=\exp_o\!\left(\frac{w}{\max\{1-\|w\|,\ \|w\|/R\}}\right)\,.
+\end{equation*}
+The denominator is positive, including at the origin and on the sphere. Thus the formula is continuous on the whole ball. At~$R=0$ use the constant map to~$o$. For a finite point at distance~$r$ from~$o$, truncation stays on its radial segment at distance~$\min\{r,R\}$. At a sphere point~$u$ it gives~$\xi(R)$. The coordinate of~$\xi(n)$ is~$nu/(1+n)$ and tends to~$u$.
+
+Write~$\overline{C_o}^{\,v}$ for the closure in the cone topology. Its trace on~$M$ is~$C_o$ by the open-ball embedding. If an ideal direction belongs to~$\overline{C_o}^{\,v}$, continuity of truncation and convexity of~$C_o$ put each point of its ray in~$C_o$. Conversely, if the whole ray lies in~$C_o$, the radial samples converge to its ideal endpoint, so that endpoint belongs to~$\overline{C_o}^{\,v}$.
+
+For a finite point $p\in C_o$ and an ideal endpoint in $\overline{C_o}^{\,v}$, take unit-speed chords from~$p$ to $\alpha(n)$, where~$\alpha$ is the endpoint's ray from~$o$. The chords lie in~$C_o$. Properness and compactness on bounded time intervals give a subsequential ray limit in~$C_o$. To identify its end, the same estimate applies even when the initial points $p_n$ vary with $d(o,p_n)\le M_0$. At distance~$t$ from~$p_n$, the chord point is at fraction $u=t/d(p_n,\alpha(n))$ of the way to~$\alpha(n)$. By $\operatorname{CAT}(0)$ comparison it is within $(1-u)M_0$ of $\alpha(un)$. Also $|un-t|\le u M_0$, since $|d(p_n,\alpha(n))-n|\le M_0$. Thus a limit of these chords stays within distance~$M_0$ of~$\alpha$ at equal times and has the prescribed end.
+
+For two distinct ideal directions, let $\alpha,\beta$ be their rays from~$o$. Set~$\delta=2$ and choose~$R>0$ with $d(\alpha(R),\beta(R))>2\delta$. Such an~$R$ exists because the distance between rays from a common point is convex and positive at some radius. For $n\ge R$, the $\delta$-thin triangle with vertices $o,\alpha(n),\beta(n)$ forces $\alpha(R)$ to be within $\delta$ of the connecting chord. Indeed, a point $\beta(s)$ within $\delta$ of $\alpha(R)$ would have $|s-R|\le\delta$, contrary to the choice of~$R$. Choose a point~$p_n$ of the chord within $\delta$ of $\alpha(R)$. The points $p_n$ lie in the compact ball $\overline B(o,R+\delta)$ and the chord lengths on either side of~$p_n$ tend to infinity. Parametrize the chords by signed arc length from~$p_n$, positive toward~$\beta(n)$. Properness gives a subsequential limit on bounded time intervals, which is an isometric line in~$C_o$. The preceding comparison identifies its two ends as the prescribed ideal directions. The line uniqueness proved above identifies it with their visual joining geodesic~\cite[Ch.~II.9]{bridson-haefliger}.
+
+The finite, mixed, and ideal cases prove convexity of $\overline{C_o}^{\,v}$. It contains all the generators because the ideal sample rays lie in~$C_o$. Therefore $\operatorname{hull}(F)\subseteq\overline{C_o}^{\,v}$, and its trace in~$M$ has volume at most $\operatorname{Vol}_d(C_o)\le C(d,\kappa)|F|$.
+\end{proof}
+
+\section{Identification of volume}\label{sec:volume-identification}
+
+Write $\mu_H$ for the $d$-dimensional Hausdorff measure with Euclidean normalization and $\mu_g$ for the Riemannian volume. In orthonormal normal coordinates at~$p$, the volume density $J_p=\sqrt{\det(g_{ij})}$ is continuous and equals one at the origin~\cite[\S5.5.1]{bbi}. Fix $0<\varepsilon<1$. On a sufficiently small normal ball, $J_p$ lies between $1-\varepsilon$ and $1+\varepsilon$. The Rauch factor $\Lambda_\kappa(R)$ tends to one as $R\downarrow0$, so we can also require that the exponential have Lipschitz constant at most $1+\varepsilon$ there. The logarithm is $1$-Lipschitz.
+
+For any Borel subset~$S$ of this ball, put $T=\log_p S$ and let $|T|$ denote its Lebesgue measure. Integrating the density and applying the two Lipschitz bounds gives
+\begin{align*}
+  (1-\varepsilon)|T| &\le \mu_g(S)\le (1+\varepsilon)|T|,\\
+  |T| &\le \mu_H(S)\le (1+\varepsilon)^d|T|.
+\end{align*}
+Choose a countable subcover by such balls. Intersect an arbitrary Borel set with each ball and remove the preceding balls from each piece. Summing on the resulting disjoint pieces gives $\mu_g\le(1+\varepsilon)\mu_H$ and $\mu_H\le (1+\varepsilon)^d(1-\varepsilon)^{-1}\mu_g$. Letting $\varepsilon\downarrow0$ gives equality. Each inequality is automatic on sets where its right side is infinite.
+
+The same argument starts from the density integral in a single global normal chart at~$q$. For a small chart at~$p$, write $f=\log_q\circ\exp_p$ and $L=Df(0)$. The metric transformation law gives $L^\mathsf{T}g_q(f(0))L=I$, so $J_q(f(0))|\det L|=1$. The map $L^{-1}f$ has derivative the identity at zero. On a small tangent ball, the mean value inequality applied to its difference from the identity makes both this map and its inverse Lipschitz with constants arbitrarily close to one. The linear determinant rule then compares $|f(T)|$ with $|\det L|\,|T|$ up to factors tending to one. By continuity, $J_q$ on $f(T)$ is within factors tending to one of $J_q(f(0))$. The determinant and density factors cancel. Summing as above shows that the measure defined in the chart at~$q$ equals $\mu_H$, independently of~$q$.
+
+
+\section{Finite cone separation}\label{sec:cone-separation}
+
+We give the finite form of the cone-separation argument in
+\cite[Propositions 2.5.1--2.5.4]{bowditch-gf}, which uses Anderson's
+perturbed-distance barriers~\cite{anderson}. Let $G$ be a nonempty finite
+set and suppose $d(x,[p,q])>R>3$ for all $p,q\in G$, including $p=q$.
+Write $p_t$ for the point at distance~$t$ on~$[x,p]$. At radius $R-3$,
+$2$-thinness puts $p_{R-3}$ within two of $[x,q]$. A point within two
+on~$[p,q]$ would have distance at most $R-1$ from~$x$.
+Matching the radius on~$[x,q]$ costs at most another two. Applying
+the equal-radius estimate to the two truncated sides gives
+\begin{equation}
+  d(p_t,q_t)\le 2\sinh(2)e^{t-(R-3)}\qquad (0\le t\le R-3).
+  \label{eq:cone-narrowing}
+\end{equation}
+In particular the diameter of the unit radial points is at most
+$2\sinh(2)e^{4-R}$ for $R\ge4$. The estimate is uniform in~$G$.
+
+Here is a cutoff construction with uniform derivative bounds. For a
+base point~$o$ and a unit radial point~$u$, write $v_o(z)$ for the unit
+radial point toward~$z$ when $d(o,z)\ge1$. Define
+$\chi(z)=\min(1,\max(0,2d(v_o(z),u)-1))$ there and set $\chi=0$
+inside the unit ball. If $r=d(o,p)\ge2$ and $d(p,z)\le1$, the radial
+points toward $p,z$ at distance $r-1$ are within four of each other,
+by the triangle inequality. The equal-radius estimate at radius one gives
+\begin{equation*}
+  |\chi(z)-\chi(p)|\le 4\sinh(2)e^{2-r}.
+\end{equation*}
+For $k(p,z)=\max(1-d(p,z)^2,0)^3$, put
+\begin{equation*}
+   A(p)=\int_M k(p,z)\,d\mu(z),\qquad
+   h(p)=\frac{\int_M k(p,z)\chi(z)\,d\mu(z)}{A(p)}.
+\end{equation*}
+The normal-ball volume bounds at radii $1/2$ and $2$ give a uniform positive
+lower bound on $A$ and a uniform upper bound on $\mu(\overline B(p,2))$.
+Indeed, $k\ge(3/4)^3$ on~$\overline B(p,1/2)$. In particular $0\le h\le1$.
+
+Let $p=p(t)$ run along a constant-speed chord of speed~$\ell$.
+The first derivative of $d(p,z)^2$ has absolute value at most
+$2d(p,z)\ell$ by the distance Lipschitz bound. The normal-atlas endpoint
+index estimates give
+\[
+   2\ell^2 \le (d(p,z)^2)'' \le
+    2\bigl(1+\kappa^2d(p,z)^2/3\bigr)\ell^2,
+\]
+including at coincidence. Thus $|k'|\le6\ell$ and
+$|k''|\le(30+2\kappa^2)\ell^2$ on the unit ball. The kernel and
+its first two derivatives vanish at and beyond the support boundary.
+When differentiating at a fixed parameter, the nearby supports stay
+in the radius-two ball about the evaluation point. Dominated
+differentiation therefore applies twice. For $w(p,z)=k(p,z)/A(p)$,
+the quotient rule bounds $\int|w'|$ and $\int|w''|$ by uniform constants
+times $\ell$ and $\ell^2$, respectively. Both derivative integrals
+without absolute values are zero, since $\int w=1$. At a given
+parameter we can therefore subtract $\chi(p)$ from the integrand
+for either derivative of $h$. The angular oscillation estimate gives
+\[
+   |h'|\le Ce^{-r}\ell,\qquad |h''|\le Ce^{-r}\ell^2 .
+\]
+Dominated convergence also gives continuity in~$p$. For a uniform
+$S\ge2$ and $r>S$, all unit directions on the kernel support are
+within $1/4$ of $v_o(p)$. Hence $h(p)=0$ if
+$d(v_o(p),u)\le1/4$ and $h(p)=1$ if $d(v_o(p),u)\ge3/2$.
+
+Choose $R_0\ge S$ with $e^{R_0}\ge4C$, and set
+$F=h-e^{R_0-r}$. We check every level $F\le c$ with $c\ge0$.
+If a chord with endpoints in the sublevel had a point outside it,
+the continuous function $F$ would attain an interior maximum where
+$F>c\ge0$. Since $h\le1$, there $r>R_0$. With $A_0=e^{R_0-r}$,
+stationarity gives $|r'|\le\ell/4$. The radial index lower bound
+$r''\ge\ell^2-(r')^2$ then gives
+\[
+ F''=h''+A_0(r''-(r')^2)
+     \ge A_0\bigl(\tfrac34\ell^2-2(r')^2\bigr)
+     \ge \tfrac58 A_0\ell^2>0 .
+\]
+This contradicts an interior maximum on a nonconstant chord. Each
+of these closed sublevels is therefore geodesically convex.
+
+Choose $a\in G$, put $D=R_0+2$, and center the cutoff at $y=a_D$
+with $u=a_{D+1}$. Take $R$ large enough that $R-3\ge D+1$ and
+the bound in~\eqref{eq:cone-narrowing} at $D+1$ is at most $1/16$.
+For any $p\in G$, its radial points $p_D,p_{D+1}$ are within $1/16$
+of $y,u$, respectively. Compare the first unit steps toward $p$
+from $y$ and $p_D$. Constant-fraction CAT$(0)$ comparison costs
+at most $d(y,p_D)$, and correcting the fraction to a unit step
+costs at most another $2d(y,p_D)$, using the triangle inequality
+and the fact that both segments have length at least one.
+Consequently $d(v_y(p),u)\le 1/4$. Taking $R>D+S$ ensures
+that $h(p)=0$. The ray toward $x$ at $y$ points in the opposite
+direction, so $d(v_y(x),u)=2$ and $h(x)=1$. Since $d(y,x)=D>R_0$,
+we have $F(x)>0$. The closed convex separator $\{F\le0\}$ contains
+$G$ and excludes $x$. Therefore the closed finite hull lies within
+the fixed distance $R$ of its generator chords. The radius depends
+only on the dimension and curvature pinching.
+
+
+\section{Tapered tubes and the slab estimate}\label{sec:tapered-slab}
+
+Let~$\gamma:\mathbb R\to M$ be a unit-speed line. Denote the signed coordinate of the nearest foot by~$\pi$ and the distance to the line by~$r$. Suppose the finite generators project to~$(-\infty,l]\cup[u,\infty)$, and let~$[a,b]$ be a slab with $a-l\ge\zeta>0$ and $u-b\ge\zeta$. We prove that the volume of the hull over~$[a,b]$ is bounded in terms of~$d,\kappa,\zeta$. The taper below uses a single smoothed profile with a finite cap at the outer ends, in the construction of Bowditch's Section~3~\cite{bowditch}.
+
+\paragraph{Projection and distance derivatives.}
+The map $(q,v)\mapsto(q,\exp_q v)$ is a diffeomorphism. Its differential is block triangular with invertible vertical block, and Cartan--Hadamard gives a bijection on each tangent fiber. The function $F(t,u)=\tfrac12 d(x(t),\gamma(u))^2$ is $C^2$ for a geodesic $x$, including when the endpoints coincide. Its second derivative in~$u$ is at least one by the squared-distance Hessian bound. The equation $F_u(t,p(t))=0$ at the unique foot $p(t)=\pi(x(t))$ gives a $C^1$ branch by the implicit function theorem. Off the line, $r(t)=d(x(t),\gamma(p(t)))>0$ and $r r'=F_t(t,p(t))$. The right side is $C^1$, which gives the second radius derivative using only $p'$.
+
+First vary the endpoints $x(t)$ and $\gamma(u)$ independently. The inverse endpoint map determines the chord from $\gamma(u)$ to $x(t)$ smoothly. Restrict its first derivative to the parameter direction $(1,p'(t))$. On the resulting normal segment, let $s\in[0,1]$ be the affine chord parameter, $N$ the parallel unit tangent, and $J$ the variational field. The field is Jacobi because it is a linear combination of the two independent endpoint variations. Its endpoints are $J(0)=p'\dot\gamma$ and $J(1)=x'$. At the foot, $\langle J(0),N\rangle=0$. At the moving endpoint, first variation gives $r'=\langle x',N(1)\rangle$. The radial Jacobi equation gives $J(s)=j(s)+s r' N$ in a parallel frame, with $j\perp N$.
+
+Write $V=rN$ and use $D_t V=D_sJ$ along the variation. Since $\gamma$ is geodesic, differentiating $\langle V(0),\dot\gamma\rangle=0$ gives $\langle D_sJ(0),\dot\gamma\rangle=0$ and thus $\langle j'(0),j(0)\rangle=0$.
+
+At the moving endpoint, differentiate $r r'=\langle V(1),x'\rangle$. The acceleration of $x$ vanishes, so $r r''+(r')^2=\langle D_sJ(1),J(1)\rangle$. Subtracting the radial contribution gives $\langle j'(1),j(1)\rangle=r r''$. We also have $\|j(0)\|=|p'|$ and $\|j(1)\|^2=\ell^2-(r')^2$, where $\ell$ is the speed of $x$.
+
+Set~$\lambda(s)=r\tanh(rs)$. The curvature bound, the Jacobi equation, and $\lambda'=r^2-\lambda^2$ give
+\begin{equation*}
+  \frac{d}{ds}\bigl(\langle j',j\rangle-\lambda\|j\|^2\bigr)
+     \ge \|j'-\lambda j\|^2\,.
+\end{equation*}
+The expression in parentheses vanishes at zero. At one it gives $\langle j'(1),j(1)\rangle\ge r\tanh r\,\|j(1)\|^2$. Also $\|j(s)\|^2/\cosh^2(rs)$ is nondecreasing, since its derivative is twice the same expression divided by $\cosh^2(rs)$. Consequently $\|j(1)\|\ge\cosh r\,|\pi'|$. Substituting the endpoint identities gives
+\begin{equation}\label{eq:line-jets}
+  r''\ge \tanh r\,(\ell^2-(r')^2),
+  \qquad |\pi'|\le \ell\,\operatorname{sech}r\,.
+\end{equation}
+For points $y,z$ with $d(y,z)\le1$ and $r(y)\ge2$, their chord stays at distance at least~$r(y)-1$ from the line. Integrating the second estimate in~\eqref{eq:line-jets} gives $|\pi(y)-\pi(z)|\le\operatorname{sech}(r(y)-1)$. At all radii we also have $|\pi(y)-\pi(z)|\le d(y,z)$.
+
+\paragraph{The capped taper.}
+Choose $r_0\ge2$ with $\operatorname{sech}(r_0-1)\le\zeta/4$. Choose $r_*\ge r_0$ so every generator has distance at most~$r_*$ from the line. Let~$\alpha>0$ be small, with $\alpha\le e^{-r_0}$, and set
+\begin{equation*}
+ \phi(s)=\min\bigl\{-e^{-r_*},\
+            \alpha\bigl(\zeta/2+\max\{l-s,s-u\}\bigr)\bigr\}\,.
+\end{equation*}
+Smooth $\phi\circ\pi$ with the normalized distance kernel in Section~\ref{sec:cone-separation}, writing~$\theta$ for the resulting average. The raw profile is bounded and $\alpha$-Lipschitz. Its oscillation about the kernel center on a unit ball is bounded by $C_0\alpha\,\operatorname{sech}r$, with $C_0=\max(e,\cosh2)$. Indeed, for $r\ge2$ use the projection estimate and $\cosh r\le e\cosh(r-1)$. For $r\le2$, use the global projection bound. To differentiate, subtract the value of the raw profile at the evaluation point from the numerator, as in Section~\ref{sec:cone-separation}. The same kernel estimates give $|\theta'|\le C\alpha\ell\,\operatorname{sech}r$ and $|\theta''|\le C\alpha\ell^2\,\operatorname{sech}r$, with $C$ depending only on dimension and pinching. Decrease~$\alpha$ so $C\alpha\le1/16$. These estimates use the same bound at the cap and where the two axial functions meet, because the kernel differentiates against a bounded Lipschitz weight.
+
+Define the barrier function $F=1-e^{-r}-e^\theta$. Its zero sublevel contains the axis. At a stationary point on a nonconstant chord where $F>0$, we have $r>0$ and
+\begin{equation*}
+ r'=e^{r+\theta}\theta',
+ \qquad 0<e^{r+\theta}\le e^r-1\le 2\sinh r\,.
+\end{equation*}
+Put $T=\tanh r$. Then $|r'|\le T\ell/8$, hence $(r')^2\le T\ell^2/64$. Also $e^{r+\theta}|\theta''|\le T\ell^2/8$ and $e^{r+\theta}(\theta')^2\le T\ell^2/128$. Using~\eqref{eq:line-jets}, we obtain
+\begin{equation*}
+  e^r F''= r''-(r')^2-e^{r+\theta}\bigl(\theta''+(\theta')^2\bigr)
+          \ge \frac{107}{128}T\ell^2>0\,.
+\end{equation*}
+A chord with endpoints in a nonnegative closed sublevel could leave it only by having an interior maximum of positive level. The displayed inequality excludes such a maximum. In particular the zero sublevel is closed and convex. The calculation applies across both changes in the raw profile because $\theta$ has the stated chord derivatives there.
+
+For a generator with $r\ge r_0$, all kernel samples have projection within $\zeta/4$ of the generator's projection. The uncapped expression in~$\phi$ is then positive, so $\theta=-e^{-r_*}$ and $e^\theta\ge1-e^{-r_*}\ge1-e^{-r}$. For a generator with $r\le r_0$, the global projection bound makes $\phi$ at least~$\min\{-e^{-r_*},-\alpha\}\ge-e^{-r_0}$ throughout the kernel support. Again $e^\theta\ge1-e^{-r}$. The zero sublevel thus contains the finite hull.
+
+For a point of the hull over~$[a,b]$, put $s=\min(\pi-a,b-\pi)$. If $r\ge r_0$, all kernel samples give $\theta\le-\alpha(\zeta/4+s)$. With $A=\alpha\zeta/4$, the barrier inequality implies $e^{-r}\ge1-e^{-A}\ge A/(1+A)$. Since $e^{-r}\le1/(1+r)$, we have $r\le1/A$. Thus throughout the slab, $r\le R$ for $R=r_0+1/A$. The global projection bound gives $\theta\le\alpha(1-s)$ at any radius. In particular, for $N_0=1+1/\alpha$ and integers $n\ge0$, if $s\ge N_0+n$ then $e^\theta\le e^{-1}e^{-\alpha n}\le \tfrac12 e^{-\alpha n}$. The inequality $r/(1+r)\le 1-e^{-r}\le e^\theta$ gives $r\le e^{-\alpha n}$.
+
+\paragraph{Volume from ball covers.}
+A tube of radius~$h>0$ over an axial interval of length~$L$ is covered by at most $2+L/h$ balls of radius~$2h$ centered on the axis. Use a mesh of spacing~$h$ and move each foot to its preceding mesh point. For $h\le1$, the normal-ball bound~\eqref{eq:normal-ball-volume} with comparison radius two gives tube volume at most $C(d,\kappa)(L+2h)h^{d-1}$. The same argument with comparison radius $2R$ bounds each end interval of length~$N_0$ and tube radius~$R$. The rest is covered by the two families of unit intervals at offsets $N_0+n$ from the two ends, using the nearer end for each point. Their radii are at most $e^{-\alpha n}$. The resulting volume bound is the sum of the two end bounds and a constant times $\sum_{n\ge0}e^{-\alpha n(d-1)}$. The sum is finite for $d\ge2$, with a bound independent of slab length and generator count.
+
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies all four propositions. The same finite constant, depending only on dimension and curvature pinching, bounds the volume for finite, mixed, and ideal generators. See the \href{https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md\#convex-hulls-in-pinched-negative-curvature}{theorem-to-Lean index}.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing.
+I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bowditch}
+B.~H. Bowditch,
+\emph{Some results on the geometry of convex hulls in manifolds of pinched negative curvature},
+Comment. Math. Helv. \textbf{69} (1994), no.~1, 49--81.
+\href{https://doi.org/10.1007/BF02564474}{doi:10.1007/BF02564474}.
+\href{https://bhbowditch.com/papers/bhb-convexhulls.pdf}{Author's version}.
+
+\bibitem{bowditch-gf}
+B.~H. Bowditch,
+\emph{Geometrical finiteness with variable negative curvature},
+Duke Math. J. \textbf{77} (1995), no.~1, 229--274.
+\href{https://doi.org/10.1215/S0012-7094-95-07709-6}{doi:10.1215/S0012-7094-95-07709-6}.
+\href{https://bhbowditch.com/papers/bhb-gf-variable.pdf}{Author's version}.
+
+\bibitem{anderson}
+M.~T. Anderson,
+\emph{The Dirichlet problem at infinity for manifolds of negative curvature},
+J. Differential Geom. \textbf{18} (1983), no.~4, 701--721.
+\href{https://doi.org/10.4310/jdg/1214438178}{doi:10.4310/jdg/1214438178}.
+
+\bibitem{alexandrov}
+S.~Alexander, V.~Kapovitch, and A.~Petrunin,
+\emph{Alexandrov Geometry: Foundations},
+Graduate Studies in Mathematics 236, American Mathematical Society, 2024.
+\href{https://doi.org/10.1090/gsm/236}{doi:10.1090/gsm/236}.
+
+\bibitem{petersen}
+P.~Petersen,
+\emph{Riemannian Geometry}, 3rd ed.,
+Graduate Texts in Mathematics 171, Springer, 2016.
+\href{https://doi.org/10.1007/978-3-319-26654-1}{doi:10.1007/978-3-319-26654-1}.
+
+\bibitem{bbi}
+D.~Burago, Y.~Burago, and S.~Ivanov,
+\emph{A Course in Metric Geometry},
+Graduate Studies in Mathematics 33, American Mathematical Society, 2001.
+\href{https://doi.org/10.1090/gsm/033}{doi:10.1090/gsm/033}.
+
+\bibitem{bridson-haefliger}
+M.~R. Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften 319, Springer, 1999.
+\href{https://doi.org/10.1007/978-3-662-12494-9}{doi:10.1007/978-3-662-12494-9}.
+\end{thebibliography}
+
+\end{document}
