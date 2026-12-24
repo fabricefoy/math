@@ -53,3 +53,25 @@ Astra passed both proof reviews and the final changes in visible AGO thread `01a
 | [Nash PDF](preprints/kkm-nash/kkm-nash.pdf) | `e2b22acac7f5781725ebe2597743705d6c40a52353c9f19ee9047ea26d164002` |
 
 Both PDFs were rebuilt with `latexmk` from proof commit `eea20283d582e4095af450f342a20ab5898a1c99`. The publication commit is pending CI, and no CI pass is claimed here. Submissions remain on hold.
+
+# KKM Products and KKM Subhulls
+
+## Successful subproducts and failing powers in KKM spaces
+
+**The zero-residue gap is closed.** The finite cubical homotopy in `FoldedAnnulusGcdExtension` uses a signed Bézout balance and descends through the actual folded fibers. Together with the orientation comparison, it gives the three-label criterion for any choice of homeomorphisms. The first failing power theorem covers every positive power. `FoldedAnnulusPatterns` realizes the success pattern, and `KKMProductFiniteDetection` proves the finite closed-test equivalence.
+
+Astra independently passed the zero-residue extension in visible turn `01a2a515-6692-77a0-871d-719236c1c23b` and checked the three-label, threshold and pattern proofs in turn `01a2a521-99de-78d3-9929-a10dc4eff257` of the same Mathematics chat. The arbitrary-homeomorphism wrapper addresses that review’s scope qualification.
+
+**All stated results now have Lean coverage.** `FoldedAnnulusCoveringDimension.factor_covering_dimension_two` proves exact Lebesgue covering dimension, and `FoldedAnnulusPatterns.realize_twoDimensional_threeLabel_patterns` uses those same factors for the pattern theorem. The real square and interval modules check the factor principles, compactness of finite hulls, nonmonotonicity of the interval hull, the real score estimates and the exact open and closed witnesses for the four printed labels. The formal proof of the folded-annulus criterion uses a cubical extension and singular orientation obstruction.
+
+Astra independently passed the square and interval and dimension checks in visible turn `01a2a53c-dfd1-7b40-b1f6-e981975bcab7` of the Mathematics proof review chat.
+
+## The KKM principles for subsets of finite convex hulls
+
+**The simplex witnesses and main convex classification are checked.** `KKMSubhullSimplex` proves both missing-point witnesses, `KKMSubhullRestriction` extends failures outside the chosen finite labels, and `KKMSubhullConvex` proves both equivalences in real Hausdorff topological vector spaces. `KKMUniformSeparation` supplies complete regularity and `KKMSubhullFixedPoint` supplies the simplex covering lemmas. Lean also checks the ambient closedness criterion, actual counterfamilies supported on at most `d+1` labels, and the specified open witness, closed principle, normality and path connectedness for the punctured triangle. `KKMSubhullRadial` constructs the boundary retraction and verifies the split after applying a covariant functor. Astra passed the main lemma and theorem in visible turn `01a2a521-99de-78d3-9929-a10dc4eff257`.
+
+**All stated results now have Lean coverage.** `KKMSubhullAffineCoordinates` identifies relative interior and extends the coordinates by Hahn–Banach. `KKMSubhullHalfspaces` gives the actual ambient halfspace witnesses. `KKMSubhullSimplexConing` and `KKMSubhullTree` prove the real-tree equivalences using the metric tripod laws. The integral reduced singular homology proof constructs a cocycle that evaluates to one on the oriented boundary and proves the split copy of the integers, including degree zero. The two criteria test every finite independent set of size at least two in degree `|A|−2`. Lean also checks nonzero reduced homology of the centroid-punctured triangle.
+
+Astra passed the affine and tree statements in visible turn `01a2a549-cc21-7990-9b13-b5caa44ba04d` and the homology and final tree continuity checks in turn `01a2a553-fd70-72a0-856a-e74b60734212`. Neon reviewed both manuscripts for academic English in Antigravity conversation `64eadadb-6fec-4281-849d-edff3379b930`. The two review PDFs rebuilt with `latexmk`.
+
+Lean 4.19.0 built both proof targets. An audit of 51 declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. Both submissions remain on hold.

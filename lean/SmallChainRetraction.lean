@@ -150,6 +150,25 @@ theorem smallChainRetraction_comm {n : ℕ} (c : Chain X (n+2)) :
        correction U hOpen hCover n (boundary (boundary c))
   simp [boundary_boundary]
 
+theorem smallChainRetraction_comm_zero (c : Chain X 1) :
+    boundary (smallChainRetraction U hOpen hCover 1 c) =
+      smallChainRetraction U hOpen hCover 0 (boundary c) := by
+  change boundary (c + boundary (correction U hOpen hCover 1 c) +
+    correction U hOpen hCover 0 (boundary c)) = boundary c
+  have hz : correction U hOpen hCover 0 = 0 := by
+    apply chainLinear_ext
+    intro σ
+    let z : ⦋0⦌.toTopObj := default
+    obtain ⟨i,hi⟩ := hCover (σ z)
+    have hσ : IsSmallSimplex U σ := ⟨i,fun x => by
+      have hx : (show ⦋0⦌.toTopObj from x) = z := Subsingleton.elim _ _
+      change σ (show ⦋0⦌.toTopObj from x) ∈ U i
+      exact (congrArg σ hx).symm ▸ hi⟩
+    exact correction_eq_zero U hOpen hCover _ (simplexChain_mem_smallChains U hσ)
+  rw [hz]
+  simp [boundary_boundary]
+
+
 theorem smallChainRetraction_fixes {n : ℕ} (c : Chain X (n+1))
     (hc : c ∈ smallChains U (n+1)) : smallChainRetraction U hOpen hCover (n+1) c = c := by
   change c + boundary (correction U hOpen hCover (n+1) c) +
