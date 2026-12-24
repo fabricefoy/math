@@ -101,6 +101,23 @@ private theorem nonnegative_of_second_le {f df ddf : ℝ → ℝ} {k : ℝ}
 open private profileDerivative hasDerivAt_profile hasDerivAt_profileDerivative profile_endpoints
   from InterpolationTriangleComparison
 
+/-- The upper cosh comparison from its scalar differential inequality. -/
+theorem cosh_le_hyperbolic_profile_of_second {C dC ddC : ℝ → ℝ} {A B L : ℝ}
+    (hL : 0 < L) (hc : ContinuousOn C J)
+    (hd : ∀ s ∈ J₀, HasDerivAt C (dC s) s)
+    (hdd : ∀ s ∈ J₀, HasDerivAt dC (ddC s) s)
+    (hb : ∀ s ∈ J₀, L^2*C s ≤ ddC s)
+    (h0 : C 0 = cosh A) (h1 : C 1 = cosh B) (t : I) :
+    C t ≤ hyperbolicProfile A B L t := by
+  have hp := profile_endpoints (a := A) (b := B) hL
+  have hpcont : ContinuousOn (hyperbolicProfile A B L) J :=
+    fun s _ => (hasDerivAt_profile A B L s).continuousAt.continuousWithinAt
+  exact sub_nonneg.mp (nonnegative_of_second_le (hpcont.sub hc)
+    (fun s hs => (hasDerivAt_profile A B L s).sub (hd s hs))
+    (fun s hs => (hasDerivAt_profileDerivative A B L s).sub (hdd s hs))
+    (fun s hs => by linarith only [hb s hs])
+    (by rw [h0,hp.1,sub_self]) (by rw [h1,hp.2,sub_self]) t t.2)
+
 /-- The hyperbolic vertex comparison in cosh coordinates. -/
 theorem hyperbolic_profile_le_of_second {C dC ddC : ℝ → ℝ} {A B L : ℝ} (hL : 0 < L)
     (hc : ContinuousOn C J) (hd : ∀ s ∈ J₀, HasDerivAt C (dC s) s)
@@ -310,6 +327,54 @@ theorem comparisons_of_vertex_on_segment {t₀ : I} {L κ : ℝ} (hL : 0 ≤ L) 
       rw [h₀,h₁,← add_mul]
       simp
 
+/-- Square completion against the sinh trial field gives the endpoint
+index lower bound under a negative curvature upper bound. -/
+theorem jacobi_endpoint_index_ge_hyperbolic {c : ℝ} (hc : 0 < c)
+    {a : ℝ → E →L[ℝ] E} {j dj : ℝ → E} (hj₀ : j 0 = 0)
+    (hj : ∀ t ∈ J, HasDerivWithinAt j (dj t) J t)
+    (hdj : ∀ t ∈ J, HasDerivWithinAt dj (-(a t (j t))) J t)
+    (ha : ∀ t ∈ J, ⟪a t (j t),j t⟫_ℝ ≤ -c^2*‖j t‖^2) :
+    (c*cosh c/sinh c)*‖j 1‖^2 ≤ ⟪dj 1,j 1⟫_ℝ := by
+  let u := j 1
+  let w (t : ℝ) := sinh (c*t)/sinh c
+  let dw (t : ℝ) := c*cosh (c*t)/sinh c
+  let z (t : ℝ) := w t • u
+  let dz (t : ℝ) := dw t • u
+  let F (t : ℝ) := ⟪dj t,j t⟫_ℝ - 2*⟪j t,dz t⟫_ℝ + ⟪z t,dz t⟫_ℝ
+  have hw (t : ℝ) : HasDerivAt w (dw t) t := by
+    simpa [w,dw,id,mul_comm] using (((hasDerivAt_id t).const_mul c).sinh.div_const (sinh c))
+  have hdw (t : ℝ) : HasDerivAt dw (c^2*w t) t := by
+    convert ((((hasDerivAt_id t).const_mul c).cosh.const_mul c).div_const (sinh c)) using 1
+    simp only [w,id_eq,one_mul,div_mul_eq_mul_div]
+    ring
+  have hF (t : ℝ) (ht : t ∈ J) : HasDerivWithinAt F
+      (‖dj t-dz t‖^2 + c^2*‖j t-z t‖^2 -
+        (⟪a t (j t),j t⟫_ℝ+c^2*‖j t‖^2)) J t := by
+    have hz := ((hw t).smul_const u).hasDerivWithinAt (s := J)
+    have hdz := ((hdw t).smul_const u).hasDerivWithinAt (s := J)
+    rw [mul_smul] at hdz
+    convert (((hdj t ht).inner ℝ (hj t ht)).sub
+      (((hj t ht).inner ℝ hdz).const_mul 2)).add (hz.inner ℝ hdz) using 1
+    simp only [norm_sub_sq_real,inner_neg_left,real_inner_self_eq_norm_sq,
+      real_inner_smul_right,z,dz]
+    ring
+  have hm : MonotoneOn F J := by
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 1)
+      (fun t ht => (hF t ht).continuousWithinAt)
+      (fun t ht => (hF t (interior_subset ht)).mono interior_subset)
+    intro t ht
+    have h := ha t (interior_subset ht)
+    have hn := add_nonneg (sq_nonneg ‖dj t-dz t‖) (mul_nonneg (sq_nonneg c) (sq_nonneg ‖j t-z t‖))
+    linarith only [h, hn]
+  have hsinh : sinh c ≠ 0 := (sinh_pos_iff.mpr hc).ne'
+  have H := hm zeroJ oneJ zero_le_one
+  have h₀ : F 0 = 0 := by simp [F,z,w,hj₀]
+  have h₁ : F 1 = ⟪dj 1,j 1⟫_ℝ-(c*cosh c/sinh c)*‖j 1‖^2 := by
+    simp [F,z,dz,w,dw,u,hsinh,real_inner_smul_right,real_inner_self_eq_norm_sq]
+    ring
+  rw [h₀,h₁] at H
+  exact sub_nonneg.mp H
+
 /-- Separate the radial linear component before applying the hyperbolic
 trial bound to the transverse field. -/
 theorem jacobi_endpoint_index_split {c : ℝ} (hc : 0 < c)
@@ -363,6 +428,65 @@ theorem jacobi_endpoint_index_split {c : ℝ} (hc : 0 < c)
     ring
   rw [hi,hh] at H
   exact ⟨jacobi_endpoint_index_ge hj₀ hj hdj (fun t ht v => (ha t ht v).2),by linarith only [H]⟩
+
+/-- Separate the radial linear component before applying the hyperbolic lower
+index bound to the transverse field. -/
+theorem jacobi_endpoint_index_split_lower {c : ℝ} (hc : 0 < c)
+    {a : ℝ → E →L[ℝ] E} {j dj : ℝ → E} {e : E}
+    (he : ‖e‖ = 1) (hker : ∀ t ∈ J, a t e = 0)
+    (hj₀ : j 0 = 0) (hj : ∀ t ∈ J, HasDerivWithinAt j (dj t) J t)
+    (hdj : ∀ t ∈ J, HasDerivWithinAt dj (-(a t (j t))) J t)
+    (hs : ∀ t ∈ J, ∀ v w, ⟪a t v,w⟫_ℝ = ⟪v,a t w⟫_ℝ)
+    (ha : ∀ t ∈ J, ∀ v, ⟪v,e⟫_ℝ = 0 → ⟪a t v,v⟫_ℝ ≤ -c^2*‖v‖^2) :
+    let b := ⟪j 1,e⟫_ℝ
+    b^2 + (c*cosh c/sinh c)*(‖j 1‖^2-b^2) ≤ ⟪dj 1,j 1⟫_ℝ := by
+  let b := ⟪j 1,e⟫_ℝ
+  let u := ⟪dj 0,e⟫_ℝ
+  have hc' (t : ℝ) (ht : t ∈ J) :
+      HasDerivWithinAt (fun s => ⟪dj s,e⟫_ℝ) 0 J t := by
+    simpa only [inner_zero_right,zero_add,inner_neg_left,hs t ht (j t) e,hker t ht,neg_zero]
+      using (hdj t ht).inner ℝ (hasDerivWithinAt_const t J e)
+  have heq_of_zero {F : ℝ → ℝ} (h : ∀ t ∈ J, HasDerivWithinAt F 0 J t) {t : ℝ} (ht : t ∈ J) :
+      F t = F 0 := by
+    have H := norm_image_sub_le_of_norm_deriv_le_segment' h (fun _ _ => le_rfl) t ht
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp (by simpa only [norm_zero,zero_mul] using H))
+  have hu (t : ℝ) (ht : t ∈ J) : ⟪dj t,e⟫_ℝ = u := heq_of_zero hc' ht
+  have hf (t : ℝ) (ht : t ∈ J) :
+      HasDerivWithinAt (fun s => ⟪j s,e⟫_ℝ-s*u) 0 J t := by
+    have H := ((hj t ht).inner ℝ (hasDerivWithinAt_const t J e)).sub
+      (((hasDerivAt_id t).mul_const u).hasDerivWithinAt (s := J))
+    simpa only [inner_zero_right,zero_add,add_zero,id_eq,one_mul,hu t ht,sub_self] using H
+  have hbu : b = u := by
+    simpa only [b,hj₀,inner_zero_left,zero_mul,sub_zero,one_mul,sub_eq_zero] using heq_of_zero hf oneJ
+  let z (t : ℝ) := j t-(t*b) • e
+  let dz (t : ℝ) := dj t-b • e
+  have hz0 : z 0 = 0 := by simp [z,hj₀]
+  have hz (t : ℝ) (ht : t ∈ J) : HasDerivWithinAt z (dz t) J t := by
+    simpa only [z,dz,id_eq,one_mul] using (hj t ht).sub
+      ((((hasDerivAt_id t).mul_const b).smul_const e).hasDerivWithinAt (s := J))
+  have hdz (t : ℝ) (ht : t ∈ J) : HasDerivWithinAt dz (-(a t (z t))) J t := by
+    simpa only [z,dz,map_sub,map_smul,hker t ht,smul_zero,sub_zero] using
+      (hdj t ht).sub (hasDerivWithinAt_const t J (b • e))
+  have hee : ⟪e,e⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq,he]; norm_num
+  have hi : ⟪dz 1,z 1⟫_ℝ = ⟪dj 1,j 1⟫_ℝ-b^2 := by
+    simp only [dz,z,one_mul,inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      hee,mul_one,hu 1 oneJ,← hbu,real_inner_comm e (j 1)]
+    rw [show ⟪e,j 1⟫_ℝ = b from real_inner_comm _ _]
+    ring
+  have hh : ‖z 1‖^2 = ‖j 1‖^2-b^2 := by
+    simp only [z,one_mul,norm_sub_sq_real,norm_smul,Real.norm_eq_abs,mul_pow,he,one_pow,mul_one,
+      sq_abs,real_inner_smul_right]
+    rw [← show b = ⟪j 1,e⟫_ℝ from rfl]
+    ring
+  have horth (t : ℝ) (ht : t ∈ J) : ⟪z t,e⟫_ℝ = 0 := by
+    have hf' := heq_of_zero hf ht
+    simp only [hj₀,inner_zero_left,zero_mul,sub_zero] at hf'
+    simp only [z,inner_sub_left,real_inner_smul_left,hee,mul_one,hbu]
+    exact hf'
+  have H := jacobi_endpoint_index_ge_hyperbolic hc hz0 hz hdz
+    (fun t ht => ha t ht (z t) (horth t ht))
+  rw [hi,hh] at H
+  linarith only [H]
 
 end
 end KKM.InterpolationTreeClipping

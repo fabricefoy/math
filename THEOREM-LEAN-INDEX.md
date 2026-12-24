@@ -161,6 +161,17 @@ The declarations below were checked in Lean 4.19.0.
 | [Cube-root sharpness](CONTENTS.md#geodesic-interpolation-depth) | [`hadamard_cube_root_sharpness`](lean/OscillatoryPaperSharpness.lean#L355) | Proposition 6 gives the lower Hausdorff bound in a pinched Hadamard three-manifold for `q = 0`. |
 | [Power-defect stability](CONTENTS.md#geodesic-interpolation-depth) | [`hadamard_power_defect_sharpness`](lean/OscillatoryPaperSharpness.lean#L334), [`hadamard_power_defect_lower`](lean/OscillatoryPaperSharpness.lean#L303), [`hausdorff_power_stability_three_of_complete_atlas`](lean/CartanHadamardGlobalEstimates.lean#L261) | Proposition 7 gives two-sided bounds on the supremum over the admissible smooth metric atlas class for `0 ≤ q ≤ 2`. The lower examples obey the defect bound at every chord fraction. The upper bound uses the midpoint defect and the stated sectional bounds on the closed `D`-neighborhood of the hull. |
 
+## Convex hulls in pinched negative curvature
+
+Lean chooses one finite constant from the dimension and the curvature pinching before quantifying over the manifold, its atlas, or its generators. The same constant bounds both forms of hull volume.
+
+| Manuscript | Lean 4.19.0 declarations | Coverage |
+| --- | --- | --- |
+| Proposition 1.1, counting exceptional levels | [`interior_exceptions_card_le_of_nested`](lean/BowditchActivation.lean#L119), [`activation_witness`](lean/BowditchFinite.lean#L351), [`endpoint_pairs_card_le`](lean/BowditchActivation.lean#L155) | The interior and endpoint counts, with the geometric witness derived for the common-sphere application. |
+| Proposition 2.1, common-sphere volume | [`uniformVolumeConstant`](lean/BowditchSlabAtlas.lean#L184), [`uniformVolumeConstant_ne_top`](lean/BowditchSlabAtlas.lean#L191), [`uniform_centered_finite_volume_le`](lean/BowditchSlabAtlas.lean#L201), [`exists_uniform_volume_bounds`](lean/BowditchSlabAtlas.lean#L243) | The dimension-and-pinching constant bounds the centered hull of any finite set, including a set on a common sphere. The adjoined center is uncharged. |
+| Proposition 3.1, null closure increment | [`exterior_ball_of_nested`](lean/BowditchPorosity.lean#L78), [`measure_closure_diff_of_nested`](lean/BowditchPorosity.lean#L256) | Exterior balls at every positive scale and null closure increment under the stated properness, segment extension, squared-distance comparison, and measure hypotheses. |
+| Proposition 3.2, finite and ideal generators | [`uniform_mixed_volume_le`](lean/BowditchSlabAtlas.lean#L227), [`exists_uniform_volume_bounds`](lean/BowditchSlabAtlas.lean#L243), [`normalChartVolume_eq`](lean/BowditchVolumeIdentification.lean#L458) | The same constant bounds the Riemannian volume of the manifold trace of the closed visual hull. Covers finite, mixed, and ideal input. |
+
 ## KKM principles for subsets of finite convex hulls
 
 Lean 4.19.0 checks the simplex witnesses, convex and real-tree classifications, the reduced integral singular homology tests, and the punctured-triangle example.

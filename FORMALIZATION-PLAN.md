@@ -56,6 +56,12 @@ Both PDFs were rebuilt with `latexmk` from proof commit `eea20283d582e4095af450f
 
 # KKM Products and KKM Subhulls
 
+## Convex hulls in pinched negative curvature
+
+**Uniform constant closed.** `BowditchSlabAtlas.exists_uniform_volume_bounds` chooses one finite constant from the dimension and `κ²` before the manifold, chart model, atlas, centers, and generators. The ball comparison, cone cutoff, and slab taper use the Euclidean unit-ball volume in that dimension. The same coefficient bounds the Riemannian volume of centered finite hulls and the interior trace of mixed visual hulls. The earlier per-atlas exports are preserved. The theorem index also maps the activation count and the null closure increment.
+
+The registered `lake build BowditchSlabAtlas BowditchPorosity FoldedAnnulusNashKKM KKMUniversality` passed from the audit worktree. The focused axiom audit of the new endpoints, count, closure and volume identification reports `propext`, `Classical.choice`, and `Quot.sound`. Astra passed the four written propositions and rechecked the repaired theorem in turn `01a2a4f5-1eb5-79f0-adce-f0c40bbcc076` of the visible Mathematics proof review chat `01a2274c-349d-7772-814b-ffe51fb7729f`. Neon reviewed the working note in AGY, made three hyphenation edits, and the revised ten-page PDF rebuilt with `latexmk`.
+
 ## Successful subproducts and failing powers in KKM spaces
 
 **The zero-residue gap is closed.** The finite cubical homotopy in `FoldedAnnulusGcdExtension` uses a signed Bézout balance and descends through the actual folded fibers. Together with the orientation comparison, it gives the three-label criterion for any choice of homeomorphisms. The first failing power theorem covers every positive power. `FoldedAnnulusPatterns` realizes the success pattern, and `KKMProductFiniteDetection` proves the finite closed-test equivalence.

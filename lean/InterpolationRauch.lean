@@ -544,6 +544,44 @@ theorem NormalAtlasData.radialDistance {A : MetricAtlas ι E M} {i : ι}
         _ ≤ _ := Finset.sum_le_sum fun j _ => H.radius_change_le_piece (Q.piece j)
     simpa only [hcenter, norm_zero, sub_zero] using hsum
 
+/-- An everywhere expanding normal metric makes its log map 1-Lipschitz
+for the ambient path-length distance. -/
+theorem NormalAtlasData.log_dist_le [CompleteSpace E]
+    {A : MetricAtlas ι E M} {i : ι} (H : NormalAtlasData A i)
+    (hexpand : ∀ u v : E, ‖v‖ ≤ Real.sqrt ((A.metric i).g u v v))
+    (a b : M) : dist (A.chart i a) (A.chart i b) ≤ dist a b := by
+  let c := A.chart i
+  have piece_bound {x y : M} (P : Piece A x y) : ‖c y - c x‖ ≤ P.length := by
+    have hu : MapsTo (c ∘ P.pos) times (univ : Set E) := mapsTo_univ _ _
+    have hi : MapsTo P.pos times c.source := H.source ▸ mapsTo_univ _ _
+    let Q := P.rechart i hu hi
+    have hvel := integral_derivative Q.deriv Q.vel_cont one_time
+    rw [Q.start, Q.finish] at hvel
+    rw [← hvel, ← P.rechart_length i hu hi]
+    apply (intervalIntegral.norm_integral_le_integral_norm zero_le_one).trans
+    apply intervalIntegral.integral_mono_on zero_le_one
+      (Q.vel_cont.norm.intervalIntegrable_of_Icc zero_le_one)
+    · exact ((Real.continuous_sqrt.comp_continuousOn
+        (((H.smoothMetric.continuous.comp_continuousOn
+          (fun t ht => (Q.deriv t ht).continuousWithinAt)).clm_apply Q.vel_cont).clm_apply
+          Q.vel_cont))).intervalIntegrable_of_Icc zero_le_one
+    · exact fun t _ => hexpand (Q.pos t) (Q.vel t)
+  have P : Piece A a b := by
+    have hsource (x : M) : x ∈ c.source := H.source.symm ▸ mem_univ x
+    have ha : c.symm (c a) = a := c.left_inv (hsource a)
+    have hb : c.symm (c b) = b := c.left_inv (hsource b)
+    exact ha ▸ hb ▸ H.straightPiece (c a) (c b)
+  rw [H.pathDistance]
+  apply le_csInf
+  · obtain ⟨Q, hQ⟩ := P.exists_path
+    exact ⟨P.length, Q, hQ⟩
+  · rintro l ⟨Q, rfl⟩
+    have hsum : (∑ j : Fin Q.n, (c (Q.point (j.val + 1)) - c (Q.point j))) = c b - c a := by
+      rw [Fin.sum_univ_eq_sum_range (fun j => c (Q.point (j + 1)) - c (Q.point j)),
+        Finset.sum_range_sub (fun j => c (Q.point j)), Q.finish, Q.start]
+    rw [dist_comm, dist_eq_norm, ← hsum]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => piece_bound (Q.piece j))
+
 variable [CompleteSpace E] [FiniteDimensional ℝ E]
 
 /-- Integrating the differential bound along a straight line gives the

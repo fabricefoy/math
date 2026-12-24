@@ -6,7 +6,7 @@ import Mathlib.Analysis.NormedSpace.OperatorNorm.NormedSpace
 /-! Pullback of a metric connection by a coordinate diffeomorphism. -/
 
 open Filter Set
-open scoped Topology
+open scoped Topology ContDiff
 
 set_option maxHeartbeats 1200000
 
@@ -172,5 +172,23 @@ theorem pullback_connection_regular (hΓ : ∀ y ∈ m.domain, ContDiffAt ℝ 2 
     (hΓ _ (hdom (q.map_source hx))).comp x hq
   exact hh.clm_comp ((hJ.fderiv_right (by decide)).add
     (changeBilinear_smooth (hJ.of_le (by decide)) hB))
+
+theorem pullback_connection_smooth
+    (hqSmooth : ∀ x ∈ q.source, ContDiffAt ℝ ∞ q x)
+    (hiSmooth : ∀ y ∈ q.target, ContDiffAt ℝ ∞ q.symm y)
+    (hΓ : ∀ y ∈ m.domain, ContDiffAt ℝ ∞ m.Γ y)
+    {x : E} (hx : x ∈ q.source) : ContDiffAt ℝ ∞ (m.pullback q hdom hf hi).Γ x := by
+  have hq := hqSmooth x hx
+  have hJ := hq.fderiv_right (m := ∞) (by simp)
+  have hK := ((hiSmooth _ (q.map_source hx)).fderiv_right (m := ∞) (by simp)).comp x hq
+  let L := ContinuousLinearMap.compL ℝ E E E
+  have hL : ContDiff ℝ ∞ (fun K : E →L[ℝ] E => L K) :=
+    ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := E →L[ℝ] E) (F := (E →L[ℝ] E) →L[ℝ] E →L[ℝ] E) L
+  have hh : ContDiffAt ℝ ∞ (fun y => L (fderiv ℝ q.symm (q y))) x :=
+    hL.contDiffAt.comp x hK
+  have hB : ContDiffAt ℝ ∞ (fun y => m.Γ (q y)) x :=
+    (hΓ _ (hdom (q.map_source hx))).comp x hq
+  exact hh.clm_comp ((hJ.fderiv_right (by simp)).add
+    (changeBilinear_smooth hJ hB))
 
 end KKM.GaussLemma.MetricConnection

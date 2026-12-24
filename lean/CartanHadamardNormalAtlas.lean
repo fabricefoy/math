@@ -203,6 +203,17 @@ theorem metric_in_original (C : CompatibleChart A) {i : ι} {x : E}
   rw [(C.g_eventually (C.coord_source.mpr ⟨hx,hi⟩)).self_of_nhds]
   rfl
 
+theorem connection_smooth (C : CompatibleChart A)
+    (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ ∞ (A.metric i).Γ x)
+    {x : E} (hx : x ∈ C.chart.target) : ContDiffAt ℝ ∞ C.metric.Γ x := by
+  obtain ⟨i, hi⟩ := C.exists_coord hx
+  apply ContDiffAt.congr_of_eventuallyEq _ (C.symbols_eventually hi)
+  exact (A.metric i).pullback_connection_smooth (C.coord i) (C.coord_sub i)
+    (C.coord_forward i) (C.coord_backward i)
+    (fun y hy => C.forward i y (C.coord_source.mp hy).1 (C.coord_source.mp hy).2)
+    (fun y hy => C.backward i y (C.coord_target.mp hy).1 (C.coord_target.mp hy).2)
+    (fun y hy => hΓ i y (A.domain i ▸ hy)) hi
+
 theorem regular (C : CompatibleChart A)
     (hg : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).g x)
     (hΓ : ∀ i x, x ∈ (A.chart i).target → ContDiffAt ℝ 2 (A.metric i).Γ x)
@@ -465,6 +476,7 @@ structure ExponentialChart (A : MetricAtlas ι E M) (p : M) where
   source : chart.chart.source = univ
   target : chart.chart.target = univ
   center : chart.chart.symm 0 = p
+  expands : ∀ u v : E, ‖v‖ ≤ Real.sqrt (chart.metric.g u v v)
   initial : ∀ i, p ∈ (A.chart i).source → ∀ u v : E,
     let q := A.chart i ∘ chart.chart.symm
     (A.metric i).g (q 0) (fderiv ℝ q 0 u) (fderiv ℝ q 0 v) = ⟪u,v⟫_ℝ
@@ -509,9 +521,15 @@ def ExponentialChart.ofEndpoint [FiniteDimensional ℝ E] [T2Space M] [SimplyCon
     rw [hv', (A.chart i).right_inv hx] at hd
     exact hd
   let C : CompatibleChart A := ⟨c, fun i x _ hx => heq.symm ▸ hf i x (heq ▸ hx), hb⟩
-  exact ⟨C,rfl,rfl,congrFun heq 0 |>.trans h₀,
+  refine ⟨C,rfl,rfl,congrFun heq 0 |>.trans h₀, ?_,
     fun i hi u v => heq.symm ▸ hinitial i hi u v,
     fun i t v hv => heq.symm ▸ hradial i t v (heq ▸ hv)⟩
+  intro u v
+  obtain ⟨i, hi⟩ := A.covers (c.symm u)
+  have hu : u ∈ C.chart.target := mem_univ u
+  rw [C.metric_in_original hu hi v v]
+  have h := he i u (heq ▸ hi) v
+  exact heq.symm ▸ h
 
 variable [MetricSpace X]
 
