@@ -1,0 +1,2086 @@
+Excursion.Publication.reusable_bound : ∃ a₁,
+  And (@GT.gt Real Real.instLT a₁ (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)))
+    (∃ fan,
+      And (@GT.gt Real Real.instLT fan (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)))
+        (∃ R₁,
+          And (@GT.gt Real Real.instLT R₁ (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)))
+            (∃ G,
+              And (@LE.le Real Real.instLE (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)) G)
+                (let K :=
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real 3 (@instOfNatAtLeastTwo Real 3 Real.instNatCast ⋯))
+                    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@Monoid.toNatPow Real Real.instMonoid))
+                      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                          (@OfNat.ofNat Real 10000 (@instOfNatAtLeastTwo Real 10000 Real.instNatCast ⋯))
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                            (@OfNat.ofNat Real 1000 (@instOfNatAtLeastTwo Real 1000 Real.instNatCast ⋯)) G))
+                        (Real.exp
+                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                            (@OfNat.ofNat Real 500 (@instOfNatAtLeastTwo Real 500 Real.instNatCast ⋯)) G)))
+                      (@OfNat.ofNat Nat 2 (instOfNatNat 2)));
+                And (@LE.le Real Real.instLE (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)) K)
+                  (∀ (a : Real),
+                    @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)) a →
+                      @LE.le Real Real.instLE a a₁ →
+                        ∃ (ha :
+                          @Membership.mem Real (Set Real) (@Set.instMembership Real)
+                            (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+                              (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+                            a),
+                          ∀ (R : Real),
+                            @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)) R →
+                              @LE.le Real Real.instLE R R₁ →
+                                let S := KKM.OscillatoryKleinFan.seeds R;
+                                ∃ z Nδ,
+                                  And
+                                    (∀ (δ : Real),
+                                      @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+                                          δ →
+                                        @LE.le Real Real.instLE (Real.exp K)
+                                            (@HDiv.hDiv Real Real Real
+                                              (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) R δ) →
+                                          ∃ (hδ :
+                                            @Membership.mem Real (Set Real) (@Set.instMembership Real)
+                                              (@Set.Icc Real Real.instPreorder
+                                                (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+                                                (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+                                              δ),
+                                            let d := KKM.OscillatoryHadamard.lengthDist a δ;
+                                            let tol :=
+                                              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                (@HDiv.hDiv Real Real Real
+                                                  (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) fan
+                                                  (@OfNat.ofNat Real 64
+                                                    (@instOfNatAtLeastTwo Real 64 Real.instNatCast ⋯)))
+                                                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) a δ)
+                                                  (@HPow.hPow Real Nat Real
+                                                    (@instHPow Real Nat (@Monoid.toNatPow Real Real.instMonoid)) R
+                                                    (@OfNat.ofNat Nat 2 (instOfNatNat 2))));
+                                            let s :=
+                                              @HDiv.hDiv Real Real Real
+                                                (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) R δ;
+                                            And
+                                              (@Eq Nat (@Set.ncard KKM.OscillatoryKleinFan.Domain S)
+                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                              (And
+                                                (@HasSubset.Subset (Set KKM.OscillatoryKleinFan.Domain)
+                                                  (@Set.instHasSubset KKM.OscillatoryKleinFan.Domain) S
+                                                  (@Metric.closedBall KKM.OscillatoryKleinFan.Domain
+                                                    (@MetricSpace.toPseudoMetricSpace KKM.OscillatoryKleinFan.Domain
+                                                      (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ))
+                                                    KKM.OscillatoryChordHeight.center
+                                                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                      (@OfNat.ofNat Real 600
+                                                        (@instOfNatAtLeastTwo Real 600 Real.instNatCast ⋯))
+                                                      R)))
+                                                (∃ g,
+                                                  And
+                                                    (∀ (x y : KKM.OscillatoryKleinFan.Domain)
+                                                      (t : @Set.Elem Real unitInterval)
+                                                      (p : KKM.OscillatoryKleinFan.Domain),
+                                                      Iff
+                                                        (@Eq KKM.OscillatoryKleinFan.Domain
+                                                          (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                            KKM.OscillatoryKleinFan.Domain
+                                                            (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ) g x y t)
+                                                          p)
+                                                        (And
+                                                          (@Eq Real (d p x)
+                                                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                              (@Subtype.val Real
+                                                                (fun x =>
+                                                                  @Membership.mem Real (Set Real)
+                                                                    (@Set.instMembership Real) unitInterval x)
+                                                                t)
+                                                              (d x y)))
+                                                          (@Eq Real (d p y)
+                                                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                                                                (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne))
+                                                                (@Subtype.val Real
+                                                                  (fun x =>
+                                                                    @Membership.mem Real (Set Real)
+                                                                      (@Set.instMembership Real) unitInterval x)
+                                                                  t))
+                                                              (d x y)))))
+                                                    (And
+                                                      (∀ (x y : KKM.OscillatoryKleinFan.Domain)
+                                                        (u v : @Set.Elem Real unitInterval),
+                                                        @Eq Real
+                                                          (d
+                                                            (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                              KKM.OscillatoryKleinFan.Domain
+                                                              (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ) g x y u)
+                                                            (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                              KKM.OscillatoryKleinFan.Domain
+                                                              (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ) g x y
+                                                              v))
+                                                          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                                            (@abs Real Real.lattice Real.instAddGroup
+                                                              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                                                                (@Subtype.val Real
+                                                                  (fun x =>
+                                                                    @Membership.mem Real (Set Real)
+                                                                      (@Set.instMembership Real) unitInterval x)
+                                                                  u)
+                                                                (@Subtype.val Real
+                                                                  (fun x =>
+                                                                    @Membership.mem Real (Set Real)
+                                                                      (@Set.instMembership Real) unitInterval x)
+                                                                  v)))
+                                                            (d x y)))
+                                                      (And
+                                                        (∀
+                                                          (h :
+                                                            @KKM.InterpolationTreeClipping.Interpolation
+                                                              KKM.OscillatoryKleinFan.Domain
+                                                              (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ)),
+                                                          @Eq
+                                                            (KKM.OscillatoryKleinFan.Domain →
+                                                              KKM.OscillatoryKleinFan.Domain →
+                                                                @Set.Elem Real unitInterval →
+                                                                  KKM.OscillatoryKleinFan.Domain)
+                                                            (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                              KKM.OscillatoryKleinFan.Domain
+                                                              (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ) h)
+                                                            (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                              KKM.OscillatoryKleinFan.Domain
+                                                              (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ) g))
+                                                        (∃ P,
+                                                          And
+                                                            (@Eq KKM.OscillatoryMetric.X
+                                                              (@DFunLike.coe
+                                                                (@ContinuousLinearEquiv Real Real Real.semiring
+                                                                  Real.semiring
+                                                                  (@RingHom.id Real
+                                                                    (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                  (@RingHom.id Real
+                                                                    (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                  ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                  (@UniformSpace.toTopologicalSpace
+                                                                    KKM.OscillatoryCollarSplit.XE
+                                                                    (@PiLp.uniformSpace
+                                                                      (@OfNat.ofNat ENNReal 2
+                                                                        (@instOfNatAtLeastTwo ENNReal 2
+                                                                          (@AddMonoidWithOne.toNatCast ENNReal
+                                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                              ENNReal instENNRealAddCommMonoidWithOne))
+                                                                          PiLp.innerProductSpace._proof_2))
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                      (fun x => Real) fun i =>
+                                                                      @PseudoMetricSpace.toUniformSpace Real
+                                                                        Real.pseudoMetricSpace))
+                                                                  (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                    KKM.OscillatoryCollarSplit.XE
+                                                                    (@UniformSpace.toTopologicalSpace
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@PiLp.uniformSpace
+                                                                        (@OfNat.ofNat ENNReal 2
+                                                                          (@instOfNatAtLeastTwo ENNReal 2
+                                                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                                                              (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                ENNReal
+                                                                                instENNRealAddCommMonoidWithOne))
+                                                                            PiLp.innerProductSpace._proof_2))
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        (fun x => Real) fun i =>
+                                                                        @PseudoMetricSpace.toUniformSpace Real
+                                                                          Real.pseudoMetricSpace))
+                                                                    (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@PiLp.normedAddCommGroup
+                                                                        (@OfNat.ofNat ENNReal 2
+                                                                          (@instOfNatAtLeastTwo ENNReal 2
+                                                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                                                              (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                ENNReal
+                                                                                instENNRealAddCommMonoidWithOne))
+                                                                            PiLp.innerProductSpace._proof_2))
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        (fun x => Real) fact_one_le_two_ennreal
+                                                                        (Fin.fintype
+                                                                          (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        fun i => Real.normedAddCommGroup)))
+                                                                  KKM.OscillatoryMetric.X
+                                                                  (@Pi.topologicalSpace
+                                                                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                    (fun a => Real) fun i =>
+                                                                    @UniformSpace.toTopologicalSpace Real
+                                                                      (@PseudoMetricSpace.toUniformSpace Real
+                                                                        Real.pseudoMetricSpace))
+                                                                  (@Pi.addCommMonoid
+                                                                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                    (fun a => Real) fun i => Real.instAddCommMonoid)
+                                                                  (@WithLp.instModule
+                                                                    (@OfNat.ofNat ENNReal 2
+                                                                      (@instOfNatAtLeastTwo ENNReal 2
+                                                                        (@AddMonoidWithOne.toNatCast ENNReal
+                                                                          (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                            ENNReal instENNRealAddCommMonoidWithOne))
+                                                                        PiLp.innerProductSpace._proof_2))
+                                                                    Real
+                                                                    ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) →
+                                                                      (fun x => Real) i)
+                                                                    Real.semiring
+                                                                    (@NormedAddCommGroup.toAddCommGroup
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@PiLp.normedAddCommGroup
+                                                                        (@OfNat.ofNat ENNReal 2
+                                                                          (@instOfNatAtLeastTwo ENNReal 2
+                                                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                                                              (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                ENNReal
+                                                                                instENNRealAddCommMonoidWithOne))
+                                                                            PiLp.innerProductSpace._proof_2))
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        (fun x => Real) fact_one_le_two_ennreal
+                                                                        (Fin.fintype
+                                                                          (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        fun i => Real.normedAddCommGroup))
+                                                                    (@Pi.Function.module
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                      Real Real.semiring
+                                                                      (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                                                                        (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                          Real
+                                                                          (@Semiring.toNonUnitalSemiring Real
+                                                                            (@Ring.toSemiring Real Real.instRing))))
+                                                                      (@NormedSpace.toModule Real Real Real.normedField
+                                                                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                          Real
+                                                                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                            Real
+                                                                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                              Real
+                                                                              (@NormedCommRing.toSeminormedCommRing Real
+                                                                                Real.normedCommRing))))
+                                                                        (@InnerProductSpace.toNormedSpace Real Real
+                                                                          Real.instRCLike
+                                                                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                            Real
+                                                                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                              Real
+                                                                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                Real
+                                                                                (@NormedCommRing.toSeminormedCommRing
+                                                                                  Real Real.normedCommRing))))
+                                                                          (@RCLike.toInnerProductSpaceReal Real
+                                                                            Real.instRCLike)))))
+                                                                  (@Pi.Function.module
+                                                                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                    Real Real.semiring Real.instAddCommMonoid
+                                                                    (@NormedSpace.toModule Real Real Real.normedField
+                                                                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                        Real
+                                                                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                          Real
+                                                                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                            Real
+                                                                            (@NormedCommRing.toSeminormedCommRing Real
+                                                                              Real.normedCommRing))))
+                                                                      (@InnerProductSpace.toNormedSpace Real Real
+                                                                        Real.instRCLike
+                                                                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                          Real
+                                                                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                            Real
+                                                                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                              Real
+                                                                              (@NormedCommRing.toSeminormedCommRing Real
+                                                                                Real.normedCommRing))))
+                                                                        (@RCLike.toInnerProductSpaceReal Real
+                                                                          Real.instRCLike)))))
+                                                                KKM.OscillatoryCollarSplit.XE
+                                                                (fun x => KKM.OscillatoryMetric.X)
+                                                                (@EquivLike.toFunLike
+                                                                  (@ContinuousLinearEquiv Real Real Real.semiring
+                                                                    Real.semiring
+                                                                    (@RingHom.id Real
+                                                                      (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                    (@RingHom.id Real
+                                                                      (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                    ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                    (@UniformSpace.toTopologicalSpace
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@PiLp.uniformSpace
+                                                                        (@OfNat.ofNat ENNReal 2
+                                                                          (@instOfNatAtLeastTwo ENNReal 2
+                                                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                                                              (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                ENNReal
+                                                                                instENNRealAddCommMonoidWithOne))
+                                                                            PiLp.innerProductSpace._proof_2))
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        (fun x => Real) fun i =>
+                                                                        @PseudoMetricSpace.toUniformSpace Real
+                                                                          Real.pseudoMetricSpace))
+                                                                    (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@UniformSpace.toTopologicalSpace
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.uniformSpace
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fun i =>
+                                                                          @PseudoMetricSpace.toUniformSpace Real
+                                                                            Real.pseudoMetricSpace))
+                                                                      (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.normedAddCommGroup
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fact_one_le_two_ennreal
+                                                                          (Fin.fintype
+                                                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          fun i => Real.normedAddCommGroup)))
+                                                                    KKM.OscillatoryMetric.X
+                                                                    (@Pi.topologicalSpace
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                      (fun a => Real) fun i =>
+                                                                      @UniformSpace.toTopologicalSpace Real
+                                                                        (@PseudoMetricSpace.toUniformSpace Real
+                                                                          Real.pseudoMetricSpace))
+                                                                    (@Pi.addCommMonoid
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                      (fun a => Real) fun i => Real.instAddCommMonoid)
+                                                                    (@WithLp.instModule
+                                                                      (@OfNat.ofNat ENNReal 2
+                                                                        (@instOfNatAtLeastTwo ENNReal 2
+                                                                          (@AddMonoidWithOne.toNatCast ENNReal
+                                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                              ENNReal instENNRealAddCommMonoidWithOne))
+                                                                          PiLp.innerProductSpace._proof_2))
+                                                                      Real
+                                                                      ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) →
+                                                                        (fun x => Real) i)
+                                                                      Real.semiring
+                                                                      (@NormedAddCommGroup.toAddCommGroup
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.normedAddCommGroup
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fact_one_le_two_ennreal
+                                                                          (Fin.fintype
+                                                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          fun i => Real.normedAddCommGroup))
+                                                                      (@Pi.Function.module
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                        Real Real.semiring
+                                                                        (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                                                                          (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                            Real
+                                                                            (@Semiring.toNonUnitalSemiring Real
+                                                                              (@Ring.toSemiring Real Real.instRing))))
+                                                                        (@NormedSpace.toModule Real Real
+                                                                          Real.normedField
+                                                                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                            Real
+                                                                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                              Real
+                                                                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                Real
+                                                                                (@NormedCommRing.toSeminormedCommRing
+                                                                                  Real Real.normedCommRing))))
+                                                                          (@InnerProductSpace.toNormedSpace Real Real
+                                                                            Real.instRCLike
+                                                                            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                              Real
+                                                                              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                Real
+                                                                                (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                  Real
+                                                                                  (@NormedCommRing.toSeminormedCommRing
+                                                                                    Real Real.normedCommRing))))
+                                                                            (@RCLike.toInnerProductSpaceReal Real
+                                                                              Real.instRCLike)))))
+                                                                    (@Pi.Function.module
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                      Real Real.semiring Real.instAddCommMonoid
+                                                                      (@NormedSpace.toModule Real Real Real.normedField
+                                                                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                          Real
+                                                                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                            Real
+                                                                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                              Real
+                                                                              (@NormedCommRing.toSeminormedCommRing Real
+                                                                                Real.normedCommRing))))
+                                                                        (@InnerProductSpace.toNormedSpace Real Real
+                                                                          Real.instRCLike
+                                                                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                            Real
+                                                                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                              Real
+                                                                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                Real
+                                                                                (@NormedCommRing.toSeminormedCommRing
+                                                                                  Real Real.normedCommRing))))
+                                                                          (@RCLike.toInnerProductSpaceReal Real
+                                                                            Real.instRCLike)))))
+                                                                  KKM.OscillatoryCollarSplit.XE KKM.OscillatoryMetric.X
+                                                                  (@ContinuousLinearEquiv.equivLike Real Real
+                                                                    Real.semiring Real.semiring
+                                                                    (@RingHom.id Real
+                                                                      (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                    (@RingHom.id Real
+                                                                      (@Semiring.toNonAssocSemiring Real Real.semiring))
+                                                                    ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                    (@UniformSpace.toTopologicalSpace
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@PiLp.uniformSpace
+                                                                        (@OfNat.ofNat ENNReal 2
+                                                                          (@instOfNatAtLeastTwo ENNReal 2
+                                                                            (@AddMonoidWithOne.toNatCast ENNReal
+                                                                              (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                ENNReal
+                                                                                instENNRealAddCommMonoidWithOne))
+                                                                            PiLp.innerProductSpace._proof_2))
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                        (fun x => Real) fun i =>
+                                                                        @PseudoMetricSpace.toUniformSpace Real
+                                                                          Real.pseudoMetricSpace))
+                                                                    (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                      KKM.OscillatoryCollarSplit.XE
+                                                                      (@UniformSpace.toTopologicalSpace
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.uniformSpace
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fun i =>
+                                                                          @PseudoMetricSpace.toUniformSpace Real
+                                                                            Real.pseudoMetricSpace))
+                                                                      (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.normedAddCommGroup
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fact_one_le_two_ennreal
+                                                                          (Fin.fintype
+                                                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          fun i => Real.normedAddCommGroup)))
+                                                                    KKM.OscillatoryMetric.X
+                                                                    (@Pi.topologicalSpace
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                      (fun a => Real) fun i =>
+                                                                      @UniformSpace.toTopologicalSpace Real
+                                                                        (@PseudoMetricSpace.toUniformSpace Real
+                                                                          Real.pseudoMetricSpace))
+                                                                    (@Pi.addCommMonoid
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                      (fun a => Real) fun i => Real.instAddCommMonoid)
+                                                                    (@WithLp.instModule
+                                                                      (@OfNat.ofNat ENNReal 2
+                                                                        (@instOfNatAtLeastTwo ENNReal 2
+                                                                          (@AddMonoidWithOne.toNatCast ENNReal
+                                                                            (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                              ENNReal instENNRealAddCommMonoidWithOne))
+                                                                          PiLp.innerProductSpace._proof_2))
+                                                                      Real
+                                                                      ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) →
+                                                                        (fun x => Real) i)
+                                                                      Real.semiring
+                                                                      (@NormedAddCommGroup.toAddCommGroup
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (@PiLp.normedAddCommGroup
+                                                                          (@OfNat.ofNat ENNReal 2
+                                                                            (@instOfNatAtLeastTwo ENNReal 2
+                                                                              (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                  ENNReal
+                                                                                  instENNRealAddCommMonoidWithOne))
+                                                                              PiLp.innerProductSpace._proof_2))
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          (fun x => Real) fact_one_le_two_ennreal
+                                                                          (Fin.fintype
+                                                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                          fun i => Real.normedAddCommGroup))
+                                                                      (@Pi.Function.module
+                                                                        (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                        Real Real.semiring
+                                                                        (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                                                                          (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                            Real
+                                                                            (@Semiring.toNonUnitalSemiring Real
+                                                                              (@Ring.toSemiring Real Real.instRing))))
+                                                                        (@NormedSpace.toModule Real Real
+                                                                          Real.normedField
+                                                                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                            Real
+                                                                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                              Real
+                                                                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                Real
+                                                                                (@NormedCommRing.toSeminormedCommRing
+                                                                                  Real Real.normedCommRing))))
+                                                                          (@InnerProductSpace.toNormedSpace Real Real
+                                                                            Real.instRCLike
+                                                                            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                              Real
+                                                                              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                Real
+                                                                                (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                  Real
+                                                                                  (@NormedCommRing.toSeminormedCommRing
+                                                                                    Real Real.normedCommRing))))
+                                                                            (@RCLike.toInnerProductSpaceReal Real
+                                                                              Real.instRCLike)))))
+                                                                    (@Pi.Function.module
+                                                                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real
+                                                                      Real Real.semiring Real.instAddCommMonoid
+                                                                      (@NormedSpace.toModule Real Real Real.normedField
+                                                                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                          Real
+                                                                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                            Real
+                                                                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                              Real
+                                                                              (@NormedCommRing.toSeminormedCommRing Real
+                                                                                Real.normedCommRing))))
+                                                                        (@InnerProductSpace.toNormedSpace Real Real
+                                                                          Real.instRCLike
+                                                                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                            Real
+                                                                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                              Real
+                                                                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                Real
+                                                                                (@NormedCommRing.toSeminormedCommRing
+                                                                                  Real Real.normedCommRing))))
+                                                                          (@RCLike.toInnerProductSpaceReal Real
+                                                                            Real.instRCLike))))))
+                                                                KKM.OscillatoryCollarSplit.toCoordinates
+                                                                (@Subtype.val KKM.OscillatoryCollarSplit.XE
+                                                                  (fun p =>
+                                                                    @LT.lt Real Real.instLT
+                                                                      (@OfNat.ofNat Real 0
+                                                                        (@Zero.toOfNat0 Real Real.instZero))
+                                                                      (@DFunLike.coe
+                                                                        (@ContinuousLinearEquiv Real Real Real.semiring
+                                                                          Real.semiring
+                                                                          (@RingHom.id Real
+                                                                            (@Semiring.toNonAssocSemiring Real
+                                                                              Real.semiring))
+                                                                          (@RingHom.id Real
+                                                                            (@Semiring.toNonAssocSemiring Real
+                                                                              Real.semiring))
+                                                                          ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                          (@UniformSpace.toTopologicalSpace
+                                                                            KKM.OscillatoryCollarSplit.XE
+                                                                            (@PiLp.uniformSpace
+                                                                              (@OfNat.ofNat ENNReal 2
+                                                                                (@instOfNatAtLeastTwo ENNReal 2
+                                                                                  (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                    (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                      ENNReal
+                                                                                      instENNRealAddCommMonoidWithOne))
+                                                                                  PiLp.innerProductSpace._proof_2))
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              (fun x => Real) fun i =>
+                                                                              @PseudoMetricSpace.toUniformSpace Real
+                                                                                Real.pseudoMetricSpace))
+                                                                          (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                            KKM.OscillatoryCollarSplit.XE
+                                                                            (@UniformSpace.toTopologicalSpace
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@PiLp.uniformSpace
+                                                                                (@OfNat.ofNat ENNReal 2
+                                                                                  (@instOfNatAtLeastTwo ENNReal 2
+                                                                                    (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                        ENNReal
+                                                                                        instENNRealAddCommMonoidWithOne))
+                                                                                    PiLp.innerProductSpace._proof_2))
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                (fun x => Real) fun i =>
+                                                                                @PseudoMetricSpace.toUniformSpace Real
+                                                                                  Real.pseudoMetricSpace))
+                                                                            (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@PiLp.normedAddCommGroup
+                                                                                (@OfNat.ofNat ENNReal 2
+                                                                                  (@instOfNatAtLeastTwo ENNReal 2
+                                                                                    (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                        ENNReal
+                                                                                        instENNRealAddCommMonoidWithOne))
+                                                                                    PiLp.innerProductSpace._proof_2))
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                (fun x => Real) fact_one_le_two_ennreal
+                                                                                (Fin.fintype
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                fun i => Real.normedAddCommGroup)))
+                                                                          KKM.OscillatoryMetric.X
+                                                                          (@Pi.topologicalSpace
+                                                                            (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                            (fun a => Real) fun i =>
+                                                                            @UniformSpace.toTopologicalSpace Real
+                                                                              (@PseudoMetricSpace.toUniformSpace Real
+                                                                                Real.pseudoMetricSpace))
+                                                                          (@Pi.addCommMonoid
+                                                                            (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                            (fun a => Real) fun i =>
+                                                                            Real.instAddCommMonoid)
+                                                                          (@WithLp.instModule
+                                                                            (@OfNat.ofNat ENNReal 2
+                                                                              (@instOfNatAtLeastTwo ENNReal 2
+                                                                                (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                  (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                    ENNReal
+                                                                                    instENNRealAddCommMonoidWithOne))
+                                                                                PiLp.innerProductSpace._proof_2))
+                                                                            Real
+                                                                            ((i :
+                                                                                Fin
+                                                                                  (@OfNat.ofNat Nat 3
+                                                                                    (instOfNatNat 3))) →
+                                                                              (fun x => Real) i)
+                                                                            Real.semiring
+                                                                            (@NormedAddCommGroup.toAddCommGroup
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@PiLp.normedAddCommGroup
+                                                                                (@OfNat.ofNat ENNReal 2
+                                                                                  (@instOfNatAtLeastTwo ENNReal 2
+                                                                                    (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                        ENNReal
+                                                                                        instENNRealAddCommMonoidWithOne))
+                                                                                    PiLp.innerProductSpace._proof_2))
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                (fun x => Real) fact_one_le_two_ennreal
+                                                                                (Fin.fintype
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                fun i => Real.normedAddCommGroup))
+                                                                            (@Pi.Function.module
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              Real Real Real.semiring
+                                                                              (@NonUnitalNonAssocSemiring.toAddCommMonoid
+                                                                                Real
+                                                                                (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                                  Real
+                                                                                  (@Semiring.toNonUnitalSemiring Real
+                                                                                    (@Ring.toSemiring Real
+                                                                                      Real.instRing))))
+                                                                              (@NormedSpace.toModule Real Real
+                                                                                Real.normedField
+                                                                                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                  Real
+                                                                                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                    Real
+                                                                                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                      Real
+                                                                                      (@NormedCommRing.toSeminormedCommRing
+                                                                                        Real Real.normedCommRing))))
+                                                                                (@InnerProductSpace.toNormedSpace Real
+                                                                                  Real Real.instRCLike
+                                                                                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                    Real
+                                                                                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                      Real
+                                                                                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                        Real
+                                                                                        (@NormedCommRing.toSeminormedCommRing
+                                                                                          Real Real.normedCommRing))))
+                                                                                  (@RCLike.toInnerProductSpaceReal Real
+                                                                                    Real.instRCLike)))))
+                                                                          (@Pi.Function.module
+                                                                            (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                            Real Real Real.semiring
+                                                                            Real.instAddCommMonoid
+                                                                            (@NormedSpace.toModule Real Real
+                                                                              Real.normedField
+                                                                              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                Real
+                                                                                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                  Real
+                                                                                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                    Real
+                                                                                    (@NormedCommRing.toSeminormedCommRing
+                                                                                      Real Real.normedCommRing))))
+                                                                              (@InnerProductSpace.toNormedSpace Real
+                                                                                Real Real.instRCLike
+                                                                                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                  Real
+                                                                                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                    Real
+                                                                                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                      Real
+                                                                                      (@NormedCommRing.toSeminormedCommRing
+                                                                                        Real Real.normedCommRing))))
+                                                                                (@RCLike.toInnerProductSpaceReal Real
+                                                                                  Real.instRCLike)))))
+                                                                        KKM.OscillatoryCollarSplit.XE
+                                                                        (fun x => KKM.OscillatoryMetric.X)
+                                                                        (@EquivLike.toFunLike
+                                                                          (@ContinuousLinearEquiv Real Real
+                                                                            Real.semiring Real.semiring
+                                                                            (@RingHom.id Real
+                                                                              (@Semiring.toNonAssocSemiring Real
+                                                                                Real.semiring))
+                                                                            (@RingHom.id Real
+                                                                              (@Semiring.toNonAssocSemiring Real
+                                                                                Real.semiring))
+                                                                            ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                            (@UniformSpace.toTopologicalSpace
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@PiLp.uniformSpace
+                                                                                (@OfNat.ofNat ENNReal 2
+                                                                                  (@instOfNatAtLeastTwo ENNReal 2
+                                                                                    (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                        ENNReal
+                                                                                        instENNRealAddCommMonoidWithOne))
+                                                                                    PiLp.innerProductSpace._proof_2))
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                (fun x => Real) fun i =>
+                                                                                @PseudoMetricSpace.toUniformSpace Real
+                                                                                  Real.pseudoMetricSpace))
+                                                                            (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@UniformSpace.toTopologicalSpace
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.uniformSpace
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real) fun i =>
+                                                                                  @PseudoMetricSpace.toUniformSpace Real
+                                                                                    Real.pseudoMetricSpace))
+                                                                              (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.normedAddCommGroup
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real)
+                                                                                  fact_one_le_two_ennreal
+                                                                                  (Fin.fintype
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  fun i => Real.normedAddCommGroup)))
+                                                                            KKM.OscillatoryMetric.X
+                                                                            (@Pi.topologicalSpace
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              (fun a => Real) fun i =>
+                                                                              @UniformSpace.toTopologicalSpace Real
+                                                                                (@PseudoMetricSpace.toUniformSpace Real
+                                                                                  Real.pseudoMetricSpace))
+                                                                            (@Pi.addCommMonoid
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              (fun a => Real) fun i =>
+                                                                              Real.instAddCommMonoid)
+                                                                            (@WithLp.instModule
+                                                                              (@OfNat.ofNat ENNReal 2
+                                                                                (@instOfNatAtLeastTwo ENNReal 2
+                                                                                  (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                    (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                      ENNReal
+                                                                                      instENNRealAddCommMonoidWithOne))
+                                                                                  PiLp.innerProductSpace._proof_2))
+                                                                              Real
+                                                                              ((i :
+                                                                                  Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3))) →
+                                                                                (fun x => Real) i)
+                                                                              Real.semiring
+                                                                              (@NormedAddCommGroup.toAddCommGroup
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.normedAddCommGroup
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real)
+                                                                                  fact_one_le_two_ennreal
+                                                                                  (Fin.fintype
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  fun i => Real.normedAddCommGroup))
+                                                                              (@Pi.Function.module
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                Real Real Real.semiring
+                                                                                (@NonUnitalNonAssocSemiring.toAddCommMonoid
+                                                                                  Real
+                                                                                  (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                                    Real
+                                                                                    (@Semiring.toNonUnitalSemiring Real
+                                                                                      (@Ring.toSemiring Real
+                                                                                        Real.instRing))))
+                                                                                (@NormedSpace.toModule Real Real
+                                                                                  Real.normedField
+                                                                                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                    Real
+                                                                                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                      Real
+                                                                                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                        Real
+                                                                                        (@NormedCommRing.toSeminormedCommRing
+                                                                                          Real Real.normedCommRing))))
+                                                                                  (@InnerProductSpace.toNormedSpace Real
+                                                                                    Real Real.instRCLike
+                                                                                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                      Real
+                                                                                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                        Real
+                                                                                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                          Real
+                                                                                          (@NormedCommRing.toSeminormedCommRing
+                                                                                            Real Real.normedCommRing))))
+                                                                                    (@RCLike.toInnerProductSpaceReal
+                                                                                      Real Real.instRCLike)))))
+                                                                            (@Pi.Function.module
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              Real Real Real.semiring
+                                                                              Real.instAddCommMonoid
+                                                                              (@NormedSpace.toModule Real Real
+                                                                                Real.normedField
+                                                                                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                  Real
+                                                                                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                    Real
+                                                                                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                      Real
+                                                                                      (@NormedCommRing.toSeminormedCommRing
+                                                                                        Real Real.normedCommRing))))
+                                                                                (@InnerProductSpace.toNormedSpace Real
+                                                                                  Real Real.instRCLike
+                                                                                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                    Real
+                                                                                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                      Real
+                                                                                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                        Real
+                                                                                        (@NormedCommRing.toSeminormedCommRing
+                                                                                          Real Real.normedCommRing))))
+                                                                                  (@RCLike.toInnerProductSpaceReal Real
+                                                                                    Real.instRCLike)))))
+                                                                          KKM.OscillatoryCollarSplit.XE
+                                                                          KKM.OscillatoryMetric.X
+                                                                          (@ContinuousLinearEquiv.equivLike Real Real
+                                                                            Real.semiring Real.semiring
+                                                                            (@RingHom.id Real
+                                                                              (@Semiring.toNonAssocSemiring Real
+                                                                                Real.semiring))
+                                                                            (@RingHom.id Real
+                                                                              (@Semiring.toNonAssocSemiring Real
+                                                                                Real.semiring))
+                                                                            ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                                                                            (@UniformSpace.toTopologicalSpace
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@PiLp.uniformSpace
+                                                                                (@OfNat.ofNat ENNReal 2
+                                                                                  (@instOfNatAtLeastTwo ENNReal 2
+                                                                                    (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                      (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                        ENNReal
+                                                                                        instENNRealAddCommMonoidWithOne))
+                                                                                    PiLp.innerProductSpace._proof_2))
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                (fun x => Real) fun i =>
+                                                                                @PseudoMetricSpace.toUniformSpace Real
+                                                                                  Real.pseudoMetricSpace))
+                                                                            (@ENormedAddCommMonoid.toAddCommMonoid
+                                                                              KKM.OscillatoryCollarSplit.XE
+                                                                              (@UniformSpace.toTopologicalSpace
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.uniformSpace
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real) fun i =>
+                                                                                  @PseudoMetricSpace.toUniformSpace Real
+                                                                                    Real.pseudoMetricSpace))
+                                                                              (@NormedAddCommGroup.toENormedAddCommMonoid
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.normedAddCommGroup
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real)
+                                                                                  fact_one_le_two_ennreal
+                                                                                  (Fin.fintype
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  fun i => Real.normedAddCommGroup)))
+                                                                            KKM.OscillatoryMetric.X
+                                                                            (@Pi.topologicalSpace
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              (fun a => Real) fun i =>
+                                                                              @UniformSpace.toTopologicalSpace Real
+                                                                                (@PseudoMetricSpace.toUniformSpace Real
+                                                                                  Real.pseudoMetricSpace))
+                                                                            (@Pi.addCommMonoid
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              (fun a => Real) fun i =>
+                                                                              Real.instAddCommMonoid)
+                                                                            (@WithLp.instModule
+                                                                              (@OfNat.ofNat ENNReal 2
+                                                                                (@instOfNatAtLeastTwo ENNReal 2
+                                                                                  (@AddMonoidWithOne.toNatCast ENNReal
+                                                                                    (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                      ENNReal
+                                                                                      instENNRealAddCommMonoidWithOne))
+                                                                                  PiLp.innerProductSpace._proof_2))
+                                                                              Real
+                                                                              ((i :
+                                                                                  Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3))) →
+                                                                                (fun x => Real) i)
+                                                                              Real.semiring
+                                                                              (@NormedAddCommGroup.toAddCommGroup
+                                                                                KKM.OscillatoryCollarSplit.XE
+                                                                                (@PiLp.normedAddCommGroup
+                                                                                  (@OfNat.ofNat ENNReal 2
+                                                                                    (@instOfNatAtLeastTwo ENNReal 2
+                                                                                      (@AddMonoidWithOne.toNatCast
+                                                                                        ENNReal
+                                                                                        (@AddCommMonoidWithOne.toAddMonoidWithOne
+                                                                                          ENNReal
+                                                                                          instENNRealAddCommMonoidWithOne))
+                                                                                      PiLp.innerProductSpace._proof_2))
+                                                                                  (Fin
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  (fun x => Real)
+                                                                                  fact_one_le_two_ennreal
+                                                                                  (Fin.fintype
+                                                                                    (@OfNat.ofNat Nat 3
+                                                                                      (instOfNatNat 3)))
+                                                                                  fun i => Real.normedAddCommGroup))
+                                                                              (@Pi.Function.module
+                                                                                (Fin
+                                                                                  (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                                Real Real Real.semiring
+                                                                                (@NonUnitalNonAssocSemiring.toAddCommMonoid
+                                                                                  Real
+                                                                                  (@NonUnitalSemiring.toNonUnitalNonAssocSemiring
+                                                                                    Real
+                                                                                    (@Semiring.toNonUnitalSemiring Real
+                                                                                      (@Ring.toSemiring Real
+                                                                                        Real.instRing))))
+                                                                                (@NormedSpace.toModule Real Real
+                                                                                  Real.normedField
+                                                                                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                    Real
+                                                                                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                      Real
+                                                                                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                        Real
+                                                                                        (@NormedCommRing.toSeminormedCommRing
+                                                                                          Real Real.normedCommRing))))
+                                                                                  (@InnerProductSpace.toNormedSpace Real
+                                                                                    Real Real.instRCLike
+                                                                                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                      Real
+                                                                                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                        Real
+                                                                                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                          Real
+                                                                                          (@NormedCommRing.toSeminormedCommRing
+                                                                                            Real Real.normedCommRing))))
+                                                                                    (@RCLike.toInnerProductSpaceReal
+                                                                                      Real Real.instRCLike)))))
+                                                                            (@Pi.Function.module
+                                                                              (Fin
+                                                                                (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+                                                                              Real Real Real.semiring
+                                                                              Real.instAddCommMonoid
+                                                                              (@NormedSpace.toModule Real Real
+                                                                                Real.normedField
+                                                                                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                  Real
+                                                                                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                    Real
+                                                                                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                      Real
+                                                                                      (@NormedCommRing.toSeminormedCommRing
+                                                                                        Real Real.normedCommRing))))
+                                                                                (@InnerProductSpace.toNormedSpace Real
+                                                                                  Real Real.instRCLike
+                                                                                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup
+                                                                                    Real
+                                                                                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+                                                                                      Real
+                                                                                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing
+                                                                                        Real
+                                                                                        (@NormedCommRing.toSeminormedCommRing
+                                                                                          Real Real.normedCommRing))))
+                                                                                  (@RCLike.toInnerProductSpaceReal Real
+                                                                                    Real.instRCLike))))))
+                                                                        KKM.OscillatoryCollarSplit.toCoordinates p
+                                                                        (@OfNat.ofNat
+                                                                          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) 1
+                                                                          (@Fin.instOfNat
+                                                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3))
+                                                                            KKM.OscillatoryKleinFan.hor._proof_5✝ 1))))
+                                                                  P))
+                                                              (@Matrix.vecCons Real
+                                                                (Nat.succ (@OfNat.ofNat Nat 0 (instOfNatNat 0))).succ
+                                                                (@OfNat.ofNat Real 0
+                                                                  (@Zero.toOfNat0 Real Real.instZero))
+                                                                (@Matrix.vecCons Real
+                                                                  (Nat.succ (@OfNat.ofNat Nat 0 (instOfNatNat 0)))
+                                                                  (@OfNat.ofNat Real 1
+                                                                    (@One.toOfNat1 Real Real.instOne))
+                                                                  (@Matrix.vecCons Real
+                                                                    (@OfNat.ofNat Nat 0 (instOfNatNat 0))
+                                                                    (@HMul.hMul Real Real Real
+                                                                      (@instHMul Real Real.instMul)
+                                                                      (@HMul.hMul Real Real Real
+                                                                        (@instHMul Real Real.instMul)
+                                                                        (@HMul.hMul Real Real Real
+                                                                          (@instHMul Real Real.instMul) fan a)
+                                                                        δ)
+                                                                      (@HPow.hPow Real Nat Real
+                                                                        (@instHPow Real Nat
+                                                                          (@Monoid.toNatPow Real Real.instMonoid))
+                                                                        R (@OfNat.ofNat Nat 2 (instOfNatNat 2))))
+                                                                    (@Matrix.vecEmpty Real)))))
+                                                            (And
+                                                              (∃ j,
+                                                                @Membership.mem KKM.OscillatoryKleinFan.Domain
+                                                                  (Set KKM.OscillatoryKleinFan.Domain)
+                                                                  (@Set.instMembership KKM.OscillatoryKleinFan.Domain)
+                                                                  (@KKM.HullStageDescent.stage
+                                                                    KKM.OscillatoryKleinFan.Domain
+                                                                    (@KKM.InterpolationTreeClipping.Interpolation.interp
+                                                                      KKM.OscillatoryKleinFan.Domain
+                                                                      (@KKM.OscillatoryHadamard.lengthMetric a δ ha hδ)
+                                                                      g)
+                                                                    S j)
+                                                                  (z δ))
+                                                              (And
+                                                                (@LE.le Real Real.instLE (d P (z δ))
+                                                                  (@HMul.hMul Real Real Real
+                                                                    (@instHMul Real Real.instMul)
+                                                                    (@HMul.hMul Real Real Real
+                                                                      (@instHMul Real Real.instMul)
+                                                                      (@HMul.hMul Real Real Real
+                                                                        (@instHMul Real Real.instMul)
+                                                                        (@OfNat.ofNat Real 670
+                                                                          (@instOfNatAtLeastTwo Real 670
+                                                                            Real.instNatCast ⋯))
+                                                                        a)
+                                                                      (@HPow.hPow Real Nat Real
+                                                                        (@instHPow Real Nat
+                                                                          (@Monoid.toNatPow Real Real.instMonoid))
+                                                                        δ (@OfNat.ofNat Nat 2 (instOfNatNat 2))))
+                                                                    R))
+                                                                (And
+                                                                  (∀ {V : Type} [inst : Fintype V]
+                                                                    (D :
+                                                                      @Excursion.Publication.Program
+                                                                        KKM.OscillatoryKleinFan.Domain d S V),
+                                                                    And
+                                                                      (∃ L T w out,
+                                                                        And
+                                                                          (@Excursion.Witness.Tape.Realizes
+                                                                            (@Fintype.card V inst) L
+                                                                            KKM.OscillatoryKleinFan.Domain
+                                                                            (@KKM.OscillatoryHadamard.lengthMetric a δ
+                                                                              ha hδ)
+                                                                            T g w)
+                                                                          (And
+                                                                            (∀ i ∉ L,
+                                                                              @Membership.mem
+                                                                                KKM.OscillatoryKleinFan.Domain
+                                                                                (Set KKM.OscillatoryKleinFan.Domain)
+                                                                                (@Set.instMembership
+                                                                                  KKM.OscillatoryKleinFan.Domain)
+                                                                                S (w i))
+                                                                            (And
+                                                                              (@Eq KKM.OscillatoryKleinFan.Domain
+                                                                                (w out)
+                                                                                (@Excursion.Publication.Program.val
+                                                                                  KKM.OscillatoryKleinFan.Domain d S V D
+                                                                                  (@Excursion.Publication.Program.out
+                                                                                    KKM.OscillatoryKleinFan.Domain d S V
+                                                                                    D)))
+                                                                              (@Eq Nat
+                                                                                (@Finset.card
+                                                                                  (Fin (@Fintype.card V inst)) L)
+                                                                                (@Excursion.Publication.Program.cost
+                                                                                  KKM.OscillatoryKleinFan.Domain V inst
+                                                                                  d S D)))))
+                                                                      (∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                                                        @LE.le Real Real.instLE (d P y)
+                                                                            (@HMul.hMul Real Real Real
+                                                                              (@instHMul Real Real.instMul)
+                                                                              (@HMul.hMul Real Real Real
+                                                                                (@instHMul Real Real.instMul)
+                                                                                (@HMul.hMul Real Real Real
+                                                                                  (@instHMul Real Real.instMul)
+                                                                                  (@OfNat.ofNat Real 670
+                                                                                    (@instOfNatAtLeastTwo Real 670
+                                                                                      Real.instNatCast ⋯))
+                                                                                  a)
+                                                                                (@HPow.hPow Real Nat Real
+                                                                                  (@instHPow Real Nat
+                                                                                    (@Monoid.toNatPow Real
+                                                                                      Real.instMonoid))
+                                                                                  δ
+                                                                                  (@OfNat.ofNat Nat 2
+                                                                                    (instOfNatNat 2))))
+                                                                              R) →
+                                                                          @LE.le Real Real.instLE
+                                                                              (d
+                                                                                (@Excursion.Publication.Program.val
+                                                                                  KKM.OscillatoryKleinFan.Domain d S V D
+                                                                                  (@Excursion.Publication.Program.out
+                                                                                    KKM.OscillatoryKleinFan.Domain d S V
+                                                                                    D))
+                                                                                y)
+                                                                              tol →
+                                                                            @LT.lt Real Real.instLT
+                                                                              (@HMul.hMul Real Real Real
+                                                                                (@instHMul Real Real.instMul)
+                                                                                (@HPow.hPow Real Real Real
+                                                                                  (@instHPow Real Real Real.instPow)
+                                                                                  (@HDiv.hDiv Real Real Real
+                                                                                    (@instHDiv Real
+                                                                                      (@DivInvMonoid.toDiv Real
+                                                                                        Real.instDivInvMonoid))
+                                                                                    (Real.log s) K)
+                                                                                  (@Inv.inv Real Real.instInv
+                                                                                    (@OfNat.ofNat Real 5000
+                                                                                      (@instOfNatAtLeastTwo Real 5000
+                                                                                        Real.instNatCast ⋯))))
+                                                                                (@HPow.hPow Real Nat Real
+                                                                                  (@instHPow Real Nat
+                                                                                    (@Monoid.toNatPow Real
+                                                                                      Real.instMonoid))
+                                                                                  s
+                                                                                  (@OfNat.ofNat Nat 3
+                                                                                    (instOfNatNat 3))))
+                                                                              (@Nat.cast Real Real.instNatCast
+                                                                                (@Excursion.Publication.Program.cost
+                                                                                  KKM.OscillatoryKleinFan.Domain V inst
+                                                                                  d S D))))
+                                                                  (And
+                                                                    (@IsLeast Nat instLENat
+                                                                      (@Excursion.Publication.Costs
+                                                                        KKM.OscillatoryKleinFan.Domain d S (z δ) tol)
+                                                                      (Nδ δ))
+                                                                    (@LT.lt Real Real.instLT
+                                                                      (@HMul.hMul Real Real Real
+                                                                        (@instHMul Real Real.instMul)
+                                                                        (@HPow.hPow Real Real Real
+                                                                          (@instHPow Real Real Real.instPow)
+                                                                          (@HDiv.hDiv Real Real Real
+                                                                            (@instHDiv Real
+                                                                              (@DivInvMonoid.toDiv Real
+                                                                                Real.instDivInvMonoid))
+                                                                            (Real.log s) K)
+                                                                          (@Inv.inv Real Real.instInv
+                                                                            (@OfNat.ofNat Real 5000
+                                                                              (@instOfNatAtLeastTwo Real 5000
+                                                                                Real.instNatCast ⋯))))
+                                                                        (@HPow.hPow Real Nat Real
+                                                                          (@instHPow Real Nat
+                                                                            (@Monoid.toNatPow Real Real.instMonoid))
+                                                                          s (@OfNat.ofNat Nat 3 (instOfNatNat 3))))
+                                                                      (@Nat.cast Real Real.instNatCast
+                                                                        (Nδ δ)))))))))))))
+                                    (@Filter.Tendsto Real Real
+                                      (fun δ =>
+                                        @HDiv.hDiv Real Real Real
+                                          (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                                          (@Nat.cast Real Real.instNatCast (Nδ δ))
+                                          (@HPow.hPow Real Nat Real
+                                            (@instHPow Real Nat (@Monoid.toNatPow Real Real.instMonoid))
+                                            (@HDiv.hDiv Real Real Real
+                                              (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) R δ)
+                                            (@OfNat.ofNat Nat 3 (instOfNatNat 3))))
+                                      (@nhdsWithin Real
+                                        (@UniformSpace.toTopologicalSpace Real
+                                          (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                                        (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+                                        (@Set.Ioi Real Real.instPreorder
+                                          (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))))
+                                      (@Filter.atTop Real Real.instPreorder)))))))
+def KKM.OscillatoryHadamard.lengthMetric : {a δ : Real} →
+  @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+      a →
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+        (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+          (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+        δ →
+      MetricSpace KKM.OscillatoryKleinFan.Domain :=
+fun {a δ} ha hδ =>
+  @MetricSpace.ofDistTopology KKM.OscillatoryKleinFan.Domain
+    (@instTopologicalSpaceSubtype KKM.OscillatoryCollarSplit.XE
+      (fun p =>
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+          (@DFunLike.coe
+            (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+              (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                (@PiLp.uniformSpace
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                  @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+              KKM.OscillatoryMetric.X
+              (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@WithLp.instModule
+                (@OfNat.ofNat ENNReal 2
+                  (@instOfNatAtLeastTwo ENNReal 2
+                    (@AddMonoidWithOne.toNatCast ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_2))
+                Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                    (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                      (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                Real.instAddCommMonoid
+                (@NormedSpace.toModule Real Real Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                  (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+            KKM.OscillatoryCollarSplit.XE (fun x => KKM.OscillatoryMetric.X)
+            (@EquivLike.toFunLike
+              (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              KKM.OscillatoryCollarSplit.XE KKM.OscillatoryMetric.X
+              (@ContinuousLinearEquiv.equivLike Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))))))
+            KKM.OscillatoryCollarSplit.toCoordinates p
+            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) 1
+              (@Fin.instOfNat (@OfNat.ofNat Nat 3 (instOfNatNat 3)) KKM.OscillatoryKleinFan.hor._proof_5✝ 1))))
+      (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+        (@PiLp.uniformSpace
+          (@OfNat.ofNat ENNReal 2
+            (@instOfNatAtLeastTwo ENNReal 2
+              (@AddMonoidWithOne.toNatCast ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_2))
+          (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+          @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)))
+    (KKM.OscillatoryHadamard.lengthDist a δ) ⋯ ⋯ ⋯ ⋯ ⋯
+def KKM.OscillatoryHadamard.lengthDist : Real →
+  Real → KKM.OscillatoryKleinFan.Domain → KKM.OscillatoryKleinFan.Domain → Real :=
+fun a δ p q =>
+  @KKM.AmbientChartDistance.piecewiseLengthDistance KKM.OscillatoryCollarSplit.XE
+    (@PiLp.normedAddCommGroup
+      (@OfNat.ofNat ENNReal 2
+        (@instOfNatAtLeastTwo ENNReal 2
+          (@AddMonoidWithOne.toNatCast ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+          PiLp.innerProductSpace._proof_2))
+      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)
+    (@PiLp.innerProductSpace Real Real.instRCLike (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3)))
+      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) (fun i => Real.normedAddCommGroup) fun i =>
+      @RCLike.toInnerProductSpaceReal Real Real.instRCLike)
+    (KKM.OscillatoryHadamard.met✝ a δ) (KKM.OscillatoryHadamard.U✝ a δ)
+    (@Subtype.val KKM.OscillatoryCollarSplit.XE
+      (fun p =>
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+          (@DFunLike.coe
+            (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+              (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                (@PiLp.uniformSpace
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                  @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+              KKM.OscillatoryMetric.X
+              (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@WithLp.instModule
+                (@OfNat.ofNat ENNReal 2
+                  (@instOfNatAtLeastTwo ENNReal 2
+                    (@AddMonoidWithOne.toNatCast ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_2))
+                Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                    (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                      (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                Real.instAddCommMonoid
+                (@NormedSpace.toModule Real Real Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                  (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+            KKM.OscillatoryCollarSplit.XE (fun x => KKM.OscillatoryMetric.X)
+            (@EquivLike.toFunLike
+              (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              KKM.OscillatoryCollarSplit.XE KKM.OscillatoryMetric.X
+              (@ContinuousLinearEquiv.equivLike Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))))))
+            KKM.OscillatoryCollarSplit.toCoordinates p
+            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) 1
+              (@Fin.instOfNat (@OfNat.ofNat Nat 3 (instOfNatNat 3)) KKM.OscillatoryKleinFan.hor._proof_5✝ 1))))
+      p)
+    (@Subtype.val KKM.OscillatoryCollarSplit.XE
+      (fun p =>
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+          (@DFunLike.coe
+            (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+              (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                (@PiLp.uniformSpace
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                  @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+              KKM.OscillatoryMetric.X
+              (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                Real.instAddCommMonoid)
+              (@WithLp.instModule
+                (@OfNat.ofNat ENNReal 2
+                  (@instOfNatAtLeastTwo ENNReal 2
+                    (@AddMonoidWithOne.toNatCast ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_2))
+                Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.normedAddCommGroup
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                    (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                    (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                      (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                Real.instAddCommMonoid
+                (@NormedSpace.toModule Real Real Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                  (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+            KKM.OscillatoryCollarSplit.XE (fun x => KKM.OscillatoryMetric.X)
+            (@EquivLike.toFunLike
+              (@ContinuousLinearEquiv Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+              KKM.OscillatoryCollarSplit.XE KKM.OscillatoryMetric.X
+              (@ContinuousLinearEquiv.equivLike Real Real Real.semiring Real.semiring
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+                (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ KKM.OscillatoryCollarSplit.XE
+                (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                  (@PiLp.uniformSpace
+                    (@OfNat.ofNat ENNReal 2
+                      (@instOfNatAtLeastTwo ENNReal 2
+                        (@AddMonoidWithOne.toNatCast ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_2))
+                    (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                    @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@ENormedAddCommMonoid.toAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                  (@UniformSpace.toTopologicalSpace KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.uniformSpace
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fun i =>
+                      @PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup)))
+                KKM.OscillatoryMetric.X
+                (@Pi.topologicalSpace (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                (@Pi.addCommMonoid (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun a => Real) fun i =>
+                  Real.instAddCommMonoid)
+                (@WithLp.instModule
+                  (@OfNat.ofNat ENNReal 2
+                    (@instOfNatAtLeastTwo ENNReal 2
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_2))
+                  Real ((i : Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) → (fun x => Real) i) Real.semiring
+                  (@NormedAddCommGroup.toAddCommGroup KKM.OscillatoryCollarSplit.XE
+                    (@PiLp.normedAddCommGroup
+                      (@OfNat.ofNat ENNReal 2
+                        (@instOfNatAtLeastTwo ENNReal 2
+                          (@AddMonoidWithOne.toNatCast ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instENNRealAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_2))
+                      (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) (fun x => Real) fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat Nat 3 (instOfNatNat 3))) fun i => Real.normedAddCommGroup))
+                  (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                      (@NonUnitalSemiring.toNonUnitalNonAssocSemiring Real
+                        (@Semiring.toNonUnitalSemiring Real (@Ring.toSemiring Real Real.instRing))))
+                    (@NormedSpace.toModule Real Real Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                              (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))))
+                (@Pi.Function.module (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) Real Real Real.semiring
+                  Real.instAddCommMonoid
+                  (@NormedSpace.toModule Real Real Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                            (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))))))
+            KKM.OscillatoryCollarSplit.toCoordinates p
+            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) 1
+              (@Fin.instOfNat (@OfNat.ofNat Nat 3 (instOfNatNat 3)) KKM.OscillatoryKleinFan.hor._proof_5✝ 1))))
+      q)
+def KKM.OscillatoryMetric.cutoff : KKM.OscillatoryMetric.X → Real :=
+fun p =>
+  @ContDiffBump.toFun Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+    KKM.OscillatoryMetric.cutoff._proof_6 (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero))
+    KKM.OscillatoryMetric.bump✝ (KKM.OscillatoryMetric.radiusSq p)
+'Excursion.Publication.reusable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KKM.OscillatoryHadamard.lengthMetric_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KKM.OscillatoryMetric.sectional_pinching' depends on axioms: [propext, Classical.choice, Quot.sound]

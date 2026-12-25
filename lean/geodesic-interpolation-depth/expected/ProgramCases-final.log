@@ -1,0 +1,56 @@
+@programs : ∀ {M : Type} [inst : MetricSpace M] {S : Set M} (g : Interpolation M),
+  (∀ (x y p : M) (t : ↑I), dist p x = ↑t * dist x y → dist p y = (1 - ↑t) * dist x y → g.interp x y t = p) →
+    Compiles g S
+@attained : ∀ {M : Type} [inst : MetricSpace M] {S : Set M} (g : Interpolation M) {j : ℕ} {y : M},
+  y ∈ KKM.HullStageDescent.stage g.interp S j →
+    ∀ {tol : ℝ}, 0 ≤ tol → IsLeast (Costs dist S y tol) (minimum dist S y tol)
+reusable_bound : ∃ a₁ > 0,
+  ∃ fan > 0,
+    ∃ R₁ > 0,
+      ∃ G,
+        0 ≤ G ∧
+          let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+          1 ≤ K ∧
+            ∀ (a : ℝ),
+              0 < a →
+                a ≤ a₁ →
+                  ∃ (ha : a ∈ Set.Icc 0 1),
+                    ∀ (R : ℝ),
+                      0 < R →
+                        R ≤ R₁ →
+                          let S := KKM.OscillatoryKleinFan.seeds R;
+                          ∃ z Nδ,
+                            (∀ (δ : ℝ),
+                                0 < δ →
+                                  Real.exp K ≤ R / δ →
+                                    ∃ (hδ : δ ∈ Set.Icc 0 1),
+                                      let d := KKM.OscillatoryHadamard.lengthDist a δ;
+                                      let tol := fan / 64 * (a * δ * R ^ 2);
+                                      let s := R / δ;
+                                      S.ncard = 3 ∧
+                                        S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                          ∃ g,
+                                            (∀ (x y : KKM.OscillatoryKleinFan.Domain) (t : ↑I)
+                                                (p : KKM.OscillatoryKleinFan.Domain),
+                                                g.interp x y t = p ↔ d p x = ↑t * d x y ∧ d p y = (1 - ↑t) * d x y) ∧
+                                              (∀ (x y : KKM.OscillatoryKleinFan.Domain) (u v : ↑I),
+                                                  d (g.interp x y u) (g.interp x y v) = |↑u - ↑v| * d x y) ∧
+                                                (∀ (h : Interpolation KKM.OscillatoryKleinFan.Domain),
+                                                    h.interp = g.interp) ∧
+                                                  ∃ P,
+                                                    KKM.OscillatoryCollarSplit.toCoordinates ↑P =
+                                                        ![0, 1, fan * a * δ * R ^ 2] ∧
+                                                      (∃ j, z δ ∈ KKM.HullStageDescent.stage g.interp S j) ∧
+                                                        d P (z δ) ≤ 670 * a * δ ^ 2 * R ∧
+                                                          (∀ {V : Type} [inst : Fintype V] (D : Program d S V),
+                                                              (∃ L T w out,
+                                                                  T.Realizes g w ∧
+                                                                    (∀ i ∉ L, w i ∈ S) ∧
+                                                                      w out = D.val D.out ∧ L.card = D.cost) ∧
+                                                                ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                                                  d P y ≤ 670 * a * δ ^ 2 * R →
+                                                                    d (D.val D.out) y ≤ tol →
+                                                                      (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑D.cost) ∧
+                                                            IsLeast (Costs d S (z δ) tol) (Nδ δ) ∧
+                                                              (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑(Nδ δ)) ∧
+                              Filter.Tendsto (fun δ => ↑(Nδ δ) / (R / δ) ^ 3) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop

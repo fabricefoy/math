@@ -1,0 +1,245 @@
+Excursion.Publication.speeds {M : Type} [MetricSpace M] (g : KKM.InterpolationTreeClipping.Interpolation M) :
+  KKM.InterpolationTreeClipping.EndpointSpeed g
+Excursion.Publication.identify {M : Type} [MetricSpace M] (g : KKM.InterpolationTreeClipping.Interpolation M)
+  (hc : KKM.InterpolationTreeClipping.CatZeroVertexComparison g) (x y p : M) (t : ↑unitInterval)
+  (hx : dist p x = ↑t * dist x y) (hy : dist p y = (1 - ↑t) * dist x y) : g.interp x y t = p
+Excursion.Publication.unique_witness :
+  ∃ a₀ > 0,
+    ∀ (a δ : ℝ) (ha : a ∈ Set.Icc 0 1) (hδ : δ ∈ Set.Icc 0 1),
+      a ≤ a₀ →
+        0 < δ →
+          ∀ (h : KKM.InterpolationTreeClipping.Interpolation KKM.OscillatoryKleinFan.Domain)
+            (x y p : KKM.OscillatoryKleinFan.Domain) (t : ↑unitInterval),
+            KKM.OscillatoryHadamard.lengthDist a δ p x = ↑t * KKM.OscillatoryHadamard.lengthDist a δ x y →
+              KKM.OscillatoryHadamard.lengthDist a δ p y = (1 - ↑t) * KKM.OscillatoryHadamard.lengthDist a δ x y →
+                h.interp x y t = p
+Excursion.Publication.compile {M : Type} [MetricSpace M] {N : ℕ} (g : KKM.InterpolationTreeClipping.Interpolation M)
+  (S : Set M) (op : Fin N → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N))) (z : Fin N → M)
+  (out : Fin N) (gen : ∀ (i : Fin N), op i = none → z i ∈ S)
+  (run :
+    ∀ (i : Fin N) (t : KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N)),
+      op i = some t → t.left < i ∧ t.right < i ∧ z i = g.interp (z t.left) (z t.right) t.fraction) :
+  ∃ L D y o, D.Realizes g y ∧ (∀ i ∉ L, y i ∈ S) ∧ y o = z out ∧ L.card = (Excursion.Publication.charged op).card
+Excursion.Publication.numbering {V : Type} [Fintype V]
+  {op : V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)} (h : Excursion.Publication.acyclic op) :
+  ∃ e, ∀ (i j : V), Excursion.Publication.parent op j i → e j < e i
+Excursion.Publication.programs {M : Type} [MetricSpace M] {S : Set M}
+  (g : KKM.InterpolationTreeClipping.Interpolation M)
+  (hg :
+    ∀ (x y p : M) (t : ↑unitInterval), dist p x = ↑t * dist x y → dist p y = (1 - ↑t) * dist x y → g.interp x y t = p) :
+  Excursion.Publication.Compiles g S
+Excursion.Publication.divides {M : Type} [MetricSpace M] (g : KKM.InterpolationTreeClipping.Interpolation M)
+  (hg :
+    ∀ (x y p : M) (t : ↑unitInterval), dist p x = ↑t * dist x y → dist p y = (1 - ↑t) * dist x y → g.interp x y t = p) :
+  Excursion.Publication.Division dist g.interp
+Excursion.Publication.attainable {M : Type} [MetricSpace M] {S : Set M}
+  (g : KKM.InterpolationTreeClipping.Interpolation M) {j : ℕ} {y : M} (hy : y ∈ KKM.HullStageDescent.stage g.interp S j)
+  {tol : ℝ} (htol : 0 ≤ tol) : (Excursion.Publication.Costs dist S y tol).Nonempty
+Excursion.Publication.attained {M : Type} [MetricSpace M] {S : Set M}
+  (g : KKM.InterpolationTreeClipping.Interpolation M) {j : ℕ} {y : M} (hy : y ∈ KKM.HullStageDescent.stage g.interp S j)
+  {tol : ℝ} (htol : 0 ≤ tol) :
+  IsLeast (Excursion.Publication.Costs dist S y tol) (Excursion.Publication.minimum dist S y tol)
+Excursion.Witness.metric_trace_replay :
+  ∃ a₀ > 0,
+    ∃ fan > 0,
+      ∃ R₀ > 0,
+        ∀ (a δ s : ℝ) (ha : a ∈ Excursion.Witness.J✝) (hδ : δ ∈ Excursion.Witness.J✝),
+          a ≤ a₀ →
+            0 < a →
+              ∀ (_hdp : 0 < δ),
+                δ ≤ 1 / 2 →
+                  1 ≤ s →
+                    δ * s ≤ R₀ →
+                      δ * s ≤ 1 / 100000 →
+                        fan * (δ * s) ≤ 1 →
+                          128 * (1 + 670) ≤ fan * s →
+                            ∃ g,
+                              KKM.InterpolationTreeClipping.CatZeroVertexComparison g ∧
+                                ∃ S,
+                                  S = KKM.OscillatoryKleinFan.seeds (δ * s) ∧
+                                    S.ncard = 3 ∧
+                                      S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * (δ * s)) ∧
+                                        (∃ m,
+                                            ∃ v ∈ KKM.HullStageDescent.stage g.interp S m,
+                                              dist (KKM.OscillatoryDepthLowerBound.apex✝ (fan * a * δ * (δ * s) ^ 2))
+                                                  v ≤
+                                                670 * a * δ ^ 2 * (δ * s)) ∧
+                                          ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                            dist (KKM.OscillatoryDepthLowerBound.apex✝ (fan * a * δ * (δ * s) ^ 2)) y ≤
+                                                670 * a * δ ^ 2 * (δ * s) →
+                                              ∀ {N : ℕ} {L : Finset (Fin N)}
+                                                {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                                {D : Excursion.Witness.Tape N L} {out : Fin N} {A u C h : ℝ},
+                                                D.Realizes g z →
+                                                  (∀ i ∉ L, z i ∈ S) →
+                                                    D.Recipe δ s A 600 u C →
+                                                      dist (z out) y ≤ fan / 64 * (a * δ * (δ * s) ^ 2) →
+                                                        8 ≤ fan * s ^ 2 →
+                                                          16 * 600 * (32 * 600 + 2) * (100 * 600 ^ 2 + 1) * (δ * s) ≤
+                                                              fan / 16 →
+                                                            1600 * (1 + C) * 600 ^ 2 ≤ fan * s →
+                                                              64 * (5 * u) ≤ h →
+                                                                h ≤ fan / 8 →
+                                                                  0 < h →
+                                                                    ∃ w,
+                                                                      (∀ (i : Fin N), 0 ≤ w i) ∧
+                                                                        D.Balance out w ∧
+                                                                          ∃ V,
+                                                                            V.L'.card ≤ L.card ∧
+                                                                              ∃ (hn :
+                                                                                (Excursion.Witness.Plateau.chosen V.tape
+                                                                                    ⋯ ⋯ δ s A 600 u C).Nonempty),
+                                                                                let R := V.tape.replay ⋯ ⋯ _hdp ⋯ ⋯ hn;
+                                                                                ∃ Q, ⋯
+Excursion.Witness.metric_launch_replay :
+  ∃ a₀ > 0,
+    ∃ fan > 0,
+      ∃ R₀ > 0,
+        ∀ (a δ s : ℝ) (ha : a ∈ Set.Icc 0 1) (hδ : δ ∈ Set.Icc 0 1),
+          a ≤ a₀ →
+            0 < a →
+              ∀ (_hdp : 0 < δ),
+                δ ≤ 1 / 2 →
+                  1 ≤ s →
+                    δ * s ≤ R₀ →
+                      δ * s ≤ 1 / 100000 →
+                        fan * (δ * s) ≤ 1 →
+                          128 * (1 + 670) ≤ fan * s →
+                            ∃ g,
+                              KKM.InterpolationTreeClipping.CatZeroVertexComparison g ∧
+                                ∃ S,
+                                  S = KKM.OscillatoryKleinFan.seeds (δ * s) ∧
+                                    S.ncard = 3 ∧
+                                      S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * (δ * s)) ∧
+                                        (∃ m,
+                                            ∃ v ∈ KKM.HullStageDescent.stage g.interp S m,
+                                              dist (KKM.OscillatoryDepthLowerBound.apex✝ (fan * a * δ * (δ * s) ^ 2))
+                                                  v ≤
+                                                670 * a * δ ^ 2 * (δ * s)) ∧
+                                          ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                            dist (KKM.OscillatoryDepthLowerBound.apex✝ (fan * a * δ * (δ * s) ^ 2)) y ≤
+                                                670 * a * δ ^ 2 * (δ * s) →
+                                              ∀ {N : ℕ} {L : Finset (Fin N)}
+                                                {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                                {D : Excursion.Witness.Tape N L} {out : Fin N} {A u C h : ℝ},
+                                                D.Realizes g z →
+                                                  (∀ i ∉ L, z i ∈ S) →
+                                                    D.Recipe δ s A 600 u C →
+                                                      dist (z out) y ≤ fan / 64 * (a * δ * (δ * s) ^ 2) →
+                                                        8 ≤ fan * s ^ 2 →
+                                                          16 * 600 * (32 * 600 + 2) * (100 * 600 ^ 2 + 1) * (δ * s) ≤
+                                                              fan / 16 →
+                                                            1600 * (1 + C) * 600 ^ 2 ≤ fan * s →
+                                                              64 * (5 * u) ≤ h →
+                                                                h ≤ fan / 8 →
+                                                                  0 < h →
+                                                                    ∃ w,
+                                                                      (∀ (i : Fin N), 0 ≤ w i) ∧
+                                                                        D.Balance out w ∧
+                                                                          ∃ V,
+                                                                            V.L'.card ≤ L.card ∧
+                                                                              ∃ (hn :
+                                                                                (Excursion.Witness.Plateau.chosen V.tape
+                                                                                    ⋯ ⋯ δ s A 600 u C).Nonempty),
+                                                                                let R := V.tape.replay ⋯ ⋯ _hdp ⋯ ⋯ hn;
+                                                                                ∃ Q, ⋯
+Excursion.Uniform.Plan.unrestricted_replay :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            ∀ (s : ℝ),
+                              Real.exp K ≤ s →
+                                ∃ (hδ : R / s ∈ Set.Icc 0 1),
+                                  ∃ g,
+                                    KKM.InterpolationTreeClipping.CatZeroVertexComparison g ∧
+                                      ∃ S,
+                                        S = KKM.OscillatoryKleinFan.seeds R ∧
+                                          S.ncard = 3 ∧
+                                            S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                              (∃ j,
+                                                  ∃ v ∈ KKM.HullStageDescent.stage g.interp S j,
+                                                    dist
+                                                        (KKM.OscillatoryDepthLowerBound.apex✝
+                                                          (fan * a * (R / s) * R ^ 2))
+                                                        v ≤
+                                                      670 * a * (R / s) ^ 2 * R) ∧
+                                                ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                                  dist
+                                                        (KKM.OscillatoryDepthLowerBound.apex✝
+                                                          (fan * a * (R / s) * R ^ 2))
+                                                        y ≤
+                                                      670 * a * (R / s) ^ 2 * R →
+                                                    ∀ {N : ℕ} {L : Finset (Fin N)}
+                                                      {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                                      {T : Excursion.Witness.Tape N L} {out : Fin N},
+                                                      T.Realizes g z →
+                                                        (∀ i ∉ L, z i ∈ S) →
+                                                          dist (z out) y ≤ fan / 64 * (a * (R / s) * R ^ 2) →
+                                                            (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑L.card
+Excursion.Publication.reusable_bound :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            let S := KKM.OscillatoryKleinFan.seeds R;
+                            ∃ z Nδ,
+                              (∀ (δ : ℝ),
+                                  0 < δ →
+                                    Real.exp K ≤ R / δ →
+                                      ∃ (hδ : δ ∈ Set.Icc 0 1),
+                                        let d := KKM.OscillatoryHadamard.lengthDist a δ;
+                                        let tol := fan / 64 * (a * δ * R ^ 2);
+                                        let s := R / δ;
+                                        S.ncard = 3 ∧
+                                          S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                            ∃ g,
+                                              (∀ (x y : KKM.OscillatoryKleinFan.Domain) (t : ↑unitInterval)
+                                                  (p : KKM.OscillatoryKleinFan.Domain),
+                                                  g.interp x y t = p ↔ d p x = ↑t * d x y ∧ d p y = (1 - ↑t) * d x y) ∧
+                                                (∀ (x y : KKM.OscillatoryKleinFan.Domain) (u v : ↑unitInterval),
+                                                    d (g.interp x y u) (g.interp x y v) = |↑u - ↑v| * d x y) ∧
+                                                  (∀
+                                                      (h :
+                                                        KKM.InterpolationTreeClipping.Interpolation
+                                                          KKM.OscillatoryKleinFan.Domain),
+                                                      h.interp = g.interp) ∧
+                                                    ∃ P,
+                                                      KKM.OscillatoryCollarSplit.toCoordinates ↑P =
+                                                          ![0, 1, fan * a * δ * R ^ 2] ∧
+                                                        (∃ j, z δ ∈ KKM.HullStageDescent.stage g.interp S j) ∧
+                                                          d P (z δ) ≤ 670 * a * δ ^ 2 * R ∧
+                                                            (∀ {V : Type} [inst : Fintype V]
+                                                                (D : Excursion.Publication.Program d S V),
+                                                                (∃ L T w out,
+                                                                    T.Realizes g w ∧
+                                                                      (∀ i ∉ L, w i ∈ S) ∧
+                                                                        w out = D.val D.out ∧ L.card = D.cost) ∧
+                                                                  ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                                                    d P y ≤ 670 * a * δ ^ 2 * R →
+                                                                      d (D.val D.out) y ≤ tol →
+                                                                        (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑D.cost) ∧
+                                                              IsLeast (Excursion.Publication.Costs d S (z δ) tol)
+                                                                  (Nδ δ) ∧
+                                                                (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑(Nδ δ)) ∧
+                                Filter.Tendsto (fun δ => ↑(Nδ δ) / (R / δ) ^ 3) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop

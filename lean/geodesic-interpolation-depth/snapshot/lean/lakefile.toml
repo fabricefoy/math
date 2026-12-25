@@ -1,0 +1,2303 @@
+name = "kkm"
+defaultTargets = ["BowditchActivation", "BowditchVolume", "BowditchLimit", "BowditchBoundary", "BowditchPorosity", "BowditchNormalAtlas", "BowditchVolumeIdentification", "BowditchVisual", "BowditchConeBall", "BowditchNegativeComparison", "BowditchNormalNegative", "BowditchFinite", "BowditchDistanceJets", "BowditchAnderson", "BowditchCutoffKernel", "BowditchCutoffIntegral", "BowditchCutoffQuotient", "BowditchAngularCutoff", "BowditchTubeVolume", "BowditchFreeFoot", "BowditchFootImplicit", "BowditchKernelAverage", "BowditchTaper", "BowditchSlabCover", "BowditchSlabTaper", "BowditchLineVariation", "BowditchJointEndpoint", "BowditchJointDistance", "BowditchProjectionSmooth", "BowditchLineJets", "BowditchNormalVariation", "BowditchEndpointVariation", "BowditchFreeFootEndpoints", "BowditchFootAtlas", "BowditchSlabAtlas", "InterpolationAdaptivePhase", "InterpolationSlotPhase", "InterpolationTwoValueCycles", "InterpolationReturnNonadditivity", "InterpolationBoundedCorrection", "InterpolationSlowSlope", "InterpolationJointSlope", "InterpolationSparseSlope", "InterpolationFixedMesh", "InterpolationMeshCoupling", "InterpolationAperiodicCoupling", "InterpolationMeshClasses", "InterpolationOverlapObstruction", "InterpolationDirectFitting", "InterpolationCompatibleFitting", "InterpolationGcdFitting", "InterpolationGeometricStencils", "InterpolationGeometricHeight", "InterpolationMeshReturns", "InterpolationMeshArcVariance", "InterpolationMeshTurnSparsity", "InterpolationCrossCut", "InterpolationFrontier", "InterpolationIntervalOverlap", "InterpolationMarkedFlow", "InterpolationStripFlow", "InterpolationCutPacking", "InterpolationWitnessRate", "InterpolationOrderedPair", "InterpolationForkClock", "InterpolationHeatPotential", "InterpolationHeatScan", "InterpolationHeatNoise", "InterpolationHeatKernel", "InterpolationHeatSpace", "InterpolationHeatDeriv", "InterpolationHeatCells", "InterpolationHeatApplication", "InterpolationHeatFork", "InterpolationHeatFaces", "InterpolationReverseFlow", "InterpolationMeshProbability", "InterpolationMeshWidth", "InterpolationFiniteWindow", "InterpolationStationaryMesh", "InterpolationMeshCommutator", "InterpolationParityTurns", "InterpolationPhaseOscillation", "InterpolationMovingCenters", "InterpolationSignedMidpoints", "InterpolationTwoValues", "InterpolationGateSharpness", "InterpolationGateBudget", "InterpolationInterleavedDonors", "InterpolationShortDonorSelection", "InterpolationPinchedCutBudget", "InterpolationCurvedReplacement", "InterpolationNearCopy", "InterpolationThreeLive", "InterpolationReplayFlow", "InterpolationCrossCutSelection", "InterpolationJointRegrouping", "TargetInterpolationCompression", "ReusableInterpolation", "NestedHullsCompactCurvature", "NestedHullsClosure", "NestedHullsTree", "NestedHullsEndpoint", "OscillatoryHadamardThree", "OscillatoryPaperSharpness", "InterpolationManifoldExactQueries", "InterpolationDiameterSearch", "CartanHadamardGeodesicFlow", "CartanHadamardTrajectory", "CartanHadamardGlobalFlow", "CartanHadamardTimeExtension", "CartanHadamardNormalAtlas", "CartanHadamardSmoothDependence", "CartanHadamardGlobalEstimates", "CartanHadamardBridge", "LorentzianTenEventGenericRank", "LorentzianWarpedRegression", "LorentzianTenEventIntervals", "LorentzianTenEventMetric", "LorentzianElevenEvents", "LorentzianAnchoredSchur", "LorentzianShortInterval", "InterpolationTreeEntropy", "OscillatorySharpStability", "OscillatorySharpDepth", "OscillatoryGlobalFlow", "OscillatoryCurvatureComparison", "OscillatoryAffineSegments", "OscillatoryHadamard", "OscillatoryDepthLowerBound", "OscillatoryChordHeight", "OscillatoryKleinFan", "CoupledQuarticNonclosed", "CoupledQuarticLocalization", "CoupledQuarticSupportDescent", "CoupledQuarticSeparation", "FinslerActionComparison", "FinslerAbsolutelyContinuous", "CoupledQuarticHull", "CoupledQuarticMinimization", "CoupledQuarticMinimizingHull", "CoupledQuarticReflection", "CoupledQuarticConvexity", "CoupledQuarticCurvature", "CoupledQuarticEndpoint", "CoupledQuarticRegularity", "CoupledQuarticSpray", "SprayMidpointSemigroup", "CoupledQuarticDescent", "CoupledQuarticContact", "SprayDouglasReduction", "SprayFlatContactSelection", "SprayFiveArcCompletion", "SprayFiveArcTriangle", "SprayAffineReduction", "SprayProjectiveReparametrization", "SprayProjectiveRigidity", "FinslerEnergyComparison", "FinslerShortMinimization", "FinslerMinimizingRigidity", "SixthHarmonicContact", "SixthHarmonicHull", "QuadraticContactCorrection", "SprayQuadraticLocalization", "SprayQuadraticNonattainment", "SprayZeroJacobiHull", "SprayTwoComponentControl", "SprayTiltedControl", "SpraySupportTreeVariance", "SprayTreeCutoffError", "SpraySplitReplacement", "SprayAuxiliaryIntervals", "SprayScalarComparison", "SprayAuxiliaryOverlap", "SprayContactLoss", "SprayRecipeCovariance", "SprayAngularSeparation", "SprayAngularFanBound", "SprayAngularInterior", "SprayMovingFanWidth", "SprayGainWidth", "SprayEdgePair", "SprayVertexReplay", "SprayIndependentReplay", "SprayAffineRetarget", "SpraySimilarityReplay", "SprayExtremeRotation", "SprayPinnedDonor", "SprayNegativeDonor", "SprayOffCenterDonor", "SprayNearBase", "SpraySmallSeparation", "SprayUpperPair", "SprayIntervalObstruction", "SprayTreeReweighting", "SpraySiblingResponse", "SprayFacingEndpoints", "SprayTreeCubic", "SprayPairSelection", "SprayEdgePrices", "SpraySingletonPrices", "SprayFixedFanDonor", "SprayInteriorReturns", "SprayAnchorSlopeLimit", "SprayRadialGeneratorTest", "SprayRadialResponsePrice", "SpraySecondOrderDetour", "SprayShrinkingAnchors", "SprayVertexOptimization", "SprayInteriorDonorCap", "SprayFiveArcJoins", "SprayMovingPlanes", "SpraySignedPartners", "SprayScaledEndpoints", "SprayJoinExclusions", "SprayFiveArcDescent", "PlanarContactSelection", "QuarticFinslerContactSeparation", "QuarticFinslerFiveArcs", "QuarticFinslerActualThickness", "QuarticFinslerChordEstimates", "QuarticFinslerLocalHull", "QuarticFinslerMinimization", "QuarticFinslerEnergy", "QuarticFinslerChords", "QuarticFinslerTwoStage", "QuarticFinslerThickness", "QuarticFinslerSpray", "QuarticFinslerBox", "ParameterNormalChart", "OscillatoryNormalChart", "OscillatorySplitMinimization", "OscillatoryCollarSplit", "OscillatoryMetric", "InterpolationLocalComparison", "HadamardAtlasComparison", "InterpolationCurvatureDepth", "InterpolationMidpointReplay", "InterpolationPowerStability", "InterpolationSetStability", "InterpolationDepthSharp", "InterpolationShallowHeight", "ClippedChordHeight", "InterpolationEnergyFan", "OscillatoryHullSplit", "FiniteTreeMaximum", "AffineMidpointMaximum", "JacobiChartChange", "HadamardContinuation", "CartanHadamardChartContinuation", "MedianCurvatureCoefficient", "NoConjugatePoints", "InterpolationRauch", "InterpolationDepthOracle", "InterpolationDepthLogFree", "InterpolationRootMovement", "InterpolationFixedDepth", "InterpolationFourthMoment", "InterpolationExactGrouping", "InterpolationTreeRegrouping", "InterpolationDepthRate", "InterpolationDepthCompactness", "InterpolationTriangleComparison", "InterpolationGramPositivity", "InterpolationRadialLimit", "InterpolationDepthInduction", "InterpolationTreeSampling", "InterpolationDepthConstants", "InterpolationTreeDirectional", "InterpolationTreeClipping", "MatrixPowerMeanAlignment", "MatrixPowerMeanDescent", "MatrixPowerMeanLocalChord", "MatrixPowerMeanKlein", "MatrixPowerMeanArea", "MatrixPowerMeanWeights", "MatrixPowerMeanChord", "MatrixPowerMeanLowerGraph", "MatrixPowerMeanCurvature", "MatrixPowerMeanJoin", "MatrixPowerMean2", "EinsteinThreeLightRays", "LorentzianSixPlane", "PseudoRiemannianHullRigidity", "ProjectiveStraightChart", "FlatBundleTrivialization", "ProjectiveTractor", "FlatBundleConnection", "AffineProjectiveRigidity", "AffineCoordinateChange", "AffineCubicHull", "AffineHullTrapping", "AffineSignedJacobi", "AffineMidpointExpansion", "AffineSingularWedge", "RealSpaceFormChart", "RealSpaceFormChords", "RealSpaceFormIsometry", "CubicHullSpaceFormConverse", "CubicHullDimensionThree", "SmoothLeviCivita", "MetricAtlasRefinement", "SmoothVariationalFlow", "SmoothExponentialChart", "CoordinateMetricPullback", "MetricOrthonormalFrame", "NormalMetricCoordinates", "CubicHullNormalAtlas", "CubicHullSchur", "CubicHullRigidity", "CubicHullCurvatureOverlap", "CubicHullTheorem", "CubicHullChordExclusion", "CubicHullCentroid", "CubicHullChordAsymptotic", "CubicHullHeightLimit", "CubicHullEdgeBarrier", "SmallComplexModelHulls", "EinsteinConstantGapAmbientHull", "ComplexAffineChordMetric", "LocalRayDistance", "ComplexModelAffineChart", "ComplexModelRayDistance", "LocalRayHullTransfer", "ConstantGapRayHull", "ShortSegmentArclength", "RadialIsometryHullTransfer", "ComplexTangentIdentification", "EinsteinConstantGapIsometry", "RadialLocalIsometry", "RadialJacobiIsometry", "ComplexSpaceFormMetric", "EinsteinConstantGapModel", "EinsteinConstantGap", "ComplexSpaceFormJacobi", "EinsteinRepeatedAmbientHull", "ManifoldLength", "ManifoldLengthExtension", "ManifoldAffineChord", "KKMUniversality", "RelativeCellularCohomology", "BallUniversality", "FoldedAnnulus", "RelativeSingularCohomology", "FoldedAnnulusHopf", "CellularComparison", "FoldedAnnulusChains", "FoldedAnnulusSquare", "FoldedAnnulusNash", "FoldedAnnulusCycleNash", "FullLabelDiskKKM", "FoldedAnnulusSingleUniversal", "FoldedAnnulusNashKKM", "CircleWindingCocycle", "SingularShuffleProduct", "FoldedAnnulusProductChains", "ShuffleWords", "SingularShuffleBoundary", "RelativeShuffleProduct", "FoldedAnnulusFactorDegree", "FoldedAnnulusProductDegree", "FoldedAnnulusFrontierNormalization", "AffineSubdivisionWords", "FoldedAnnulusCollarCochain", "AffineSingularSimplices", "SingularBarycentricSubdivision", "AffineSubdivisionMesh", "SmallSingularChains", "SmallChainRetraction", "FoldedAnnulusSquareCocycle", "FoldedAnnulusProductOrientation", "IsoscelesReflection", "LocalHullAlgebra", "HullSpectralAlgebra", "HullStageDescent", "GibbonsHawkingJet", "GibbonsHawkingCubic", "PositiveTangentCone", "InscribedBallContact", "RegularHullContact", "ShortGeodesicChart", "MetricGeodesicChart", "GaussLemma", "NormalChartLength", "VariationalFlow", "AmbientChartDistance", "CurvedNormalChart", "EndpointJacobi", "CovariantJacobi", "JacobiMidpoint", "ParallelJacobi", "AffineSubchord", "TangentChord", "ShortChordCones", "WeylFlatJoin", "CoordinateCurvature", "WeylJacobiCompression", "CoordinateWeylJoin", "SmallWeylJoin", "CoordinateMetricJet", "GibbonsHawkingMetric", "CoordinateRicci", "GibbonsHawkingRicci", "GibbonsHawkingFamily", "GibbonsHawkingFamilyJet", "GibbonsHawkingFamilySecondJet", "GibbonsHawkingSecondJacobi", "GibbonsHawkingFinitePlane", "HullContactGeometry", "HullInterpolation", "GibbonsHawkingContact", "ShortHullTrapping", "ShortSegmentMinimization", "GibbonsHawkingTrapping", "ShortHullContact", "GibbonsHawkingRegularContact", "ShortHullSlab", "GibbonsHawkingContactNormal", "ShortChordJacobiJet", "GibbonsHawkingChordAlgebra", "GibbonsHawkingChordJets", "ShortRadialTriangle", "GibbonsHawkingNonclosed", "GibbonsHawkingRotatedAlgebra", "GibbonsHawkingRotated", "GibbonsHawkingRankAlgebra", "GibbonsHawkingRank", "ShortChordJacobiSecond", "JacobiSecondPairing", "GibbonsHawkingRankOneAlgebra", "GibbonsHawkingRankOneMetric", "GibbonsHawkingRankOneHull", "GibbonsHawkingOrdinaryHull", "GibbonsHawkingEigenbasisMetric", "ShortGeodesicChange", "GibbonsHawkingEigenbasis", "StationaryFlowContact", "KerrCoordinateExpr", "EuclideanKerrMetric", "EuclideanKerrCurvature", "KerrBranchAlgebra", "KerrRationalCertificate", "KerrCarterFrame", "KerrLocalCurvature", "KerrKahlerDerivative", "KerrChordContraction", "KerrCarterComparison", "KerrParallelChord", "KerrUniformChord", "KerrGenerators", "KerrStationaryBall", "ShortGeodesicCenter", "KerrHull", "FubiniStudySupport", "FubiniStudyChord", "FubiniStudyHopf", "FubiniStudyReflected", "FubiniStudyMirror", "FubiniStudyFiber", "FubiniStudyTrap", "FubiniStudyFace", "FubiniStudyTerminal", "ChenTeoCertificate", "ChenTeoCertificateLink", "ChenTeoHull", "EinsteinJetSurjectivity", "EinsteinJetGeneralDimension", "EinsteinJetDimensionFive", "EinsteinJetGenericity", "EinsteinJetRealization", "EinsteinConstraintSymbol", "EinsteinStationarySecondJet", "EinsteinStationaryIncidence", "EinsteinStationaryTestCharts", "EinsteinStationaryMetricResidual", "EinsteinStationaryFrameTransport", "EinsteinStationaryJetSection", "EinsteinStationaryTransportLifts", "EinsteinSecondProlongation", "EinsteinCubicVariation", "EinsteinFourJetSection", "EinsteinFourJetRank", "EinsteinFourJetIncidence", "EinsteinJacobiMetric", "EinsteinFourJetChord", "EinsteinRankOneDescent", "EinsteinHullInterior", "EinsteinHullNonclosed", "EinsteinFourJetTaylor", "EinsteinFourJetRealization", "EinsteinFourJetCoordinates", "EinsteinFourHullDensity", "ProductHullContact", "EinsteinPolarPlane", "EinsteinPolarRepeated", "EinsteinPolarChord", "MaximizingHullContact", "EinsteinRepeatedJacobi", "EinsteinChordCalibration", "EinsteinKahlerAxis", "EinsteinKahlerCap", "EinsteinRepeatedHull", "EinsteinHarmonicWeylAxis", "EinsteinWeylEigenline", "EinsteinRepeatedMinimizingHull", "EinsteinConformalMetric", "EinsteinWeylFrameDerivative", "EinsteinHodgeFrameTransport", "EinsteinRepeatedKahler", "EinsteinRepeatedWeylHull", "EinsteinQuarticRange", "EinsteinGaussianEquations", "EinsteinGaussianEvolution", "EinsteinConstraintNormalForm", "EinsteinConstraintCauchy", "CauchyKowalevskiMajorant", "CauchyKowalevskiRealization", "CauchyKowalevskiRecurrence", "CauchyKowalevskiMultivariate", "CauchyKowalevskiCoordinateSeries", "AnalyticCauchyUniqueness", "CoordinateBianchi", "EinsteinConstraintPropagation", "AnalyticDirectionalJets", "AnalyticCauchyMatching", "EinsteinGaussianMatching", "EinsteinConstraintMatching", "AnalyticGaussianChart", "AnalyticCurvatureJets", "GaussianMetricPullback", "NonlinearRicciPullback", "EinsteinTrialConstraints", "EinsteinTrialCorrection", "EinsteinTrialEvolution", "EinsteinTrialRealization", "NormalCurvaturePolynomial", "EinsteinPrescribedOneJet", "EinsteinHigherConstraintNormal", "EinsteinHigherConstraintCauchy", "EinsteinHigherTrialMatching", "EinsteinHigherTrialEvolution", "EinsteinFiveDensity", "EinsteinJetIncidence", "EinsteinSixDensity", "EinsteinRadialHull", "EinsteinFiveHull", "EinsteinSixHull", "ComplexHullBoundary", "ComplexHullCharacteristic", "ComplexHyperbolicChord", "ComplexHyperbolicSupport", "ComplexProjectiveCharacteristic", "ComplexHullEdgeSupport", "ComplexHullStages", "ComplexHullModelSupport", "ComplexHullFan", "ComplexHullTransportedPolar", "ComplexHyperbolicAffineChart", "ComplexHyperbolicAffineCalculus", "ComplexHyperbolicAffineConnection", "ComplexHyperbolicAffineMetric", "ComplexHyperbolicHullCone", "ComplexHyperbolicHullMix", "ComplexHyperbolicFanFrontier", "ComplexHyperbolicFanHalfspace", "ComplexHyperbolicChordDescent", "ComplexHyperbolicHullStages", "ComplexHyperbolicDistinctEdges", "ComplexHyperbolicFanBoundary", "FubiniStudyAffineChart", "FubiniStudyBoundaryChord", "FubiniStudyEdgeGeometry", "FubiniStudyFanIncidence", "ThreePointHullDimension", "ComplexLineHull", "ComplexHullClassification", "ComplexHullInterior", "ComplexHullFiniteStages", "ComplexHullStageWitness", "ComplexHullStageCertificate", "ComplexHyperbolicPlaneTransfer", "FubiniStudyPlaneTransfer", "InterpolationMarkFrame", "InterpolationMarkWords", "InterpolationMarkScale", "InterpolationMarkBracket", "InterpolationMarkBudget", "InterpolationMarkPaths", "InterpolationMarkLaw", "InterpolationMarkFlow", "InterpolationMarkMargins", "InterpolationMarkTransfer", "InterpolationMarkRoot", "InterpolationMarkPast", "InterpolationMarkFork", "InterpolationMarkDecode", "InterpolationMarkWitness", "InterpolationMarkProgram", "InterpolationBlockAverage", "InterpolationBlockBands", "InterpolationBlockBoundary", "InterpolationBlockCharge", "InterpolationBlockChoice", "InterpolationBlockClip", "InterpolationBlockCompare", "InterpolationBlockConditional", "InterpolationBlockCost", "InterpolationBlockHalves", "InterpolationBlockLift", "InterpolationBlockPaths", "InterpolationBlockPick", "InterpolationBlockPrefix", "InterpolationBlockRisk", "InterpolationBlockSelected", "InterpolationBlockSelection", "InterpolationBlockShift", "InterpolationBlockWhole", "InterpolationBlockWindow", "InterpolationBlockWord", "InterpolationRankDirection", "InterpolationRankBranch", "InterpolationRankSquare", "InterpolationRankMoment", "InterpolationRankClock", "InterpolationRankLarge", "InterpolationRankMass", "InterpolationRankStay", "InterpolationRankTransverse", "InterpolationRankRoot", "InterpolationRankFreeze", "InterpolationRankData", "InterpolationRankHeight", "InterpolationRankBudget", "InterpolationRankFork", "InterpolationGainFlow", "InterpolationGainAffine", "InterpolationGainPhase", "InterpolationGainSine", "InterpolationGainCut", "InterpolationGainSquare", "InterpolationGainMomentum", "InterpolationGainLaunch", "InterpolationGainData", "InterpolationGeoTape", "InterpolationGeoSweep", "InterpolationGeoRoot", "InterpolationGeoPrune", "InterpolationGeoReplay", "InterpolationGeoFraction", "InterpolationGeoEuler", "InterpolationGeoVelocity", "InterpolationGeoHeight", "InterpolationGeoPrimitive", "InterpolationGeoChord", "InterpolationGeoCosine", "InterpolationGeoChart", "InterpolationGeoVertex", "InterpolationGeoPresent", "InterpolationGeoPhysical", "InterpolationGeoOutput", "InterpolationGeoActual", "InterpolationTraceApply", "InterpolationTraceAverages", "InterpolationTraceBox", "InterpolationTraceBranch", "InterpolationTraceBudget", "InterpolationTraceCharge", "InterpolationTraceClock", "InterpolationTraceConstants", "InterpolationTraceContacts", "InterpolationTraceEvents", "InterpolationTraceFee", "InterpolationTraceFields", "InterpolationTraceFlat", "InterpolationTraceGrowth", "InterpolationTraceJet", "InterpolationTraceLabels", "InterpolationTraceLaunch", "InterpolationTraceLine", "InterpolationTraceLocal", "InterpolationTraceMass", "InterpolationTraceMeet", "InterpolationTraceMetric", "InterpolationTraceMoment", "InterpolationTracePair", "InterpolationTraceParents", "InterpolationTraceReserve", "InterpolationTraceScan", "InterpolationTraceSpan", "InterpolationTraceStopped", "InterpolationTraceSuper", "InterpolationTraceTest", "InterpolationTraceTilt", "InterpolationTraceVector", "InterpolationTraceVertical", "InterpolationTraceWitness", "InterpolationTraceSelect", "InterpolationTraceWindow", "InterpolationTraceTotals", "InterpolationPrefixApply", "InterpolationPrefixBox", "InterpolationPrefixClock", "InterpolationPrefixDisk", "InterpolationPrefixLate", "InterpolationPrefixLoss", "InterpolationPrefixMass", "InterpolationPrefixProgram", "InterpolationPrefixTests", "InterpolationOwnerAssign", "InterpolationOwnerCases", "InterpolationOwnerCuts", "InterpolationOwnerCylinder", "InterpolationOwnerJoint", "InterpolationOwnerPath", "InterpolationOwnerProgram", "InterpolationOwnerSegment", "InterpolationCapBound", "InterpolationCapFinish", "InterpolationCapFront", "InterpolationCapKernel", "InterpolationCapLayer", "InterpolationCapLens", "InterpolationCapPair", "InterpolationCapRebate", "InterpolationCapScale", "InterpolationCapSplit", "InterpolationCapSweep", "InterpolationCapTick", "InterpolationUniformBlocks", "InterpolationUniformBudget", "InterpolationUniformCosts", "InterpolationUniformEarly", "InterpolationUniformExclude", "InterpolationUniformFinalCosts", "InterpolationUniformFixed", "InterpolationUniformLog", "InterpolationUniformPlan", "InterpolationUniformRate", "InterpolationUniformSeven", "InterpolationUniformTest", "InterpolationUniformWindow", "InterpolationPublicationProgram", "InterpolationPublicationRate", "InterpolationPublicationReach", "InterpolationPublicationReplay"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "KKMUniversality"
+
+[[lean_lib]]
+name = "RelativeCellularCohomology"
+
+[[lean_lib]]
+name = "BallUniversality"
+
+[[lean_lib]]
+name = "FoldedAnnulus"
+
+[[lean_lib]]
+name = "RelativeSingularCohomology"
+
+[[lean_lib]]
+name = "FoldedAnnulusHopf"
+
+[[lean_lib]]
+name = "CellularComparison"
+
+[[lean_lib]]
+name = "FoldedAnnulusChains"
+
+[[lean_lib]]
+name = "FoldedAnnulusSquare"
+
+[[lean_lib]]
+name = "FoldedAnnulusNash"
+
+[[lean_lib]]
+name = "FoldedAnnulusCycleNash"
+
+[[lean_lib]]
+name = "FullLabelDiskKKM"
+
+[[lean_lib]]
+name = "FoldedAnnulusNashKKM"
+
+[[lean_lib]]
+name = "FoldedAnnulusSingleUniversal"
+
+[[lean_lib]]
+name = "CircleWindingCocycle"
+
+[[lean_lib]]
+name = "SingularShuffleProduct"
+
+[[lean_lib]]
+name = "FoldedAnnulusProductChains"
+
+[[lean_lib]]
+name = "ShuffleWords"
+
+[[lean_lib]]
+name = "SingularShuffleBoundary"
+
+[[lean_lib]]
+name = "RelativeShuffleProduct"
+
+[[lean_lib]]
+name = "FoldedAnnulusFactorDegree"
+
+[[lean_lib]]
+name = "FoldedAnnulusProductDegree"
+
+[[lean_lib]]
+name = "FoldedAnnulusFrontierNormalization"
+
+[[lean_lib]]
+name = "AffineSubdivisionWords"
+
+[[lean_lib]]
+name = "FoldedAnnulusCollarCochain"
+
+[[lean_lib]]
+name = "AffineSingularSimplices"
+
+[[lean_lib]]
+name = "SingularBarycentricSubdivision"
+
+[[lean_lib]]
+name = "AffineSubdivisionMesh"
+
+[[lean_lib]]
+name = "SmallSingularChains"
+
+[[lean_lib]]
+name = "SmallChainRetraction"
+
+[[lean_lib]]
+name = "FoldedAnnulusSquareCocycle"
+
+[[lean_lib]]
+name = "FoldedAnnulusProductOrientation"
+
+[[lean_lib]]
+name = "IsoscelesReflection"
+
+[[lean_lib]]
+name = "LocalHullAlgebra"
+
+[[lean_lib]]
+name = "HullSpectralAlgebra"
+
+[[lean_lib]]
+name = "HullStageDescent"
+
+[[lean_lib]]
+name = "GibbonsHawkingJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingCubic"
+
+[[lean_lib]]
+name = "PositiveTangentCone"
+
+[[lean_lib]]
+name = "InscribedBallContact"
+
+[[lean_lib]]
+name = "RegularHullContact"
+
+[[lean_lib]]
+name = "ShortGeodesicChart"
+
+[[lean_lib]]
+name = "MetricGeodesicChart"
+
+[[lean_lib]]
+name = "GaussLemma"
+
+[[lean_lib]]
+name = "NormalChartLength"
+
+[[lean_lib]]
+name = "VariationalFlow"
+
+[[lean_lib]]
+name = "AmbientChartDistance"
+
+[[lean_lib]]
+name = "CurvedNormalChart"
+
+[[lean_lib]]
+name = "EndpointJacobi"
+
+[[lean_lib]]
+name = "CovariantJacobi"
+
+[[lean_lib]]
+name = "JacobiMidpoint"
+
+[[lean_lib]]
+name = "ParallelJacobi"
+
+[[lean_lib]]
+name = "AffineSubchord"
+
+[[lean_lib]]
+name = "TangentChord"
+
+[[lean_lib]]
+name = "ShortChordCones"
+
+[[lean_lib]]
+name = "WeylFlatJoin"
+
+[[lean_lib]]
+name = "CoordinateCurvature"
+
+[[lean_lib]]
+name = "WeylJacobiCompression"
+
+[[lean_lib]]
+name = "CoordinateWeylJoin"
+
+[[lean_lib]]
+name = "SmallWeylJoin"
+
+[[lean_lib]]
+name = "CoordinateMetricJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingMetric"
+
+[[lean_lib]]
+name = "CoordinateRicci"
+
+[[lean_lib]]
+name = "GibbonsHawkingRicci"
+
+[[lean_lib]]
+name = "GibbonsHawkingFamily"
+
+[[lean_lib]]
+name = "GibbonsHawkingFamilyJet"
+
+[[lean_lib]]
+name = "HullContactGeometry"
+
+[[lean_lib]]
+name = "GibbonsHawkingContact"
+
+[[lean_lib]]
+name = "HullInterpolation"
+
+[[lean_lib]]
+name = "ShortHullTrapping"
+
+[[lean_lib]]
+name = "ShortSegmentMinimization"
+
+[[lean_lib]]
+name = "GibbonsHawkingTrapping"
+
+[[lean_lib]]
+name = "ShortHullContact"
+
+[[lean_lib]]
+name = "GibbonsHawkingRegularContact"
+
+[[lean_lib]]
+name = "ShortHullSlab"
+
+[[lean_lib]]
+name = "GibbonsHawkingContactNormal"
+
+[[lean_lib]]
+name = "ShortChordJacobiJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingChordAlgebra"
+
+[[lean_lib]]
+name = "GibbonsHawkingChordJets"
+
+[[lean_lib]]
+name = "GibbonsHawkingNonclosed"
+
+[[lean_lib]]
+name = "ShortRadialTriangle"
+
+[[lean_lib]]
+name = "GibbonsHawkingRotatedAlgebra"
+
+[[lean_lib]]
+name = "GibbonsHawkingRotated"
+
+[[lean_lib]]
+name = "GibbonsHawkingRankAlgebra"
+
+[[lean_lib]]
+name = "GibbonsHawkingRank"
+
+[[lean_lib]]
+name = "ShortChordJacobiSecond"
+
+[[lean_lib]]
+name = "JacobiSecondPairing"
+
+[[lean_lib]]
+name = "GibbonsHawkingRankOneAlgebra"
+
+[[lean_lib]]
+name = "GibbonsHawkingRankOneMetric"
+
+[[lean_lib]]
+name = "GibbonsHawkingRankOneHull"
+
+[[lean_lib]]
+name = "GibbonsHawkingOrdinaryHull"
+
+[[lean_lib]]
+name = "GibbonsHawkingFamilySecondJet"
+
+[[lean_lib]]
+name = "GibbonsHawkingSecondJacobi"
+
+[[lean_lib]]
+name = "GibbonsHawkingFinitePlane"
+
+[[lean_lib]]
+name = "GibbonsHawkingEigenbasisMetric"
+
+[[lean_lib]]
+name = "ShortGeodesicChange"
+
+[[lean_lib]]
+name = "GibbonsHawkingEigenbasis"
+
+[[lean_lib]]
+name = "StationaryFlowContact"
+
+[[lean_lib]]
+name = "KerrCoordinateExpr"
+
+[[lean_lib]]
+name = "EuclideanKerrMetric"
+
+[[lean_lib]]
+name = "EuclideanKerrCurvature"
+
+[[lean_lib]]
+name = "KerrBranchAlgebra"
+
+[[lean_lib]]
+name = "KerrRationalCertificate"
+
+[[lean_lib]]
+name = "KerrCarterFrame"
+
+[[lean_lib]]
+name = "KerrLocalCurvature"
+
+[[lean_lib]]
+name = "KerrKahlerDerivative"
+
+[[lean_lib]]
+name = "KerrChordContraction"
+
+[[lean_lib]]
+name = "KerrCarterComparison"
+
+[[lean_lib]]
+name = "KerrParallelChord"
+
+[[lean_lib]]
+name = "KerrUniformChord"
+
+[[lean_lib]]
+name = "KerrGenerators"
+
+[[lean_lib]]
+name = "KerrStationaryBall"
+
+[[lean_lib]]
+name = "ShortGeodesicCenter"
+
+[[lean_lib]]
+name = "KerrHull"
+
+[[lean_lib]]
+name = "FubiniStudySupport"
+
+[[lean_lib]]
+name = "FubiniStudyChord"
+
+[[lean_lib]]
+name = "FubiniStudyHopf"
+
+[[lean_lib]]
+name = "FubiniStudyReflected"
+
+[[lean_lib]]
+name = "FubiniStudyMirror"
+
+[[lean_lib]]
+name = "FubiniStudyFiber"
+
+[[lean_lib]]
+name = "FubiniStudyTrap"
+
+[[lean_lib]]
+name = "FubiniStudyFace"
+
+[[lean_lib]]
+name = "FubiniStudyTerminal"
+
+[[lean_lib]]
+name = "ChenTeoBernstein"
+
+[[lean_lib]]
+name = "ChenTeoCertificate"
+
+[[lean_lib]]
+name = "ChenTeoMetric"
+
+[[lean_lib]]
+name = "ChenTeoPolynomial"
+
+[[lean_lib]]
+name = "ChenTeoCertificateLink"
+
+[[lean_lib]]
+name = "ChenTeoSymbolJet"
+
+[[lean_lib]]
+name = "BernsteinMidpoint"
+
+[[lean_lib]]
+name = "ChenTeoBernsteinSound"
+
+[[lean_lib]]
+name = "ChenTeoFrame"
+
+[[lean_lib]]
+name = "ChenTeoJacobi"
+
+[[lean_lib]]
+name = "ChenTeoGenerators"
+
+[[lean_lib]]
+name = "ChenTeoContact"
+
+[[lean_lib]]
+name = "ChenTeoHull"
+
+[[lean_lib]]
+name = "ChenTeoMinimization"
+
+[[lean_lib]]
+name = "EinsteinJetSurjectivity"
+
+[[lean_lib]]
+name = "EinsteinJetGeneralDimension"
+
+[[lean_lib]]
+name = "EinsteinJetDimensionFive"
+
+[[lean_lib]]
+name = "EinsteinJetGenericity"
+
+[[lean_lib]]
+name = "EinsteinJetRealization"
+
+[[lean_lib]]
+name = "EinsteinConstraintSymbol"
+
+[[lean_lib]]
+name = "EinsteinStationarySecondJet"
+
+[[lean_lib]]
+name = "EinsteinStationaryIncidence"
+
+[[lean_lib]]
+name = "EinsteinStationaryTestCharts"
+
+[[lean_lib]]
+name = "EinsteinStationaryMetricResidual"
+
+[[lean_lib]]
+name = "EinsteinStationaryFrameTransport"
+
+[[lean_lib]]
+name = "EinsteinStationaryJetSection"
+
+[[lean_lib]]
+name = "EinsteinStationaryTransportLifts"
+
+[[lean_lib]]
+name = "EinsteinSecondProlongation"
+
+[[lean_lib]]
+name = "EinsteinQuarticRange"
+
+[[lean_lib]]
+name = "EinsteinQuarticArithmetic"
+
+[[lean_lib]]
+name = "EinsteinGaussianEquations"
+
+[[lean_lib]]
+name = "EinsteinGaussianEvolution"
+
+[[lean_lib]]
+name = "EinsteinConstraintNormalForm"
+
+[[lean_lib]]
+name = "EinsteinConstraintCauchy"
+
+[[lean_lib]]
+name = "CauchyKowalevskiMajorant"
+
+[[lean_lib]]
+name = "CauchyKowalevskiRealization"
+
+[[lean_lib]]
+name = "CauchyKowalevskiRecurrence"
+
+[[lean_lib]]
+name = "CauchyKowalevskiMultivariate"
+
+[[lean_lib]]
+name = "CauchyKowalevskiCoordinateSeries"
+
+[[lean_lib]]
+name = "AnalyticCauchyUniqueness"
+
+[[lean_lib]]
+name = "CoordinateBianchi"
+
+[[lean_lib]]
+name = "EinsteinConstraintPropagation"
+
+[[lean_lib]]
+name = "AnalyticDirectionalJets"
+
+[[lean_lib]]
+name = "AnalyticCauchyMatching"
+
+[[lean_lib]]
+name = "EinsteinGaussianMatching"
+
+[[lean_lib]]
+name = "EinsteinConstraintMatching"
+
+[[lean_lib]]
+name = "AnalyticGaussianChart"
+
+[[lean_lib]]
+name = "AnalyticCurvatureJets"
+
+[[lean_lib]]
+name = "GaussianMetricPullback"
+
+[[lean_lib]]
+name = "NonlinearRicciPullback"
+
+[[lean_lib]]
+name = "EinsteinTrialConstraints"
+
+[[lean_lib]]
+name = "EinsteinTrialCorrection"
+
+[[lean_lib]]
+name = "EinsteinTrialEvolution"
+
+[[lean_lib]]
+name = "EinsteinTrialRealization"
+
+[[lean_lib]]
+name = "NormalCurvaturePolynomial"
+
+[[lean_lib]]
+name = "EinsteinPrescribedOneJet"
+
+[[lean_lib]]
+name = "EinsteinHigherConstraintNormal"
+
+[[lean_lib]]
+name = "EinsteinHigherConstraintCauchy"
+
+[[lean_lib]]
+name = "EinsteinHigherTrialMatching"
+
+[[lean_lib]]
+name = "EinsteinHigherTrialEvolution"
+
+[[lean_lib]]
+name = "EinsteinFiveDensity"
+
+[[lean_lib]]
+name = "EinsteinFiveHull"
+
+[[lean_lib]]
+name = "ComplexHullBoundary"
+
+[[lean_lib]]
+name = "ComplexHullCharacteristic"
+
+[[lean_lib]]
+name = "ComplexHyperbolicChord"
+
+[[lean_lib]]
+name = "ComplexHyperbolicSupport"
+
+[[lean_lib]]
+name = "ComplexProjectiveCharacteristic"
+
+[[lean_lib]]
+name = "ComplexHullEdgeSupport"
+
+[[lean_lib]]
+name = "ComplexHullStages"
+
+[[lean_lib]]
+name = "ComplexHullModelSupport"
+
+[[lean_lib]]
+name = "ComplexHullFan"
+
+[[lean_lib]]
+name = "ComplexHullTransportedPolar"
+
+[[lean_lib]]
+name = "ComplexHyperbolicAffineChart"
+
+[[lean_lib]]
+name = "ComplexHyperbolicAffineCalculus"
+
+[[lean_lib]]
+name = "ComplexHyperbolicAffineConnection"
+
+[[lean_lib]]
+name = "ComplexHyperbolicAffineMetric"
+
+[[lean_lib]]
+name = "ComplexHyperbolicHullCone"
+
+[[lean_lib]]
+name = "ComplexHyperbolicHullMix"
+
+[[lean_lib]]
+name = "ComplexHyperbolicFanFrontier"
+
+[[lean_lib]]
+name = "ComplexHyperbolicFanHalfspace"
+
+[[lean_lib]]
+name = "ComplexHyperbolicChordDescent"
+
+[[lean_lib]]
+name = "ComplexHyperbolicHullStages"
+
+[[lean_lib]]
+name = "ComplexHyperbolicDistinctEdges"
+
+[[lean_lib]]
+name = "ComplexHyperbolicFanBoundary"
+
+[[lean_lib]]
+name = "FubiniStudyAffineChart"
+
+[[lean_lib]]
+name = "FubiniStudyBoundaryChord"
+
+[[lean_lib]]
+name = "FubiniStudyEdgeGeometry"
+
+[[lean_lib]]
+name = "FubiniStudyFanIncidence"
+
+[[lean_lib]]
+name = "ThreePointHullDimension"
+
+[[lean_lib]]
+name = "ComplexLineHull"
+
+[[lean_lib]]
+name = "ComplexHullClassification"
+
+[[lean_lib]]
+name = "ComplexHullInterior"
+
+[[lean_lib]]
+name = "ComplexHullFiniteStages"
+
+[[lean_lib]]
+name = "ComplexHullStageWitness"
+
+[[lean_lib]]
+name = "IntegerPowerPolynomial"
+
+[[lean_lib]]
+name = "TensorBernstein"
+
+[[lean_lib]]
+name = "TensorBernsteinPower"
+
+[[lean_lib]]
+name = "ComplexHullStageScore"
+
+[[lean_lib]]
+name = "ComplexHullStageCertificate"
+
+[[lean_lib]]
+name = "TensorBernsteinData"
+precompileModules = true
+
+[[lean_lib]]
+name = "ComplexHyperbolicPlaneTransfer"
+
+[[lean_lib]]
+name = "FubiniStudyPlaneTransfer"
+
+[[lean_lib]]
+name = "EinsteinJetIncidence"
+
+[[lean_lib]]
+name = "EinsteinSixDensity"
+
+[[lean_lib]]
+name = "EinsteinRadialHull"
+
+[[lean_lib]]
+name = "EinsteinSixHull"
+
+[[lean_lib]]
+name = "EinsteinCubicVariation"
+
+[[lean_lib]]
+name = "EinsteinFourJetSection"
+
+[[lean_lib]]
+name = "EinsteinFourJetRank"
+
+[[lean_lib]]
+name = "EinsteinFourJetIncidence"
+
+[[lean_lib]]
+name = "EinsteinJacobiMetric"
+
+[[lean_lib]]
+name = "EinsteinFourJetChord"
+
+[[lean_lib]]
+name = "EinsteinRankOneDescent"
+
+[[lean_lib]]
+name = "EinsteinHullInterior"
+
+[[lean_lib]]
+name = "EinsteinHullNonclosed"
+
+[[lean_lib]]
+name = "EinsteinFourJetTaylor"
+
+[[lean_lib]]
+name = "EinsteinFourJetRealization"
+
+[[lean_lib]]
+name = "EinsteinFourJetCoordinates"
+
+[[lean_lib]]
+name = "EinsteinFourHullDensity"
+
+[[lean_lib]]
+name = "ProductHullContact"
+
+[[lean_lib]]
+name = "EinsteinPolarPlane"
+
+[[lean_lib]]
+name = "EinsteinPolarRepeated"
+
+[[lean_lib]]
+name = "EinsteinPolarChord"
+
+[[lean_lib]]
+name = "MaximizingHullContact"
+
+[[lean_lib]]
+name = "EinsteinRepeatedJacobi"
+
+[[lean_lib]]
+name = "EinsteinChordCalibration"
+
+[[lean_lib]]
+name = "EinsteinKahlerAxis"
+
+[[lean_lib]]
+name = "EinsteinKahlerCap"
+
+[[lean_lib]]
+name = "EinsteinRepeatedHull"
+
+[[lean_lib]]
+name = "EinsteinHarmonicWeylAxis"
+
+[[lean_lib]]
+name = "EinsteinWeylEigenline"
+
+[[lean_lib]]
+name = "EinsteinRepeatedMinimizingHull"
+
+[[lean_lib]]
+name = "EinsteinConformalMetric"
+
+[[lean_lib]]
+name = "EinsteinWeylFrameDerivative"
+
+[[lean_lib]]
+name = "EinsteinRepeatedKahler"
+
+[[lean_lib]]
+name = "EinsteinHodgeFrameTransport"
+
+[[lean_lib]]
+name = "EinsteinRepeatedWeylHull"
+
+[[lean_lib]]
+name = "ManifoldLength"
+
+[[lean_lib]]
+name = "ManifoldLengthExtension"
+
+[[lean_lib]]
+name = "ManifoldAffineChord"
+
+[[lean_lib]]
+name = "EinsteinRepeatedAmbientHull"
+
+[[lean_lib]]
+name = "EinsteinConstantGap"
+
+[[lean_lib]]
+name = "ComplexSpaceFormJacobi"
+
+[[lean_lib]]
+name = "EinsteinConstantGapModel"
+
+[[lean_lib]]
+name = "RadialJacobiIsometry"
+
+[[lean_lib]]
+name = "ComplexSpaceFormMetric"
+
+[[lean_lib]]
+name = "RadialLocalIsometry"
+
+[[lean_lib]]
+name = "EinsteinConstantGapIsometry"
+
+[[lean_lib]]
+name = "ComplexTangentIdentification"
+
+[[lean_lib]]
+name = "RadialIsometryHullTransfer"
+
+[[lean_lib]]
+name = "ShortSegmentArclength"
+
+[[lean_lib]]
+name = "ComplexAffineChordMetric"
+
+[[lean_lib]]
+name = "LocalRayDistance"
+
+[[lean_lib]]
+name = "ComplexModelAffineChart"
+
+[[lean_lib]]
+name = "ComplexModelRayDistance"
+
+[[lean_lib]]
+name = "LocalRayHullTransfer"
+
+[[lean_lib]]
+name = "ConstantGapRayHull"
+
+[[lean_lib]]
+name = "SmallComplexModelHulls"
+
+[[lean_lib]]
+name = "EinsteinConstantGapAmbientHull"
+
+[[lean_lib]]
+name = "CubicHullEdgeBarrier"
+
+[[lean_lib]]
+name = "CubicHullHeightLimit"
+
+[[lean_lib]]
+name = "CubicHullChordAsymptotic"
+
+[[lean_lib]]
+name = "CubicHullCentroid"
+
+[[lean_lib]]
+name = "CubicHullChordExclusion"
+
+[[lean_lib]]
+name = "CubicHullSchur"
+
+[[lean_lib]]
+name = "CubicHullRigidity"
+
+[[lean_lib]]
+name = "CubicHullCurvatureOverlap"
+
+[[lean_lib]]
+name = "CubicHullTheorem"
+
+[[lean_lib]]
+name = "MetricAtlasRefinement"
+
+[[lean_lib]]
+name = "SmoothVariationalFlow"
+
+[[lean_lib]]
+name = "SmoothExponentialChart"
+
+[[lean_lib]]
+name = "CoordinateMetricPullback"
+
+[[lean_lib]]
+name = "MetricOrthonormalFrame"
+
+[[lean_lib]]
+name = "NormalMetricCoordinates"
+
+[[lean_lib]]
+name = "CubicHullNormalAtlas"
+
+[[lean_lib]]
+name = "SmoothLeviCivita"
+
+[[lean_lib]]
+name = "RealSpaceFormChart"
+
+[[lean_lib]]
+name = "RealSpaceFormChords"
+
+[[lean_lib]]
+name = "RealSpaceFormIsometry"
+
+[[lean_lib]]
+name = "CubicHullSpaceFormConverse"
+
+[[lean_lib]]
+name = "CubicHullDimensionThree"
+
+[[lean_lib]]
+name = "AffineSingularWedge"
+
+[[lean_lib]]
+name = "AffineMidpointExpansion"
+
+[[lean_lib]]
+name = "AffineSignedJacobi"
+
+[[lean_lib]]
+name = "AffineHullTrapping"
+
+[[lean_lib]]
+name = "AffineCubicHull"
+
+[[lean_lib]]
+name = "AffineCoordinateChange"
+
+[[lean_lib]]
+name = "AffineProjectiveRigidity"
+
+[[lean_lib]]
+name = "FlatBundleConnection"
+
+[[lean_lib]]
+name = "ProjectiveTractor"
+
+[[lean_lib]]
+name = "FlatBundleTrivialization"
+
+[[lean_lib]]
+name = "ProjectiveStraightChart"
+
+[[lean_lib]]
+name = "PseudoRiemannianHullRigidity"
+
+[[lean_lib]]
+name = "LorentzianSixPlane"
+
+[[lean_lib]]
+name = "EinsteinThreeLightRays"
+
+[[lean_lib]]
+name = "MatrixPowerMean2"
+
+[[lean_lib]]
+name = "MatrixPowerMeanJoin"
+
+[[lean_lib]]
+name = "MatrixPowerMeanCurvature"
+
+[[lean_lib]]
+name = "MatrixPowerMeanWeights"
+
+[[lean_lib]]
+name = "MatrixPowerMeanChord"
+
+[[lean_lib]]
+name = "MatrixPowerMeanLowerGraph"
+
+[[lean_lib]]
+name = "MatrixPowerMeanArea"
+
+[[lean_lib]]
+name = "MatrixPowerMeanKlein"
+
+[[lean_lib]]
+name = "MatrixPowerMeanLocalChord"
+
+[[lean_lib]]
+name = "MatrixPowerMeanDescent"
+
+[[lean_lib]]
+name = "MatrixPowerMeanAlignment"
+
+[[lean_lib]]
+name = "InterpolationTreeClipping"
+
+[[lean_lib]]
+name = "InterpolationTreeDirectional"
+
+[[lean_lib]]
+name = "InterpolationTreeSampling"
+
+[[lean_lib]]
+name = "InterpolationDepthConstants"
+
+[[lean_lib]]
+name = "InterpolationDepthInduction"
+
+[[lean_lib]]
+name = "InterpolationRadialLimit"
+
+[[lean_lib]]
+name = "InterpolationGramPositivity"
+
+[[lean_lib]]
+name = "InterpolationTriangleComparison"
+
+[[lean_lib]]
+name = "InterpolationDepthCompactness"
+
+[[lean_lib]]
+name = "InterpolationDepthRate"
+
+[[lean_lib]]
+name = "InterpolationTreeRegrouping"
+
+[[lean_lib]]
+name = "InterpolationExactGrouping"
+
+[[lean_lib]]
+name = "InterpolationFourthMoment"
+
+[[lean_lib]]
+name = "InterpolationFixedDepth"
+
+[[lean_lib]]
+name = "InterpolationRootMovement"
+
+[[lean_lib]]
+name = "InterpolationDepthLogFree"
+
+[[lean_lib]]
+name = "InterpolationDepthOracle"
+
+[[lean_lib]]
+name = "InterpolationRauch"
+
+[[lean_lib]]
+name = "NoConjugatePoints"
+
+[[lean_lib]]
+name = "HadamardContinuation"
+
+[[lean_lib]]
+name = "CartanHadamardChartContinuation"
+
+[[lean_lib]]
+name = "MedianCurvatureCoefficient"
+
+[[lean_lib]]
+name = "JacobiChartChange"
+
+[[lean_lib]]
+name = "FiniteTreeMaximum"
+
+[[lean_lib]]
+name = "AffineMidpointMaximum"
+
+[[lean_lib]]
+name = "OscillatoryHullSplit"
+
+[[lean_lib]]
+name = "InterpolationEnergyFan"
+
+[[lean_lib]]
+name = "ClippedChordHeight"
+
+[[lean_lib]]
+name = "InterpolationShallowHeight"
+
+[[lean_lib]]
+name = "InterpolationDepthSharp"
+
+[[lean_lib]]
+name = "InterpolationSetStability"
+
+[[lean_lib]]
+name = "InterpolationPowerStability"
+
+[[lean_lib]]
+name = "InterpolationMidpointReplay"
+
+[[lean_lib]]
+name = "InterpolationCurvatureDepth"
+
+[[lean_lib]]
+name = "InterpolationLocalComparison"
+
+[[lean_lib]]
+name = "HadamardAtlasComparison"
+
+[[lean_lib]]
+name = "OscillatoryMetric"
+
+[[lean_lib]]
+name = "OscillatoryCollarSplit"
+
+[[lean_lib]]
+name = "OscillatorySplitMinimization"
+
+[[lean_lib]]
+name = "ParameterNormalChart"
+
+[[lean_lib]]
+name = "OscillatorySharpStability"
+
+[[lean_lib]]
+name = "OscillatorySharpDepth"
+
+[[lean_lib]]
+name = "OscillatoryGlobalFlow"
+
+[[lean_lib]]
+name = "OscillatoryCurvatureComparison"
+
+[[lean_lib]]
+name = "InterpolationJacobiComparison"
+
+[[lean_lib]]
+name = "OscillatoryAffineSegments"
+
+[[lean_lib]]
+name = "OscillatoryHadamard"
+
+[[lean_lib]]
+name = "OscillatoryDepthLowerBound"
+
+[[lean_lib]]
+name = "OscillatoryChordHeight"
+
+[[lean_lib]]
+name = "OscillatoryKleinFan"
+
+[[lean_lib]]
+name = "OscillatoryNormalChart"
+
+[[lean_lib]]
+name = "QuarticFinslerTwoStage"
+
+[[lean_lib]]
+name = "QuarticFinslerThickness"
+
+[[lean_lib]]
+name = "QuarticFinslerSpray"
+
+[[lean_lib]]
+name = "QuarticFinslerBox"
+
+[[lean_lib]]
+name = "QuarticFinslerLocalHull"
+
+[[lean_lib]]
+name = "QuarticFinslerMinimization"
+
+[[lean_lib]]
+name = "QuarticFinslerEnergy"
+
+[[lean_lib]]
+name = "QuarticFinslerChords"
+
+[[lean_lib]]
+name = "QuarticFinslerChordEstimates"
+
+[[lean_lib]]
+name = "QuarticFinslerActualThickness"
+
+[[lean_lib]]
+name = "InterpolationTreeEntropy"
+
+[[lean_lib]]
+name = "LorentzianShortInterval"
+
+[[lean_lib]]
+name = "LorentzianAnchoredSchur"
+
+[[lean_lib]]
+name = "LorentzianElevenEvents"
+
+[[lean_lib]]
+name = "LorentzianTenEventRank"
+
+[[lean_lib]]
+name = "LorentzianTenEventAmbiguity"
+
+[[lean_lib]]
+name = "LorentzianTenEventMetric"
+
+[[lean_lib]]
+name = "LorentzianTenEventIntervals"
+
+[[lean_lib]]
+name = "LorentzianWarpedRegression"
+
+[[lean_lib]]
+name = "LorentzianTenEventGenericRank"
+
+[[lean_lib]]
+name = "QuarticFinslerFiveArcs"
+
+[[lean_lib]]
+name = "QuarticFinslerContactSeparation"
+
+[[lean_lib]]
+name = "PlanarContactSelection"
+
+[[lean_lib]]
+name = "SprayMovingPlanes"
+
+[[lean_lib]]
+name = "SpraySignedPartners"
+
+[[lean_lib]]
+name = "SprayScaledEndpoints"
+
+[[lean_lib]]
+name = "SprayJoinExclusions"
+
+[[lean_lib]]
+name = "SprayFiveArcDescent"
+
+[[lean_lib]]
+name = "SprayDouglasReduction"
+
+[[lean_lib]]
+name = "CoupledQuarticContact"
+
+[[lean_lib]]
+name = "CoupledQuarticDescent"
+
+[[lean_lib]]
+name = "SprayMidpointSemigroup"
+
+[[lean_lib]]
+name = "CoupledQuarticSpray"
+
+[[lean_lib]]
+name = "CoupledQuarticRegularity"
+
+[[lean_lib]]
+name = "CoupledQuarticEndpoint"
+
+[[lean_lib]]
+name = "CoupledQuarticCurvature"
+
+[[lean_lib]]
+name = "CoupledQuarticNonclosed"
+
+[[lean_lib]]
+name = "CoupledQuarticLocalization"
+
+[[lean_lib]]
+name = "CoupledQuarticSupportDescent"
+
+[[lean_lib]]
+name = "CoupledQuarticSeparation"
+
+[[lean_lib]]
+name = "FinslerActionComparison"
+
+[[lean_lib]]
+name = "CoupledQuarticHull"
+
+[[lean_lib]]
+name = "CoupledQuarticMinimization"
+
+[[lean_lib]]
+name = "CoupledQuarticMinimizingHull"
+
+[[lean_lib]]
+name = "FinslerAbsolutelyContinuous"
+
+[[lean_lib]]
+name = "CoupledQuarticReflection"
+
+[[lean_lib]]
+name = "CoupledQuarticConvexity"
+
+[[lean_lib]]
+name = "SprayFiveArcJoins"
+
+[[lean_lib]]
+name = "SprayFlatContactSelection"
+
+[[lean_lib]]
+name = "SprayFiveArcCompletion"
+
+[[lean_lib]]
+name = "SprayFiveArcTriangle"
+
+[[lean_lib]]
+name = "SprayAffineReduction"
+
+[[lean_lib]]
+name = "SprayProjectiveReparametrization"
+
+[[lean_lib]]
+name = "SprayProjectiveRigidity"
+
+[[lean_lib]]
+name = "FinslerEnergyComparison"
+
+[[lean_lib]]
+name = "FinslerShortMinimization"
+
+[[lean_lib]]
+name = "FinslerMinimizingRigidity"
+
+[[lean_lib]]
+name = "SixthHarmonicContact"
+
+[[lean_lib]]
+name = "SixthHarmonicHull"
+
+[[lean_lib]]
+name = "QuadraticContactCorrection"
+
+[[lean_lib]]
+name = "SprayQuadraticLocalization"
+
+[[lean_lib]]
+name = "SprayQuadraticNonattainment"
+
+[[lean_lib]]
+name = "SprayZeroJacobiHull"
+
+[[lean_lib]]
+name = "SprayTwoComponentControl"
+
+[[lean_lib]]
+name = "SprayTiltedControl"
+
+[[lean_lib]]
+name = "SpraySupportTreeVariance"
+
+[[lean_lib]]
+name = "SprayTreeCutoffError"
+
+[[lean_lib]]
+name = "SpraySplitReplacement"
+
+[[lean_lib]]
+name = "SprayAuxiliaryIntervals"
+
+[[lean_lib]]
+name = "SprayScalarComparison"
+
+[[lean_lib]]
+name = "SprayAuxiliaryOverlap"
+
+[[lean_lib]]
+name = "SprayContactLoss"
+
+[[lean_lib]]
+name = "SprayRecipeCovariance"
+
+[[lean_lib]]
+name = "SprayAngularSeparation"
+
+[[lean_lib]]
+name = "SprayAngularFanBound"
+
+[[lean_lib]]
+name = "SprayAngularInterior"
+
+[[lean_lib]]
+name = "SprayMovingFanWidth"
+
+[[lean_lib]]
+name = "SprayGainWidth"
+
+[[lean_lib]]
+name = "SprayEdgePair"
+
+[[lean_lib]]
+name = "SprayVertexReplay"
+
+[[lean_lib]]
+name = "SprayIndependentReplay"
+
+[[lean_lib]]
+name = "SprayAffineRetarget"
+
+[[lean_lib]]
+name = "SpraySimilarityReplay"
+
+[[lean_lib]]
+name = "SprayExtremeRotation"
+
+[[lean_lib]]
+name = "SprayPinnedDonor"
+
+[[lean_lib]]
+name = "SprayNegativeDonor"
+
+[[lean_lib]]
+name = "SprayOffCenterDonor"
+
+[[lean_lib]]
+name = "SprayNearBase"
+
+[[lean_lib]]
+name = "SpraySmallSeparation"
+
+[[lean_lib]]
+name = "SprayUpperPair"
+
+[[lean_lib]]
+name = "SprayIntervalObstruction"
+
+[[lean_lib]]
+name = "SprayTreeReweighting"
+
+[[lean_lib]]
+name = "SpraySiblingResponse"
+
+[[lean_lib]]
+name = "SprayFacingEndpoints"
+
+[[lean_lib]]
+name = "SprayTreeCubic"
+
+[[lean_lib]]
+name = "SprayPairSelection"
+
+[[lean_lib]]
+name = "SprayEdgePrices"
+
+[[lean_lib]]
+name = "SpraySingletonPrices"
+
+[[lean_lib]]
+name = "SprayFixedFanDonor"
+
+[[lean_lib]]
+name = "SprayInteriorReturns"
+
+[[lean_lib]]
+name = "SprayAnchorSlopeLimit"
+
+[[lean_lib]]
+name = "SprayRadialGeneratorTest"
+
+[[lean_lib]]
+name = "SprayRadialResponsePrice"
+
+[[lean_lib]]
+name = "SpraySecondOrderDetour"
+
+[[lean_lib]]
+name = "SprayShrinkingAnchors"
+
+[[lean_lib]]
+name = "SprayVertexOptimization"
+
+[[lean_lib]]
+name = "SprayInteriorDonorCap"
+
+[[lean_lib]]
+name = "CartanHadamardBridge"
+
+[[lean_lib]]
+name = "CartanHadamardGeodesicFlow"
+
+[[lean_lib]]
+name = "CartanHadamardTrajectory"
+
+[[lean_lib]]
+name = "CartanHadamardGlobalFlow"
+
+[[lean_lib]]
+name = "CartanHadamardTimeExtension"
+
+[[lean_lib]]
+name = "CartanHadamardNormalAtlas"
+
+[[lean_lib]]
+name = "CartanHadamardSmoothDependence"
+
+[[lean_lib]]
+name = "CartanHadamardGlobalEstimates"
+
+[[lean_lib]]
+name = "InterpolationDiameterSearch"
+
+[[lean_lib]]
+name = "InterpolationManifoldExactQueries"
+
+[[lean_lib]]
+name = "OscillatoryHadamardThree"
+
+[[lean_lib]]
+name = "OscillatoryPaperSharpness"
+
+[[lean_lib]]
+name = "NestedHullsEndpoint"
+
+[[lean_lib]]
+name = "NestedHullsTree"
+
+[[lean_lib]]
+name = "NestedHullsClosure"
+
+[[lean_lib]]
+name = "NestedHullsCompactCurvature"
+
+[[lean_lib]]
+name = "ReusableInterpolation"
+
+[[lean_lib]]
+name = "TargetInterpolationCompression"
+
+[[lean_lib]]
+name = "InterpolationJointRegrouping"
+
+[[lean_lib]]
+name = "InterpolationCrossCutSelection"
+
+[[lean_lib]]
+name = "InterpolationReplayFlow"
+
+[[lean_lib]]
+name = "InterpolationThreeLive"
+
+[[lean_lib]]
+name = "InterpolationNearCopy"
+
+[[lean_lib]]
+name = "InterpolationCurvedReplacement"
+
+[[lean_lib]]
+name = "InterpolationPinchedCutBudget"
+
+[[lean_lib]]
+name = "InterpolationShortDonorSelection"
+
+[[lean_lib]]
+name = "InterpolationInterleavedDonors"
+
+[[lean_lib]]
+name = "InterpolationGateBudget"
+
+[[lean_lib]]
+name = "InterpolationGateSharpness"
+
+[[lean_lib]]
+name = "InterpolationTwoValues"
+
+[[lean_lib]]
+name = "InterpolationSignedMidpoints"
+
+[[lean_lib]]
+name = "InterpolationMovingCenters"
+
+[[lean_lib]]
+name = "InterpolationPhaseOscillation"
+
+[[lean_lib]]
+name = "InterpolationAdaptivePhase"
+
+[[lean_lib]]
+name = "InterpolationSlotPhase"
+
+[[lean_lib]]
+name = "InterpolationTwoValueCycles"
+
+[[lean_lib]]
+name = "InterpolationReturnNonadditivity"
+
+[[lean_lib]]
+name = "InterpolationBoundedCorrection"
+
+[[lean_lib]]
+name = "InterpolationSlowSlope"
+
+[[lean_lib]]
+name = "InterpolationJointSlope"
+
+[[lean_lib]]
+name = "InterpolationSparseSlope"
+
+[[lean_lib]]
+name = "InterpolationFixedMesh"
+
+[[lean_lib]]
+name = "InterpolationMeshCoupling"
+
+[[lean_lib]]
+name = "InterpolationAperiodicCoupling"
+
+[[lean_lib]]
+name = "InterpolationMeshClasses"
+
+[[lean_lib]]
+name = "InterpolationOverlapObstruction"
+
+[[lean_lib]]
+name = "InterpolationDirectFitting"
+
+[[lean_lib]]
+name = "InterpolationCompatibleFitting"
+
+[[lean_lib]]
+name = "InterpolationGcdFitting"
+
+[[lean_lib]]
+name = "InterpolationGeometricStencils"
+
+[[lean_lib]]
+name = "InterpolationGeometricHeight"
+
+[[lean_lib]]
+name = "InterpolationMeshReturns"
+
+[[lean_lib]]
+name = "InterpolationMeshArcVariance"
+
+[[lean_lib]]
+name = "InterpolationMeshTurnSparsity"
+
+[[lean_lib]]
+name = "InterpolationParityTurns"
+
+[[lean_lib]]
+name = "InterpolationMeshCommutator"
+
+[[lean_lib]]
+name = "InterpolationStationaryMesh"
+
+[[lean_lib]]
+name = "InterpolationFiniteWindow"
+
+[[lean_lib]]
+name = "InterpolationMeshWidth"
+
+[[lean_lib]]
+name = "InterpolationMeshProbability"
+
+[[lean_lib]]
+name = "InterpolationCrossCut"
+
+[[lean_lib]]
+name = "InterpolationFrontier"
+
+[[lean_lib]]
+name = "InterpolationIntervalOverlap"
+
+[[lean_lib]]
+name = "InterpolationMarkedFlow"
+
+[[lean_lib]]
+name = "InterpolationStripFlow"
+
+[[lean_lib]]
+name = "InterpolationCutPacking"
+
+[[lean_lib]]
+name = "InterpolationReverseFlow"
+
+[[lean_lib]]
+name = "InterpolationWitnessRate"
+
+[[lean_lib]]
+name = "BowditchActivation"
+
+[[lean_lib]]
+name = "BowditchVolume"
+
+[[lean_lib]]
+name = "BowditchLimit"
+
+[[lean_lib]]
+name = "BowditchBoundary"
+
+[[lean_lib]]
+name = "BowditchPorosity"
+
+[[lean_lib]]
+name = "BowditchNormalAtlas"
+
+[[lean_lib]]
+name = "BowditchVolumeIdentification"
+
+[[lean_lib]]
+name = "BowditchVisual"
+
+[[lean_lib]]
+name = "BowditchConeBall"
+
+[[lean_lib]]
+name = "BowditchNegativeComparison"
+
+[[lean_lib]]
+name = "BowditchNormalNegative"
+
+[[lean_lib]]
+name = "BowditchFinite"
+
+[[lean_lib]]
+name = "BowditchDistanceJets"
+
+[[lean_lib]]
+name = "BowditchAnderson"
+
+[[lean_lib]]
+name = "BowditchCutoffKernel"
+
+[[lean_lib]]
+name = "BowditchCutoffIntegral"
+
+[[lean_lib]]
+name = "BowditchCutoffQuotient"
+
+[[lean_lib]]
+name = "BowditchAngularCutoff"
+
+[[lean_lib]]
+name = "BowditchTubeVolume"
+
+[[lean_lib]]
+name = "BowditchFreeFoot"
+
+[[lean_lib]]
+name = "BowditchFootImplicit"
+
+[[lean_lib]]
+name = "BowditchKernelAverage"
+
+[[lean_lib]]
+name = "BowditchTaper"
+
+[[lean_lib]]
+name = "BowditchSlabCover"
+
+[[lean_lib]]
+name = "BowditchSlabTaper"
+
+[[lean_lib]]
+name = "BowditchLineVariation"
+
+[[lean_lib]]
+name = "BowditchSlabAtlas"
+
+[[lean_lib]]
+name = "BowditchJointEndpoint"
+
+[[lean_lib]]
+name = "BowditchJointDistance"
+
+[[lean_lib]]
+name = "BowditchProjectionSmooth"
+
+[[lean_lib]]
+name = "BowditchLineJets"
+
+[[lean_lib]]
+name = "BowditchNormalVariation"
+
+[[lean_lib]]
+name = "BowditchEndpointVariation"
+
+[[lean_lib]]
+name = "BowditchFreeFootEndpoints"
+
+[[lean_lib]]
+name = "BowditchFootAtlas"
+
+[[lean_lib]]
+name = "InterpolationOrderedPair"
+
+[[lean_lib]]
+name = "InterpolationForkClock"
+
+[[lean_lib]]
+name = "InterpolationHeatPotential"
+
+[[lean_lib]]
+name = "InterpolationHeatScan"
+
+[[lean_lib]]
+name = "InterpolationHeatNoise"
+
+[[lean_lib]]
+name = "InterpolationHeatKernel"
+
+[[lean_lib]]
+name = "InterpolationHeatSpace"
+
+[[lean_lib]]
+name = "InterpolationHeatDeriv"
+
+[[lean_lib]]
+name = "InterpolationHeatCells"
+
+[[lean_lib]]
+name = "InterpolationHeatApplication"
+
+[[lean_lib]]
+name = "InterpolationHeatFork"
+
+[[lean_lib]]
+name = "InterpolationHeatFaces"
+
+[[lean_lib]]
+name = "InterpolationMarkFrame"
+
+[[lean_lib]]
+name = "InterpolationMarkWords"
+
+[[lean_lib]]
+name = "InterpolationMarkScale"
+
+[[lean_lib]]
+name = "InterpolationMarkBracket"
+
+[[lean_lib]]
+name = "InterpolationMarkBudget"
+
+[[lean_lib]]
+name = "InterpolationMarkPaths"
+
+[[lean_lib]]
+name = "InterpolationMarkLaw"
+
+[[lean_lib]]
+name = "InterpolationMarkFlow"
+
+[[lean_lib]]
+name = "InterpolationMarkMargins"
+
+[[lean_lib]]
+name = "InterpolationMarkTransfer"
+
+[[lean_lib]]
+name = "InterpolationMarkRoot"
+
+[[lean_lib]]
+name = "InterpolationMarkPast"
+
+[[lean_lib]]
+name = "InterpolationMarkFork"
+
+[[lean_lib]]
+name = "InterpolationMarkDecode"
+
+[[lean_lib]]
+name = "InterpolationMarkWitness"
+
+[[lean_lib]]
+name = "InterpolationMarkProgram"
+
+[[lean_lib]]
+name = "InterpolationBlockAverage"
+
+[[lean_lib]]
+name = "InterpolationBlockBands"
+
+[[lean_lib]]
+name = "InterpolationBlockBoundary"
+
+[[lean_lib]]
+name = "InterpolationBlockCharge"
+
+[[lean_lib]]
+name = "InterpolationBlockChoice"
+
+[[lean_lib]]
+name = "InterpolationBlockClip"
+
+[[lean_lib]]
+name = "InterpolationBlockCompare"
+
+[[lean_lib]]
+name = "InterpolationBlockConditional"
+
+[[lean_lib]]
+name = "InterpolationBlockCost"
+
+[[lean_lib]]
+name = "InterpolationBlockHalves"
+
+[[lean_lib]]
+name = "InterpolationBlockLift"
+
+[[lean_lib]]
+name = "InterpolationBlockPaths"
+
+[[lean_lib]]
+name = "InterpolationBlockPick"
+
+[[lean_lib]]
+name = "InterpolationBlockPrefix"
+
+[[lean_lib]]
+name = "InterpolationBlockRisk"
+
+[[lean_lib]]
+name = "InterpolationBlockSelected"
+
+[[lean_lib]]
+name = "InterpolationBlockSelection"
+
+[[lean_lib]]
+name = "InterpolationBlockShift"
+
+[[lean_lib]]
+name = "InterpolationBlockWhole"
+
+[[lean_lib]]
+name = "InterpolationBlockWindow"
+
+[[lean_lib]]
+name = "InterpolationBlockWord"
+
+[[lean_lib]]
+name = "InterpolationRankDirection"
+
+[[lean_lib]]
+name = "InterpolationRankBranch"
+
+[[lean_lib]]
+name = "InterpolationRankSquare"
+
+[[lean_lib]]
+name = "InterpolationRankMoment"
+
+[[lean_lib]]
+name = "InterpolationRankClock"
+
+[[lean_lib]]
+name = "InterpolationRankLarge"
+
+[[lean_lib]]
+name = "InterpolationRankMass"
+
+[[lean_lib]]
+name = "InterpolationRankStay"
+
+[[lean_lib]]
+name = "InterpolationRankTransverse"
+
+[[lean_lib]]
+name = "InterpolationRankRoot"
+
+[[lean_lib]]
+name = "InterpolationRankFreeze"
+
+[[lean_lib]]
+name = "InterpolationRankData"
+
+[[lean_lib]]
+name = "InterpolationRankHeight"
+
+[[lean_lib]]
+name = "InterpolationRankBudget"
+
+[[lean_lib]]
+name = "InterpolationRankFork"
+
+[[lean_lib]]
+name = "InterpolationGainFlow"
+
+[[lean_lib]]
+name = "InterpolationGainAffine"
+
+[[lean_lib]]
+name = "InterpolationGainPhase"
+
+[[lean_lib]]
+name = "InterpolationGainSine"
+
+[[lean_lib]]
+name = "InterpolationGainCut"
+
+[[lean_lib]]
+name = "InterpolationGainSquare"
+
+[[lean_lib]]
+name = "InterpolationGainMomentum"
+
+[[lean_lib]]
+name = "InterpolationGainLaunch"
+
+[[lean_lib]]
+name = "InterpolationGainData"
+
+[[lean_lib]]
+name = "InterpolationGeoTape"
+
+[[lean_lib]]
+name = "InterpolationGeoSweep"
+
+[[lean_lib]]
+name = "InterpolationGeoRoot"
+
+[[lean_lib]]
+name = "InterpolationGeoPrune"
+
+[[lean_lib]]
+name = "InterpolationGeoReplay"
+
+[[lean_lib]]
+name = "InterpolationGeoFraction"
+
+[[lean_lib]]
+name = "InterpolationGeoEuler"
+
+[[lean_lib]]
+name = "InterpolationGeoVelocity"
+
+[[lean_lib]]
+name = "InterpolationGeoHeight"
+
+[[lean_lib]]
+name = "InterpolationGeoPrimitive"
+
+[[lean_lib]]
+name = "InterpolationGeoChord"
+
+[[lean_lib]]
+name = "InterpolationGeoCosine"
+
+[[lean_lib]]
+name = "InterpolationGeoChart"
+
+[[lean_lib]]
+name = "InterpolationGeoVertex"
+
+[[lean_lib]]
+name = "InterpolationGeoPresent"
+
+[[lean_lib]]
+name = "InterpolationGeoPhysical"
+
+[[lean_lib]]
+name = "InterpolationGeoOutput"
+
+[[lean_lib]]
+name = "InterpolationGeoActual"
+
+[[lean_lib]]
+name = "InterpolationTraceApply"
+
+[[lean_lib]]
+name = "InterpolationTraceAverages"
+
+[[lean_lib]]
+name = "InterpolationTraceBox"
+
+[[lean_lib]]
+name = "InterpolationTraceBranch"
+
+[[lean_lib]]
+name = "InterpolationTraceBudget"
+
+[[lean_lib]]
+name = "InterpolationTraceCharge"
+
+[[lean_lib]]
+name = "InterpolationTraceClock"
+
+[[lean_lib]]
+name = "InterpolationTraceConstants"
+
+[[lean_lib]]
+name = "InterpolationTraceContacts"
+
+[[lean_lib]]
+name = "InterpolationTraceEvents"
+
+[[lean_lib]]
+name = "InterpolationTraceFee"
+
+[[lean_lib]]
+name = "InterpolationTraceFields"
+
+[[lean_lib]]
+name = "InterpolationTraceFlat"
+
+[[lean_lib]]
+name = "InterpolationTraceGrowth"
+
+[[lean_lib]]
+name = "InterpolationTraceJet"
+
+[[lean_lib]]
+name = "InterpolationTraceLabels"
+
+[[lean_lib]]
+name = "InterpolationTraceLaunch"
+
+[[lean_lib]]
+name = "InterpolationTraceLine"
+
+[[lean_lib]]
+name = "InterpolationTraceLocal"
+
+[[lean_lib]]
+name = "InterpolationTraceMass"
+
+[[lean_lib]]
+name = "InterpolationTraceMeet"
+
+[[lean_lib]]
+name = "InterpolationTraceMetric"
+
+[[lean_lib]]
+name = "InterpolationTraceMoment"
+
+[[lean_lib]]
+name = "InterpolationTracePair"
+
+[[lean_lib]]
+name = "InterpolationTraceParents"
+
+[[lean_lib]]
+name = "InterpolationTraceReserve"
+
+[[lean_lib]]
+name = "InterpolationTraceScan"
+
+[[lean_lib]]
+name = "InterpolationTraceSpan"
+
+[[lean_lib]]
+name = "InterpolationTraceStopped"
+
+[[lean_lib]]
+name = "InterpolationTraceSuper"
+
+[[lean_lib]]
+name = "InterpolationTraceTest"
+
+[[lean_lib]]
+name = "InterpolationTraceTilt"
+
+[[lean_lib]]
+name = "InterpolationTraceVector"
+
+[[lean_lib]]
+name = "InterpolationTraceVertical"
+
+[[lean_lib]]
+name = "InterpolationTraceWitness"
+
+[[lean_lib]]
+name = "InterpolationTraceSelect"
+
+[[lean_lib]]
+name = "InterpolationTraceWindow"
+
+[[lean_lib]]
+name = "InterpolationTraceTotals"
+
+[[lean_lib]]
+name = "InterpolationPrefixApply"
+
+[[lean_lib]]
+name = "InterpolationPrefixBox"
+
+[[lean_lib]]
+name = "InterpolationPrefixClock"
+
+[[lean_lib]]
+name = "InterpolationPrefixDisk"
+
+[[lean_lib]]
+name = "InterpolationPrefixLate"
+
+[[lean_lib]]
+name = "InterpolationPrefixLoss"
+
+[[lean_lib]]
+name = "InterpolationPrefixMass"
+
+[[lean_lib]]
+name = "InterpolationPrefixProgram"
+
+[[lean_lib]]
+name = "InterpolationPrefixTests"
+
+[[lean_lib]]
+name = "InterpolationOwnerAssign"
+
+[[lean_lib]]
+name = "InterpolationOwnerCases"
+
+[[lean_lib]]
+name = "InterpolationOwnerCuts"
+
+[[lean_lib]]
+name = "InterpolationOwnerCylinder"
+
+[[lean_lib]]
+name = "InterpolationOwnerJoint"
+
+[[lean_lib]]
+name = "InterpolationOwnerPath"
+
+[[lean_lib]]
+name = "InterpolationOwnerProgram"
+
+[[lean_lib]]
+name = "InterpolationOwnerSegment"
+
+[[lean_lib]]
+name = "InterpolationCapBound"
+
+[[lean_lib]]
+name = "InterpolationCapFinish"
+
+[[lean_lib]]
+name = "InterpolationCapFront"
+
+[[lean_lib]]
+name = "InterpolationCapKernel"
+
+[[lean_lib]]
+name = "InterpolationCapLayer"
+
+[[lean_lib]]
+name = "InterpolationCapLens"
+
+[[lean_lib]]
+name = "InterpolationCapPair"
+
+[[lean_lib]]
+name = "InterpolationCapRebate"
+
+[[lean_lib]]
+name = "InterpolationCapScale"
+
+[[lean_lib]]
+name = "InterpolationCapSplit"
+
+[[lean_lib]]
+name = "InterpolationCapSweep"
+
+[[lean_lib]]
+name = "InterpolationCapTick"
+
+[[lean_lib]]
+name = "InterpolationUniformBlocks"
+
+[[lean_lib]]
+name = "InterpolationUniformBudget"
+
+[[lean_lib]]
+name = "InterpolationUniformCosts"
+
+[[lean_lib]]
+name = "InterpolationUniformEarly"
+
+[[lean_lib]]
+name = "InterpolationUniformExclude"
+
+[[lean_lib]]
+name = "InterpolationUniformFinalCosts"
+
+[[lean_lib]]
+name = "InterpolationUniformFixed"
+
+[[lean_lib]]
+name = "InterpolationUniformLog"
+
+[[lean_lib]]
+name = "InterpolationUniformPlan"
+
+[[lean_lib]]
+name = "InterpolationUniformRate"
+
+[[lean_lib]]
+name = "InterpolationUniformSeven"
+
+[[lean_lib]]
+name = "InterpolationUniformTest"
+
+[[lean_lib]]
+name = "InterpolationUniformWindow"
+
+[[lean_lib]]
+name = "InterpolationPublicationProgram"
+
+[[lean_lib]]
+name = "InterpolationPublicationRate"
+
+[[lean_lib]]
+name = "InterpolationPublicationReach"
+
+[[lean_lib]]
+name = "InterpolationPublicationReplay"

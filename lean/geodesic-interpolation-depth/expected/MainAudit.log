@@ -1,0 +1,71 @@
+structure Excursion.Witness.Tape (N : ℕ) (L : Finset (Fin N)) : Type
+number of parameters: 2
+fields:
+  Excursion.Witness.Tape.op : { x // x ∈ L } → KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N)
+  Excursion.Witness.Tape.left : ∀ (i : { x // x ∈ L }), ↑i < (self.op i).left
+  Excursion.Witness.Tape.right : ∀ (i : { x // x ∈ L }), ↑i < (self.op i).right
+constructor:
+  Excursion.Witness.Tape.mk {N : ℕ} {L : Finset (Fin N)}
+    (op : { x // x ∈ L } → KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N))
+    (left : ∀ (i : { x // x ∈ L }), ↑i < (op i).left) (right : ∀ (i : { x // x ∈ L }), ↑i < (op i).right) :
+    Excursion.Witness.Tape N L
+def Excursion.Witness.Tape.Realizes : {N : ℕ} →
+  {L : Finset (Fin N)} →
+    {M : Type} →
+      [inst : MetricSpace M] →
+        Excursion.Witness.Tape N L → KKM.InterpolationTreeClipping.Interpolation M → (Fin N → M) → Prop :=
+fun {N} {L} {M} [MetricSpace M] D g z =>
+  ∀ (i : { x // x ∈ L }), z ↑i = g.interp (z (D.op i).left) (z (D.op i).right) (D.op i).fraction
+def KKM.OscillatoryKleinFan.seeds : ℝ → Set KKM.OscillatoryKleinFan.Domain :=
+fun R =>
+  if good : 0 < R ∧ R ≤ 1 / 1000 then
+    let h := ⋯;
+    let y := ⋯;
+    {KKM.OscillatoryKleinFan.flatLift h.choose, KKM.OscillatoryKleinFan.flatLift y.choose,
+      KKM.OscillatoryKleinFan.flatLift ⋯.choose}
+  else ∅
+structure KKM.InterpolationTreeClipping.Oracle.JoinInstruction (α : Type) : Type
+number of parameters: 1
+fields:
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.left : α
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.right : α
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.fraction : ↑unitInterval
+constructor:
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.mk {α : Type} (left right : α) (fraction : ↑unitInterval) :
+    KKM.InterpolationTreeClipping.Oracle.JoinInstruction α
+def InterpolationHeat.fixedK : ℝ → ℝ :=
+fun G => 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2
+def InterpolationHeat.power : ℕ :=
+5000
+Excursion.Uniform.Plan.unrestricted :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            ∀ (s : ℝ),
+                              Real.exp K ≤ s →
+                                ∃ (hδ : R / s ∈ Set.Icc 0 1),
+                                  ∃ g S,
+                                    S = KKM.OscillatoryKleinFan.seeds R ∧
+                                      S.ncard = 3 ∧
+                                        S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                          ∃ j,
+                                            ∃ y ∈ KKM.HullStageDescent.stage g.interp S j,
+                                              ∀ {N : ℕ} {L : Finset (Fin N)}
+                                                {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                                {T : Excursion.Witness.Tape N L} {out : Fin N},
+                                                T.Realizes g z →
+                                                  (∀ i ∉ L, z i ∈ S) →
+                                                    dist (z out) y ≤ fan / 64 * (a * (R / s) * R ^ 2) →
+                                                      (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑L.card
+'Excursion.Uniform.Plan.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
