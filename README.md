@@ -5,6 +5,10 @@
   <img alt="An abstract family of curved geodesics" src="assets/banner-light.svg">
 </picture>
 
+> **Wir müssen wissen. Wir werden wissen.**\
+> *We must know. We will know.*\
+> — David Hilbert, [Königsberg radio address, 1930](https://www.cs.auckland.ac.nz/~cristian/talks/more/incompl_talk/HilbertRadio.pdf)
+
 Research preprints and Lean 4 formalizations on geodesic convexity, curvature and rigidity, hull approximation, and KKM principles.
 
 [Questions answered](#questions-answered) · [Featured papers](#featured-papers) · [Geodesic hulls](#geodesic-hulls-and-rigidity) · [Curvature reconstruction](#curvature-reconstruction) · [KKM theory](#kkm-theory) · [Verify the proofs](#verify-the-proofs)
