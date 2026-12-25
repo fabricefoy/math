@@ -111,7 +111,9 @@ Write~$E_X$ and~$E_S$ for the bounds above on~$\|\widehat C-C\|$ and~$\|\widehat
 Selecting entries has norm at most one from the row sum norm to the maximum entry norm. For a fixed configuration, put~$w=\varepsilon/r^2$. Then~$e=O(r^2+w)$ and, for~$r,w\le 1$, $e^2=O(r^3+w)$. Thus~$E_S/r^2=O(r+\varepsilon/r^4)$ and~$E_X=O(r^2+\varepsilon/r^2)$. The bound~\eqref{eq:reconstruction-error} is~$O(r+\varepsilon/r^4)$ in the true normalized anchor basis at~$p$. For a fixed well-conditioned configuration, consistency follows when~$\varepsilon=o(r^4)$, with both the anchor and design inversion margins above satisfied.
 
 \paragraph{Formal verification.}
-Lean~4.19.0 verifies the short-interval expansion, the anchor estimates and the conditioned reconstruction bound. The rate and consistency are checked in \path{LorentzianElevenRates.lean}.
+Lean~4.19.0 verifies the short-interval expansion, the anchor estimates and the conditioned reconstruction bound. The rate and consistency are checked in \path{LorentzianElevenRates.lean}. See the \href{https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md\#curvature-from-eleven-events}{\underline{theorem-to-Lean index}}.
+
+The proofs and build instructions are at \href{https://github.com/fabricefoy/math/tree/c48490a282ca46adb9ff32828cddef54f2de3e9e}{\texttt{github.com/fabricefoy/math}}, commit \href{https://github.com/fabricefoy/math/commit/c48490a282ca46adb9ff32828cddef54f2de3e9e}{\texttt{c48490a}}.
 
 For Proposition~\ref{prop:ten-events}, \texttt{Lorentzian\allowbreak TenEventIntervals.lean} checks the open dense result for all forty-five proper times, including the common Lorentzian ball, future timelike chords, local uniqueness, and the scalar curvatures zero and one at the marked origin. The finite rank and pair enumeration computations use \texttt{native\_decide}, which accounts for the \texttt{Lean.ofReduceBool} dependency. The uniform derivative bounds for the same curved metric family are checked in \path{LorentzianQuadraticBounds.lean}.
 
