@@ -1,0 +1,410 @@
+Excursion.Uniform.Plan.m {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ) : ℕ
+Excursion.Uniform.Plan.n {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ) : ℕ
+Excursion.Uniform.Plan.star {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.jump {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.limit {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.bend {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.fixedMin {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.F {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.S {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : ℝ
+Excursion.Uniform.Plan.ell_cut {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.ell ≤ X.v / (8 * D.c)
+Excursion.Uniform.Plan.eps_cap {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.ε ≤ 1 / 8
+Excursion.Uniform.Plan.r_le {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : D.r ≤ 1
+Excursion.Uniform.Plan.rho_le {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : D.ρ ≤ 1
+Excursion.Uniform.Plan.J_ge {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 2 ≤ D.J
+Excursion.Uniform.Plan.L_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.L
+Excursion.Uniform.Plan.initial_length {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  1 / D.br ≤ ↑D.m₀ ∧ 4 / D.ε ≤ ↑D.m₀ ∧ 1 / D.α ^ 2 ≤ ↑D.m₀ ∧ 64 * X.θ⁻¹ * D.c / X.h ≤ ↑D.m₀
+Excursion.Uniform.Plan.m_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ) :
+  0 < D.m i
+Excursion.Uniform.Plan.basic {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ) :
+  0 < D.n i ∧ ↑D.m₀ ≤ ↑(D.n i)
+Excursion.Uniform.Plan.size {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ)
+  (hi : i < D.L) : ↑(D.n i) ≤ D.star
+Excursion.Uniform.Plan.star_ge {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  1 ≤ D.star
+Excursion.Uniform.Plan.cap_jump {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  1 + D.jump ^ 2 ≤ 2 * D.star
+Excursion.Uniform.Plan.floor_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  0 < D.limit
+Excursion.Uniform.Plan.price_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  0 < D.price
+Excursion.Uniform.Plan.paid {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.S ≤ D.F * (↑D.J * ↑D.m₀ * (2 * ↑D.J) ^ D.L)
+Excursion.Uniform.Plan.cfg_M {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 4 ≤ D.M
+Excursion.Uniform.Plan.budget {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  2 * (1 + D.c + (1 + 2 / D.ρ ^ 2 + 2 / D.ρ) * D.c) ≤ ↑D.L * D.d
+Excursion.Uniform.Plan.spread {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  16 * (D.M + 1) ≤ ↑D.J * D.e
+Excursion.Uniform.Plan.capS {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {s : ℝ}
+  (hs : D.S ≤ s) : X.geo ≤ s ∧ 32 * X.θ⁻¹ * D.c ≤ X.h * s ∧ D.c * D.star / D.price ≤ s ^ 2 ∧ 2 * D.c * √D.star / D.t ≤ s
+Excursion.Uniform.Plan.treasury {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {s : ℝ}
+  (hs : D.S ≤ s) (i : ℕ) (hi : i < D.L) :
+  ↑(D.n i) / (Excursion.Program.launchFloor fan X.C * s ^ 2) ≤ D.p / 2 ∧
+    D.c ^ 2 * (↑(D.n i) / (Excursion.Program.launchFloor fan X.C * s ^ 2)) ≤ X.h / 128 ∧ √↑(D.n i) * (D.c / s) ≤ D.t / 2
+Excursion.Uniform.Plan.log_CM_bound {x : ℝ} (hx : 4 ≤ x) :
+  Real.log (Excursion.Graph.CM x) ≤ Real.log 1000 + Real.log 32 + 3 * Real.log x
+Excursion.Uniform.Plan.t_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  -Real.log D.t ≤
+    max (8 * Real.log A)
+        (max (11 * Real.log A - Real.log D.r)
+          (max (13 * Real.log A - Real.log D.br) (-Real.log D.α + 9 * Real.log A))) +
+      100 * H
+Excursion.Uniform.Plan.d_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  -Real.log D.d ≤
+    max 0
+        (max (2 * (-Real.log D.p - Real.log D.e + 36 * Real.log A))
+          (max (-Real.log D.p - Real.log D.e + 36 * Real.log A) (max (-Real.log D.t) (9 * Real.log A)))) +
+      100 * H
+Excursion.Uniform.Plan.ratio_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  {H : ℝ} (T : Excursion.Uniform.Plan.Overhead X H) : Real.log (2 * ↑D.J) ≤ 12 * Real.log A - Real.log D.e + 100 * H
+Excursion.Uniform.Plan.box_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : Real.log D.B₁ ≤ 13 / 2 * Real.log A + 100 * H
+Excursion.Uniform.Plan.alpha_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  {H : ℝ} (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.α ≤ 14 * Real.log A + Real.log D.B₁ + 100 * H
+Excursion.Uniform.Plan.eps_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.ε ≤ 2 * (-Real.log D.α + 13 * Real.log A) + 100 * H
+Excursion.Uniform.Plan.rad_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.r ≤ 5 * -Real.log D.ε + 100 * H
+Excursion.Uniform.Plan.jump_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log (D.r ^ 3 / 10 ^ 8) ≤ 3 * -Real.log D.r + 100 * H
+Excursion.Uniform.Plan.br_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.br ≤ 4 * -Real.log D.r + 100 * H
+Excursion.Uniform.Plan.e_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  -Real.log D.e ≤ max (4 * Real.log A) (4 * Real.log A - Real.log D.br) + 100 * H
+Excursion.Uniform.Plan.p_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.p ≤ 9 * Real.log A + 100 * H
+Excursion.Uniform.Plan.rho_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  -Real.log D.ρ ≤
+    2 * Real.log A + max 0 (max (-Real.log (D.r ^ 3 / 10 ^ 8)) (max (-Real.log D.r) (-Real.log D.br / 2))) + 100 * H
+Excursion.Uniform.Plan.exclude {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {N : ℕ}
+  {live G : Finset (Fin N)} {R : Excursion.Program N live G} {a s : ℝ} {l : { x // x ∈ live } → ℝ} (hs : D.S ≤ s)
+  (Q : R.Prepared a l s A 600 X.u X.C fan X.h) (hvis : ∀ v ∈ G, D.a₀ ≤ s * R.visits v) : False
+Excursion.Uniform.Plan.base_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  Real.log (↑D.J * ↑D.m₀) ≤
+    Real.log (2 * ↑D.J) +
+        max 0 (max (-Real.log D.br) (max (-Real.log D.ε) (max (2 * -Real.log D.α) (4 * Real.log A)))) +
+      100 * H
+Excursion.Uniform.Plan.price_F {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) :
+  Real.log D.F ≤
+    max 0
+        (max ((4 * Real.log A + max (-Real.log D.p) (max (8 * Real.log A) (max (9 * Real.log A) (-Real.log D.d)))) / 2)
+          (max (4 * Real.log A - Real.log D.t) (4 * Real.log A))) +
+      100 * H
+Excursion.Uniform.Plan.count_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  {H : ℝ} (T : Excursion.Uniform.Plan.Overhead X H) :
+  Real.log ↑D.L ≤ max 0 (-Real.log D.d) + 4 * Real.log A + 2 * max 0 (-Real.log D.ρ) + 100 * H
+Excursion.Uniform.Fixed (fan : ℝ) : Type
+Excursion.Uniform.Fixed.exists_fixed {fan : ℝ} (hf : 0 < fan) : Nonempty (Excursion.Uniform.Fixed fan)
+Excursion.Uniform.Fixed.charge {fan : ℝ} (X : Excursion.Uniform.Fixed fan) (A : ℝ) : ℝ
+Excursion.Uniform.Fixed.coin {fan : ℝ} (X : Excursion.Uniform.Fixed fan) (A : ℝ) : ℝ
+Excursion.Uniform.Fixed.weight {fan : ℝ} (X : Excursion.Uniform.Fixed fan) (A : ℝ) : ℝ
+Excursion.Uniform.Fixed.cap {fan : ℝ} (X : Excursion.Uniform.Fixed fan) : 0 < X.C
+Excursion.Uniform.Fixed.initial {fan : ℝ} (X : Excursion.Uniform.Fixed fan) : 0 < Excursion.Program.launchFloor fan X.C
+Excursion.Uniform.Fixed.valid {fan A : ℝ} (X : Excursion.Uniform.Fixed fan) (ha : 1 ≤ A) :
+  1 ≤ X.charge A ∧ 0 < X.coin A ∧ 0 < X.weight A
+Excursion.Uniform.Plan.log_min₀ {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : Real.log (min x y) = min (Real.log x) (Real.log y)
+Excursion.Uniform.Plan.log_max₀ {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : Real.log (max x y) = max (Real.log x) (Real.log y)
+Excursion.Uniform.Plan.round_log {x : ℝ} (hx : 0 < x) (j : ℕ) (hj : j ≤ 2) :
+  Real.log (↑⌈x⌉₊ + ↑j) ≤ Real.log 4 + max 0 (Real.log x)
+Excursion.Uniform.Plan.log_pair {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+  Real.log (x + y) ≤ Real.log 2 + max (Real.log x) (Real.log y)
+Excursion.Uniform.Plan.Overhead {fan : ℝ} (X : Excursion.Uniform.Fixed fan) (H : ℝ) : Prop
+Excursion.Uniform.Plan.overhead {fan : ℝ} (X : Excursion.Uniform.Fixed fan) : ∃ H, Excursion.Uniform.Plan.Overhead X H
+Excursion.Uniform.Plan.charge_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  {H : ℝ} (T : Excursion.Uniform.Plan.Overhead X H) : Real.log D.c ≤ 4 * Real.log A + H
+Excursion.Uniform.Plan.coin_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.β ≤ Real.log A + 6 * H
+Excursion.Uniform.Plan.load_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.a₀ ≤ Real.log A + 3 * H
+Excursion.Uniform.Plan.visit_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  {H : ℝ} (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.b ≤ 8 * Real.log A + 4 * H
+Excursion.Uniform.Plan.ell_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.ell ≤ 4 * Real.log A + 3 * H
+Excursion.Uniform.Plan.q_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : -Real.log D.q ≤ 9 * Real.log A + 11 * H
+Excursion.Uniform.Plan.M_price {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) : Real.log D.M ≤ 12 * Real.log A + 6 * H
+Excursion.Uniform.Plan {fan : ℝ} (X : Excursion.Uniform.Fixed fan) (A : ℝ) : Type
+Excursion.Uniform.Plan.make {fan A : ℝ} (X : Excursion.Uniform.Fixed fan) (ha : 1 ≤ A) :
+  Nonempty (Excursion.Uniform.Plan X A)
+Excursion.Uniform.Plan.c_one {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 1 ≤ D.c
+Excursion.Uniform.Plan.c_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.c
+Excursion.Uniform.Plan.β_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.β
+Excursion.Uniform.Plan.a_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.a₀
+Excursion.Uniform.Plan.b_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.b
+Excursion.Uniform.Plan.M_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.M
+Excursion.Uniform.Plan.ell_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  0 < D.ell
+Excursion.Uniform.Plan.q_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.q
+Excursion.Uniform.Plan.B₁_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.B₁
+Excursion.Uniform.Plan.α_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.α
+Excursion.Uniform.Plan.ε_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.ε
+Excursion.Uniform.Plan.r_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.r
+Excursion.Uniform.Plan.br_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.br
+Excursion.Uniform.Plan.e_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.e
+Excursion.Uniform.Plan.p_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.p
+Excursion.Uniform.Plan.ρ_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.ρ
+Excursion.Uniform.Plan.t_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.t
+Excursion.Uniform.Plan.d_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.d
+Excursion.Uniform.Plan.Hard {fan : ℝ} (X : Excursion.Uniform.Fixed fan) {M : Type} [MetricSpace M]
+  (g : KKM.InterpolationTreeClipping.Interpolation M) (S : Set M) (y : M) (s tol R : ℝ) (o : M) : Prop
+Excursion.Uniform.Plan.unrestricted :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            ∀ (s : ℝ),
+                              Real.exp K ≤ s →
+                                ∃ (hδ : R / s ∈ Set.Icc 0 1),
+                                  ∃ g S,
+                                    S = KKM.OscillatoryKleinFan.seeds R ∧
+                                      S.ncard = 3 ∧
+                                        S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                          ∃ j,
+                                            ∃ y ∈ KKM.HullStageDescent.stage g.interp S j,
+                                              ∀ {N : ℕ} {L : Finset (Fin N)}
+                                                {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                                {T : Excursion.Witness.Tape N L} {out : Fin N},
+                                                T.Realizes g z →
+                                                  (∀ i ∉ L, z i ∈ S) →
+                                                    dist (z out) y ≤ fan / 64 * (a * (R / s) * R ^ 2) →
+                                                      (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑L.card
+Excursion.Uniform.Plan.ratio_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  0 < 2 * ↑D.J
+Excursion.Uniform.Plan.base_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  0 < ↑D.J * ↑D.m₀
+Excursion.Uniform.Plan.identity {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.star = ↑D.J * ↑D.m₀ * (2 * ↑D.J) ^ D.L
+Excursion.Uniform.Plan.F_pos {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) : 0 < D.F
+Excursion.Uniform.Plan.seven {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {H : ℝ}
+  (T : Excursion.Uniform.Plan.Overhead X H) {stop : ℝ → Prop} (h : stop D.S) : InterpolationHeat.Seven (100 * H) A stop
+Excursion.Uniform.Plan.c_def {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.c = Excursion.Program.allowance fan 600 X.C X.u A
+Excursion.Uniform.Plan.two {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) (i : ℕ) :
+  D.m (i + 1) = D.J * D.m i + D.J * D.m i
+Excursion.Uniform.Plan.loss_d {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.d ≤ (D.p * D.e / (4 * Excursion.Graph.CM D.M)) ^ 2 ∧
+    D.d ≤ D.p * D.e / (4 * Excursion.Graph.CM D.M) ∧ D.d ≤ D.t / 2 ∧ D.d ≤ D.q / 4
+Excursion.Uniform.Plan.loss_t {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.t ≤ X.v / (16 * D.c ^ 2) ∧
+    D.t ≤ D.q * D.r * √D.ell / 8 ∧ D.t ≤ D.b * D.β * (1 / 64) * D.ell * D.br / (32 * D.ρ) ∧ D.t ≤ D.α * D.q / (4 * D.ε)
+Excursion.Uniform.Plan.loss_p {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.p ≤ X.v / (8 * D.c ^ 2) ∧ D.p ≤ D.b * D.β * (1 / 64) / 8
+Excursion.Uniform.Plan.loss_e {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.e ≤ 1 ∧ D.e ≤ X.v / (8 * D.c) ∧ D.e ≤ D.ell * D.br / 8
+Excursion.Uniform.Plan.loss_rho {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.ρ ≤ √D.ell / 2 * min (D.r ^ 3 / 10 ^ 8) (min (D.r / 4) (√D.br / 2))
+Excursion.Uniform.Plan.loss_box {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  D.α ≤ D.b * D.β * D.a₀ / (100 * D.c * (D.B₁ + 1))
+Excursion.Uniform.Plan.rank_test {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  64 * D.c ^ 2 * D.b ≤ X.h
+Excursion.Uniform.Plan.tall {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  128 * D.c ^ 3 ≤ X.h * D.M
+Excursion.Uniform.Plan.narrow {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) :
+  8 * D.c * D.ell ≤ X.v
+Excursion.Uniform.Plan.jump_mesh {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  (i : ℕ) : 1 / ↑(D.n i) ≤ D.r ^ 4 / 10 ^ 8
+Excursion.Uniform.Plan.long_enough {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A)
+  (i : ℕ) : 64 * X.θ⁻¹ * D.c ≤ ↑(D.n i) * X.h
+Excursion.Uniform.Plan.contact_test {n s c α ε q t : ℝ} (hn : 0 < n) (hs : 0 < s) (hc : 0 < c) (ha : 0 < α) (he : 0 < ε)
+  (hq : 0 < q) (big : 4 / ε ≤ n) (wide : 1 / α ^ 2 ≤ n) (eps : ε ≤ (α * q / (4 * c)) ^ 2) (trim : t ≤ α * q / (4 * ε))
+  (drift : √n * (c / s) ≤ t / 2) :
+  0 < ⌈α * √n⌉₊ ∧ ↑⌈α * √n⌉₊ ≤ 2 * α * √n ∧ c * (√↑⌈ε * n⌉₊ + ↑⌈ε * n⌉₊ / s) / ↑⌈α * √n⌉₊ ≤ q
+Excursion.Uniform.Plan.window {fan A : ℝ} {X : Excursion.Uniform.Fixed fan} (D : Excursion.Uniform.Plan X A) {s : ℝ}
+  (hs : 0 < s) (i : ℕ) (drift : √↑(D.n i) * (D.c / s) ≤ D.t / 2) :
+  ∃ k B,
+    0 < k ∧
+      0 < B ∧
+        D.c * (√↑⌈D.ε * ↑(D.n i)⌉₊ + ↑⌈D.ε * ↑(D.n i)⌉₊ / s) / ↑k ≤ D.b * D.β / 16 ∧
+          8 * ↑(D.n i) * D.c / B ^ 2 ≤ D.b * D.β / 16 ∧ B ≤ D.B₁ * √↑(D.n i) ∧ ↑k ≤ 2 * D.α * √↑(D.n i)
+InterpolationHeat.fixedK (G : ℝ) : ℝ
+InterpolationHeat.fixedK_ge {G : ℝ} (hg : 0 ≤ G) : 1 ≤ InterpolationHeat.fixedK G
+InterpolationHeat.single_log_fixed {G s N : ℝ} (hg : 0 ≤ G) (hs : 0 < s)
+  (inputs :
+    ∀ (A : ℝ),
+      1 ≤ A →
+        ∃ F base ratio S P,
+          0 < F ∧
+            0 < base ∧
+              0 < ratio ∧
+                0 < S ∧
+                  0 < P ∧
+                    Real.log ↑P ≤ 4796 * Real.log A + 500 * G ∧
+                      Real.log F ≤ 1391 * Real.log A + 500 * G ∧
+                        Real.log base ≤ 2696 * Real.log A + 500 * G ∧
+                          Real.log ratio ≤ 1356 * Real.log A + 500 * G ∧
+                            S ≤ F * (base * ratio ^ P) ∧ (S ≤ s → A * s ^ 3 < N)) :
+  Real.exp (InterpolationHeat.fixedK G) ≤ s →
+    (Real.log s / InterpolationHeat.fixedK G) ^ (↑InterpolationHeat.power)⁻¹ * s ^ 3 < N
+InterpolationHeat.single_log {G s N : ℝ} (hg : 0 ≤ G) (hs : 0 < s)
+  (inputs :
+    ∀ (A : ℝ),
+      1 ≤ A →
+        ∃ F base ratio S P,
+          0 < F ∧
+            0 < base ∧
+              0 < ratio ∧
+                0 < S ∧
+                  0 < P ∧
+                    Real.log ↑P ≤ 4796 * Real.log A + 500 * G ∧
+                      Real.log F ≤ 1391 * Real.log A + 500 * G ∧
+                        Real.log base ≤ 2696 * Real.log A + 500 * G ∧
+                          Real.log ratio ≤ 1356 * Real.log A + 500 * G ∧
+                            S ≤ F * (base * ratio ^ P) ∧ (S ≤ s → A * s ^ 3 < N)) :
+  ∃ K, 1 ≤ K ∧ (Real.exp K ≤ s → (Real.log s / K) ^ (↑InterpolationHeat.power)⁻¹ * s ^ 3 < N)
+InterpolationHeat.Seven (G A : ℝ) (exclude : ℝ → Prop) : Prop
+InterpolationHeat.through_seven_fixed {G s N : ℝ} (hg : 0 ≤ G) (hs : 0 < s)
+  (inputs : ∀ (A : ℝ), 1 ≤ A → InterpolationHeat.Seven G A fun S => S ≤ s → A * s ^ 3 < N) :
+  Real.exp (InterpolationHeat.fixedK G) ≤ s →
+    (Real.log s / InterpolationHeat.fixedK G) ^ (↑InterpolationHeat.power)⁻¹ * s ^ 3 < N
+InterpolationHeat.through_seven {G s N : ℝ} (hg : 0 ≤ G) (hs : 0 < s)
+  (inputs : ∀ (A : ℝ), 1 ≤ A → InterpolationHeat.Seven G A fun S => S ≤ s → A * s ^ 3 < N) :
+  ∃ K, 1 ≤ K ∧ (Real.exp K ≤ s → (Real.log s / K) ^ (↑InterpolationHeat.power)⁻¹ * s ^ 3 < N)
+KKM.OscillatoryKleinFan.seeds (R : ℝ) : Set KKM.OscillatoryKleinFan.Domain
+KKM.OscillatoryChordHeight.named_bounded_triple.{u_1} {M : Type u_1} [MetricSpace M] {a δ R : ℝ} (ha : 0 ≤ a)
+  (ha₁ : a ≤ 1) (hδ : 0 < δ) (hδ₁ : δ ≤ 1 / 2) (hR : 0 < R) (hR₁ : R ≤ 1 / 100000)
+  (e : KKM.OscillatoryKleinFan.Domain ≃ M) (g : KKM.InterpolationTreeClipping.Interpolation M) {K : ℝ}
+  (hc : KKM.InterpolationTreeClipping.SquareComparison g K) (hs : KKM.InterpolationTreeClipping.EndpointSpeed g)
+  (hcat : KKM.InterpolationTreeClipping.CatZeroVertexComparison g)
+  (hdist :
+    ∀ (p q : KKM.OscillatoryKleinFan.Domain),
+      dist (e p) (e q) =
+        KKM.AmbientChartDistance.piecewiseLengthDistance (KKM.OscillatoryCollarSplit.lengthConnection a δ).g
+          (KKM.OscillatoryCollarSplit.lengthConnection a δ).domain ↑p ↑q)
+  (hchord : KKM.OscillatoryChordHeight.HasMinimizingChartChords a δ e g) :
+  ∃ x y z,
+    KKM.OscillatoryKleinFan.seeds R =
+        {KKM.OscillatoryKleinFan.flatLift x, KKM.OscillatoryKleinFan.flatLift y, KKM.OscillatoryKleinFan.flatLift z} ∧
+      let S :=
+        {e (KKM.OscillatoryKleinFan.flatLift x), e (KKM.OscillatoryKleinFan.flatLift y),
+          e (KKM.OscillatoryKleinFan.flatLift z)};
+      S.ncard = 3 ∧
+        S ⊆ Metric.closedBall (e KKM.OscillatoryChordHeight.center) (600 * R) ∧
+          (∀ (p : KKM.OscillatoryKleinFan.Domain),
+              KKM.OscillatoryMetric.radiusSq (KKM.OscillatoryCollarSplit.toCoordinates ↑p) ≤ (2 * R) ^ 2 →
+                -(110 * a * δ ^ 2 * R) ≤ KKM.OscillatoryCollarSplit.toCoordinates (↑p) 2 →
+                  KKM.OscillatoryCollarSplit.toCoordinates (↑p) 2 ≤ 0 →
+                    ∃ w ∈ KKM.HullStageDescent.stage g.interp S 2, dist (e p) w ≤ 670 * a * δ ^ 2 * R) ∧
+            ∀ (m : ℕ),
+              ∀ w ∈ KKM.HullStageDescent.stage g.interp S m,
+                KKM.OscillatoryChordHeight.height (e.symm w) ≤ 15 / 8 * a * δ ^ 2 * (600 * R) * √↑m
+Excursion.Witness.metric_trace :
+  ∃ a₀ > 0,
+    ∃ fan > 0,
+      ∃ R₀ > 0,
+        ∀ (a δ s : ℝ) (ha : a ∈ Excursion.Witness.J✝) (hδ : δ ∈ Excursion.Witness.J✝),
+          a ≤ a₀ →
+            0 < a →
+              ∀ (_hdp : 0 < δ),
+                δ ≤ 1 / 2 →
+                  1 ≤ s →
+                    δ * s ≤ R₀ →
+                      δ * s ≤ 1 / 100000 →
+                        fan * (δ * s) ≤ 1 →
+                          128 * (1 + 670) ≤ fan * s →
+                            ∃ g S,
+                              S = KKM.OscillatoryKleinFan.seeds (δ * s) ∧
+                                S.ncard = 3 ∧
+                                  S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * (δ * s)) ∧
+                                    ∃ m,
+                                      ∃ y ∈ KKM.HullStageDescent.stage g.interp S m,
+                                        ∀ {N : ℕ} {L : Finset (Fin N)} {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                          {D : Excursion.Witness.Tape N L} {out : Fin N} {A u C h : ℝ},
+                                          D.Realizes g z →
+                                            (∀ i ∉ L, z i ∈ S) →
+                                              D.Recipe δ s A 600 u C →
+                                                dist (z out) y ≤ fan / 64 * (a * δ * (δ * s) ^ 2) →
+                                                  8 ≤ fan * s ^ 2 →
+                                                    16 * 600 * (32 * 600 + 2) * (100 * 600 ^ 2 + 1) * (δ * s) ≤
+                                                        fan / 16 →
+                                                      1600 * (1 + C) * 600 ^ 2 ≤ fan * s →
+                                                        64 * (5 * u) ≤ h →
+                                                          h ≤ fan / 8 →
+                                                            0 < h →
+                                                              ∃ w,
+                                                                (∀ (i : Fin N), 0 ≤ w i) ∧
+                                                                  D.Balance out w ∧
+                                                                    ∃ V,
+                                                                      V.L'.card ≤ L.card ∧
+                                                                        ∃ (hn :
+                                                                          (Excursion.Witness.Plateau.chosen V.tape
+                                                                              (z ∘ V.idV) (w ∘ V.idV) δ s A 600 u
+                                                                              C).Nonempty),
+                                                                          let R :=
+                                                                            V.tape.replay
+                                                                              (Excursion.Witness.coords
+                                                                                (Equiv.refl
+                                                                                  KKM.OscillatoryKleinFan.Domain)
+                                                                                ⋯)
+                                                                              (w ∘ V.idV) _hdp ⋯ ⋯ hn;
+                                                                          ∃ Q, ⋯ = V.root
+Excursion.Witness.metric_launch :
+  ∃ a₀ > 0,
+    ∃ fan > 0,
+      ∃ R₀ > 0,
+        ∀ (a δ s : ℝ) (ha : a ∈ Set.Icc 0 1) (hδ : δ ∈ Set.Icc 0 1),
+          a ≤ a₀ →
+            0 < a →
+              ∀ (_hdp : 0 < δ),
+                δ ≤ 1 / 2 →
+                  1 ≤ s →
+                    δ * s ≤ R₀ →
+                      δ * s ≤ 1 / 100000 →
+                        fan * (δ * s) ≤ 1 →
+                          128 * (1 + 670) ≤ fan * s →
+                            ∃ g S,
+                              S = KKM.OscillatoryKleinFan.seeds (δ * s) ∧
+                                S.ncard = 3 ∧
+                                  S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * (δ * s)) ∧
+                                    ∃ m,
+                                      ∃ y ∈ KKM.HullStageDescent.stage g.interp S m,
+                                        ∀ {N : ℕ} {L : Finset (Fin N)} {z : Fin N → KKM.OscillatoryKleinFan.Domain}
+                                          {D : Excursion.Witness.Tape N L} {out : Fin N} {A u C h : ℝ},
+                                          D.Realizes g z →
+                                            (∀ i ∉ L, z i ∈ S) →
+                                              D.Recipe δ s A 600 u C →
+                                                dist (z out) y ≤ fan / 64 * (a * δ * (δ * s) ^ 2) →
+                                                  8 ≤ fan * s ^ 2 →
+                                                    16 * 600 * (32 * 600 + 2) * (100 * 600 ^ 2 + 1) * (δ * s) ≤
+                                                        fan / 16 →
+                                                      1600 * (1 + C) * 600 ^ 2 ≤ fan * s →
+                                                        64 * (5 * u) ≤ h →
+                                                          h ≤ fan / 8 →
+                                                            0 < h →
+                                                              ∃ w,
+                                                                (∀ (i : Fin N), 0 ≤ w i) ∧
+                                                                  D.Balance out w ∧
+                                                                    ∃ V,
+                                                                      V.L'.card ≤ L.card ∧
+                                                                        ∃ (hn :
+                                                                          (Excursion.Witness.Plateau.chosen V.tape
+                                                                              (z ∘ V.idV) (w ∘ V.idV) δ s A 600 u
+                                                                              C).Nonempty),
+                                                                          let R :=
+                                                                            V.tape.replay
+                                                                              (Excursion.Witness.coords
+                                                                                (Equiv.refl
+                                                                                  KKM.OscillatoryKleinFan.Domain)
+                                                                                ⋯)
+                                                                              (w ∘ V.idV) _hdp ⋯ ⋯ hn;
+                                                                          ∃ Q, ⋯ ∧ ⋯

@@ -1,0 +1,14 @@
+import InterpolationPublicationRate
+#check Excursion.Publication.speeds
+#check Excursion.Publication.identify
+#check Excursion.Publication.unique_witness
+#check Excursion.Publication.compile
+#check Excursion.Publication.numbering
+#check Excursion.Publication.programs
+#check Excursion.Publication.divides
+#check Excursion.Publication.attainable
+#check Excursion.Publication.attained
+#check Excursion.Witness.metric_trace_replay
+#check Excursion.Witness.metric_launch_replay
+#check Excursion.Uniform.Plan.unrestricted_replay
+#check Excursion.Publication.reusable_bound

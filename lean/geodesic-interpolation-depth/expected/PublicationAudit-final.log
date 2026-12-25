@@ -1,0 +1,156 @@
+def Excursion.Publication.parent : {V : Type} →
+  (V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)) → V → V → Prop :=
+fun {V} op j i => ∃ t, op i = Option.some t ∧ (j = t.left ∨ j = t.right)
+def Excursion.Publication.acyclic : {V : Type} →
+  (V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)) → Prop :=
+fun {V} op => ∀ (i : V), ¬Relation.TransGen (Excursion.Publication.parent op) i i
+structure Excursion.Publication.Program {M : Type} (d : M → M → ℝ) (S : Set M) (V : Type) : Type
+number of parameters: 4
+fields:
+  Excursion.Publication.Program.op : V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)
+  Excursion.Publication.Program.val : V → M
+  Excursion.Publication.Program.out : V
+  Excursion.Publication.Program.dag : Excursion.Publication.acyclic self.op
+  Excursion.Publication.Program.inputs : ∀ (i : V), self.op i = Option.none → self.val i ∈ S
+  Excursion.Publication.Program.run : ∀ (i : V) (t : KKM.InterpolationTreeClipping.Oracle.JoinInstruction V),
+      self.op i = Option.some t →
+        d (self.val i) (self.val t.left) = ↑t.fraction * d (self.val t.left) (self.val t.right) ∧
+          d (self.val i) (self.val t.right) = (1 - ↑t.fraction) * d (self.val t.left) (self.val t.right)
+constructor:
+  Excursion.Publication.Program.mk {M : Type} {d : M → M → ℝ} {S : Set M} {V : Type}
+    (op : V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)) (val : V → M) (out : V)
+    (dag : Excursion.Publication.acyclic op) (inputs : ∀ (i : V), op i = Option.none → val i ∈ S)
+    (run :
+      ∀ (i : V) (t : KKM.InterpolationTreeClipping.Oracle.JoinInstruction V),
+        op i = Option.some t →
+          d (val i) (val t.left) = ↑t.fraction * d (val t.left) (val t.right) ∧
+            d (val i) (val t.right) = (1 - ↑t.fraction) * d (val t.left) (val t.right)) :
+    Excursion.Publication.Program d S V
+def Excursion.Publication.interior : {V : Type} →
+  (V → Option (KKM.InterpolationTreeClipping.Oracle.JoinInstruction V)) → V → Prop :=
+fun {V} op i => ∃ t, op i = Option.some t ∧ t.fraction ≠ 0 ∧ t.fraction ≠ 1
+structure KKM.InterpolationTreeClipping.Oracle.JoinInstruction (α : Type) : Type
+number of parameters: 1
+fields:
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.left : α
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.right : α
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.fraction : ↑unitInterval
+constructor:
+  KKM.InterpolationTreeClipping.Oracle.JoinInstruction.mk {α : Type} (left right : α) (fraction : ↑unitInterval) :
+    KKM.InterpolationTreeClipping.Oracle.JoinInstruction α
+structure Excursion.Witness.Tape (N : ℕ) (L : Finset (Fin N)) : Type
+number of parameters: 2
+fields:
+  Excursion.Witness.Tape.op : { x // x ∈ L } → KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N)
+  Excursion.Witness.Tape.left : ∀ (i : { x // x ∈ L }), ↑i < (self.op i).left
+  Excursion.Witness.Tape.right : ∀ (i : { x // x ∈ L }), ↑i < (self.op i).right
+constructor:
+  Excursion.Witness.Tape.mk {N : ℕ} {L : Finset (Fin N)}
+    (op : { x // x ∈ L } → KKM.InterpolationTreeClipping.Oracle.JoinInstruction (Fin N))
+    (left : ∀ (i : { x // x ∈ L }), ↑i < (op i).left) (right : ∀ (i : { x // x ∈ L }), ↑i < (op i).right) :
+    Excursion.Witness.Tape N L
+def Excursion.Witness.Tape.Realizes : {N : ℕ} →
+  {L : Finset (Fin N)} →
+    {M : Type} →
+      [inst : MetricSpace M] →
+        Excursion.Witness.Tape N L → KKM.InterpolationTreeClipping.Interpolation M → (Fin N → M) → Prop :=
+fun {N} {L} {M} [MetricSpace M] D g z =>
+  ∀ (i : { x // x ∈ L }), z ↑i = g.interp (z (D.op i).left) (z (D.op i).right) (D.op i).fraction
+def KKM.InterpolationTreeClipping.Interpolation.interp.{u_1} : {X : Type u_1} →
+  [inst : MetricSpace X] → KKM.InterpolationTreeClipping.Interpolation X → X → X → ↑unitInterval → X :=
+fun {X} [MetricSpace X] g x y t => g.point x y ↑t
+def Excursion.Publication.Program.cost : {M V : Type} →
+  [inst : Fintype V] → {d : M → M → ℝ} → {S : Set M} → Excursion.Publication.Program d S V → ℕ :=
+fun {M V} [Fintype V] {d} {S} P => (Finset.filter (Excursion.Publication.interior P.op) Finset.univ).card
+def Excursion.Publication.Costs : {M : Type} → (M → M → ℝ) → Set M → M → ℝ → Set ℕ :=
+fun {M} d S y tol => {n | ∃ V _inst P, d (P.val P.out) y ≤ tol ∧ P.cost = n}
+def Excursion.Publication.minimum : {M : Type} → (M → M → ℝ) → Set M → M → ℝ → ℕ :=
+fun {M} d S y tol => InfSet.sInf (Excursion.Publication.Costs d S y tol)
+def KKM.OscillatoryHadamard.lengthDist : ℝ → ℝ → KKM.OscillatoryKleinFan.Domain → KKM.OscillatoryKleinFan.Domain → ℝ :=
+fun a δ p q =>
+  KKM.AmbientChartDistance.piecewiseLengthDistance (KKM.OscillatoryHadamard.met✝ a δ) (KKM.OscillatoryHadamard.U✝ a δ)
+    ↑p ↑q
+def KKM.OscillatoryKleinFan.seeds : ℝ → Set KKM.OscillatoryKleinFan.Domain :=
+fun R =>
+  if good : 0 < R ∧ R ≤ 1 / 1000 then
+    let h := ⋯;
+    let y := ⋯;
+    {KKM.OscillatoryKleinFan.flatLift h.choose, KKM.OscillatoryKleinFan.flatLift y.choose,
+      KKM.OscillatoryKleinFan.flatLift ⋯.choose}
+  else ∅
+def KKM.HullStageDescent.stage.{u_1} : {X : Type u_1} → (X → X → ↑unitInterval → X) → Set X → ℕ → Set X :=
+fun {X} interp generators x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Set X) x with
+      | 0 => fun x => generators
+      | n.succ => fun x => x.1 ∪ {x_1 | ∃ a ∈ x.1, ∃ b ∈ x.1, ∃ t, interp a b t = x_1})
+      f
+Excursion.Publication.reusable_bound :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            let S := KKM.OscillatoryKleinFan.seeds R;
+                            ∃ z Nδ,
+                              (∀ (δ : ℝ),
+                                  0 < δ →
+                                    Real.exp K ≤ R / δ →
+                                      ∃ (hδ : δ ∈ Set.Icc 0 1),
+                                        let d := KKM.OscillatoryHadamard.lengthDist a δ;
+                                        let tol := fan / 64 * (a * δ * R ^ 2);
+                                        let s := R / δ;
+                                        S.ncard = 3 ∧
+                                          S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                                            ∃ g,
+                                              (∀ (x y : KKM.OscillatoryKleinFan.Domain) (t : ↑unitInterval)
+                                                  (p : KKM.OscillatoryKleinFan.Domain),
+                                                  g.interp x y t = p ↔ d p x = ↑t * d x y ∧ d p y = (1 - ↑t) * d x y) ∧
+                                                (∀ (x y : KKM.OscillatoryKleinFan.Domain) (u v : ↑unitInterval),
+                                                    d (g.interp x y u) (g.interp x y v) = |↑u - ↑v| * d x y) ∧
+                                                  (∀
+                                                      (h :
+                                                        KKM.InterpolationTreeClipping.Interpolation
+                                                          KKM.OscillatoryKleinFan.Domain),
+                                                      h.interp = g.interp) ∧
+                                                    ∃ P,
+                                                      KKM.OscillatoryCollarSplit.toCoordinates ↑P =
+                                                          ![0, 1, fan * a * δ * R ^ 2] ∧
+                                                        (∃ j, z δ ∈ KKM.HullStageDescent.stage g.interp S j) ∧
+                                                          d P (z δ) ≤ 670 * a * δ ^ 2 * R ∧
+                                                            (∀ {V : Type} [inst : Fintype V]
+                                                                (D : Excursion.Publication.Program d S V),
+                                                                (∃ L T w out,
+                                                                    T.Realizes g w ∧
+                                                                      (∀ i ∉ L, w i ∈ S) ∧
+                                                                        w out = D.val D.out ∧ L.card = D.cost) ∧
+                                                                  ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                                                    d P y ≤ 670 * a * δ ^ 2 * R →
+                                                                      d (D.val D.out) y ≤ tol →
+                                                                        (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑D.cost) ∧
+                                                              IsLeast (Excursion.Publication.Costs d S (z δ) tol)
+                                                                  (Nδ δ) ∧
+                                                                (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑(Nδ δ)) ∧
+                                Filter.Tendsto (fun δ => ↑(Nδ δ) / (R / δ) ^ 3) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop
+'Excursion.Publication.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Witness.metric_trace_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Witness.metric_launch_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Uniform.Plan.unrestricted_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.reusable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

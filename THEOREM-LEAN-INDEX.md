@@ -138,6 +138,35 @@ The declarations below were checked in Lean 4.19.0.
 
 ## Geodesic interpolation depth
 
+### Reusable gates on the oscillatory family (RC1)
+
+Theorem 8 and Proposition 11 share the root **Excursion.Publication.reusable_bound**. The proof uses the finite route through Appendix A. The stationary argument in Lemma 7 and the width examples are separate. The exponent is 1/5000. Neither the metric nor the target is fixed as wavelength varies. The initial release of the depth estimates is recorded separately below.
+
+| Paper | Lean source | Scope |
+| --- | --- | --- |
+| §15, metric | [`cutoff`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryMetric.lean#L29), [`sectional_pinching`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryMetric.lean#L794) | The specific bump, smooth metric and local curvature comparison for the small oscillatory family. |
+| §15, ambient distances | [`lengthDist`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryHadamard.lean#L138), [`lengthMetric`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryHadamard.lean#L317), [`hasLengthDistance`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryHadamard.lean#L355), [`lengthMetric_complete`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryHadamard.lean#L524) | Length distance and its complete metric. The distance depends on the amplitude and wavelength. |
+| §16, generators | [`seeds`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryKleinFan.lean#L901), [`flatLift`](lean/geodesic-interpolation-depth/snapshot/lean/OscillatoryKleinFan.lean#L593) | An unordered triple of zero-height lifts depending only on radius. See the independent vertex audit below. |
+| §18, shared gates | [`gate_pair_budget`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationGateBudget.lean#L272) | The pair potential counts collected loads before expansion. |
+| §18, coarse bound | [`hadamard_cubic_gate_lower_bound`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPinchedCutBudget.lean#L581), [`hadamard_gate_lower_bound_at_accuracy`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPinchedCutBudget.lean#L630) | The pinched rescaling gives the cubic reusable-gate estimate. |
+| §19, segment and cost | [`divides`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationProgram.lean#L230), [`Program`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationProgram.lean#L143), [`Program.cost`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationProgram.lean#L158), [`programs`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationProgram.lean#L196) | Division by endpoint distances. The compiler keeps every interior join and redirects endpoint copies, including the output. |
+| §19, finite stage | [`attainable`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationReach.lean#L54), [`attained`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationReach.lean#L93) | Finite replay and attainment of the least admissible natural cost for a stage point. |
+| §19, witness | [`unrestricted_replay`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationReplay.lean#L240) | The radius-dependent triple and a replay near the apex. The obstruction applies throughout the closed target ball. |
+| Appendix A, stopping | [`square`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationTraceLocal.lean#L17) | Three normalized coordinates. The squared Euclidean norm is compared with the squared radius. |
+| Appendix A, exit | [`original_box`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPrefixProgram.lean#L14), [`prefix_acceptance`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPrefixProgram.lean#L32) | Loss for either path and the common prefix test. Every original head counts, even within a skipped segment. |
+| Appendix A, first crossing | [`trace_first_original_crossing`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationReverseFlow.lean#L2305), [`trace_crossing_common_card_le`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationReverseFlow.lean#L2346), [`trace_original_edge_ownership_sum`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationReverseFlow.lean#L2366) | The crossing uses its original label and the count includes every admissible length. |
+| Appendix A, ownership | [`half_boxes`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationOwnerProgram.lean#L16), [`original_ownership`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationOwnerProgram.lean#L80) | Two strict half-radius tests imply distance below the full radius, with the original load normalization. |
+| Appendix A, capacity | [`integrated_capacity`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationCapBound.lean#L70) | Three shifted projected potentials bound the original-edge capacity. |
+| Appendix A, exclusion | [`scale_contradiction`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationCapScale.lean#L16) | Finite contradiction at the selected scale from the corresponding input bounds. |
+| Appendix A, quantitative inversion | [`single_log`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationHeatPotential.lean#L687) | Inversion of the fixed-power threshold under its scalar hypotheses. |
+| Appendix A, uniform constants | [`unrestricted`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationUniformRate.lean#L30) | The same threshold for all finite tapes in the constructed metric. |
+| §19 and Appendix A, publication theorem | [`reusable_bound`](lean/geodesic-interpolation-depth/snapshot/lean/InterpolationPublicationRate.lean#L59) | Full finite conclusion. Metric instances, interpolation, fixed triple, finite stage, strict all-target test, attained replay minimum and fixed-amplitude, fixed-radius limit. |
+
+[Replay instructions](lean/geodesic-interpolation-depth/README.md) · [Launch statement with explicit metric instances](lean/geodesic-interpolation-depth/expected/ExplicitMetric.log) · [Axiom report](lean/geodesic-interpolation-depth/expected/PublicationAudit-final.log) · [Seed coordinates](lean/geodesic-interpolation-depth/checks/SeedCoordinates.lean) · [Repeated parents and free output](lean/geodesic-interpolation-depth/checks/OutputCopy.lean)
+
+The next table retains the earlier entries for the depth and stability results. Its proposition numbers refer to the earlier version.
+
+
 The declarations below were checked in Lean 4.19.0.
 
 | Statement | Lean declarations | Coverage |
