@@ -23,6 +23,14 @@ Yes: on a connected smooth Riemannian manifold of dimension at least three, loca
 
 ---
 
+### Bowditch’s linear volume question (1994, §4).
+
+In a complete simply connected $d$-manifold with $-\kappa^2\le\sec\le-1$, the closed hull of $N$ finite or ideal points has volume in the manifold at most $C(d,\kappa)N$. Bowditch proved the constant-curvature case in the appendix.
+
+[Original](https://bhbowditch.com/papers/bhb-convexhulls.pdf#page=19) · [Volume bound](https://doi.org/10.5281/zenodo.25597584) · [Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature)
+
+---
+
 ### Petrunin’s CAT(0) question and Kuperberg’s tree-depth proposal (2009).
 
 In a complete CAT(0) space with a global lower Alexandrov curvature bound, compact sets have compact closed convex hulls. For generator diameter $D$ and lower bound $-K$, the Hausdorff error after $m$ stages is at most
@@ -56,14 +64,6 @@ Compactness of every ordinary three-point hull forces constant sectional curvatu
 In a smooth finite-dimensional Hadamard manifold, the closure of the ordinary hull of a finite set lies in the interior of the ordinary hull of any neighborhood of that set.
 
 [Original question](https://mathoverflow.net/questions/463476/nested-convex-hulls-in-hadamard-manifold) · [Nested hulls](https://doi.org/10.5281/zenodo.25572931) · [Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/lean/NestedHullsCompactCurvature.lean#L207)
-
----
-
-### Bowditch’s linear volume question (1994, §4).
-
-In a complete simply connected $d$-manifold with $-\kappa^2\le\sec\le-1$, the closed hull of $N$ finite or ideal points has volume in the manifold at most $C(d,\kappa)N$. Bowditch proved the constant-curvature case in the appendix.
-
-[Original](https://bhbowditch.com/papers/bhb-convexhulls.pdf#page=19) · [Volume bound](https://doi.org/10.5281/zenodo.25597584) · [Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature)
 
 ## Featured papers
 
