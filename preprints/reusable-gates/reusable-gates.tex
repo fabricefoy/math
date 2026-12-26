@@ -32,7 +32,7 @@ We construct negatively curved length metrics in dimension three. The amplitude 
 \section{The cost of sharing intermediate points}
 A binary interpolation tree counts a shared subtree each time it occurs. A program can instead store its root and pay for the subtree once. How many joins does it take to approximate a point if every intermediate value can be used again?
 
-The 22 December 2026 depth preprint~\cite{prior} constructs the oscillatory example and counts the leaves of expanded trees. A shared join can occur many times in such a tree. Section~5 derives the cubic lower bound in the unscaled metric. For the rescaled version, see~\cite[Corollary~6]{depth-stability}. Theorem~\ref{thm:unrestricted-trace-gates} shows why a program cannot attain this scale. The constant in this result is uniform over the family of metrics, while the generators stay fixed as the wavelength varies.
+The oscillatory construction and the lower bound for expanded trees appear in~\cite[Sections~15--18, Corollary~5]{depth-stability}. A shared join can occur many times in such a tree. Section~5 derives the cubic lower bound in the unscaled metric. For the rescaled bound, see~\cite[Corollary~6]{depth-stability}. Theorem~\ref{thm:unrestricted-trace-gates} shows why a program cannot attain this scale. The constant in this result is uniform over the family of metrics, while the generators stay fixed as the wavelength varies.
 
 Write $u=(x,y)$, $y>0$, and use $h$ for the third coordinate. Let $\chi(u)$ be the fixed smooth cutoff specified below. Put $o=(0,1)$ and $[p,q]_t=\gamma(t)$ for the constant-speed minimizing segment on $[0,1]$. We work on the upper half-space with the length metric induced by
 \[
@@ -1130,13 +1130,9 @@ AI tools assisted with proof review, Lean formalization, and manuscript editing.
 
 \begin{thebibliography}{9}
 
-\bibitem{prior}
-F.~A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation},
-preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25544295}{doi:10.5281/zenodo.25544295}.
-
 \bibitem{depth-stability}
 F.~A. Foy, \emph{Geodesic interpolation depth and stability of convex hulls},
-preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25653511}{doi:10.5281/zenodo.25653511}.
+preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25654042}{doi:10.5281/zenodo.25654042}.
 
 \end{thebibliography}
 \end{document}
