@@ -46,11 +46,11 @@ Approximating closed convex hulls by finite geodesic interpolation — catalogue
 
 ### depth-stability
 
-Geodesic interpolation depth and stability of convex hulls · [PDF](preprints/depth-stability/depth-stability.pdf) · [TeX](preprints/depth-stability/depth-stability.tex) · [Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls)
+Geodesic interpolation depth and stability of convex hulls · [PDF](preprints/depth-stability/depth-stability.pdf) · [TeX](preprints/depth-stability/depth-stability.tex) · [DOI](https://doi.org/10.5281/zenodo.25654042) · [Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls)
 
 ### reusable-gates
 
-Supercubic lower bounds for geodesic interpolation with arbitrary reuse · [PDF](preprints/reusable-gates/reusable-gates.pdf) · [TeX](preprints/reusable-gates/reusable-gates.tex) · [Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse)
+Supercubic lower bounds for geodesic interpolation with arbitrary reuse · [PDF](preprints/reusable-gates/reusable-gates.pdf) · [TeX](preprints/reusable-gates/reusable-gates.tex) · [DOI](https://doi.org/10.5281/zenodo.25653929) · [Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse)
 
 ## KKM and equilibria
 
