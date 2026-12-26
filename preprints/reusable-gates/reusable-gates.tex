@@ -1,0 +1,1147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{conv}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{.46em}
+\setlength{\belowdisplayskip}{.46em}
+\setlength{\abovedisplayshortskip}{.25em}
+\setlength{\belowdisplayshortskip}{.25em}
+
+\title{Supercubic lower bounds for geodesic interpolation with arbitrary reuse}
+\author{Fabrice A. Foy\\\href{mailto:ffoy@hawk.illinoistech.edu}{ffoy@hawk.illinoistech.edu}}
+\date{\small First posted 26 December 2026}
+\hypersetup{pdftitle={Supercubic lower bounds for geodesic interpolation with arbitrary reuse},pdfauthor={Fabrice A. Foy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct negatively curved length metrics in dimension three. The amplitude $a$ and radius $R$ can be fixed before the wavelength $\delta$ is chosen. For three generators depending only on $R$, we find a finite-stage target for which every program at accuracy $b_{\rm fan}a\delta R^2/64$ costs strictly more than $s^3(\log s/K)^{1/5000}$ joins, where $s=R/\delta\ge e^K$ and the threshold constant $K$ is uniform over the family. For each wavelength this replay belongs to a finite stage and the minimum at the stated accuracy is attained. Each join may use any real fraction and its output may be shared without restriction. Endpoint copies are free. At fixed admissible amplitude and radius the minimum cost of approximating the chosen replay, divided by $s^3$, tends to infinity as $\delta\downarrow0$.
+\end{abstract}
+
+\section{The cost of sharing intermediate points}
+A binary interpolation tree counts a shared subtree each time it occurs. A program can instead store its root and pay for the subtree once. How many joins does it take to approximate a point if every intermediate value can be used again?
+
+The 22 December 2026 depth preprint~\cite{prior} constructs the oscillatory example and counts the leaves of expanded trees. A shared join can occur many times in such a tree. Section~5 gives the cubic lower bound proved in Corollary~6 of the companion paper \emph{Geodesic interpolation depth and stability of convex hulls}~\cite{depth-stability}. We derive it here in the unscaled metric. Theorem~\ref{thm:unrestricted-trace-gates} shows why a program cannot attain this scale. The constant in this result is uniform over the family of metrics, while the generators stay fixed as the wavelength varies.
+
+Write $u=(x,y)$, $y>0$, and use $h$ for the third coordinate. Let $\chi(u)$ be the fixed smooth cutoff specified below. Put $o=(0,1)$ and $[p,q]_t=\gamma(t)$ for the constant-speed minimizing segment on $[0,1]$. We work on the upper half-space with the length metric induced by
+\[
+ g=y^{-2}(|du|^2+(dh+A)^2),\qquad
+ A=a\delta^2\chi(u)(-\tfrac12\sin(2x/\delta)\,dx+\sin(x/\delta)\,dy).
+\]
+The Klein coordinates used below are those of the hyperbolic base centered at $o$.
+
+Use the smooth bump at zero evaluated at $|u-o|^2$ with inner and outer radii $1/16$ and $1/4$ in that scalar argument. We use this choice in Section~2 as well. At radius $R$, use the triangle of Section~3 whose vertices have Klein coordinates
+\[
+ (-6R,-6R),\qquad (18R,-6R),\qquad (-6R,18R)\,.
+\]
+The set $S_R$ consists of their three lifts at height zero. The triangle and its lifts depend only on $R$. The coefficient $b_{\rm fan}$ in the theorem is the $b_0$ constructed in Section~2. Define $H_0(S)=S$ and $H_{j+1}(S)=\{[p,q]_t:p,q\in H_j(S),\ 0\le t\le1\}$. For amplitude $a$ and wavelength $\delta$ write $d_{a,\delta}$ for the length distance of Section~2. Throughout the statement $d=d_{a,\delta}$, including in the two closed distance tests. Put
+\[
+ s=R/\delta,\qquad P_\delta=(0,1,b_{\rm fan}a\delta R^2),\qquad
+ \varepsilon_\delta=\frac{b_{\rm fan}}{64}a\delta R^2\,.
+\]
+A program is a finite acyclic graph with a chosen output. Its inputs lie in $S_R$. Each join computes $[x,y]_t$ at the fraction $t\in[0,1]$ of the unique constant-speed segment from $x$ to $y$ for the length metric of Section~2. Each join at $0<t<1$ costs one, even for equal parents. The fractions $0$ and $1$ give free copies. Depth and reuse are unrestricted.
+
+The two input slots may name the same vertex, and there is no bound on the number of live registers. The output may be an input or a free copy. Unused interior joins still count. For the chosen replay $z_\delta$, write
+\[
+  N_\delta=\min\{N:\text{a program of cost }N
+            \text{ outputs }w\text{ with }d(w,z_\delta)\le\varepsilon_\delta\}.
+\]
+The proof below shows that the set is nonempty.
+
+\begin{theorem}[Gate count for the oscillatory witness family]\label{thm:unrestricted-trace-gates}
+There are positive constants $a_1,b_{\rm fan},R_1$ and a number $G\ge0$.
+Set $K=3(10000+1000G+\exp(500G))^2$. Fix $0<a\le a_1$ and $0<R\le R_1$.
+For the fixed amplitude and radius there are a replay function $\delta\mapsto z_\delta$ and a cost function $\delta\mapsto N_\delta$ such that
+for every $\delta>0$ with $s=R/\delta\ge\exp K$ the following statements hold.
+The set $S_R$ has cardinality three and lies in the closed $d_{a,\delta}$-ball of radius $600R$ about $(0,1,0)$.
+Any two points have a unique constant-speed minimizing interpolation, including coincident endpoints.
+The chosen replay $z_\delta$ belongs to $H_j(S_R)$ for some finite $j=j(\delta)$ and satisfies
+\[
+ d(P_\delta,z_\delta)\le 670a\delta^2R\,.
+\]
+For every target $y$ and every program on $S_R$ with output $w$, assume
+\[
+ d(P_\delta,y)\le 670a\delta^2R,\qquad d(w,y)\le\varepsilon_\delta\,.
+\]
+Then the number $N$ of charged joins in that program satisfies
+\[
+ N>s^3\left(\frac{\log s}{K}\right)^{1/5000}\,.
+\]
+In particular, a program attains the least cost $N_\delta$ for the chosen replay $z_\delta$
+at accuracy $\varepsilon_\delta$, and $N_\delta$ satisfies the same strict lower bound.
+For each fixed admissible pair $a,R$,
+\begin{equation}\label{eq:trace-omega-gates}
+ \lim_{\delta\downarrow0}\frac{N_\delta}{(R/\delta)^3}=+\infty\,.
+\end{equation}
+\end{theorem}
+
+\begin{proposition}[Quantitative witness bound]\label{prop:witness-rate}
+Keep the constants and both distance tests of Theorem~\ref{thm:unrestricted-trace-gates} and put $s=R/\delta$. The constant $K$ is independent of $a$, $R$ and $\delta$. For every real $A\ge1$,
+\[
+ s\ge\exp(K A^{5000})\quad\Longrightarrow\quad N>A s^3\,.
+\]
+Consequently, for $s\ge\exp K$,
+\[
+ N_\delta>s^3\left(\frac{\log s}{K}\right)^{1/5000}\,.
+\]
+\end{proposition}
+
+\paragraph{Outline of the proof.}
+The replay near the apex has height of order $a\delta R^2$. If a program uses at most $As^3$ joins, a positive part of this height must come from joins with controlled length, weight and fraction. Follow two independent histories backwards from a common selected join. Height forces motion in two directions. At a suitable scale this gives many pairs of separated paths. In the original graph, an ordered count assigns these pairs to crossing edges. Integrating a distance comparison bounds the available flow across the same cuts. The two bounds contradict each other.
+
+We first construct the target and derive the two budgets that count visits. We then prove the finite estimate conditional on the geometric inequalities and verify those inequalities with uniform constants. The final calculation tracks the dependence on $A$. Section~16 uses the replay tolerance for both the depth and gate bounds.
+
+\textbf{Formal verification.} Lean~4.19.0 checks Theorem~1, Proposition~2 and Corollary~3 end to end for the constructed metric. Theorem~1 uses the publication declaration
+
+\noindent\texttt{Excursion.Publication.}\allowbreak\texttt{reusable\_bound}.
+
+ The \href{https://github.com/fabricefoy/math/blob/6b61fea03d320a9579286b7a6c176ec0aadd4cb6/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse}{\underline{theorem-to-Lean index}}
+maps this manuscript to the checked declarations. The proof sources are at
+\href{https://github.com/fabricefoy/math/tree/6b61fea03d320a9579286b7a6c176ec0aadd4cb6/lean/geodesic-interpolation-depth/snapshot/lean}{\texttt{github.com/fabricefoy/math}},
+revision \href{https://github.com/fabricefoy/math/commit/6b61fea03d320a9579286b7a6c176ec0aadd4cb6}{\texttt{6b61fea03d32}}.
+
+\section{A midpoint split in an oscillatory metric}
+We build a tree whose root lies above its terminal leaves. The estimate is uniform as the oscillation length decreases. Section~3 replaces the terminal leaves by points in the second interpolation stage of a fixed three-point set.
+
+Use the one-form and cutoff of Section~1. The base point in $u$-coordinates is $o=(0,1)$.
+There are positive constants $a_0,b_0,\lambda,R_0,C$, depending only on the fixed cutoff, with the following property. Take $0<a\le a_0$ and $0<\delta\le R\le R_0$ and set
+\[
+ b(u)=b_0a\delta(R^2-|u-o|^2),\qquad H(u,h)=h-b(u).
+\]
+At any $(u,h)$ with $|u-o|<R$ and $0<h\le b(u)$, start the affine geodesic with initial velocity $(v,Db_u(v))$, where $v=(1,2\cos(x/\delta))$. Let $P_-,P_+$ be its points at times $-\lambda\delta,\lambda\delta$, and $P$ its initial point. Then
+\begin{equation*}\tag{1}\label{eq:oscillatory-split}
+ P=[P_-,P_+]_{1/2},\qquad
+ H(P_\pm)\le H(P)-\frac{a\lambda^2\delta^3}{4}\,.
+\end{equation*}
+If a child first reaches $h\le0$, its base lies within $2R$ of $o$ and $-Ca\delta^2R\le h\le0$.
+
+To see that the chord is minimizing, compare $g$ with the hyperbolic metric $g_0=y^{-2}(|du|^2+dh^2)$. The bound $|A|\le Ca\delta^2$ gives uniform equivalence of the quadratic forms and hence completeness. On the support of $\chi$, the coefficients of $g-g_0$ and their derivatives through order two are bounded by $Ca$ uniformly in $\delta$ and $h$. Each differentiation in $x$ costs at most $\delta^{-1}$ and $y$ stays bounded away from zero. The curvature formula, with the uniformly bounded inverse metric there, gives $|\sec_g+1|\le Ca$. Outside the support $g=g_0$. Decrease $a_0$ to put $\sec_g$ in $[-2,-1/2]$. The half-space is simply connected, so Cartan--Hadamard gives a unique minimizing chord between any two points of the geodesic.
+
+On the fixed collar $|u-o|\le1/4$, the Christoffel symbols are bounded uniformly in $\delta$ and $h$. In the coordinate sup norm, a fixed ball around the initial position and velocity stays inside the collar and has bounded velocities, once $R_0$ is small enough. The geodesic vector field is uniformly bounded on that ball. Picard--Lindelöf gives a solution on a time interval whose length is controlled by the bound on the vector field and the radius of the ball. Choose $\lambda$ so that $[-\lambda\delta,\lambda\delta]$ lies in its interior. Integrating the velocity and acceleration gives
+\begin{equation*}\tag{2}\label{eq:oscillatory-window}
+ |u'|+|u''|+|y'/y|\le C,\qquad
+ |u(t)-u(0)|+|u'(t)-v|\le C|t|\,.
+\end{equation*}
+
+In this collar, the symmetric derivative of $A$ is $a\delta B_s$ with
+\[
+ s=\cos(x/\delta),\qquad
+ B_s=\begin{pmatrix}1-2s^2&s/2\\s/2&0\end{pmatrix},\qquad
+ (1,2s)B_s(1,2s)^\top=1.
+\]
+If $s_0=\cos(x(0)/\delta)$, then $|s-s_0|\le C\lambda$ by
+\eqref{eq:oscillatory-window}. With $w=u'$, the two velocity errors
+$|w_1-1|$ and $|w_2-2s_0|$ are also at most $C\lambda$. Thus, after decreasing
+$\lambda$, each error is at most $1/52$. In fact, if the three errors are bounded by $\eta\le1/52$,
+\[
+ |w_2-2sw_1|\le5\eta,\qquad
+ |w^\top B_sw-1|
+ \le |w_1-1||w_1+1|+|s||w_1||w_2-2sw_1|\le13\eta.
+\]
+In particular $DA[u',u']\ge3a\delta/4$.
+
+The metric is independent of $h$. The Euler--Lagrange equation for $h$ gives the conserved momentum $p=y^{-2}(h'+A(u'))$. Its initial value and the collar bounds give
+$|p|\le Ca\delta(b_0R+\delta)$. Differentiating $h'=p y^2-A(u')$ yields
+\[
+ H''=2p y y'-DA[u',u']-A(u'')-(b\circ u)''.
+\]
+The three terms other than $-DA[u',u']$ are bounded in absolute value by $Ca\delta(b_0R+\delta)$, $Ca\delta^2$, and $Cb_0a\delta$, respectively. The last bound follows by differentiating $|u-o|^2$ twice and using \eqref{eq:oscillatory-window}. Choose $b_0$ small, then $R_0$ small, to make each bound at most $a\delta/12$. This gives $H''\le-a\delta/2$. Since $H'(0)=0$, integration on either side of zero gives $H(t)\le H(0)-a\delta t^2/4$. The midpoint statement in \eqref{eq:oscillatory-split} uses constant speed and uniqueness of the minimizing chord.
+
+Begin at $(o,b(o))$ and stop a branch when it reaches $h\le0$. The height deficit starts at zero and decreases by at least $d=a\lambda^2\delta^3/4$ per split. A node still at $h>0$ has $h\le b(u)$, so $|u-o|<R$ and $H>-b_0 a\delta R^2$. Hence every branch stops by depth $1+\lceil4b_0 R^2/(\lambda^2\delta^2)\rceil$. The last step moves the base by at most $C\lambda\delta\le R$ after reducing $\lambda$. Moreover $|h'|\le Ca\delta(b_0R+\delta)\le Ca\delta R$. Integrating from its positive-height parent bounds the stopped height below by $-Ca\delta^2R$.
+
+Lean checks the metric and its curvature bounds in \texttt{OscillatoryMetric.lean} and the affine split and height drop in \texttt{OscillatoryCollarSplit.lean}. In \texttt{OscillatoryNormalChart.lean}, the coordinates $q=p+\delta z$ give a smooth family across $\delta=0$, with the oscillatory phases treated as independent parameters. Compactness gives a common normal-chart radius in $z$. The radial Gauss comparison bounds lengths inside the chart, and an exit-length bound handles competitors that leave it. Equality of endpoint data in the chart gives uniqueness among affine chords. Lean thus checks the ambient length equality and the midpoint on the full interval $[-\lambda\delta,\lambda\delta]$, with $\lambda$ chosen uniformly.
+
+\section{The two-stage replacement}
+Write $H_j(S)$ for stage $j$ of the interpolation defined in Section~1.
+A stopped leaf of the tree in Section~2 lies within $O(a\delta^2R)$ of the zero-height plane. We now approximate its zero-height projection by a point obtained in two interpolation stages from the same three generators. The estimate uses the energy of a lifted base geodesic.
+
+Let $\alpha:[0,1]\to X$ be an absolutely continuous path with continuous speed $f$ in a $\mathrm{CAT}(0)$ space, with endpoints $x,y$, and let $\gamma(t)=[x,y]_t$. Assume that for each $t$ the distances from $\alpha(t)$ to $x$ and $y$ are at most $\int_0^t f$ and $\int_t^1 f$, respectively. Cauchy--Schwarz gives $d(x,\alpha(t))^2\le t\int_0^t f^2$ and $d(\alpha(t),y)^2\le(1-t)\int_t^1 f^2$. Vertex-to-side comparison at $\alpha(t)$ therefore gives
+\begin{equation*}\tag{3}\label{eq:fan-energy-excess}
+ d(\alpha(t),\gamma(t))^2\le t(1-t)\left(\int_0^1 f^2-d(x,y)^2\right)\,.
+\end{equation*}
+The interval inequality follows by integrating the square of the speed minus its mean. At $t=0,1$, both sides of~\eqref{eq:fan-energy-excess} vanish.
+
+In the metric of Section~2, the projection onto the hyperbolic base $g_B=y^{-2}|du|^2$ decreases lengths and hence distances. Write $\widehat u=(u,0)$. For a constant-speed base geodesic $\beta$ between $u,v$ of length $d_B(u,v)$, its zero-height lift has squared speed
+\begin{equation*}
+ f(t)^2=d_B(u,v)^2+\left|A(\dot\beta(t))/y(t)\right|^2
+        \le (1+\varepsilon^2)d_B(u,v)^2,
+ \qquad \varepsilon=\tfrac32 a\delta^2\,.
+\end{equation*}
+Here we take $0\le\chi\le1$ and use $|\dot\beta_i|/y\le d_B(u,v)$ for each coordinate. The ambient distance between the lifted endpoints is at least $d_B(u,v)$. Applying~\eqref{eq:fan-energy-excess} to the lift and using $t(1-t)\le1/4$ bounds the distance to its ambient chord by $\varepsilon d_B(u,v)/2$ at every fraction.
+
+Use the Klein map
+\[
+ \kappa(x,y)=\frac{(x^2+y^2-1,\,2x)}{x^2+y^2+1}.
+\]
+For $0<R\le1/1000$, take $C$ to be the closed base triangle with vertex images
+$(-6R,-6R)$, $(18R,-6R)$ and $(-6R,18R)$.
+For $|u-o|\le2R$ the denominator is at least $2-4R$.
+The absolute values of the two numerators are at most $4R+4R^2$ and $4R$.
+Thus each coordinate has absolute value at most $3R$, so $\kappa(u)$ belongs to the triangle.
+The whole triangle lies in the Klein disk. The inverse map is
+\[
+ (v,w)\longmapsto\left(\frac{w}{1-v},
+              \frac{\sqrt{1-v^2-w^2}}{1-v}\right).
+\]
+The triangle has base diameter at most $300R$ (so we take $D_0=300$). The fan from the first vertex fills the triangle,
+since the Klein image of each base geodesic runs through the whole straight chord.
+Thus each point of $C$ has the form $[u_1,v]^B_t$ with $v=[u_2,u_3]^B_s$.
+The base fractions here are hyperbolic arclength fractions.
+
+The covering property determines the three vertices. Suppose that a fan from three points of $C$ covers $C$.
+Their Klein images lie in the displayed triangle.
+Every fan point is an iterated Euclidean convex combination of them.
+The functionals $-(v+w)$, $v$ and $w$ each have a unique maximum on the triangle,
+at the three displayed vertices in order. A combination can attain such a maximum
+only if at least one of the three projections attains it. Coverage therefore forces
+all three vertices. Lifting at height zero fixes the set $S$ independently of $a,\delta$.
+
+Put $S=\{\widehat u_1,\widehat u_2,\widehat u_3\}$ and $w=[\widehat u_2,\widehat u_3]_s$. The side estimate gives $d(\widehat v,w)\le\varepsilon D_0R/2$. The apex estimate compares the zero-height lift of $[u_1,v]^B_t$ with $[\widehat u_1,\widehat v]_t$ at the same cost. Convexity of distance between paired geodesics charges at most $t\,d(\widehat v,w)$ when we replace $\widehat v$ by $w$. Hence the zero-height lift lies within $\varepsilon D_0R$ of $[\widehat u_1,w]_t\in H_2(S)$.
+
+For each stopped leaf $p=(u,h)$, the vertical segment to $\widehat u$ has length $|h|/y$. Section~2 places its base in $C$ and bounds this length by $V_0a\delta^2R$, since $y$ is bounded below. Each leaf is therefore within $(V_0+3D_0/2)a\delta^2R$ of $H_2(S)$. Replace every leaf and replay all the same interpolation fractions. At each join the new error is at most the weighted average of the child errors. If the original tree has depth at most $N$ and root $P=(o,b(o))$, the replay gives
+\begin{equation*}\tag{4}\label{eq:fan-root-replay}
+ z\in H_{N+2}(S),\qquad d(P,z)\le (V_0+3D_0/2)a\delta^2R\,.
+\end{equation*}
+
+Lean checks the energy inequality and finite-tree replay in \texttt{Interpolation\allowbreak EnergyFan.lean}. In \texttt{OscillatoryKleinFan.lean}, it constructs the Klein triangle and the zero-height lifts in the oscillatory metric. For $0<R\le1/1000$, it obtains the leaf bound $670a\delta^2R$ from one triple, using the ambient path-length identification and CAT(0) interpolation comparisons.
+
+For clarity, the checked constants are $-110a\delta^2R\le h\le0$ at a stopped leaf and $y\ge1/2$ there. The vertical cost is at most $220a\delta^2R$. The two lifted chords cost at most $(3/2) a\delta^2(300R)$ together. This gives $220+450=670$ in~\eqref{eq:fan-root-replay} for this triangle.
+
+\section{Height along a segment and in a tree}
+We write $S=S_R$. For the three generators of Section~3, the height of any point of $H_m(S)$ is at most $Ca\delta^2R\sqrt m$. The estimate applies to every tree of depth at most $m$. We derive the equation for height along a chord and bound the weighted sum of squared chord lengths.
+
+Take a closed metric ball $U$ about $(o,0)$ of radius $D_1R$ containing $S$, where $D_1$ is a numerical constant. The metric balls are convex. By the comparison with the hyperbolic metric in Section~2, $U$ lies in the region where $\chi=1$ for small $R$. Decrease $R_0$ so that $2D_1R\le1$ and $ya\delta\le1$ on $U$. Put $f=(h/y)_+$ and parametrize a chord in $U$ with constant speed $\ell$ on $[0,1]$. Along it write $F=h/y$, $\omega=A(u')$, $Q=\omega/y$, and $k=h'+\omega$. Then $k=py^2$ for the constant momentum $p$, and
+\begin{equation*}
+ x'^2+y'^2+k^2=y^2\ell^2,\qquad
+ F''+Q'=\frac{2y'^2-y y''}{y^2}F+Q\frac{y'}{y}\,.
+\end{equation*}
+The latter equation follows by differentiating $F'=py-Q-Fy'/y$.
+
+Write $A=A_x\,dx+A_y\,dy$. The Euler--Lagrange equation for $y$ gives
+\begin{equation*}
+ \frac{d}{dt}\left(\frac{y'}{y^2}+p A_y\right)
+ =-\frac{\ell^2}{y}+p\,\partial_y A(u')\,.
+\end{equation*}
+Since $\partial_x A_y-\partial_y A_x=a\delta\cos(x/\delta)$ in $U$, this yields
+\begin{equation*}
+ 2y'^2-y y''=y^2\ell^2+y k\,a\delta\cos(x/\delta)\,x'
+             \ge y^2\ell^2(1-ya\delta)\ge0\,.
+\end{equation*}
+We also have $|Q|\le M=(3/2)a\delta^2\ell$ by the coefficient bound for $A$, and $|y'/y|\le\ell\le1$. Thus $F''+Q'\ge-M$ wherever $F>0$.
+
+Let $L_f$ be the affine interpolant of $f(0)$ and $f(1)$. If $F(t)>L_f(t)$, choose the nearest points $l<t<r$ on either side with $F\le L_f$. They exist by continuity and the endpoint inequalities. On $(l,r)$, $F>L_f\ge0$, so for $G(s)=F(s)-L_f(s)+Ms^2/2$ the function $G'+Q$ is nondecreasing. Apply the mean value theorem on $[l,t]$ and $[t,r]$. The bound on $Q$ shows that the first secant slope of $G$ exceeds the second by at most $2M$. With $F(l)\le L_f(l)$ and $F(r)\le L_f(r)$, rearrangement gives
+\begin{equation*}
+ F(t)-L_f(t)\le 2M\frac{(t-l)(r-t)}{r-l}+\frac M2(t-l)(r-t)
+              \le \frac52 M t(1-t)\,.
+\end{equation*}
+For the last inequality use $t-l\le t$ and $r-t\le1-t$, and that $uv/(u+v)$ is nondecreasing in each positive argument. At points with $F(t)\le L_f(t)$, the clipped height already lies below $L_f(t)$. We conclude for every chord in $U$ that
+\begin{equation*}\tag{5}\label{eq:shallow-chord-defect}
+ f([x,y]_t)\le(1-t)f(x)+tf(y)+\frac{15}{4}a\delta^2t(1-t)d(x,y)\,.
+\end{equation*}
+
+The estimate also holds for the negative part of $h/y$. Indeed, on an interval where $-F$ exceeds the affine interpolant of its nonnegative endpoint parts, the equation for $-F$ has the same nonnegative coefficient and the opposite forcing. The preceding secant argument uses only absolute bounds on the two error terms. We use both signs in the momentum estimate below.
+
+\section{Replay, mass and the original edges}
+
+We prove the geometric part of Theorem~\ref{thm:unrestricted-trace-gates} first. For a sufficiently small radius the convex ball $U$ of radius $600R$ about $(o,0)$ lies on the cutoff plateau. It contains the target and generators by the estimates below. Its convexity keeps all parents, outputs and intervening chords inside the same ball.
+
+Choose the smallness bounds to meet the hypotheses of Sections~2--4 and of the uniform estimates below. The coefficient $b_{\rm fan}$ and the input triple are the ones in the statement. Let $z_\delta$ be the finite replay in~\eqref{eq:fan-root-replay}. The vertical and chord costs there give the first distance test. The three distinct vertices lift to three distinct generators.
+The curvature comparison in Section~2 gives the unique minimizing segment.
+
+The positive part of $h/y$ is Lipschitz there. Indeed, $|h^\prime|\le(1+3a\delta^2/2)y\ell$ and $|y^\prime|\le y\ell$. The base comparison gives $y\to1$ uniformly as $R\downarrow0$. Integrating the height estimate from the center gives $|h|=O(R)$. For small enough $R$ both $h$ and $(h/y)_+$ are therefore $8$-Lipschitz on $U$.
+
+A finite-stage point has an exact finite program by induction, evaluating the two parent programs before each new join.
+Thus at accuracy $\varepsilon_\delta$ the cost set contains the cost of the exact replay.
+By well-ordering, some program has the least admissible cost. We use the closed ball about $P_\delta$ for the universal bound and the particular replay $z_\delta$ for the minimum. The minimum is over finite programs. The set of admissible costs is a subset of the natural numbers, even though fractions are real.
+
+For the rest of the proof suppose that both tests hold and $N\le As^3$ for a multiplier $A\ge1$. The metric one-form is still written as $A(u^\prime)$ in coordinate formulas. We derive a contradiction when $s\ge\exp(KA^{5000})$.
+
+Order the joins so that each input to a join precedes it. Remove copies by redirecting later references to their chosen parents, keeping both slots even for equal values. Keep every interior join. A path runs from the output towards the generators in the reverse order. Give the output unit mass and split the accumulated mass $w_g$ of each join between its two labelled parents with probabilities $1-t,t$. The visit weights add at a repeated parent. We may trim unused joins since a lower bound for the remaining count also bounds the original count. We write $o$ for the output in path calculations and retain $(0,1)$ for the base center.
+
+Put $T=\delta$. At a join of fraction $t$ and parent distance $\ell$ put $\tau=t(1-t)$ and $l=\ell/T$, and take the trapping radius $D_1R$ with $D_1=600$. Here every point, including the output, is inside the convex ball by induction. The initial pair distance is zero. The terminal mean is at most $2D_1R$. At a split the mean pair distance increases by at least $2w_g^2\tau\ell$, by convexity and the two new ordered self-pairs. Squared distance to the center increases in expectation by at least $w_g\tau\ell^2$. Summation gives
+\[
+ \sum_g w_g^2\tau l\le D_1s,\qquad
+ \sum_g w_g\tau l^2\le D_1^2s^2.
+\]
+Since the generators have zero height, summing~\eqref{eq:shallow-chord-defect} bounds the positive height quotient at the output by $(15/4)aT^3\sum_g w_g\tau l$. Thus an output satisfying the distance tests forces a large linear sum. Section~14 quantifies this observation.
+
+To compare with depth, expand a point of $H_m(S_R)$ as a tree of depth at most $m$. Its existence follows by induction on the stage. At each level the weights sum to at most one, so $\sum w_g\tau_g\le m/4$. Cauchy--Schwarz and the same squared-distance estimate give
+\begin{equation*}\tag{6}\label{eq:shallow-stage-height}
+ (h/y)_+(z)\le \tfrac{15}{8}D_1a\delta^2R\sqrt m\quad(z\in H_m(S_R)).
+\end{equation*}
+We use this inequality only for the comparison with depth. Lean checks the stage estimate with $D_1=600$ in \texttt{OscillatoryChordHeight.lean}.
+
+The same estimates explain the cubic baseline. Here $\ell_g$ is a chord length and $l_g=\ell_g/T$. For $J=\sum_g w_g\tau_g l_g$, H\"older gives
+\[
+ J^3\le \Big(\sum w_g^2\tau_g l_g\Big)
+         \Big(\sum w_g\tau_g l_g^2\Big)
+         \Big(\sum \tau_g\Big)\le D_1^3s^3N/4.
+\]
+Thus $J\ge Hs^2$ with $H=\min(1,b_{\rm fan}/16)$ forces $N\ge4(H/D_1)^3s^3$. The extra factor will come from comparing the two histories at their original labels.
+
+We use $w_g$ for the total mass and $f_e$ for the outgoing mass on a labelled original edge. The trace retains the original order on the joins. A generator stops a path. The transition to a generator contributes its full physical displacement before absorption.
+
+In the next identity $o$ denotes the output vertex. In the cut estimate it denotes the reference vertex.
+The original visit rule gives $w_v=\mathbf 1_{\{v=o\}}+\sum_{e:\,\mathrm{head}(e)=v} f_e$, with unit mass at the output. In particular the reverse probabilities sum to one at each positive-mass vertex other than the output.
+
+Here $H$ can be chosen as indicated because $s\ge128(1+670)/b_{\rm fan}$ gives $h\ge b_{\rm fan}aTR^2/2$ at the output by the two closed tests and the Lipschitz estimate. Thus $(h/y)_+\ge b_{\rm fan}aTR^2/4$, which forces $J\ge b_{\rm fan}s^2/15$. This also excludes an output which is a generator. In the visit calculation a charged join with coincident inputs still contributes one to the cost, even though its chord length vanishes.
+
+\paragraph{Trace and crossing conventions.}
+Write $i=0,1$ for the two parent slots. Use the coordinates $Z=(x,y,h)/T$ and the visit law on the selected joins described in Section~7. Every program vertex keeps its label even when two points coincide. Probability along a path is the product of the labelled branch fractions.
+A selected vertex belongs to a set $G$ of joins. The trace takes the first branch with its original label, then follows original labelled edges to the next selected vertex or generator. Let $f_e$ be the mass sent on an original edge $e$, and let $P$ be the trace transition matrix, restricted to live endpoints when used as a subprobability kernel. For a reference vertex $o$, the cut is immediately before $o$ in the order from output to inputs. The quantity $\Phi_B(o)$ sums $s f_e$ over original edges from before the cut to a head on or beyond the cut within the open ball of radius $B$ about $o$ in normalized coordinates. Two equal parent labels still give two distinct edge slots.
+
+On the chord with join parameter $t$, write $\mathcal F=h+(aT^3/4)\cos(2x/T)$ and $\lambda_t=\int_0^t y^2/\int_0^1 y^2$. The momentum equation gives $\mathcal F'=p y^2-aT^2\sin(x/T)y'$. Thus the signed error in affine interpolation of $\mathcal F$ is $(\lambda_t-t)\Delta\mathcal F+S_g$, where $\Delta$ takes the second endpoint minus the first and
+\[
+ S_g=aT^2\left(\lambda_t\int_0^1\sin(x/T)y'\,dz-\int_0^t\sin(x/T)y'\,dz\right).
+\]
+
+Here $p$ is the conserved momentum. Put $\bar X=(1-t)X_-+tX_+$. The coefficient of the second base increment in the affine approximation is
+\[
+ K_g=\frac{\cos\bar X-(1-t)\cos X_- -t\cos X_+}{X_+-X_-}
+\]
+with value zero when $X_+=X_-$. The symbol $K$ in a local chord estimate denotes this coefficient. The theorem constant is fixed at the final inversion.
+
+\section{The finite proof of the threshold}\label{app:finite-trace}
+
+We fix the upper bounds on $a$ and $R$ for the entire family. The gate count controls the linear charge lost at short chords, small fractions and small loads. The integrated crossing estimate determines the accuracy needed in a planar martingale comparison. A finite selection of block lengths replaces the passage to a stationary limit. We use local names for the selection parameters. We write $b_{\rm fan}$ for the original height coefficient. Later $b_0$ denotes a tolerance in the martingale estimate. We apply the planar estimate after both histories reveal their first branches. The heat estimate uses a fixed conditional error budget of one eighth.
+
+\paragraph{Selection and normalization.}
+Before projection the displacement is the difference of the three coordinates $(x,y,h)/T$. Here $\mathsf h$ denotes physical height. An original displacement points from the join to the parent. For parent labels $-,+$ the original probabilities are $1-t,t$. We call a join good if it passes all five tests of Section~14, including the two branch tests. At a good join, the trace retains the first branch label even if several histories terminate at the same vertex. The displacement to a terminal generator is recorded before absorption. We use $G$ for the selected set locally, independently of the numerical constant $G$ in the final threshold.
+
+\section{Finite inputs from the witness}
+\paragraph{Notation for the finite argument.}
+The multiplier $A$ bounds the program cost in units of $s^3$. In the metric, $A(u')$ evaluates the one-form on a velocity. Write $T=\delta$ and $s=R/T$. The retained joins form the set $G$ with total visit mass $W$. We distinguish the physical height $\mathsf h$ from the lower bound $h$ on the normalized gain. Section~15 returns to the numerical constant $G$ of Theorem~\ref{thm:unrestricted-trace-gates}.
+
+In Section~14 we select the set $G$ of joins satisfying
+\[
+ c_{\min}\le \ell/T\le C_0,\quad a_*\le sw_g\le b_*,
+ \qquad \min(t,1-t)\ge\beta .
+\]
+The discard tolerance $\eta$ controls $\sum_{g\notin G}w_g\tau_g\ell_g/T$ in units of $s^2$. The constants in this selection may depend on $A$ and $\eta$. The bounds on the amplitude and the radius are fixed independently of both. Theorem~\ref{thm:unrestricted-trace-gates} has specified the amplitude and radius ranges to be furnished by the proof. We use only the two distance tests and the construction of Sections~2--5 here.
+
+Fix the witness, its amplitude and a sufficiently small \(R\), within the geometric bounds of Sections~2--5. Write \(T=\delta\) and \(s=R/T\). Suppose an approximating program has \(N\le As^3\). Use the good set \(G\), weights \(w\), and root law \(\nu=w/W\) on \(G\), where \(W=\sum_G w\). A step of the trace follows original edges to the next good gate or the terminal state. Record the actual displacement to the terminal generator on an exit. Use a single absorbing state thereafter, with all subsequent increments, errors, branch targets, covariances and charges zero.
+
+Let \(D\) be the normalized displacement of a trace step, with its first branch mark \(i\). Write \(p_i,\xi_i\) for the first branch probabilities and normalized original displacements. Let \(\Delta=\xi_1-\xi_0\) in the base plane, \(\tau=p_0p_1\), \(f=K\Delta_y\), and \(c(g)=\cos X_g\). Here \(K\) is the coefficient in the signed-height formula of Section~5. Set \(c(\dagger)=0\) on the absorbing state. Norms for matrices are Frobenius norms. For both the exit and the crossing test, use the three original coordinates $Z=(x,y,h)/T$ before projection or whitening. The open ball of radius $B$ about $v$ consists of the vertices $w$ satisfying
+\[
+ d_3(v,w)^2=\|Z(w)-Z(v)\|_2^2=\sum_{i=1}^3 (Z_i(w)-Z_i(v))^2<B^2 .
+\]
+Test every original edge head, including heads inside skipped excursions and the terminal generator on arrival. A head on the sphere counts as an exit. This convention concerns excursions. The target and approximation tests in Theorem~\ref{thm:unrestricted-trace-gates} remain closed. Two vertices at the same position keep their original labels.
+
+We state the inputs first. Sections~14--15 derive them and track their dependence on $A$. Constants \(h>0,E_0,E_1\) can be fixed before the discard tolerance \(\eta\) is chosen. After choosing \(\eta\) and the good-gate cutoffs, take \(C\ge1\) large enough for the bounds below. Let \(s_{\rm geo}\) be a lower bound on \(s\) for these estimates. The remaining constants include the positive lower load \(a_*\) on \(G\) and a lower bound \(\beta\le 1/2\) on both branch probabilities there.
+
+\begin{itemize}
+\item \(s^2/C\le W\le Cs^2\). On the nonterminal states \(\nu P^j\le\nu\), and the total variation distance between \(\nu P^j\) and \(\nu\) is at most \(j/W\), in the convention \(\sup_E|\mu(E)-\nu(E)|\). Indeed the trace loses at most \(1/W\) in one step, by counting the first and last selected visits of each original path. The same bound applies to a shift of the law of a future block.
+\item \(\mathbb E_\nu |D|^2\le C\) and \(\mathbb E_\nu e(g)\le C/s\), where \(e(g)=\sum_i|\mathbb E[1_iD\mid g]-p_i\xi_i|\). Also \(\mathbb E_\nu|\mathbb E[D\mid g]|\le C/s\). On \(G\), \(|\xi_i|, |f|,\tau|\Delta|^2\le C\), and \(\sum_i p_i\|\xi_i\|_1\) is bounded below by a positive constant.
+\item One path through \(k\) trace steps exits the open Euclidean ball of radius \(B\) about its launch with probability at most \(Ck/B^2\). The pair capacity at a \(\nu\)-root satisfies \(\mathbb E_\nu\Phi_B\le C(B+1)\) with the original scaled edge flows.
+\item With \(w_G=W/s^2\), the height estimates are
+  \[
+   w_G\,\mathbb E_\nu f\ge h,\qquad
+   w_G\,\mathbb E_\nu\tau|\Delta|^2\le E_0,\qquad
+   w_G\,\mathbb E_\nu|K\Delta_x-(c-Pc)|\le E_1\eta+C/s.
+  \]
+  Also \(|K|\le \tau|\Delta_x|/2\). For all sufficiently small discard tolerances, the first estimate follows by using the fixed positive output height, the uniform \(O(aTR^3)\) momentum loss with small fixed \(R\), and the discarded and local remainder charges. Increase \(E_1\) so that the discard tolerance in the parameter recipe lies in this range. The last estimate uses the affine cosine at the immediate parents, then charges the exceptional steps to the discarded linear charge. The total centering and boundary error is \(O(1/s)\) in this normalization.
+
+\end{itemize}
+Let \(C_{<h'}\) count contacts of the two live heads at ticks \(0,\ldots,h'-1\), including the launch. We may include fixed dimension factors in \(C\) so that \(\mathbb E C_{<h'}\le C(\sqrt{h'}+h'/s)\) for each integer \(1\le h'\le 2n\). The proof uses the Euclidean distance between the heads in all three coordinates.
+
+\section{One scale with a controlled bracket}
+
+Fix integers \(J\ge2\), \(m_0\ge1\) and a number \(0<\rho\le1\). Let
+\[
+ m_j=m_0(2J)^j,\qquad n_j=Jm_j,\qquad r_j=\rho\sqrt{n_j},\qquad
+ Q_j(g)=\mathbb E[D_{\rm base}D_{\rm base}^{\mathsf T}1_{\{|D|\le r_j\}}\mid g].
+\]
+Write \(d_j\) for the expected Jensen gap of the \(2J\) consecutive \(m_j\)-block averages of \(Q_j\) compared with their joint average, with the first block starting at \(\nu\). Use
+\[
+ \Psi(x)=\sqrt{1+\|x\|^2}.
+\]
+For the squared norm and a stationary path the gap is exactly the difference of the two expected squared averages, and equals their mean squared disagreement. The function \(\Psi\) permits increasing the jump cutoff with the scale. Its Lipschitz constant is one and its expected value at every block average is at most \(1+C\).
+
+Define \(V_j=\mathbb E_\nu\Psi(A_{m_j}(Q_j))\), with \(A_m\) the forward average over \(m\) steps. Subtract one from the block test. It is then nonnegative and vanishes at absorption. Domination of each shifted live law bounds the expected test on every later block by its launch expectation. Concatenating the two halves gives the next block length \(2Jm_j=m_{j+1}\). The norm of the change in each covariance is at most the conditional second moment in the band \(r_j<|D|\le r_{j+1}\). By the Lipschitz bound and the same domination,
+\[
+ d_j\le V_j-V_{j+1}+
+   \mathbb E_\nu[|D|^2 1_{\{r_j<|D|\le r_{j+1}\}}].
+\]
+There are two more costs. Put \(U_j=n_j\Pr_\nu(|D|>r_j)\) and \(V'_j=\sqrt{n_j}\mathbb E_\nu[|D|1_{\{|D|>r_j\}}]\). For a fixed jump of size \(x\), the active \(n_j\)'s in the first cost have sum at most \(2(x/\rho)^2\). In the second cost the active \(\sqrt{n_j}\)'s have sum at most \(2x/\rho\). The ratios between consecutive weights are at least two. After averaging, \(\sum_j U_j\le2C/\rho^2\) and \(\sum_j V'_j\le2C/\rho\). These sums allow a nonvanishing second moment in the far tail. As a control, a jump of size \(x\) with probability \(x^{-2}\) still contributes at most the stated totals, even when its full second moment lies beyond the selected cutoff.
+
+Given a target \(d>0\), take
+\[
+ P_0=\left\lceil\frac{2(1+2C+2C/\rho^2+2C/\rho)}{d}\right\rceil+1,
+ \qquad n_*=n_{P_0},\qquad r_*=\rho\sqrt{n_*}.
+\]
+Summing the three costs over the candidate scales gives at most \(1+2C+2C/\rho^2+2C/\rho\). Hence some \(0\le j<P_0\) has \(d_j+U_j+V'_j\le d\). Use this same \(j\) in the height and probability arguments.
+
+\section{A matrix determined by the root}
+
+Here is a quantitative form of the past and future argument. Put \(n=n_j\) and \(m=m_j\), and let \(B_l\) be the \(2J\) consecutive \(m\)-block averages of \(Q_j\) in the preceding construction. Write \(Z\) for their joint average, \(P_-\) for the mean of the past \(J\) blocks, and \(g\) for the state between the past and future halves. Its law \(\mu=\nu P^n\) is within \(n/W\) of \(\nu\). A finite Markov path has independent past and future conditional on its middle state, even with the absorbing state.
+
+Let \(\pi_M\) denote projection to the matrix norm ball of radius \(M\ge4\). Set \(\Sigma(g)=\mathbb E[\pi_M(P_-)\mid g]\), with value zero outside the support of \(\mu\). This matrix is positive semidefinite. Its mean norm under \(\mu\) is at most \(C\).
+
+Write \(L_a=\sqrt{1+a^2}\) and lift a matrix \(x\) to the unit vector \(u(x)=(1,x)/\Psi(x)\). For \(D_\Psi(x,y)=\Psi(x)-\Psi(y)-\nabla\Psi(y)\cdot(x-y)\), expansion gives
+\[
+ D_\Psi(x,y)=\frac{\Psi(x)}2\|u(x)-u(y)\|^2,\qquad
+ \|x-y\|^2\le 2\Psi(x)\Psi(y)^2 D_\Psi(x,y).
+\]
+Indeed, \(\Psi(y)D_\Psi(x,y)=\Psi(x)\Psi(y)-1-x\cdot y\). Multiplication by \(\Psi(x)\Psi(y)+1+x\cdot y\) gives \(\|x-y\|^2+\|x\|^2\|y\|^2-(x\cdot y)^2\). The last two terms have nonnegative sum and the multiplier is at most \(2\Psi(x)\Psi(y)\).
+
+Put \(a=\pi_M(x)\) and \(b'=\pi_M(y)\). Adding the second inequality in both orders for the clipped points gives
+\[
+ \|a-b'\|^2\le L_M^3(a-b')\cdot(\nabla\Psi(a)-\nabla\Psi(b'))
+ \le L_M^3(a-b')\cdot(\nabla\Psi(x)-\nabla\Psi(y)).
+\]
+The second inequality holds because each gradient excess points radially outward where clipping acts. The gradient is the matrix component of \(u\). Thus the first identity gives
+\(\|a-b'\|\le c_1\sqrt{D_\Psi(x,y)}\), with \(c_1=\sqrt2\,L_M^3\).
+We also need the original distance. If \(\|y\|\le M\), insert \(\Psi(x)\le L_M+\|x-y\|\) in the second inequality and solve the quadratic to get
+\[
+ \|x-y\|\le 2L_M^3\bigl(\sqrt{D_\Psi(x,y)}+D_\Psi(x,y)\bigr).
+\]
+
+Use a bar for the mean over the future \(J\) blocks. Define
+\[
+ H=D_\Psi(P_-,Z)+\overline{D_\Psi(B_l,Z)},\qquad
+ v=\overline{\|\pi_M(B_l)-\Sigma(g)\|}.
+\]
+The linear terms cancel in the full block average. Convexity in the first argument gives \(\mathbb E H\le2d_j\). On a live state \(g\), fix the future word and average over the past words ending at \(g\). Their conditional weights still give exactly \(\Sigma(g)\). Multiply by the middle mass and sum to obtain
+\[
+ \mathbb E[1_{\{g\ {\rm live}\}}v]
+ \le\mathbb E\,\overline{\|\pi_M(B_l)-\pi_M(P_-)\|}
+ \le 4L_M^3\sqrt{2d_j}.
+\]
+The last step compares both terms with \(\pi_M(Z)\) and uses Cauchy--Schwarz. The same comparison gives \(\|\pi_M(Z)-\Sigma(g)\|\le v+2L_M^3\sqrt H\) on each path.
+
+Write \(E_B=\overline{\|B_l-\Sigma(g)\|}\). A partial block of positive semidefinite matrices has norm at most the trace of its complete block, bounded by \(\sqrt2\,m\|B_l\|\). Use \(\|B_l\|\le\|B_l-\Sigma(g)\|+\|\Sigma(g)\|\) for that block. The completed blocks have coefficient one and the partial block has coefficient \(\sqrt2\). Every normalized prefix error is therefore at most
+\[
+ \sqrt2\,E_B+(1+\sqrt2)\|\Sigma(g)\|/J .
+\]
+Suppose \(\|\Sigma(g)\|\le M/2\), \(0<e\le1\) and \(Je\ge16(M+1)\). The last term is at most \(e/4\). If \(\|Z\|\le M\), the original distance estimate with \(y=Z\) gives \(E_B\le 2L_M^3(2\sqrt H+H)+v\). If \(\|Z\|>M\), then \(M/2\le v+2L_M^3\sqrt H\). In either case a prefix error exceeding \(e\) implies
+\[
+ e\le 30L_M^3(\sqrt H+H)+6v .
+\]
+Averaging and using \(\mathbb E\sqrt H\le\sqrt{2d_j}\) gives the first term below with \(C_M=1000(1+c_1+b_M^{-1})\) and \(b_M=L_{M+1}^{-3}\). To return to the original launch law, apply domination on live states to one minus the conditional failure probability. The missing live mass is at most \(n/W\), since each step loses at most \(1/W\). This gives
+\[
+ \Pr_\nu\!\left(\|\Sigma(g)\|\le M/2,\
+   \max_{0\le t\le n}
+    \left\|n^{-1}\sum_{i<t}Q_j(g_i)-(t/n)\Sigma(g)\right\|> e\right)
+ \le \frac{C_M(\sqrt{d_j}+d_j)}{e}+\frac nW.
+ \tag{F1}
+\]
+The mass of roots with \(\|\Sigma\|>M/2\) under \(\nu\) is at most \(2C/M+n/W\). We charge this mass separately in the height argument. At the same index, \(d_j\le d\) and the two tests \(d\le(pe/(4C_M))^2\) and \(d\le pe/(4C_M)\) bound the first term by \(p/2\). The boundary allowance \(n/W\le p/2\) gives a failure probability at most \(p\).
+
+\section{Height forces rank two}
+
+Keep the index from (F1). Write \(G_2\) for the roots with \(\|\Sigma(g)\|\le M/2\) and \(x^{\mathsf T}\Sigma(g)x\ge\lambda|x|^2\) for all \(x\). Let \(I\) indicate a root with \(\|\Sigma(g)\|\le M/2\) outside \(G_2\). At each such root, normalize a vector violating the quadratic inequality. This gives a unit vector \(q\) with \(q^{\mathsf T}\Sigma(g)q<\lambda\). Since the root set is finite, we may fix these directions before generating any future word.
+
+Take \(u=(-q_y,q_x)\). For \(0<\theta\le1/4\), put \(L_\sigma=1/\theta\) and freeze
+\[
+ \sigma(g)=
+ \begin{cases}
+   -q_x/q_y,& I=1\text{ and } |q_y|\ge\theta,\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+Keep the slope fixed for all continuations from \(g\). Then \(|\sigma|\le L_\sigma\). At a gate visited from a root with \(I=1\), put \(z=q\cdot\Delta\). We claim
+\[
+ |K(\Delta_y-\sigma\Delta_x)|
+ \le \frac{\theta}{2}\tau|\Delta|^2+
+      \frac{L_\sigma}{2}\tau|\Delta|\,|z|.
+ \tag{F2}
+\]
+If \(|q_y|\ge\theta\), the difference in parentheses equals \(z/q_y\). Otherwise \(\sigma=0\) and \(\Delta_x=-q_y(u\cdot\Delta)+q_x z\). Hence \(|\Delta_x|\le\theta|\Delta|+|z|\). Both cases follow from \(|K|\le\tau|\Delta_x|/2\).
+
+At a fixed gate, take the conditional law of all outgoing words. Let \(Y=(q\cdot D_{\rm base})1_{\{|D|\le r_j\}}\) and \(a_i=q\cdot\xi_i\). Expand \(\mathbb E[1_i(Y-a_i)^2]\ge0\) before summing over the branches. A sample above the cutoff contributes \(a_i^2\) to the square. Thus
+\[
+ p_i a_i^2\le\mathbb E[1_iY^2]+
+  2|a_i|\,|p_i a_i-\mathbb E[1_iY]|.
+\]
+The weights include paths that end at a generator. Since \(\sum_i p_i a_i^2-\tau z^2=(\sum_i p_i a_i)^2\), summing the two inequalities and using \(|a_i|\le C\) gives
+\[
+ \tau |z|^2\le q^{\mathsf T}Q_j q+
+ 2C\left(e(g_i)+\mathbb E[|D|1_{\{|D|>r_j\}}\mid g_i]\right).
+ \tag{F3}
+\]
+Each sample above the cutoff enters the mean error of just its own branch. The bound holds for every unit vector, so it applies with the direction chosen at launch.
+
+Let \(F\) denote the bounded-root failure event in (F1) and write \(z_i=q\cdot\Delta(g_i)\). On \(I=1\) outside \(F\), the full prefix gives \(n^{-1}\sum_{i<n}q^{\mathsf T}Q_j(g_i)q\le\lambda+e\). On \(F\) use \(\tau z_i^2\le C\) directly. Both error charges in (F3) are nonnegative, so we can average them over all histories. Domination of the active laws and the drift and tail bounds at the selected index give
+\[
+ w_G\,\mathbb E_\nu\!\left[I\,\frac1n\sum_{i<n}\tau(g_i) z_i^2\right]
+ \le C(\lambda+e+Cp+2Ct).
+ \tag{F4}
+\]
+Here \(p\) bounds the probability of \(F\). The number \(t\) bounds \(C/s+\mathbb E_\nu[|D|1_{\{|D|>r_j\}}]\), since \(\sqrt n\ge1\).
+
+For the height estimate, return to the original word law at each root. On every step the expected next cosine given the present state is \(Pc\), including absorption. Thus
+\[
+ \mathbb E_g\sum_{i<n}\sigma(g)(c-Pc)(g_i)
+     =\sigma(g)\bigl(c(g)-\mathbb E_g c(g_n)\bigr).
+\]
+The multiplier vanishes on \(I=0\). The endpoint identity includes every continuation in \(F\). Since \(|c|\le1\) and \(w_G\le C\), the endpoints cost at most \(2L_\sigma C/n\). Replacing \(K\Delta_x\) by \(c-Pc\) costs at most \(L_\sigma(E_1\eta+C/s)\).
+
+Write \(m_2=\nu(G_2)\). Roots outside \(I\) cost at most \(C^2(m_2+2C/M+n/W)\) by the norm estimate following (F1). The signed height needs a second comparison. At time \(i\) the live law is dominated by \(\nu\) and lacks at most \(i/W\) of its mass. Apply domination to \((f+C)/(2C)\) on live states, extended by zero at absorption. Replacing \(\nu f\) by the expected block average costs at most \(2Cn/W\), hence \(2C^2n/W\) in height units.
+
+For any \(a>0\), the square \((4a|\Delta|-L_\sigma|z|)^2\) bounds the mixed term of (F2) by \(a\tau|\Delta|^2+L_\sigma^2\tau z^2/(16a)\). Combining the charges in the original launch law gives
+\[
+\begin{aligned}
+ h\le{}& (\theta/2+a)E_0+
+   \frac{L_\sigma^2}{16a}C(\lambda+e+Cp+2Ct)\\
+ &+L_\sigma(E_1\eta+C/s)+2L_\sigma C/n\\
+ &+ C^2(m_2+2C/M+n/W)+2C^2n/W .
+\end{aligned}
+\]
+The parameter choices below make this impossible for \(m_2\le b\).
+
+\section{An explicit finite martingale estimate}
+
+Fix \(0<\epsilon\le1/8\) and set
+\[
+ r=e^{-24}\epsilon^5,\qquad h_0=10^{-8}r^3,\qquad
+ b_0=10^{-8}r^4,\qquad p_0=1/64,\qquad n_0=\lceil 10^8r^{-4}\rceil .
+\]
+Let \(X\) be a planar martingale starting at zero with \(2n\) steps, \(n\ge n_0\).
+Write \(t_j=j/n\), \(D_j=X_j-X_{j-1}\), \(Q_j=\mathbb E_{j-1}[D_jD_j^{\mathsf T}]\)
+and \(E_j=\sum_{i=1}^j Q_i-t_j I\). Suppose \(|D_j|\le h_0\) and
+\(\Pr(\max_{j\le 2n}\|E_j\|>b_0)\le p_0\), using the Frobenius norm.
+Then
+\[
+ \Pr\bigl(\min_{\lceil\epsilon n\rceil\le j\le2n}|X_j|\le r\bigr)\le 1/8.
+\]
+
+Put \(k=\lceil\epsilon n\rceil\), \(t_*=t_k\). A single function controls the distribution at the first test and all later contacts. With \(K_a(x)=a^{-1}\exp(-|x|^2/(2a))\), use
+\[
+ V(t,x)=\int_{\max(t,t_*)}^3 K_{v-t+r^2}(x)\,dv,\qquad 0\le t\le2.
+\]
+This nonnegative function starts at \(\log((3+r^2)/(t_*+r^2))\le\log(4/\epsilon)\).
+At \(t\ge t_*\) and \(|x|\le r\), integration of \(a^{-1}-r^2/(2a^2)\) from \(r^2\) to \(3-t+r^2\) gives
+\(V(t,x)\ge\log(1/r^2)-1/2\). This includes the last tick.
+
+The heat equation cancels the first-order time cost. To control the correction we also need two spatial derivatives of the half-Hessian. Put
+\[
+ L=\max(t,t_*)-t+r^2,\qquad U=3-t+r^2,\qquad
+ M_m=\int_L^U (2a)^{-m}K_a(x)\,da .
+\]
+Then \(M_0=V\) and \(\partial_{|x|^2} M_m=-M_{m+1}\), where we differentiate in the scalar argument of the exponential. For integers \(0\le q\le2\) and \(m\ge q+1\),
+\[
+ |x|^{2q}M_m\le 2r^{-2(m-q)} .
+\]
+Indeed \(z^q e^{-z}\le q!\) for \(z=|x|^2/(2a)\). Bound the remaining factor \(a^{-(m-q-1)}\) at \(r^2\) and integrate \(a^{-2}\). For \(q+2\le m\) the corresponding bound is \(|x|^{2q+1}M_m\le2r^{1-2(m-q)}\). Use the bound for \(q\) when \(|x|\le r\) and divide the bound for \(q+1\) by \(|x|\) otherwise. These estimates also control differentiation on every spatial segment since \(L\ge r^2\).
+
+Write \(H=\nabla^2 V/2\). Its entries are \(2x_i x_jM_2-1_{\{i=j\}}M_1\). For a direction \(v\), put \(p=x\cdot v\), \(A=x_ix_j\), \(B=v_ix_j+x_iv_j\), and \(d=1_{\{i=j\}}\). Along \(x+uv\) the two derivatives of this entry at \(u=0\) are
+\[
+\begin{aligned}
+ \partial_v H_{ij}&=2BM_2-4ApM_3+2dpM_2,\\
+ \partial_v^2 H_{ij}&=4v_iv_jM_2-8BpM_3-4A|v|^2M_3\\
+   &\quad+8Ap^2M_4+2d|v|^2M_2-4dp^2M_3 .
+\end{aligned}
+\]
+Using \(|B|\le2|x||v|\) and \(|p|\le |x||v|\) gives the entrywise bounds \(6r^{-2},20r^{-3}|v|,100r^{-4}|v|^2\) for the value and the two derivatives. The same bounds apply at every point of the segment.
+
+The corner \(t_*=k/n\) is a mesh point. In each open cell put \(w=1\) to the left of \(t_*\) and \(w=0\) to the right. The endpoint formula gives
+\[
+ \partial_t V=-K_U+wK_L,\qquad
+ \operatorname{tr} H=K_U-K_L .
+\]
+For the second identity integrate \(\partial_a K_a=\Delta K_a/2\). Thus \(\partial_t V+\operatorname{tr}H\le0\) on both sides of the mesh point. For a cell ending or starting at \(t_*\), use its own one-sided formula at that endpoint. The functions \(V,H\) are continuous there. The endpoint estimates \(K_a/(2a)\le2r^{-4}\) and \(|x|^2 K_a/(2a)^2\le2r^{-4}\) bound each entry of \(\partial_t H\) by \(12r^{-4}\). They also give a direct difference bound. If \(0\le t\le t'\le2\) and \(t'-t\le1\), the two variance intervals overlap. The two end pieces each have length at most \(t'-t\). Hence
+\[
+ |H_{ij}(t',x)-H_{ij}(t,x)|\le 10 r^{-4}(t'-t).
+\]
+The time estimate below uses continuity on the closed cell and the derivative bound in its interior.
+
+Stop at the first disk contact from tick \(k\) on, the first \(i<2n\) with \(\|E_{i+1}\|>b_0\), or \(2n\), whichever comes first. Call the time \(\tau\). The decision to take step \(j\) uses only information at \(j-1\) because \(Q_j\) is predictable. Through \(\tau\) we have \(\|E_j\|\le b_0\) and \(\sum_{j\le\tau}\operatorname{tr}Q_j\le4+\sqrt2 b_0\le5\). We keep paths that stop for a bracket violation in the expectation.
+
+Let \(H_j=H(t_j,X_j)\). The shifted Abel identity is
+\[
+ \sum_{j=1}^\tau H_{j-1}:(E_j-E_{j-1})
+ = H_\tau:E_\tau-\sum_{j=1}^\tau (H_j-H_{j-1}):E_j .
+\]
+To use its predictable factor, fix \(E_j\) and expand \(V-H:E_j\) over the step. Move in time at the old position first, then in space at the new time. Put \(\ell=1/n\), \(x=X_{j-1}\) and \(W_i=V(t_i,X_i)-H_i:E_i\).
+The time increment is at most
+\(-\ell H_{j-1}:I+2000\ell r^{-4}(\ell+b_0)\)
+by the heat inequality and the bound on \(\partial_t H\). For the spatial segment define
+\(f(u)=(V-H:E_j)(t_j,x+uD_j)\). The third and fourth derivative bounds give, for \(0\le u\le1\),
+\[
+ f''(u)\le 2H_{j-1}:(D_jD_j^{\mathsf T})
+ +4000\bigl[h_0r^{-3}+(\ell+b_0)r^{-4}\bigr]|D_j|^2 .
+\]
+Indeed the change of \(H\) along the segment costs at most \(300r^{-3}|D_j|\) in norm, its time change costs \(300r^{-4}\ell\), and the second spatial derivative of the correction costs at most \(300b_0r^{-4}|D_j|^2\).
+The term \(f'(0)\) is linear in \(D_j\) with predictable coefficients. Taylor's inequality on the segment and \(H_{j-1}:(E_j-E_{j-1})=H_{j-1}:(Q_j-\ell I)\) therefore give
+\[
+ \mathbb E_{j-1}(W_j-W_{j-1})\le
+ 10^5\left[h_0r^{-3}\operatorname{tr}Q_j+
+ (\ell+b_0)r^{-4}(\ell+\operatorname{tr}Q_j)\right]
+ \quad\text{on }\{\tau\ge j\}. \tag{F5}
+\]
+To see the cancellation, write \(H_{j-1}:Q_j=H_{j-1}:(E_j-E_{j-1})+\ell H_{j-1}:I\). The first term cancels the change of correction at the old position and the second cancels the time term. More explicitly, put \(c=10^5[h_0r^{-3}+(\ell+b_0)r^{-4}]\). The pathwise inequality leading to (F5) has the additional centered term
+\[
+ f'(0)+H_{j-1}:(D_jD_j^{\mathsf T}-Q_j)+c\left(|D_j|^2-\operatorname{tr}Q_j\right).
+\]
+The coefficients of the linear and quadratic terms depend only on the past. In particular the trace in (F5) appears only after centering the realized squared jump.
+
+Sum (F5) and restore the endpoint term \(|H_\tau:E_\tau|\le 10^5 b_0 r^{-2}\). The trace bound and \(2n\ell=2\) give a total error below one. Thus
+\[
+ \Pr(\text{contact})\le p_0+
+ \frac{\log(4/\epsilon)+1}{\log(1/r^2)-1/2}\le 1/8 .
+\]
+The last inequality follows by substituting \(\log(1/r^2)=48+10\log(1/\epsilon)\). Only the final probability estimate discards the bracket failures.
+
+\section{The ordered scan at the selected scale}
+
+Let \(G_2\) be the event \(\|\Sigma(g)\|\le M/2\) and \(\lambda_{\min}(\Sigma(g))\ge\lambda\) at the sampled root. Let \(H\) require both \(G_2\) and opposite first branches. The first two marks are independent given the root, even when the computation reuses values. The probability of opposite marks at a selected root is \(2\tau\ge\beta\). Thus if \(\nu(G_2)\ge b\), then
+\[
+ \mu=\Pr(H)\ge b\beta,\qquad
+ q_{\rm cond}=1/8,\qquad q_{\rm abs}=b\beta/16 .
+\]
+
+Run each history for \(n=n_j\) marks. From a selected gate the next mark records the whole path to the next selected gate or generator.
+
+At a gate \(v\), give each original edge \(a\) out of \(v\) weight \(f_a/w(v)\), including both labels when the parents agree. Stop a nonempty path at its first return to \(G\) or its first generator. Its probability is the product of its edge weights. These paths form a finite set because the original order increases along every edge. At a stop the empty continuation has weight one. Backward induction, summing first over the next edge, gives total weight one at every live head. Restricting this sum to either first label recovers its original branch probability. Concatenating the lists of edges preserves their order and multiplies their weights.
+
+Use the same alphabet at all heads. An incompatible path has zero probability and zero displacement. Send such a draw to the absorbing state, as for a terminal excursion, but retain the actual endpoint displacement for the latter. Give the padding symbol probability zero at every live gate and probability one after absorption. These conventions define the scan even on histories of zero mass.
+
+Put terminal states after all live heads and ignore capped heads. At a tie advance the left head. Every first excursion moves strictly later than the launch in the original order. The first draw therefore advances the left history and the second advances the right, even if the first draw terminates. With \(n\ge1\) the scan reveals both marks by tick two.
+
+Let \(\mathcal F_i\) record the root and the two exposed prefixes after \(i\) draws. Then \(H\in\mathcal F_2\). At each tick \(i\ge2\), the two prefixes determine the next head. On each positive-mass atom of \(\mathcal F_i\) inside \(H\), conditioning on \(H\) multiplies all extension weights by the same factor \(1/\mu\). The fresh draw has its original kernel. In particular a rejoin leaves the two continuations independent given the past.
+
+The restriction changes the probabilities at launch. It leaves each later draw at its original transition probabilities. To verify this on a finite space, use outcomes \((g,l,r')\) with \(l,r'\) words of length \(n\). Let \(\pi_g(w)\) be the product of successive mark probabilities along \(w\), including the padding. If \(\nu\) is the launch law, the weight of the outcome is
+\[
+ \mu^{-1}1_H(g,l,r')\,\nu(g)\,\pi_g(l)\,\pi_g(r').
+\]
+Completing each prefix to length \(n\) gives the same expectation as the ordered scan for every terminal test. Indeed the next mark belongs to one of the two prefixes. Summing over that mark first in its completion leaves the other completion unchanged. Induction on the number of remaining draws proves the identity. Taking singleton tests gives the weights above, with total mass one. Replay of the order rule on the two revealed prefixes recovers every earlier prefix, including the tie decisions. Thus the current pair determines every past test.
+
+Freeze the matrix at the common launch \(g\). For \(S=\Sigma(g)\) on \(G_2\), put \(d_S=\sqrt{\det S}\). In the base plane the positive inverse square root is
+\[
+ W_g=\frac{\operatorname{adj}S+d_S I}{d_S\sqrt{\operatorname{tr}S+2d_S}} .
+\]
+Indeed \(W_g S W_g=I\) by multiplication, and the numerator is positive definite. The lower bound on \(S\) gives \(\sqrt{\lambda}\,|W_g v|\le |v|\). Applying this bound to rows and then columns gives \(\lambda\|W_g B W_g\|\le\|B\|\). At either head first test the full excursion length, including the vertical coordinate. Apply the fixed map \(W_g/\sqrt n\) to the retained base displacement with the sign of that head. The resulting mark has norm at most \(\rho/\sqrt\lambda\) on every history. Set the input to zero outside \(G_2\).
+
+The scan continues through contacts and advances padded heads when required. We later charge absorption as a separate failure. Use the original clock of \(2n\) draws. At tick \(i+1\) form the signed base displacement truncated at \(r_j\), subtract its original predictable mean and apply \(\Sigma(g)^{-1/2}/\sqrt n\). Call the resulting vector \(Y_i\), with the sign determined by the advancing head. For the comparison use
+\[
+ X_l=\sum_{0\le i<l}1_{\{i\ge2\}}Y_i,\qquad 0\le l\le 2n .
+\]
+The first two increments of \(X\) are identically zero. For the rest, the fresh kernel gives zero conditional mean against every function of the exposed prefixes. Hence \(X\) is a martingale under \(\Pr(\cdot\mid H)\). The labels, positions and visit indices in the original histories are unchanged.
+
+The corrected potential uses the first two moments on the restricted space. Write \(Z_i\) for the pair of prefixes at tick \(i\). Let \(p_i(a)\) be the original probability of mark \(a\) at the chosen head. Write \(d_i(a)\) for its signed, truncated and whitened displacement before centering. Set
+\[
+\begin{aligned}
+ m_i&=\sum_a p_i(a)d_i(a),\\
+ D_{i+1}&=1_{\{i\ge2\}}\bigl(d_i(a_{i+1})-m_i\bigr),\\
+ Q_{i+1}&=1_{\{i\ge2\}}\sum_a p_i(a)(d_i(a)-m_i)(d_i(a)-m_i)^{\mathsf T}.
+\end{aligned}
+\]
+For \(i\ge2\), the event \(H\) is fixed on the atom of \(Z_i\). Summing over the fresh mark and then over the remaining words gives, for every real test \(J\) of \(Z_i\),
+\[
+ \mathbb E_H[J D_{i+1}]=0,\qquad
+ \mathbb E_H[J(D_{i+1}D_{i+1}^{\mathsf T}-Q_{i+1})]=0 .
+\]
+At \(i=0,1\) both integrands vanish. In particular the bracket error at tick two is \(-2I/n\). Summing the two diagonal tests centers the realized square in (F5). Taking \(J\) to include the indicator of a live step is legal because \(Z_i\) determines \(E_{i+1}\). The estimate uses the law given \(H\) throughout. Only after the stopped expectation do we charge the bracket failure.
+
+For the stopping rule one may use the maximum absolute matrix entry. This is bounded by the Frobenius norm, so the original failure allowance suffices. If this maximum is at most \(b_0\), then the accumulated trace is at most \(2t_i+2b_0\). The endpoint contraction has modulus at most \(24b_0/r^2\) by the four entry bounds. At a retained root \(|d_i(a)|\le\rho/\sqrt\lambda\), so centering gives a jump of size at most \(2\rho/\sqrt\lambda\). We can set the displacements to zero at roots outside \(G_2\) since the restriction gives those roots zero mass.
+
+Put \(h_{\rm jump}=2\rho/\sqrt\lambda\). Each full centered increment on \(G_2\) has norm at most \(h_{\rm jump}\). For comparison first compute the original predictable covariance sum on both selected prefixes. Before whitening the one-step matrix is
+\[
+ \widehat Q_j=Q_j-\mu_j\mu_j^{\mathsf T},\qquad
+ \mu_j(g)=\mathbb E[D_{\rm base}1_{\{|D|\le r_j\}}\mid g].
+\]
+The full sum here is a function on the original pair space. It includes the two original kernel covariances at launch. We use it to estimate the bracket of \(X\) by subtraction. We never center either of the first two draws under the conditional law.
+
+Work first under the original law. At tick \(l\) the exposed words have lengths \(a\) and \(l-a\). Their accumulated raw matrices therefore have target \((l/n)\Sigma(g)\) after division by \(n\). The two prefixes depend on both histories. Apply (F1) to each complete word at the same index \(j\). Each exceptional word costs at most \(p\), since each marginal is the original law from \(\nu\). Off their union the sum of the two raw errors after whitening has norm at most \(2e/\lambda\), simultaneously for every tick.
+
+Write \(m_j(v)\) for the conditional mean of the truncated base mark before whitening. Along either word the centering correction up to any prefix has norm at most the sum of \(|m_j(v)|^2/n\) over the complete word. At each head,
+\[
+ |m_j(v)|^2\le r_j\left(
+   |\mathbb E[D_{\rm base}\mid v]|+
+   \mathbb E[|D|1_{\{|D|>r_j\}}\mid v]\right).
+\]
+Indeed \(|m_j(v)|\le r_j\), and restoring the omitted tail bounds the mean. The two costs vanish after absorption. Conservation bounds the expected sum of each cost along one word by \(n\) times its launch average. Thus the sum \(Z_{\rm c}\) of both centering charges before whitening satisfies
+\[
+ \mathbb E Z_{\rm c}\le
+ 2r_j\bigl(C/s+\mathbb E_\nu |D|1_{\{|D|>r_j\}}\bigr)\le 2\rho t .
+\]
+The comparison also removes the two original launch covariances. Each omitted matrix is positive semidefinite with Frobenius norm at most its trace, which is at most \(h_{\rm jump}^2\) after whitening. Choose
+\[
+ h_{\rm jump}\le\min(h_0,r/4,\sqrt{b_0}/2),\qquad
+ 2e/\lambda\le b_0/4 .
+\]
+Write \(E_l\) for the masked bracket minus \((l/n)I\). Each advance adds one term to exactly one of the two prefixes. For \(l=0,1\) subtract only the launch terms already encountered. At \(l=2\) both terms have been removed and \(E_2=-2I/n\). Hence, on \(G_2\) outside the two exceptional word events,
+\[
+ \max_{l\le2n}\|E_l\|
+ \le \frac{2e}{\lambda}+\frac{Z_{\rm c}}{\lambda}+2h_{\rm jump}^2 .
+\]
+The prefix errors and the two omitted covariances cost at most \(b_0/4\) and \(b_0/2\), respectively. Markov's inequality at \(Z_{\rm c}=\lambda b_0/4\) now gives
+\[
+ \Pr\!\left(H,\ \max_{l\le2n}\|E_l\|>b_0\right)
+ \le 2p+\frac{8\rho t}{\lambda b_0}
+ \le \frac{b\beta}{128}.
+\]
+For the last step, \(p\le b\beta p_0/8\) and \(t\le b\beta p_0\lambda b_0/(32\rho)\) give at most \(b\beta/256\) for each of two charges, the union of the prefix failures and the centering correction. Divide by \(\mu\) only now. The conditional failure probability is at most \(1/128\), within the allowance \(p_0=1/64\). The planar estimate then charges at most \(\mu/8\) in original mass.
+
+Return to the original pair law. For a nonnegative function \(\phi\) vanishing at absorption, the expected sum of \(\phi\) over the two complete words is at most \(2n\mathbb E_\nu \phi\). Indeed each live marginal is dominated by \(\nu\). Apply this first to the conditional probability of a jump longer than \(r_j\). The expected number of such jumps is at most \(2U_j\). Applied to the one-step probability of entering the terminal state from a live vertex, the same argument gives \(2n/W\). This counts the arrival once, even on the last draw. Incompatible draws have zero weight.
+
+For centering take
+\[
+ \phi(v)=|\mathbb E[D_{\rm base}\mid v]|+
+       \mathbb E[|D|1_{\{|D|>r_j\}}\mid v] .
+\]
+This bounds \(|m_j(v)|\). Divide the sum of \(\phi\) over both words by \(\sqrt{n\lambda}\) and call the result \(Z\). Then \(\mathbb E Z\le 2t/\sqrt\lambda\), so \(\Pr(Z>r/2)\le 4t/(r\sqrt\lambda)\). The same \(Z\) bounds the centering error for every pair of exposed prefixes on \(H\).
+
+Suppose the two histories meet at a live vertex and neither word has a large jump. Up to the meeting, the signed uncentered marks telescope to the whitened difference of the two positions, which is zero. Omit the first two uncentered marks, each of norm at most \(\rho/\sqrt\lambda\), and subtract the predictable means only on subsequent draws. If \(Z\le r/2\), the resulting position has norm at most \(2\rho/\sqrt\lambda+r/2\le 3r/4\). Later absorption has no effect on this calculation. Thus the disk estimate gives
+\[
+ \Pr(H\cap\{\text{late common gate}\})
+ \le \mu/8+2U_j+4t/(r\sqrt\lambda).
+ \tag{F6}
+\]
+A meeting at visit indices \(a,b'\) occurs at tick \(a+b'\). Until then neither head can pass its prescribed visit. Once one head arrives, the other is strictly earlier and still below its cap. The rule therefore advances the other head, including when the waiting head is capped. Before either arrives, a tie advances the left head. At tick \(a+b'\) the two exposed lengths sum to \(a+b'\) and are bounded by \(a,b'\), respectively. Both visits have therefore occurred, even when \(a=b'=n\). We call the meeting late if \(a+b'\ge j'=\lceil\epsilon n\rceil\). Since \(\epsilon n\ge4\), the two initial draws precede every late meeting.
+
+\section{A threshold using only finite inputs}
+\paragraph{Notation for the count.}
+In Sections~12 and 13 the event $H$ requires a well-conditioned root and opposite first marks. Its probability is $\mu$. The constant $C$ bounds the finite inputs from Section~7, while $C_{<j}$ counts contacts before tick $j$. In the crossing count $\rho$ and $\pi$ are paths. Elsewhere $\rho$ is the jump cutoff in units of $\sqrt n$. The join coefficient $K$, the Gaussian kernel $K_a$ of Section~11 and the rate constant in Theorem~\ref{thm:unrestricted-trace-gates} have distinct roles.
+
+The following choices make the order of parameters explicit. The constants from the witness are fixed once at their stated stages.
+
+\begin{enumerate}
+\item Choose \(\theta=\min(1/4,h/[16(1+E_0)])\), \(L_\sigma=1/\theta\), and \(0<\eta\le h/[32L_\sigma(1+E_1)]\). Select the good-gate cutoffs and fix \(C,a_*,\beta,s_{\rm geo}\). Set \(u_*=\min(1,h^2/[4096 L_\sigma^2(1+E_0)])\), \(b=\min(1/8,h/[64C^2])\), \(M=4+128C^3/h\), and \(\lambda=u_*/(8C)\).
+\item Use \(q_{\rm cond}=1/8\) and \(q_{\rm abs}=b\beta/16\). Choose \(B_1\ge 1+\sqrt{8C/q_{\rm abs}}\), and take
+   \[
+   \alpha=\min(1/2,\ b\beta a_*/[100C(B_1+1)]),\qquad
+   \epsilon=\min(1/8,\ (\alpha q_{\rm abs}/(4C))^2).
+   \]
+   Use the preceding finite martingale estimate with \(\epsilon\) to obtain \(r,h_0,b_0,p_0,n_0\).
+\item Choose \(e\le\min(1,u_*/(8C),\lambda b_0/8)\), \(p\le\min(u_*/(8C^2),b\beta p_0/8)\), and \(J=\lceil 16(M+1)/e\rceil+2\). Choose \(0<\rho\le\min(1,\tfrac{\sqrt\lambda}2\min(h_0,r/4,\sqrt{b_0}/2))\), and let
+   \[
+    t=\min\{u_*/(16C^2),\ q_{\rm abs} r\sqrt\lambda/8,\
+                b\beta p_0\lambda b_0/(32\rho),\ \alpha q_{\rm abs}/(4\epsilon)\}.
+   \]
+   Take \(m_0\) large enough that \(n_j\ge Jm_0\ge\max(n_0,\,4/\epsilon,\,1/\alpha^2,\,64L_\sigma C/h)\) and \(1/n_j\le\epsilon\). Choose
+   \[
+    0<d\le \min\{1,(p e/(4C_M))^2,\ p e/(4C_M),\ t/2,\ q_{\rm abs}/4\}.
+   \]
+   Form \(P_0,n_*,r_*\) from the scale selection above. A permissible threshold is
+   \[
+   \begin{aligned}
+   S(A)=\max\bigg\{&
+    s_{\rm geo},\ \sqrt{C n_*/\min(p/2,h/(128C^2),q_{\rm abs}/2,d/[8(1+r_*^2)])},\\
+    &    2C\sqrt{n_*}/t,\ 32 L_\sigma C/h\bigg\}.
+   \end{aligned}
+   \tag{F7}
+   \]
+   At each minimum choose the full permitted tolerance. For the martingale comparison use the choices in the heat estimate. Formula (F7) depends on \(A\) through the good-gate parameters and the finite input constants. It does not require an ergodic convergence modulus.
+
+\end{enumerate}
+For \(s\ge S(A)\), the selected scale satisfies (F1) with failure probability at most \(p\) and \(\sqrt n\,C/s+V'_j\le t\). The four terms in (F4) cost at most \(u_*/8\) each. Take \(a=h/[64(1+E_0)]\). Then
+\[
+ \frac{\theta E_0}{2}\le\frac h{32},\qquad
+ aE_0+\frac{L_\sigma^2u_*}{16a}
+ \le\frac h{64}+\frac h{1024}<\frac h{32}.
+\]
+The discarded cosine error, the drift error and the two endpoints together cost at most \(3h/32\). The shift of the signed height costs at most \(2h/128\). If \(m_2\le b\), the rank-two term costs at most \(h/64\), the large matrices at most \(2h/128\) and the missing root mass at most \(h/128\). Their sum with the other losses is strictly less than \(h\). Thus \(m_2\ge b\) at this same scale.
+
+Take \(L=\lceil\alpha\sqrt n\rceil\) and \(B=B_1\sqrt n\). In (F6), \(2U_j\le2d\le q_{\rm abs}/2\) and the absolute centering loss is at most \(q_{\rm abs}/2\). For the early count use \(j'=\lceil\epsilon n\rceil\le2\epsilon n\). The probability of more than \(L\) early contacts is bounded by
+\[
+ \frac C\alpha\left(\sqrt{2\epsilon}+2\epsilon\sqrt n/s\right)
+ \le (\sqrt2/4+1/4)q_{\rm abs}.
+\]
+Here (F7) gives \(C\sqrt n/s\le t/2\). The probability that either path exits the open Euclidean ball of radius \(B/2\) is at most \(8C/B_1^2\le q_{\rm abs}\). A terminal visit on either path costs at most \(2n/W\le q_{\rm abs}\).
+
+For each integer \(\lceil n/2\rceil\le k\le n\), take the first \(k\) marks of each word. Require both endpoints to be live and distinct. Count the selected vertices visited by both prefixes, including the launch and the endpoints, and require at most \(L\). For the common launch \(v\) require \(d_3(v,w)<B/2\) at the head \(w\) of every original labelled edge in either prefix. This includes all intermediate vertices between selected visits. A head at distance exactly \(B/2\) fails the test.
+
+Use one exceptional event for all lengths on the two complete histories. On the complete words take the union of a late disk hit, a large jump, \(Z>r/2\), more than \(L\) contacts before tick \(j'\), an exit from either open ball and a terminal visit. Include words of the wrong length in the last event, at zero cost. An incompatible mark sends the word to absorption. Outside this union on \(H\), every common vertex gives a distinct contact tick before \(j'\), since a tick records only one pair of heads. Equal endpoints would give a contact at \(2k\ge n\ge j'\). Thus a failure at any length lies in this one event, whose mass inside \(H\) is at most
+\[
+ \mu/8+4q_{\rm abs}\le 3\mu/8 .
+\]
+For a fixed \(k\), exchanging the words preserves \(H\) and all four prefix tests. It reverses the strict endpoint order. The tie rule enters only the estimate of the exceptional mass. Each orientation therefore has mass at least
+\[
+ \tfrac12(\mu-\mu/8-4q_{\rm abs})=7\mu/16-b\beta/8\ge5\mu/16 .
+\]
+Keep the orientation in which the alternate endpoint comes later. Concatenate the original labelled edges in each prefix. A visit to \(G\) ends a mark, so the selected heads recover the segmentation. In particular, their number on the reference path \(\rho\) from the fork \(v\) to the reference endpoint \(o\) is \(k\). Parallel edges retain their labels.
+
+Since \(k>0\), the fork precedes \(o\). The alternate path has a unique edge \(e\) with tail before \(o\) and head at or after \(o\). Write \(\pi\) for the path up to its tail, possibly empty. The edge can lie inside a skipped excursion. Let \(w=\mathrm{head}(e)\). The acceptance tests include \(w\) even if the excursion continues past it. They give
+\[
+ |Z_i(w)-Z_i(o)|\le d_3(o,w)\le d_3(o,v)+d_3(v,w)<B
+ \qquad (i=1,2,3).
+\]
+Thus the two strict half-radius tests give the Euclidean crossing test and all three projected bounds. Truncating at the tail of \(e\) can only reduce the number of common selected vertices.
+
+Group the accepted outcomes by \(o,e,v,\rho,\pi\). Write \(p(e)=f_e/w(\mathrm{tail}(e))\) and let \(P\) multiply these probabilities along a path. Before testing acceptance, the mass of the two prescribed prefixes is
+\[
+ \frac{w(v)}{W}P(\rho)P(\pi)p(e).
+\]
+Indeed each departure from a selected vertex starts one mark. Neither prescribed path uses more than \(n\) such departures. After the crossing, sum first over the rest of the current excursion up to its next selected vertex or generator. This sum is one, including the empty continuation at a stop. All remaining draws on each word also have total mass one. The fraction of these joint completions that pass the tests lies in \([0,1]\). Set it to zero when the prescribed prefixes have zero mass.
+
+For an original edge from $i$ to $j$, use reverse probability $f_e/w_j$ whenever $w_j>0$. The incoming probabilities sum to one except at the output, where a reverse path stops. For the forward path $\rho$ from $v$ to $o$ and $\pi$ from $v$ to the tail of $e$, the ratios telescope. If $Q$ denotes the product of these reverse probabilities, then
+\[
+ \frac{w_v}{W}P(\rho)P(\pi)p(e)
+ =\frac{w_o}{W}\frac{f_e}{w_v}Q(\rho^{\rm rev})Q(\pi^{\rm rev}).
+\]
+This identity applies slot by slot before imposing the prefix tests. Given the crossing edge and reference endpoint, expose the two reverse histories independently. In this comparison $\rho$ ends at $o$, while $\pi$ ends at the tail of $e$. At fixed \(o,e\), the earliest admissible fork on the two reverse paths counts every other admissible fork among its common selected vertices. Thus there are at most \(L\) choices. Each determines \(k\). With \(s w(v)\ge a_*\) on \(G\), the accepted events \(E_k\) in this orientation satisfy
+
+\[
+ \frac{5b\beta n}{32}\le \sum_k\Pr(E_k)
+ \le \frac{L}{a_*}\sum_{o\in G}\frac{w(o)}{W}
+       \sum_{\substack{e\ \mathrm{crosses}\ o\\ d(o,\mathrm{head}(e))<B}} s f_e .
+\]
+Here \(d=d_3\) in the crossing sum. The reference vertex is the center of the open ball. The capacity estimate bounds the last expression by \((L/a_*)C(B+1)\). With \(B=B_1\sqrt n\) and \(n\ge1\), the cutoff gives
+\[
+ \frac{L}{a_*}C(B+1)
+ \le \frac{2\alpha C(B_1+1)n}{a_*}
+ \le \frac{b\beta n}{50}
+ < \frac{5b\beta n}{32}.
+\]
+
+\section{Uniform constants for the oscillatory triple}
+
+Fix the witness geometry once. In this calculation \(a\le1\), \(T\le R\le1\), the trapping ball has radius \(D_1R\) with \(D_1\ge1\), and \(C_{\rm rep}=670\) is the coefficient in the replay estimate. The constants do not depend on the multiplier \(A\ge1\). With \(c_*=b_{\rm fan}/64\), the two distance tests give \(d(P_\delta,w)\le aTR^2(C_{\rm rep}/s+c_*)\). Since height is 8-Lipschitz on the trapping ball, the output height is at least \(b_{\rm fan}aTR^2/2\) for \(s\ge s_0=\max(1,128(1+C_{\rm rep})/b_{\rm fan})\). The pair, energy and height bounds of Section~5, with \(l=\ell/T\), give
+\[
+ \begin{gathered}
+ \sum w^2\tau l\le P_1s,\quad \sum w\tau l^2\le E s^2,\quad
+ \sum w\tau l\ge H s^2,\\
+ P_1=D_1,\quad E=D_1^2,\quad H=\min(1,b_{\rm fan}/16).
+ \end{gathered}
+\]
+For the last inequality use the positive part of height divided by \(y\) and the coefficient \(15/4\) in the chord defect.
+
+Process the original joins from the output towards the inputs. Start with unit mass at the output. Each join splits its accumulated mass \(w\) once, sending \(w(1-t)\) and \(wt\) to its labelled parents. If the two parents coincide they receive the sum. For the current mass distribution the mean pair distance increases by at least \(2w^2\tau\ell\). The self-interaction contributes this amount and convexity makes the other contributions nonnegative. The final mean pair distance is at most \(2D_1R\). Applying squared-distance comparison to the same visits gives
+\[
+ \sum w\tau\ell^2+d(o,c)^2\le D_1^2R^2 .
+\]
+Here \(c\) is the ball center and \(o\) the output point. Delete vertices of zero visit mass in their original order. A surviving gate keeps every positive branch. At an endpoint fraction we may redirect an absent parent to the surviving one. This preserves every positive path with its labels and probability, and the number of joins can only decrease.
+
+\paragraph{Coordinate and height errors.} On the plateau \(1/2\le y\le2\). The speed equation gives \(|u'|,|p|y^2\le 2\ell\), where \(p\) is momentum. In the base acceleration the three terms have norms bounded by \(2|y'/y||u'|, y\ell^2, |p|y^2aT|u'|\). Thus \(|u''|\le10\ell^2\). The identity \(\mathsf h^{\prime}=py^2-A(u')\), with \(A\) here the metric one-form of Section~2, gives \(|z'|\le8\ell,\ |z''|\le64\ell^2\) for \(z=(u,\mathsf h)\). Straight coordinate segments have metric speed at most eight times Euclidean speed. Hence normalized parent separation is at least \(l/8\). The gate centering error is at most \(32\tau\ell^2/T\) by interpolation of the acceleration bound. The mean squared original increment is at most \(64\tau l^2\).
+
+Apply the chord comparison to both signs of \(\mathsf{h}/y\). The forcing term has magnitude at most \(49aT\ell^2\), so the absolute quotient has gate defect at most \((49/2)aT\tau\ell^2\). For a bound at \(v\), start the same expansion with unit mass at \(v\). The generators have height zero. The squared-distance estimate with this new source gives
+\[
+ \left|\frac{\mathsf{h}_v}{y_v}\right|\le \frac{49}2 aT D_1^2R^2,
+ \qquad |\mathcal F_v|\le U=(100E+1)aTR^2 .
+\]
+Only this uniform bound uses a change of source.
+
+Write \(X=x/T,\ Y=y/T\). Conservation of momentum gives
+\[
+ \frac{d}{dz}\left(\frac{\mathcal F}{aT^3}+\int_0^z \sin X\,dY\right)
+   =\frac{p}{aT^3}y(z)^2 .
+\]
+For \(I(t)=\int_0^t y^2\) and \(\lambda_t=I(t)/I(1)\), we have
+\[
+ (\lambda_t-t)I(1)=\int_t^1\int_0^t
+       \bigl(y(v)^2-y(w)^2\bigr)\,dv\,dw .
+\]
+The speed bound \(|y'|\le y\ell\) and \(y\le5/4\) give \(|(y^2)'|\le4\ell\). Since \(I(1)\ge1/4\), the rectangle of area \(\tau\) gives \(|\lambda_t-t|\le16\tau\ell\), including \(t=0,1\).
+
+Use the sine term \(S_g\) defined in Section~5. The integrand \(\sin(x/T)y'\) has magnitude at most \(2\ell\) and derivative at most \(14\ell^2/T\). The two signed integration weights for the affine fraction are \(1-t,-t\), with absolute integral \(2\tau\) and signed integral zero. Including the fraction correction gives
+\[
+ |S_g|\le64aT^2\tau\ell,\qquad |S_g|\le64aT\tau\ell^2 .
+\]
+For a vertex function \(Z\), write \(\delta_g Z=Z_g-(1-t)Z_--tZ_+\).
+Each visit sends the labelled masses \(w(1-t),wt\) to the two parents.
+Their sum at a vertex equals its visit mass less the unit source at the output \(o\). Thus
+\[
+ \sum_{\rm live}w\,\delta_g Z
+ = Z_o-\sum_{\rm terminal}wZ,\qquad
+ \tau(\Delta Z)^2=-\delta_g(Z^2)+2Z_g\delta_g Z-(\delta_g Z)^2 .
+\]
+These identities also cover coincident parents. The terminal masses sum to one by the first identity with \(Z=1\).
+Apply it to \(\mathcal F^2\) before discarding any gates.
+With \(V=\sum w\tau(\Delta\mathcal F)^2\) and
+\(M=16\sum w\tau\ell|\Delta\mathcal F|\), square completion gives
+\[
+ 2qM\le16(V+q^2ER^2),\qquad
+ V\le U^2+2U(M+64aTE R^2).
+\]
+Indeed the first inequality sums \(w\tau(|\Delta\mathcal F|-q\ell)^2\ge0\).
+Take \(q=32U\). Since \(64aTE R^2\le U\) and \(R\le1\),
+\(V\le(32D_1+2)^2U^2\). Taking \(q=(32D_1+2)U/(D_1R)\) now gives
+\(M\le16D_1R(32D_1+2)U\).
+Set \(D_{\rm mom}=16D_1(32D_1+2)(100E+1)\).
+Fix \(R\) small enough that \(D_{\rm mom}R\le b_{\rm fan}/16\) in addition to the trapping conditions. The total momentum loss is at most \(b_{\rm fan}aTR^2/16\).
+
+On a retained chord put \(X=x/T,\ Y=y/T\) and \(\bar X_z=(1-z)X_-+zX_+\).
+The launch phase is \(\cos X_g\) at the actual gate. The sine integral uses
+\[
+ K=\frac{\cos\bar X_t-(1-t)\cos X_- -t\cos X_+}{\Delta_x}
+ \quad(\Delta_x\ne0),\qquad K=0\quad(\Delta_x=0).
+\]
+The affine integrand \(\sin(\bar X_z)\Delta_y\) has primitive
+\(-\cos(\bar X_z)\Delta_y/\Delta_x\) when \(\Delta_x\ne0\).
+When the phase is constant the primitive is affine. In both cases its endpoint average minus its value at \(t\) is \(K\Delta_y\).
+Linear interpolation of the cosine gives \(|K|\le\tau|\Delta_x|/2\).
+
+For \(l\le C_0\) the position and velocity errors in physical coordinates are at most \(10\ell^2\) each. Thus the normalized integrand error is at most \(10T l^2(1+2C_0)\). The affine weights multiply this by \(2\tau\), and the change from \(t\) to \(\lambda_t\) costs at most \(32T\tau l^2\). Hence
+\[
+ |S_g-aT^3 f(g)|\le100(1+C_0)aT^4\tau l^2 .
+\]
+The energy sum bounds the total error divided by \(aTR^2\) by \(100(1+C_0)E/s\).
+
+\paragraph{Selection.} Use the following inputs in the recipe for (F7), taking the largest allowed \(\eta\).
+\[
+ h=\min(1,b_{\rm fan}/8),\quad E_0=4E,\quad E_1=10^3(1+H^{-1}+h^{-1}),
+ \qquad u=\eta/5.
+\]
+Thus \(\eta\le\min(H/2,h/64)\). Choose
+\[
+ \begin{aligned}
+ C_0&=1+E/u,& b_*&=1+P_1/u,& c_{\min}&=\min(1,u^2/(P_1 A)),\\
+ \beta&=\min(1/4,u^3/(P_1 E A)),&
+ a_*&=\min(1,4u/(C_0 A)).
+ \end{aligned}
+\]
+Keep \(c_{\min}\le l\le C_0\), \(a_*\le sw\le b_*\) and both fractions at least \(\beta\). In units of \(s^2\), the five discarded charges are bounded by
+\[
+ E/C_0,\quad P_1/b_*,\quad \sqrt{P_1 A c_{\min}/4},\quad
+ (P_1 E A\beta)^{1/3},\quad a_* C_0 A/4.
+\]
+To sum the five charges, put \(v=w\tau l,\ X_1=wvs/P_1,\ X_2=vl/E,\ X_3=1/(As)\).
+Each \(X_i\) sums to at most \(s^2\). Long chords, high loads and low loads on \(l\le C_0\) give \(v\le u X_i\) for \(i=2,1,3\), respectively.
+For a short chord \(v^2\le u^2 X_1X_3\). If either fraction is too small, \(\tau<\beta\) gives \(v^3\le u^3 X_1X_2X_3\).
+The arithmetic mean bounds each geometric mean. The total cost is at most \(5us^2=\eta s^2\), including overlaps.
+Consequently, with \(k_0=\min(1,2H/C_0)\),
+\[
+ k_0s^2\le W\le E s^2/(\beta(1-\beta)c_{\min}^2).
+\]
+For \(A\ge1\), \(\min(1,v/A)\ge\min(1,v)/A\) for \(v>0\). Thus the three lower cutoffs are bounded below by fixed positive multiples of \(1/A\), and \(W\lesssim A^3s^2\).
+
+Take
+\[
+ s_{\rm geo}=\max\{s_0,\sqrt{8/b_{\rm fan}},1600(1+C_0)E/b_{\rm fan}\}.
+\]
+Sum the original gate defects of \(\mathcal F\). Both boundary corrections together cost at most \(aT^3/2\), since the generators have zero height. With \(\nu(g)=w_g/W\) the resulting estimate is
+\[
+ \frac{W}{s^2}\,\mathbb E_\nu f
+ =\frac{1}{s^2}\sum_{g\in G}w_g K_g\Delta_y
+ \ge \frac{b_{\rm fan}}2-\frac1{2s^2}
+       -\frac{b_{\rm fan}}{16}-\frac{100(1+C_0)E}{s}-64\eta
+ \ge h .
+\]
+To count skipped steps, let \(c_v=\cos X_v\) and let \(p_v\) be the expected cosine at the first retained gate reached from \(v\), with value zero at a generator. Stop immediately if \(v\) is retained. Put \(d_v=|c_v-p_v|\). At a skipped gate \(p_g\) is the parent average of \(p\). Hence \(\delta_g d\le32T\tau l^2+4\tau l\) by centering and the expected horizontal move. At a retained gate \(d_g=0\), and the phase error plus \(\delta_g d\) is at most \(32T\tau l^2\). Summing with the original visits cancels all intermediate charges. The output contributes \(-d_o\le0\), and the terminal charge is at most two since terminal mass is one. Thus
+\[
+ \frac W{s^2}\mathbb E_\nu[\text{phase error}]
+ \le \frac{4}{s^2}\sum_{g\,\mathrm{skipped}} w_g\tau_g l_g
+      +\frac{64E}{s}+\frac2{s^2}
+ \le 4\eta+\frac{64E}{s}+\frac2{s^2}.
+\]
+The choice \(E_1\ge4\) absorbs the skipped charge.
+
+\paragraph{Capacity and contacts.} Put \(g_0=\beta c_{\min}/100\). At a good split one coordinate gap \(d\) is at least \(c_{\min}/(8\sqrt3)\), so \(g_0\le\tau d\). For a waiting atom at \(Y\), center the offset at \(Y-\bar X\), reversing the axis if necessary. At relative offset \(x\) the affine gain is
+\[
+ (1-t)|x-td|+t|x+(1-t)d|-|x|\ge 2\tau d-2|x|.
+\]
+Thus on \([-g_0/2,g_0/2]\) the gain is at least \(g_0\), and its integral is at least \(g_0^2\). When the atom is in the open ball about the root this interval fits in the offset range \([-B-C_1,B+C_1]\), \(C_1=8C_0+1\).
+
+Expand the original gates in reverse topological order. Start with unit mass at the output \(o_0\). At each cut write \(\omega_x\) for the mass already delivered to \(x\) and still waiting there. Leave the generators on the frontier. For \(M=B+C_1\) use
+\[
+ \mathcal P_M(\omega)=\sum_{i=1}^3\int_{-M}^M
+ \sum_{x,y}\omega_x\omega_y\bigl(|Z_i(x)-Z_i(y)+z|-|z|\bigr)\,dz .
+\]
+Here \(Z_i\) denotes the normalized coordinate and \(b_{g,i}\) its value at \(g\) minus the weighted mean at the parents. The initial potential is zero. The diameter bound gives \(\mathcal P_M\le 6M(16D_1s)\). To expand \(g\), replace its mass in the first factor and then in the second. In the first update keep the gain \(g_0^2\) against each waiting atom in the open ball when \(g\in G\). In the second keep only the nonnegative affine gain. This includes the interaction between the two new parents. The frontier has mass one in each update, so the two centering charges for each coordinate total at most \(2w_g|b_{g,i}|\) per offset. The energy bound gives \(\sum_g w_g|b_{g,i}|\le32Es\).
+
+Write \(O_B\) for the sum over \(g\in G\) of \(w_g\) times the unscaled waiting mass strictly after \(g\) in its open Euclidean ball just before expansion. Sum the changes over the frontier. In the pair budget use \(g_0^2\le\tau_g l_g\) on \(G\). This gives
+\[
+ g_0^2 O_B\le6M(16D_1+64E)s,\qquad
+ g_0^2\sum_{g\in G}w_g^2\le P_1s .
+\]
+For \(B>0\), the crossing edges with head \(g\) contribute \(w_g^2\) unless \(g=o_0\). The output has no incoming edge. Thus with \(D_B=\sum_{g\in G\setminus\{o_0\}}w_g^2\),
+\[
+ \mathbb E_\nu\Phi_B
+ =\frac{s}{W}(O_B+D_B)
+ \le \frac{6M(16D_1+64E)+P_1}{k_0g_0^2}
+ \le C(A)(B+1).
+\]
+Here \(s/W\) combines the scaling of each original edge with the root probability. The last inequality uses the stated allowance \(C(A)=10^4D_*^2/(k_0g_0^2)\). The identity counts every labelled crossing, including one inside a skipped segment.
+
+\paragraph{Stopped excursions in three coordinates.}
+Retain the full displacement until the covariance calculation. Use \(Z\) for the three coordinates in units of \(T\), and \(Z_*\) for the vertex at which an excursion stops. A generator contributes its actual \(Z_*\) on arrival. Subsequent marks have zero displacement. The convention \(c(\dagger)=0\) concerns the phase test.
+
+Start with mass \(w_g\) at each selected gate \(g\). Stop at the next selected gate or generator, or sooner by any rule on the prefix already seen. Write \(N_e\) for the number of uses of the original labelled edge \(e\) of flow \(F_e\) up to this stop, including the edge of arrival. Then
+\[
+ \sum_{g\in G} w_g\,\mathbb E_g N_e\le F_e .
+\]
+Indeed, along a path from the output, the pieces between consecutive launches use disjoint sets of edge occurrences. Equivalently, propagate all launches in the gate order. At a selected gate only the fresh launch continues. At every skipped gate the total arriving mass is at most its visit weight by incoming balance. Multiplication by the original branch probability proves the edge inequality, even for coincident parents. Earlier stopping deletes a suffix of each labelled word. In particular any nonnegative edge bill has expected trace cost at most its original flow cost divided by \(W\).
+
+Start the affine and square tests with a permitted first step. Let \(e_g^*\) be the expected sum of \(32T\tau l^2\) over the entire excursion from \(g\), and put \(V_*=(64+3\cdot32^2D_1)E/k_0\). Then
+\[
+ \mathbb E_\nu e_g^*\le\frac{32E}{k_0s},\qquad
+ \mathbb E_\nu \|Z_*-Z_g\|^2\le V_* .
+\]
+The first bound follows from the edge inequality, the energy sum and \(Ts\le1\). To bound the displacement mean, telescope each coordinate with both signs. To retain the first mark, subtract the immediate parent position \(Z_{g,i}\) on event \(i\) and set the test to zero on the other branch. For the complete excursion this gives
+\[
+ \left\|\mathbb E_g[{\bf1}_i(Z_*-Z_g)]-p_i\xi_i\right\|
+ \le\sqrt3\,e_g^* .
+\]
+The estimate concerns the signed mean on the event. It involves no division by \(p_i\). For an earlier stop the unmarked affine test still applies, including the trivial stop at launch. Summing the marked bounds over the two branches and projecting to the base gives the mismatch bound \(128E/(k_0s)\).
+
+For the second estimate, test \(\|Z-Z_g\|_2^2\) about the launch point. The one-step defect has a variance term at most \(64\tau l^2\). In each coordinate the drift is at most \(32T\tau l^2\) in absolute value and its multiplier is at most \(32D_1s\). Use \(Ts\le1\), sum up to the stop and apply the edge inequality. The signed gain gives \(W/s^2\ge k_0\) directly. Indeed the calculation of the gain allows \(h\) to be raised to \(\max(h,2H)\) since \(2H\le b_{\rm fan}/8\). The signal is bounded by \(C_0\) because \(|K|\le 2\tau\le1/2\) and \(|\Delta_y|\le2C_0\) on the retained gates. This justifies the normalization of both tests. Keep the center \(g\) fixed. Stop at the first original edge head \(v\) for which \(\|Z_v-Z_g\|_2^2\ge B^2/4\), including equality, terminal arrival and every head inside a skipped excursion. On exit the squared distance is at least \(B^2/4\). Domination at successive live launches gives a stopped second moment at most \(nV_*\) for each path. Dividing by \(B^2/4\) and adding the two probabilities gives
+\[
+ \Pr(\text{at least one exit})\le\frac{8nV_*}{B^2}
+          \le\frac{8nC}{B^2}=\frac{8C}{B_1^2}\le q_{\rm abs}.
+\]
+The inequalities \(V_*\le D_*/k_0\le C(A)\) follow from the choices below. The two paths share one exit allowance. The large-jump, centering and terminal tests use the other three.
+
+\paragraph{Early contacts.}
+The straight segment between the parents is an admissible competitor. Metric comparison bounds its length by eight times the coordinate distance in physical units. Minimality therefore gives \(\|\xi_1-\xi_0\|\ge l/8\) in all three coordinates. At a common live gate the two first-mark estimates and the triangle inequality give
+\[
+ \mathbb E_g\|Z_*-Z_g\|+2\sqrt3\,e_g^*
+ \ge \sum_i p_i\|\xi_i\|\ge \beta c_{\min}/8 .
+\]
+Write \(d\) for the current Euclidean distance between the heads. Away from contact, convexity bounds its expected decrease by \(\sqrt3\,e_g^*\) when \(g\) advances. For any \(t>0\), sum the changes of \(d^2-2td\), which starts at zero and stays above \(-t^2\). The square test now uses the waiting position as center. Each marginal makes at most \(j\) moves by tick \(j\), so
+\[
+ 2t\,\frac{\beta c_{\min}}8\,\mathbb E C_{<j}
+ \le t^2+2jV_*+8t\sqrt3\,j\,\frac{32E}{k_0s}.
+\]
+Set \(t=\sqrt{2jV_*}\) for \(j>0\). This gives
+\[
+ \mathbb E C_{<j}\le
+ \frac{8}{\beta c_{\min}}\left(\sqrt{2jV_*}
+            +\frac{128\sqrt3 E j}{k_0s}\right).
+\]
+The bound holds at \(j=0\) as well. With \(D_* = 10^6(1+D_1)^4(1+C_0)\), we have \(V_*\le D_*/k_0\). The estimate fits the earlier allowance with \(\sqrt{6D_*j/k_0}\) and \(256\sqrt3 E j/(k_0s)\). Only the covariance and planar tests use the base projection. The pointwise bounds follow from \(|\xi_i|\le8 C_0\), \(\tau|\Delta|^2\le C_0^2\) and \(|f|\le\tau|\Delta|^2/4\). Thus we may use
+\[
+ C(A)=10^4D_*^2/(k_0 g_0^2)\lesssim A^4 .
+\]
+Here \(s_{\rm geo}\) is independent of \(A\). The choice uses fixed witness constants, so a numerical threshold for a specified metric still depends on their values.
+
+\section{Propagating the gate multiplier through (F7)}
+
+Take the largest admissible tolerances and put \(B_1=1+\sqrt{8C/q_{\rm abs}}\). We distinguish the geometric chord cutoff \(C_0\) from the allowance \(C=C(A)\). Choose the initial length before selecting a block.
+\[
+ m_0=\left\lceil\max\left\{\frac1{b_0},\frac4\epsilon,\frac1{\alpha^2},
+                \frac{64L_\sigma C}{h}\right\}\right\rceil,\qquad
+ n_i=Jm_0(2J)^i,\qquad n_*=n_{P_0}.
+\]
+In particular \(m_0\le n_i\le n_*\) for every candidate. Write \(z\) for the denominator inside the square root in (F7). If \(s\ge S(A)\), then
+\[
+ \frac{n_i}{W}\le\frac{n_i}{k_0s^2}\le\frac{z}{k_0C}\le z,\qquad
+ \frac{C\sqrt{n_i}}s\le\frac t2 .
+\]
+The last inequality in the first chain follows from \(k_0 C=10^4 D_*^2/g_0^2\ge 1\), since \(D_*\ge1\) and \(0<g_0=\beta c_{\min}/100\le1\). The estimate for \(n_i/W\) controls the terminal loss and gives \(C^2n_i/W\le h/128\). The second estimate controls the drift at every candidate horizon. At the selected \(n=n_i\), both \(\epsilon n\) and \(\alpha\sqrt n\) are at least one. The ceiling of either quantity is at most twice that quantity. The early contact and ball bounds therefore apply with \(L=\lceil\alpha\sqrt n\rceil\) and \(B=B_1\sqrt n\).
+
+All constants implicit in \(\lesssim\) depend only on the fixed witness. We can take \(\beta\asymp A^{-1}\) and \(a_*\asymp A^{-1}\). By the uniform estimates above,
+\[
+ C\lesssim A^4,\quad b^{-1}\lesssim A^8,\quad q_{\rm abs}^{-1}\lesssim A^9,\quad
+ M\lesssim A^{12},\quad \lambda^{-1}\lesssim A^4.
+\]
+The conditional tolerance remains \(1/8\). The ball radius, ownership cutoff and early-contact test give
+\[
+ B_1\lesssim A^{13/2},\qquad \alpha^{-1}\lesssim A^{41/2},\qquad
+ \epsilon^{-1}\lesssim A^{67}.
+\]
+The reciprocal of the ownership cutoff contains the four factors \(b^{-1},\beta^{-1},a_*^{-1},C\) before the radius factor. Their exponents sum to \(8+1+1+4=14\), so \(14+13/2=41/2\). In particular \(2(41/2+9+4)=67\). The heat potential now costs a fixed power of this last tolerance. The following table gives exponents \(a\) for which the displayed quantity is at most a fixed multiple of \(A^a\).
+\[
+\begin{array}{c|rrrrrr}
+ \text{quantity}&r^{-1}&h_0^{-1}&b_0^{-1}&n_0&p_0^{-1}&C_M\\ \hline
+ a&335&1005&1340&1340&0&36\\[2pt]
+ \text{quantity}&e^{-1}&p^{-1}&\rho^{-1}&t^{-1}&d^{-1}&J\\ \hline
+ a&1344&9&1007&1353&2778&1356
+\end{array}
+\]
+Indeed \(C_M\lesssim(1+M)^3\). The bracket tolerance costs \(4+1340\) in \(e^{-1}\). Whitening adds two to the jump exponent in \(\rho^{-1}\), since the other two exponents in the inner minimum are \(335\) and \(670\). In \(t^{-1}\), the third term costs at most \(9+4+1340\) because its numerator after inversion contains \(\rho\le1\). The other costs are bounded by \(8,11+335,41/2+9\). Hence the squared tolerance in the scale selection gives \(2(36+9+1344)=2778\). The charge for the jump bands gives
+\[
+ P_0\lesssim A^{2778+4+2(1007)}=A^{4796}.
+\]
+The ceiling in \(m_0\) allows \(m_0\lesssim A^{1340}\), since this already dominates \(4/\epsilon,1/\alpha^2\) and \(64L_\sigma C/h\). Thus \(Jm_0\lesssim A^{2696}\).
+
+The boundary estimate in (F7) contains the last jump cutoff. Set
+\[
+ z'=\min(p/2,h/(128C^2),q_{\rm abs}/2,d/16),\qquad
+ F_*=\max(s_{\rm geo},\sqrt{C/z'},2C/t,32L_\sigma C/h).
+\]
+Since \(1+r_*^2\le2n_*\), the denominator inside the square root in (F7) is at least \(z'/n_*\). Thus \(1/z'\lesssim A^{2778}\), \(F_*\lesssim A^{1391}\) and
+\[
+ S(A)\le F_* n_*=F_* Jm_0(2J)^{P_0}.
+\]
+Choose \(G\) before the amplitude, radius, wavelength or program. Take it nonnegative and large enough to bound the additive terms in the logarithmic estimates uniformly for \(A\ge1\). The finite estimates give
+\[
+ \log P_0\le4796\log A+500G,\qquad
+ \max\{\log F_*,\log(Jm_0),\log(2J)\}\le2696\log A+500G .
+\]
+Since \(\log A\le A^{204}\), the bound on the maximum is at most \(C_*A^{204}\), where
+\[
+ C_*=10000+1000G+\exp(500G),\qquad K=3C_*^2 .
+\]
+We also have \(P_0\le C_*A^{4796}\). The three terms in \(\log(F_*Jm_0(2J)^{P_0})\) now give \(S(A)\le\exp(KA^{5000})\).
+For \(s\ge\exp K\), take
+\[
+ A=\left(\frac{\log s}{K}\right)^{1/5000}.
+\]
+Then \(A\ge1\) and \(S(A)\le s\). Hence every admissible program has \(N>A s^3\), including one of least cost for the replay.
+If \(s\ge\exp(KB^{5000})\) for \(B\ge1\), then \(A\ge B\). For fixed \(R>0\), the lower bound \((\log s/K)^{1/5000}\) on \(N_\delta/s^3\) tends to infinity as \(\delta\downarrow0\). \hfill\(\square\)
+
+\section{A common accuracy for depth and gate count}\label{sec:common-tolerance}
+\begin{corollary}\label{cor:common-gate}
+Fix admissible $a,R$ and put $L=32$. There is a constant $0<\theta\le1$ with the following property. For every integer $m\ge0$, let
+\[
+ \delta_m=\frac{\theta R}{\sqrt{m+1}},\qquad e_m=\frac{b_{\rm fan}}{2L}a\delta_m R^2.
+\]
+Write $\dist$ for point-to-set distance in $d_{a,\delta_m}$. The replay of Theorem~\ref{thm:unrestricted-trace-gates} satisfies
+\[
+ \dist(z_{\delta_m},H_m(S_R))>e_m,\qquad
+ \lim_{m\to\infty}\frac{N_{\delta_m}}{(m+1)^{3/2}}=+\infty .
+\]
+The length metric varies with $m$ while the three generators stay fixed. Here $e_m=\varepsilon_{\delta_m}$. The minimum is taken over all programs with error at most $e_m$.
+\end{corollary}
+\begin{proof}
+Put $D_1=600$. Section~5 gives a Lipschitz bound of $8$ for $(h/y)_+$ on the trapping ball, so $L$ works for all wavelengths. Choose $\theta$ so that $\theta(670L+15D_1/8)\le b_{\rm fan}/2$ and $1/\theta\ge\exp K$. Write $K_{\rm gate}=K$ and $\delta=\delta_m$. By the replay estimate and~\eqref{eq:shallow-stage-height}, the positive height quotient of the replay exceeds that of every stage-$m$ point by at least
+\[
+ a\delta R^2\left(b_{\rm fan}-
+ \theta\frac{670L+(15D_1/8)\sqrt m}{\sqrt{m+1}}\right)
+ >\frac{b_{\rm fan}}{2}a\delta R^2 .
+\]
+The fraction multiplying $\theta$ is strictly less than $670L+15D_1/8$. When $m=0$ the second term vanishes. When $m>0$, $\sqrt{m+1}$ exceeds both $1$ and $\sqrt m$. Dividing the gap by $L$ gives distance strictly greater than $e_m$, also for $m=0$. A program with error at most $e_m$ for this replay passes both closed tests of Theorem~\ref{thm:unrestricted-trace-gates}.
+Here $s=R/\delta=\sqrt{m+1}/\theta$.
+Consequently its gate count satisfies
+\[
+ \frac{N}{(m+1)^{3/2}}>
+ \frac{1}{\theta^3}
+ \left(\frac{\log(\sqrt{m+1}/\theta)}{K_{\rm gate}}\right)^{1/5000}
+ \longrightarrow+\infty .
+\]
+Thus no $O(m^{3/2})$ gate budget suffices at this accuracy, whatever the live width.
+\end{proof}
+
+\section{Scope of the formal proof}
+Lean verifies Corollary~\ref{cor:common-gate} with the common replay family. The same chosen wavelength and accuracy serve the stage and program tests for every $m$, including zero. The checked height constant 24 gives strict slack at the printed tolerance with $L=32$.
+
+The finite scan in \texttt{Interpolation\allowbreak ForkClock.lean} uses two histories from \texttt{Interpolation\allowbreak OrderedPair.lean}. Given a positive cap and strict advancement on the first mark, Lean checks exposure of both first marks by tick two. It proves the conditional kernel identity for every subsequent draw, zero tested drift and the centered covariance identity on the original clock. It bounds the two removed sums given increment bounds. It also proves the rejection and orientation estimates from the specified error bounds, branch fractions and prefix tests.
+
+Lean applies the planar estimate in \texttt{Interpolation\allowbreak HeatApplication.lean}. Each outcome has two words of length \(n\) and a common root. Lean identifies its weights with the restricted scan law for every history test. It proves the two masked moment identities on this space and centers the realized square. The Gaussian integral, spatial segments and time cells supply the derivative estimates in the stopped comparison. The theorem \texttt{fork\_heat} gives the conditional disk test. In \texttt{Interpolation\allowbreak HeatFork.lean}, \texttt{heat\_fork\_exclusion} applies it to the original ownership inequality.
+
+Lean constructs each excursion by following labelled edges from a live gate. Before restriction each completed word has the original law. The launch fixes the whitening matrix for all draws. The theorem \texttt{excursion\_bounds} proves strict advancement, the mark bound and the estimate \(b\beta/128\) before restriction. In \texttt{Interpolation\allowbreak MarkProgram.lean}, \texttt{program\_fork} supplies these bounds to the disk comparison and the original edge inequality.
+
+In the rate file, \texttt{Excursion.Publication.}\allowbreak\texttt{reusable\_bound} proves Theorem~\ref{thm:unrestricted-trace-gates} for the constructed metric. Proposition~\ref{prop:witness-rate} uses the checked \texttt{witness\_threshold} implication, including equality at the exponential threshold, instantiated in the common replay family. The export \texttt{common\_tolerance} proves Corollary~\ref{cor:common-gate} for the same replay and tolerance at all stages, with \texttt{common\_tolerance\_growth} supplying the normalized divergence. The bound holds on the entire target ball. For \(A\ge1\) and \(s\ge\exp(KA^{5000})\), monotonicity gives \((\log s/K)^{1/5000}\ge A\), which proves the exclusion in Proposition~\ref{prop:witness-rate} even at the threshold. The export fixes \(G\) and \(K\) before \(a,R,\delta\) and the program. On the upper half-space the distance is \texttt{lengthDist} \(a\,\delta\), the infimum of the lengths of piecewise \(C^1\) competitors. Lean installs \texttt{lengthMetric} with proofs of \(a,\delta\in[0,1]\) and its induced pseudometric instance throughout the statement. In particular the generator ball, stage, program and minimum all use that distance. The pinching and completeness checks for this particular cutoff are \texttt{sectional\_pinching} and \texttt{lengthMetric\_complete}, respectively. The explicit-instance log displays this choice at every use of distance. For \(0\le t\le1\) the division point of \(x\) and \(y\) is the unique \(p\) with
+\[
+ d(p,x)=t\,d(x,y),\qquad d(p,y)=(1-t)d(x,y)\,.
+\]
+Convexity of distance gives the two upper bounds. Their sum is \(d(x,y)\), so the triangle inequality forces equality in each. The CAT(0) comparison with any second division point bounds their squared distance by zero. It gives constant speed on the whole segment and covers coincident endpoints.
+
+The supplemental control \texttt{SeedAudit.vertices} proves the set equality in Klein coordinates from Section~3 for \(0<R\le1/1000\). The construction fixes the lifted triple before \(\delta\). It gives a finite stage containing \(z_\delta\) and the estimate \(d(P_\delta,z_\delta)\le 670a\delta^2R\). For every target in this closed ball the output test implies the strict lower bound. For the chosen replay the theorem gives \(\mathrm{IsLeast}\) on the set of costs at the prescribed tolerance. This includes an actual program of cost \(N_\delta\). Lean puts the joins in evaluation order and redirects every copy, including an output copy. The resulting tape has exactly the original number of interior joins. Finite-stage membership supplies an exact evaluation. The theorem gives the least admissible cost and proves that its ratio to \(s^3\) tends to infinity as \(\delta\downarrow0\) at fixed admissible \(a,R\).
+
+The finite program supplies its labelled parents, visit weights and coordinates. For a finite graph with incoming load bounded by visit load and total source mass at most one, \texttt{Graph.select\_blocks} chooses a single index from the jump moment and the finite parameter bounds. It constructs \texttt{Selected.control} for the conditional matrix of \texttt{Interpolation\allowbreak MarkPast.lean} at that index and bounds both jump costs there. It takes the launch drift, horizon and load inequalities as inputs. The theorem \texttt{Graph.launch\_rank} proves the launch bound for that selection from the finite trace estimates and the numerical bounds above. In \texttt{Graph.height\_fork} this proof supplies the mass argument of \texttt{scale\_fork}. In \texttt{Interpolation\allowbreak GeoActual.lean}, \texttt{metric\_witness} chooses the length metric, the flat triple and a finite-stage target before the program. It uses \(D_1=600\), replay error at most \(670aT^2R\) and output error at most \(b_{\rm fan}aTR^2/64\). At this step \(N\le As^3\) is the assumption for contradiction. The scale and the witness constants supply the remaining inequalities. It constructs the visit weights, a program on their support, its \texttt{Source} and \texttt{Band}, and the two launch inequalities on the same law. It applies \texttt{Source.launch\_gain} and \texttt{Source.launch\_cosine} separately. The theorem \texttt{metric\_launch} applies the excursion bounds to the same metric program. The signed gain gives the mass floor before scale selection. The theorem \texttt{stopped\_law} controls the three coordinate tests. The proof of \texttt{choose} passes the resulting moment and drift estimates to block selection. At that index \texttt{from\_program} constructs \texttt{LaunchData} under the numerical conditions of (F7).
+
+The theorem \texttt{prefix\_acceptance} in \texttt{Interpolation\allowbreak PrefixProgram.lean} uses this launch data, the selected sum of three costs and the stated scalar inequalities. It checks the losses on the two complete words, including exits inside a single excursion. The disk comparison uses the law restricted to \(H\) alone. Lean checks one exceptional event for all prefix lengths and the lower bound \(5\mu/16\) in each orientation. The resulting sum is at least \(5b\beta n/32\).
+
+The theorem \texttt{original\_ownership} in \texttt{Interpolation\allowbreak OwnerProgram.lean} bounds this same sum by the mean scaled crossing flow times \(L/a_*\). It uses the lower load test on \(G\), which Lean verifies for the selected gates of the geometric construction. Lean sums the suffixes of both original paths, including a split excursion, and checks the count over all lengths.
+
+In \texttt{Interpolation\allowbreak CapBound.lean}, \texttt{integrated\_capacity} bounds the original crossing flow with the stated \(C(A)\). In \texttt{Interpolation\allowbreak CapFinish.lean}, \texttt{accepted\_bounds} compares the two bounds on the same accepted mass and \texttt{finite\_contradiction} proves the contradiction. In \texttt{Interpolation\allowbreak CapScale.lean}, \texttt{scale\_contradiction} selects a block and constructs the launch data from the numerical tests on the candidate horizons.
+
+The record \texttt{Plan} in \texttt{Interpolation\allowbreak UniformPlan.lean} fixes the candidate blocks and all tolerances. Lean uses these values in \texttt{scale\_contradiction} and \texttt{through\_seven\_fixed}. The load test applies to the trimmed tape. Trimming can only decrease the original gate count. The same \(K\) enters the exclusion and its inversion in the publication theorem.
+
+\section*{Disclosure on AI Use}
+AI tools assisted with proof review, Lean formalization, and manuscript editing. I take responsibility for the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{prior} Fabrice A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25544295}{10.5281/zenodo.25544295}.
+
+\bibitem{depth-stability}
+F.~A. Foy, \emph{Geodesic interpolation depth and stability of convex hulls},
+companion manuscript, 2026.
+\href{https://github.com/fabricefoy/math/blob/main/preprints/depth-stability/depth-stability.pdf}{GitHub PDF}; Corollary~6.
+
+\end{thebibliography}
+\end{document}

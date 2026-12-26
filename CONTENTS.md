@@ -44,6 +44,14 @@ Convex hulls in pinched negative curvature · [PDF](preprints/bowditch-linear-hu
 
 Approximating closed convex hulls by finite geodesic interpolation — catalogued
 
+### depth-stability
+
+Geodesic interpolation depth and stability of convex hulls · [PDF](preprints/depth-stability/depth-stability.pdf) · [TeX](preprints/depth-stability/depth-stability.tex) · [Lean](https://github.com/fabricefoy/math/blob/6b61fea03d320a9579286b7a6c176ec0aadd4cb6/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls)
+
+### reusable-gates
+
+Supercubic lower bounds for geodesic interpolation with arbitrary reuse · [PDF](preprints/reusable-gates/reusable-gates.pdf) · [TeX](preprints/reusable-gates/reusable-gates.tex) · [Lean](https://github.com/fabricefoy/math/blob/6b61fea03d320a9579286b7a6c176ec0aadd4cb6/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse)
+
 ## KKM and equilibria
 
 ### kkm-subhulls
