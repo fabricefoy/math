@@ -2,7 +2,7 @@
 set -eu
 src=$(cd "$(dirname "$0")" && pwd)
 out=$1
-for name in MainAudit RateAudit RateScope PublicationAudit PublicationScope ProgramCases ExplicitMetric OutputCopy SeedCoordinates; do
+for name in MainAudit RateAudit RateScope PublicationAudit PublicationScope ProgramCases ExplicitMetric OutputCopy SeedCoordinates CommonTolerance; do
   case "$name" in
     PublicationAudit|PublicationScope|ProgramCases) result=$name-final.log ;;
     *) result=$name.log ;;

@@ -1,4 +1,4 @@
-"""Check the nine controls, the implicit metric and the standard axiom allowlist."""
+"""Check the ten controls, the implicit metric and the standard axiom allowlist."""
 import pathlib, re, sys
 out = pathlib.Path(sys.argv[1])
 logs = sorted(out.glob('*.log'))
@@ -17,7 +17,9 @@ for src in sorted((pathlib.Path(__file__).parent/'checks').glob('*.lean')):
         names.append(label)
     count += 1
     print(src.stem, len(found))
-assert count == 9 and len(names)==140 and names.count('Excursion.Publication.reusable_bound')==2
+assert count == 10 and len(names)==143 and names.count('Excursion.Publication.reusable_bound')==2
+for required in ['witness_threshold', 'common_tolerance_growth', 'common_tolerance']:
+    assert names.count('Excursion.Publication.' + required) == 1, required
 explicit = (out/'ExplicitMetric.log').read_text()
 assert 'lengthMetric a δ ha hδ' in explicit and 'lengthDist' in explicit
 print('PASS:', count, 'logs,', len(names), 'axiom reports,', len(set(names)), 'distinct names')

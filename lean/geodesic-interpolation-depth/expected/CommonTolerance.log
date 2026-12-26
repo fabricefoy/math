@@ -1,0 +1,89 @@
+def Excursion.Publication.ReplayFamily : (a : ℝ) →
+  ℝ → ℝ → ℝ → a ∈ Set.Icc 0 1 → (ℝ → KKM.OscillatoryKleinFan.Domain) → (ℝ → ℕ) → Prop :=
+fun a fan R K ha z Nδ =>
+  let S := KKM.OscillatoryKleinFan.seeds R;
+  (∀ (δ : ℝ),
+      0 < δ →
+        Real.exp K ≤ R / δ →
+          ∃ (hδ : δ ∈ Set.Icc 0 1),
+            let d := KKM.OscillatoryHadamard.lengthDist a δ;
+            let tol := fan / 64 * (a * δ * R ^ 2);
+            let s := R / δ;
+            S.ncard = 3 ∧
+              S ⊆ Metric.closedBall KKM.OscillatoryChordHeight.center (600 * R) ∧
+                ∃ g,
+                  (∀ (x y : KKM.OscillatoryKleinFan.Domain) (t : ↑unitInterval) (p : KKM.OscillatoryKleinFan.Domain),
+                      g.interp x y t = p ↔ d p x = ↑t * d x y ∧ d p y = (1 - ↑t) * d x y) ∧
+                    (∀ (x y : KKM.OscillatoryKleinFan.Domain) (u v : ↑unitInterval),
+                        d (g.interp x y u) (g.interp x y v) = |↑u - ↑v| * d x y) ∧
+                      (∀ (h : KKM.InterpolationTreeClipping.Interpolation KKM.OscillatoryKleinFan.Domain),
+                          h.interp = g.interp) ∧
+                        ∃ P,
+                          KKM.OscillatoryCollarSplit.toCoordinates ↑P = ![0, 1, fan * a * δ * R ^ 2] ∧
+                            (∃ j, z δ ∈ KKM.HullStageDescent.stage g.interp S j) ∧
+                              d P (z δ) ≤ 670 * a * δ ^ 2 * R ∧
+                                (∀ {V : Type} [inst : Fintype V] (D : Program d S V),
+                                    (∃ L T w out,
+                                        T.Realizes g w ∧ (∀ i ∉ L, w i ∈ S) ∧ w out = D.val D.out ∧ L.card = D.cost) ∧
+                                      ∀ (y : KKM.OscillatoryKleinFan.Domain),
+                                        d P y ≤ 670 * a * δ ^ 2 * R →
+                                          d (D.val D.out) y ≤ tol →
+                                            (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑D.cost ∧
+                                              ∀ (A : ℝ), 1 ≤ A → Real.exp (K * A ^ 5000) ≤ s → A * s ^ 3 < ↑D.cost) ∧
+                                  IsLeast (Costs d S (z δ) tol) (Nδ δ) ∧ (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑(Nδ δ)) ∧
+    Filter.Tendsto (fun δ => ↑(Nδ δ) / (R / δ) ^ 3) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop
+Excursion.Publication.witness_threshold {s K A : ℝ} {N : ℕ} (hK : 1 ≤ K) (hA : 1 ≤ A) (hs : Real.exp (K * A ^ 5000) ≤ s)
+  (rate : (Real.log s / K) ^ 5000⁻¹ * s ^ 3 < ↑N) : A * s ^ 3 < ↑N
+Excursion.Publication.common_tolerance_growth {K θ : ℝ} (hK : 1 ≤ K) (hθ : 0 < θ) (N : ℕ → ℕ)
+  (h : ∀ (m : ℕ), (Real.log (√(↑m + 1) / θ) / K) ^ 5000⁻¹ * (√(↑m + 1) / θ) ^ 3 < ↑(N m)) :
+  Filter.Tendsto (fun m => ↑(N m) / (↑m + 1) ^ (3 / 2)) Filter.atTop Filter.atTop
+Excursion.Publication.common_tolerance :
+  ∃ a₁ > 0,
+    ∃ fan > 0,
+      ∃ R₁ > 0,
+        ∃ G,
+          0 ≤ G ∧
+            let K := 3 * (10000 + 1000 * G + Real.exp (500 * G)) ^ 2;
+            1 ≤ K ∧
+              ∀ (a : ℝ),
+                0 < a →
+                  a ≤ a₁ →
+                    ∃ (ha : a ∈ Set.Icc 0 1),
+                      ∀ (R : ℝ),
+                        0 < R →
+                          R ≤ R₁ →
+                            ∃ z Nδ,
+                              ReplayFamily a fan R K ha z Nδ ∧
+                                ∃ θ,
+                                  0 < θ ∧
+                                    θ ≤ 1 ∧
+                                      θ * (32 * 670 + 15 / 8 * 600) ≤ fan / 2 ∧
+                                        Real.exp K ≤ 1 / θ ∧
+                                          let δm := fun m => θ * R / √(↑m + 1);
+                                          (∀ (m : ℕ),
+                                              0 < δm m ∧
+                                                Real.exp K ≤ R / δm m ∧
+                                                  ∃ (hδ : δm m ∈ Set.Icc 0 1),
+                                                    let tol := fan / (2 * 32) * (a * δm m * R ^ 2);
+                                                    let S := KKM.OscillatoryKleinFan.seeds R;
+                                                    S.ncard = 3 ∧
+                                                      ∃ g,
+                                                        (∀
+                                                            (h :
+                                                              KKM.InterpolationTreeClipping.Interpolation
+                                                                KKM.OscillatoryKleinFan.Domain),
+                                                            h.interp = g.interp) ∧
+                                                          (∃ j, z (δm m) ∈ KKM.HullStageDescent.stage g.interp S j) ∧
+                                                            (KKM.HullStageDescent.stage g.interp S m).Nonempty ∧
+                                                              tol <
+                                                                  Metric.infDist (z (δm m))
+                                                                    (KKM.HullStageDescent.stage g.interp S m) ∧
+                                                                IsLeast
+                                                                  (Costs (KKM.OscillatoryHadamard.lengthDist a (δm m)) S
+                                                                    (z (δm m)) tol)
+                                                                  (Nδ (δm m))) ∧
+                                            Filter.Tendsto (fun m => ↑(Nδ (δm m)) / (↑m + 1) ^ (3 / 2)) Filter.atTop
+                                              Filter.atTop
+'Excursion.Publication.witness_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.common_tolerance_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.Publication.common_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
