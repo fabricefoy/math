@@ -62,7 +62,7 @@ Petrunin~\cite{petrunin} asked whether compact sets in complete $\mathrm{CAT}(0)
 Lean~4.19.0 verifies all eight numbered results under the hypotheses listed in the index. Corollary~6 gives a cubic lower bound even when a program may reuse each intermediate point arbitrarily often. See the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls}{\underline{theorem-to-Lean index}}. The proofs are at \href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{github.com/fabricefoy/math}}, commit \href{https://github.com/fabricefoy/math/commit/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{fc07053afdf6}}. See the build instructions for the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/BUILD.md}{\underline{depth estimates}} and the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/geodesic-interpolation-depth/README.md}{\underline{gate bounds}}.
 
 \paragraph{Relation to the earlier version.}
-The preprint deposited on 22 December 2026~\cite{prior} contains the compactness theorem, the upper and lower depth estimates, the expanded-tree bound and the stability results. We retain those proofs and add the collected-mass argument of Section~18 for programs that store their intermediate points. The companion paper \emph{Supercubic lower bounds for geodesic interpolation with arbitrary reuse}~\cite{companion} uses the same oscillatory metric to show that a cubic budget can fail even if all joins can be shared. Each proof here is independent of that improvement.
+The earlier preprint, deposited on 22 December 2026, contains the compactness theorem, the upper and lower depth estimates, the expanded-tree bound and the stability results. We retain those proofs and add the collected-mass argument of Section~18 for programs that store their intermediate points. The companion paper \emph{Supercubic lower bounds for geodesic interpolation with arbitrary reuse}~\cite{companion} uses the same oscillatory metric to show that a cubic budget can fail even if all joins can be shared. Each proof here is independent of that improvement.
 
 \section{The local cost of a tree}
 For $b,x,y\in X$ and $0\le t\le1$, set $h=t(1-t)d(x,y)^2$. If $d(b,x),d(b,y)\le R$, then
@@ -817,10 +817,6 @@ preprint, 2026, \href{https://arxiv.org/abs/2609.12189}{arXiv:2609.12189}.
 \bibitem{kuperberg}
 G.~Kuperberg, answer to \emph{Convex hull in CAT(0)},
 \href{https://mathoverflow.net/questions/6627/convex-hull-in-cat0/7974\#7974}{MathOverflow}, answer 7974, 6 December 2009.
-
-\bibitem{prior}
-F.~A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation},
-preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25544295}{doi:10.5281/zenodo.25544295}.
 
 \bibitem{morgan}
 J.~Morgan and G.~Tian, \emph{Ricci Flow and the Poincar\'e Conjecture},

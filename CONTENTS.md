@@ -40,13 +40,11 @@ Convex hulls in pinched negative curvature · [PDF](preprints/bowditch-linear-hu
 
 ## Geodesic approximation
 
-### geodesic-interpolation-depth
-
-Approximating closed convex hulls by finite geodesic interpolation — catalogued
-
 ### depth-stability
 
 Geodesic interpolation depth and stability of convex hulls · [PDF](preprints/depth-stability/depth-stability.pdf) · [TeX](preprints/depth-stability/depth-stability.tex) · [DOI](https://doi.org/10.5281/zenodo.25654042) · [Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls)
+
+Earlier depth manuscript (historical source): [PDF](preprints/interpolation-depth/geodesic-interpolation-depth.pdf) · [TeX](preprints/interpolation-depth/geodesic-interpolation-depth.tex). The current revision is listed above.
 
 ### reusable-gates
 
