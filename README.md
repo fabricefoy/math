@@ -79,19 +79,112 @@ In a smooth finite-dimensional Hadamard manifold, the closure of the ordinary hu
 
 ### Geodesic hulls and rigidity
 
-| Paper | Links |
-| --- | --- |
-| **A cubic test for nonclosed three-point hulls**<br>A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls. | [PDF](preprints/cubic/three-point-hull-cubic-proof.pdf)<br>[TeX](preprints/cubic/three-point-hull-cubic-proof.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25507680)<br>[Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity) |
-| **Three-point geodesic hulls and constant sectional curvature**<br>Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane. | [PDF](preprints/curvature/nonclosed-three-point-hulls-review.pdf)<br>[TeX](preprints/curvature/nonclosed-three-point-hulls-review.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25507429)<br>[Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature) |
-| **Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds**<br>Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics. | [PDF](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf)<br>[TeX](preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25507719)<br>[Lean](https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md) |
-| **Three-dimensional Finsler hulls and reversible sprays**<br>Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls. | [PDF](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf)<br>[TeX](preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25544335)<br>[Lean](https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls) |
-| **Nonclosed three-point hulls under matrix power means**<br>The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1. | [PDF](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf)<br>[TeX](preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25548992)<br>[Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls) |
-| **Midpoint maximum principles and projective flatness**<br>A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature. | [PDF](preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf)<br>[TeX](preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25549042)<br>[Lean](https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles) |
-| **Nested ordinary convex hulls in Hadamard manifolds**<br>A quantitative neighborhood of the closure of a finite ordinary hull lies in the ordinary hull of the larger neighborhood in a Hadamard manifold. | [PDF](preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf)<br>[TeX](preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25572931)<br>[Lean](https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds) |
-| **Short three-point hulls in Lorentzian dimension four**<br>Six fixed planes detect curvature modulo the space-form line in dimension four, and at an Einstein point with nonzero Weyl curvature any three distinct future null rays contain a pair producing a nonclosed local hull with compact closure. | [PDF](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.pdf)<br>[TeX](preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25581281)<br>[Lean](https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#lorentzian-three-point-hulls) |
-| **Convex hulls in pinched negative curvature**<br>Answers Bowditch’s question by bounding hull volume linearly in the number of finite or ideal generators, with a constant depending only on dimension and curvature pinching. | [PDF](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf)<br>[TeX](preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25597584)<br>[Lean](https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature) |
-| **Geodesic interpolation depth and stability of convex hulls**<br>For compact sets in complete CAT(0) spaces with curvature bounded below, the closed convex hull is compact. The sharp error bound after <em>m</em> rounds of interpolation scales as 1/√<em>m</em> in every dimension. | [PDF](preprints/depth-stability/depth-stability.pdf)<br>[TeX](preprints/depth-stability/depth-stability.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25654042)<br>[Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls) |
-| **Supercubic lower bounds for geodesic interpolation with arbitrary reuse**<br>Constructs examples in dimension three where approximating a point to within ε requires more than any fixed multiple of 1/ε³ geodesic joins, even with just three starting points and unlimited reuse. | [PDF](preprints/reusable-gates/reusable-gates.pdf)<br>[TeX](preprints/reusable-gates/reusable-gates.tex)<br>[DOI](https://doi.org/10.5281/zenodo.25653929)<br>[Lean](https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse) |
+<table>
+  <thead>
+    <tr><th>Paper</th><th>Links</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>A cubic test for nonclosed three-point hulls</strong><br>A transverse curvature test produces arbitrarily small nonclosed hulls and yields rigidity from compact three-point hulls.</td>
+      <td>
+        <a href="preprints/cubic/three-point-hull-cubic-proof.pdf">PDF</a><br>
+        <a href="preprints/cubic/three-point-hull-cubic-proof.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25507680">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#affine-and-cubic-rigidity">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Three-point geodesic hulls and constant sectional curvature</strong><br>Gives a separate three-dimensional rigidity proof and classifies compact three-point hulls in the complex hyperbolic plane and in small strongly convex balls in the complex projective plane.</td>
+      <td>
+        <a href="preprints/curvature/nonclosed-three-point-hulls-review.pdf">PDF</a><br>
+        <a href="preprints/curvature/nonclosed-three-point-hulls-review.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25507429">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md#three-point-geodesic-hulls-and-constant-sectional-curvature">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Nonclosed three-point geodesic hulls in Ricci-flat four-manifolds</strong><br>Constructs nonclosed three-point hulls with compact closure in Gibbons–Hawking, Euclidean Kerr, and Chen–Teo metrics.</td>
+      <td>
+        <a href="preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.pdf">PDF</a><br>
+        <a href="preprints/gibbons-hawking/gibbons-hawking-three-point-hulls.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25507719">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/c9364f39724a2b18ca3c96a13754aaf4c39e2e7f/THEOREM-LEAN-INDEX.md">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Three-dimensional Finsler hulls and reversible sprays</strong><br>Characterizes local projective flatness in dimension three by compactness of sufficiently small anchored three-point hulls.</td>
+      <td>
+        <a href="preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.pdf">PDF</a><br>
+        <a href="preprints/three-dimensional-finsler-hulls/three-dimensional-finsler-hulls.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25544335">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/7e7632158d506e9cb1910bf78dd2704966ed1342/THEOREM-LEAN-INDEX.md#three-dimensional-finsler-hulls">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Nonclosed three-point hulls under matrix power means</strong><br>The same three positive-definite matrices generate a nonclosed hull with compact closure for every power strictly between −1 and 1.</td>
+      <td>
+        <a href="preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.pdf">PDF</a><br>
+        <a href="preprints/matrix-power-mean-hulls/matrix-power-mean-hulls.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25548992">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#matrix-power-mean-hulls">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Midpoint maximum principles and projective flatness</strong><br>A linear maximum bound on small three-point hulls characterizes local projective flatness and, in the connected Riemannian case, constant sectional curvature.</td>
+      <td>
+        <a href="preprints/midpoint-maximum-principle/midpoint-maximum-principle.pdf">PDF</a><br>
+        <a href="preprints/midpoint-maximum-principle/midpoint-maximum-principle.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25549042">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/0c9acecdbc12c0e579c0ba703c2d5b98a3bfed57/THEOREM-LEAN-INDEX.md#midpoint-maximum-principles">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Nested ordinary convex hulls in Hadamard manifolds</strong><br>A quantitative neighborhood of the closure of a finite ordinary hull lies in the ordinary hull of the larger neighborhood in a Hadamard manifold.</td>
+      <td>
+        <a href="preprints/nested-hulls-hadamard/nested-hulls-hadamard.pdf">PDF</a><br>
+        <a href="preprints/nested-hulls-hadamard/nested-hulls-hadamard.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25572931">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/eea20283d582e4095af450f342a20ab5898a1c99/THEOREM-LEAN-INDEX.md#nested-ordinary-convex-hulls-in-hadamard-manifolds">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Short three-point hulls in Lorentzian dimension four</strong><br>Six fixed planes detect curvature modulo the space-form line in dimension four, and at an Einstein point with nonzero Weyl curvature any three distinct future null rays contain a pair producing a nonclosed local hull with compact closure.</td>
+      <td>
+        <a href="preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.pdf">PDF</a><br>
+        <a href="preprints/lorentzian-three-point-hulls/lorentzian-three-point-hulls.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25581281">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/c48490a282ca46adb9ff32828cddef54f2de3e9e/THEOREM-LEAN-INDEX.md#lorentzian-three-point-hulls">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Convex hulls in pinched negative curvature</strong><br>Answers Bowditch’s question by bounding hull volume linearly in the number of finite or ideal generators, with a constant depending only on dimension and curvature pinching.</td>
+      <td>
+        <a href="preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.pdf">PDF</a><br>
+        <a href="preprints/bowditch-linear-hull-volume/bowditch-linear-hull-volume.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25597584">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/831ac470f0df7089dbdb276c766618d1f4ef668d/THEOREM-LEAN-INDEX.md#convex-hulls-in-pinched-negative-curvature">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Geodesic interpolation depth and stability of convex hulls</strong><br>For compact sets in complete CAT(0) spaces with curvature bounded below, the closed convex hull is compact. The sharp error bound after <em>m</em> rounds of interpolation scales as 1/√<em>m</em> in every dimension.</td>
+      <td>
+        <a href="preprints/depth-stability/depth-stability.pdf">PDF</a><br>
+        <a href="preprints/depth-stability/depth-stability.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25654042">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls">Lean</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Supercubic lower bounds for geodesic interpolation with arbitrary reuse</strong><br>Constructs examples in dimension three where approximating a point to within ε requires more than any fixed multiple of 1/ε³ geodesic joins, even with just three starting points and unlimited reuse.</td>
+      <td>
+        <a href="preprints/reusable-gates/reusable-gates.pdf">PDF</a><br>
+        <a href="preprints/reusable-gates/reusable-gates.tex">TeX</a><br>
+        <a href="https://doi.org/10.5281/zenodo.25653929">DOI</a><br>
+        <a href="https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse">Lean</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ### Curvature reconstruction
 
