@@ -58,12 +58,8 @@ Petrunin~\cite{petrunin} asked whether compact sets in complete $\mathrm{CAT}(0)
 
 \textbf{Depth and gate count.} A program can retain an intermediate point and use it as often as needed. It pays once for each join at a real fraction strictly between zero and one. Section~12 gives an upper bound on the number of exact queries. Section~18 bounds the number of joins from below by collecting all uses of the same gate before expanding it.
 
-\textbf{Formal verification.} Lean~4.19.0 checks the numbered results 1--8 end to end, including Corollary~6, under the hypotheses and model restrictions in the index. The abstract metric results, smooth Riemannian atlas comparisons, exact-query bounds under global sectional pinching, and rescaled oscillatory three-manifold examples use their respective models. In the atlas model, the checked constructions derive ambient minimizing interpolation and $\mathrm{CAT}(0)$ comparison. The index records the scope of each declaration.
-
-The \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls}{\underline{theorem-to-Lean index}}
-maps this manuscript to the checked declarations. For the indexed proof snapshot, see
-\href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean}{\texttt{github.com/fabricefoy/math}},
-revision \href{https://github.com/fabricefoy/math/commit/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{fc07053afdf6}}. The gate estimates use the \href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/geodesic-interpolation-depth/snapshot/lean}{\underline{interpolation snapshot}} at the same revision.
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies all eight numbered results under the hypotheses listed in the index. Corollary~6 gives a cubic lower bound even when a program may reuse each intermediate point arbitrarily often. See the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#geodesic-interpolation-depth-and-stability-of-convex-hulls}{\underline{theorem-to-Lean index}}. The proofs are at \href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{github.com/fabricefoy/math}}, commit \href{https://github.com/fabricefoy/math/commit/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{fc07053afdf6}}. See the build instructions for the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/BUILD.md}{\underline{depth estimates}} and the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/geodesic-interpolation-depth/README.md}{\underline{gate bounds}}.
 
 \paragraph{Relation to the earlier version.}
 The preprint deposited on 22 December 2026~\cite{prior} contains the compactness theorem, the upper and lower depth estimates, the expanded-tree bound and the stability results. We retain those proofs and add the collected-mass argument of Section~18 for programs that store their intermediate points. The companion paper \emph{Supercubic lower bounds for geodesic interpolation with arbitrary reuse}~\cite{companion} uses the same oscillatory metric to show that a cubic budget can fail even if all joins can be shared. Each proof here is independent of that improvement.
@@ -164,7 +160,7 @@ Fix $o\in S$ and define $W(x)=2D^2-d(o,x)^2$, so $D^2\le W\le2D^2$ on $Q$. Using
 \]
 The lower comparison is used near the clipped tree, and the distant test point $o$ enters via the $\mathrm{CAT}(0)$ inequality. Equation (4) holds before compression.
 
-\textbf{Formal verification.} The Lean file \texttt{InterpolationTreeClipping.lean} derives the clipping laws from constant-speed segments and the $\mathrm{CAT}(0)$ squared-distance inequality. It checks root preservation, the sphere and ordinary-hull leaf conditions, and $V\ge(1-\lambda)\delta^2$. When the squared-distance comparison is an equality, subtracting the identities at $p$ and $o$ cancels the split defect at each node. This gives the checked flat identity $\E_P W=W(p)-V$.
+The Lean file \texttt{InterpolationTreeClipping.lean} derives the clipping laws from constant-speed segments and the $\mathrm{CAT}(0)$ squared-distance inequality. It checks root preservation, the sphere and ordinary-hull leaf conditions, and $V\ge(1-\lambda)\delta^2$. When the squared-distance comparison is an equality, subtracting the identities at $p$ and $o$ cancels the split defect at each node. This gives the checked flat identity $\E_P W=W(p)-V$.
 
 \section{Compressing a clipped tree by sampling}
 We prove for all ordinary hull points $p$ that
@@ -825,7 +821,6 @@ G.~Kuperberg, answer to \emph{Convex hull in CAT(0)},
 \bibitem{prior}
 F.~A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation},
 preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25544295}{doi:10.5281/zenodo.25544295}.
-The archived PDF contains the earlier depth, expanded-tree and stability results.
 
 \bibitem{morgan}
 J.~Morgan and G.~Tian, \emph{Ricci Flow and the Poincar\'e Conjecture},
@@ -839,7 +834,6 @@ Geom. Dedicata \textbf{179} (2015), 91--138, Lemma~8.
 
 \bibitem{companion}
 F.~A. Foy, \emph{Supercubic lower bounds for geodesic interpolation with arbitrary reuse},
-companion manuscript, 2026.
-\href{https://github.com/fabricefoy/math/blob/main/preprints/reusable-gates/reusable-gates.pdf}{GitHub PDF}.
+preprint, 2026. \href{https://github.com/fabricefoy/math/blob/31e0e8282fda936e387c94483c321fafae685eeb/preprints/reusable-gates/reusable-gates.pdf}{Version of 26 December 2026}.
 \end{thebibliography}
 \end{document}

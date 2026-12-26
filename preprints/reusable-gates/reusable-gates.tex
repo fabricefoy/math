@@ -32,7 +32,7 @@ We construct negatively curved length metrics in dimension three. The amplitude 
 \section{The cost of sharing intermediate points}
 A binary interpolation tree counts a shared subtree each time it occurs. A program can instead store its root and pay for the subtree once. How many joins does it take to approximate a point if every intermediate value can be used again?
 
-The 22 December 2026 depth preprint~\cite{prior} constructs the oscillatory example and counts the leaves of expanded trees. A shared join can occur many times in such a tree. Section~5 gives the cubic lower bound proved in Corollary~6 of the companion paper \emph{Geodesic interpolation depth and stability of convex hulls}~\cite{depth-stability}. We derive it here in the unscaled metric. Theorem~\ref{thm:unrestricted-trace-gates} shows why a program cannot attain this scale. The constant in this result is uniform over the family of metrics, while the generators stay fixed as the wavelength varies.
+The 22 December 2026 depth preprint~\cite{prior} constructs the oscillatory example and counts the leaves of expanded trees. A shared join can occur many times in such a tree. Section~5 derives the cubic lower bound in the unscaled metric. For the rescaled version, see~\cite[Corollary~6]{depth-stability}. Theorem~\ref{thm:unrestricted-trace-gates} shows why a program cannot attain this scale. The constant in this result is uniform over the family of metrics, while the generators stay fixed as the wavelength varies.
 
 Write $u=(x,y)$, $y>0$, and use $h$ for the third coordinate. Let $\chi(u)$ be the fixed smooth cutoff specified below. Put $o=(0,1)$ and $[p,q]_t=\gamma(t)$ for the constant-speed minimizing segment on $[0,1]$. We work on the upper half-space with the length metric induced by
 \[
@@ -102,14 +102,8 @@ The replay near the apex has height of order $a\delta R^2$. If a program uses at
 
 We first construct the target and derive the two budgets that count visits. We then prove the finite estimate conditional on the geometric inequalities and verify those inequalities with uniform constants. The final calculation tracks the dependence on $A$. Section~16 uses the replay tolerance for both the depth and gate bounds.
 
-\textbf{Formal verification.} Lean~4.19.0 checks Theorem~1, Proposition~2 and Corollary~3 end to end for the constructed metric. Theorem~1 uses the publication declaration
-
-\noindent\texttt{Excursion.Publication.}\allowbreak\texttt{reusable\_bound}.
-
- The \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse}{\underline{theorem-to-Lean index}}
-maps this manuscript to the checked declarations. The proof sources are at
-\href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/geodesic-interpolation-depth/snapshot/lean}{\texttt{github.com/fabricefoy/math}},
-revision \href{https://github.com/fabricefoy/math/commit/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{fc07053afdf6}}.
+\paragraph{Formal verification.}
+Lean~4.19.0 verifies Theorem~1, Proposition~2 and Corollary~3 for the family of metrics constructed here. At each depth, Corollary~3 uses the same tolerance to separate the replay from the interpolation stage and to measure the cost of approximating it. See the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/THEOREM-LEAN-INDEX.md#supercubic-lower-bounds-for-geodesic-interpolation-with-arbitrary-reuse}{\underline{theorem-to-Lean index}}. The proofs are at \href{https://github.com/fabricefoy/math/tree/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{github.com/fabricefoy/math}}, commit \href{https://github.com/fabricefoy/math/commit/fc07053afdf6cd3decdc011793a7e73ba7faafb2}{\texttt{fc07053afdf6}}. See the \href{https://github.com/fabricefoy/math/blob/fc07053afdf6cd3decdc011793a7e73ba7faafb2/lean/geodesic-interpolation-depth/README.md}{\underline{build instructions}}.
 
 \section{A midpoint split in an oscillatory metric}
 We build a tree whose root lies above its terminal leaves. The estimate is uniform as the oscillation length decreases. Section~3 replaces the terminal leaves by points in the second interpolation stage of a fixed three-point set.
@@ -1136,12 +1130,13 @@ AI tools assisted with proof review, Lean formalization, and manuscript editing.
 
 \begin{thebibliography}{9}
 
-\bibitem{prior} Fabrice A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25544295}{10.5281/zenodo.25544295}.
+\bibitem{prior}
+F.~A. Foy, \emph{Approximating closed convex hulls by finite geodesic interpolation},
+preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25544295}{doi:10.5281/zenodo.25544295}.
 
 \bibitem{depth-stability}
 F.~A. Foy, \emph{Geodesic interpolation depth and stability of convex hulls},
-companion manuscript, 2026.
-\href{https://github.com/fabricefoy/math/blob/main/preprints/depth-stability/depth-stability.pdf}{GitHub PDF}; Corollary~6.
+preprint, 2026. \href{https://github.com/fabricefoy/math/blob/31e0e8282fda936e387c94483c321fafae685eeb/preprints/depth-stability/depth-stability.pdf}{Version of 26 December 2026}.
 
 \end{thebibliography}
 \end{document}
